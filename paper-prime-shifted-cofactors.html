@@ -5,14 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#141516">
+  <style>
+    :where(html) { color-scheme: dark; background: #141516; }
+    :where(html[data-theme="light"]) { color-scheme: light; background: #fff; }
+  </style>
   <script>
+    const root = document.documentElement;
+    root.classList.add('js');
     try {
       if (localStorage.getItem('plenum.theme') === 'light') {
-        document.documentElement.dataset.theme = 'light';
+        root.dataset.theme = 'light';
         document.querySelector('meta[name="color-scheme"]').content = 'light';
         document.querySelector('meta[name="theme-color"]').content = '#ffffff';
       }
     } catch {}
+    const entry = performance.getEntriesByType('navigation')[0];
+    const internal = document.referrer && new URL(document.referrer).origin === location.origin;
+    if (entry?.type === 'reload' || (entry?.type !== 'back_forward' && !internal)) {
+      root.classList.add('page-arrival');
+      function revealImage(event) {
+        if (event.target instanceof HTMLImageElement) event.target.classList.add('image-ready');
+      }
+      document.addEventListener('load', revealImage, true);
+      document.addEventListener('error', revealImage, true);
+    }
   </script>
   <title>Prime shifted cofactors at 76,441 in the Erdős-Straus equation</title>
   <meta name="description" content="At the prime 76,441, the only positive parameter triple with a prime shifted cofactor is (3, 55, 659), giving search modulus 660. The classification covers all positive parameters. In the paper’s census of 6,361 eligible primes through five million, this input alone attains the sharp cutoff multiplier.">
@@ -34,8 +50,8 @@
   <meta name="twitter:image:alt" content="Fine black paths spreading from a common point on a white field.">
   <link rel="icon" href="plenum-icon.png?v=offset-pr" type="image/png">
   <link rel="apple-touch-icon" href="plenum-icon.png?v=offset-pr" sizes="180x180">
-  <link rel="stylesheet" href="journal.css?v=ribbon-1">
-  <script defer src="journal.js?v=ribbon-1"></script>
+  <link rel="stylesheet" href="journal.css?v=arrival-1">
+  <script defer src="journal.js?v=arrival-1"></script>
 </head>
 <body data-route="paper-prime-shifted-cofactors.html" data-newest="2026-11-28T13:09:11.231Z">
   <a class="skip" href="#main">Skip to content</a>
