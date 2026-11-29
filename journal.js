@@ -2,6 +2,38 @@
   'use strict';
   const body = document.body;
   const route = body.dataset.route;
+  const toggle = document.querySelector('.theme-toggle');
+  const root = document.documentElement;
+  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+  const themeKey = 'plenum.theme';
+  const themeColors = [...document.querySelectorAll('meta[name="theme-color"]')];
+  function updateAppearance() {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : systemTheme.matches;
+    toggle.setAttribute('aria-pressed', String(dark));
+    toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    for (const meta of themeColors) meta.content = dark ? '#141516' : '#ffffff';
+  }
+  toggle.addEventListener('click', () => {
+    const next = toggle.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem(themeKey, next); } catch {}
+    updateAppearance();
+  });
+  function restoreAppearance() {
+    try {
+      const saved = localStorage.getItem(themeKey);
+      if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+      else delete root.dataset.theme;
+    } catch {}
+    updateAppearance();
+  }
+  systemTheme.addEventListener('change', updateAppearance);
+  window.addEventListener('pageshow', restoreAppearance);
+  window.addEventListener('storage', event => {
+    if (event.key === themeKey || event.key === null) restoreAppearance();
+  });
+  updateAppearance();
+  toggle.hidden = false;
   const query = new URLSearchParams(location.search);
   const hash = location.hash;
   if (route === 'index.html' && (hash === '#recent-papers' || query.get('view') === 'dates' || /^#(?:paper-|evidence-|day-)/.test(hash))) {

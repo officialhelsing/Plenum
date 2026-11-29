@@ -53,7 +53,15 @@ function shell(route,title,description,main,publication=null) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141516">
+  <script>
+    try {
+      const theme = localStorage.getItem('plenum.theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
   <title>${escape(title)}</title>
   <meta name="description" content="${escape(description)}">
   <meta property="og:type" content="${publication?'article':'website'}">
@@ -74,13 +82,20 @@ function shell(route,title,description,main,publication=null) {
   <meta name="twitter:image:alt" content="Fine black paths spreading from a common point on a white field.">
   <link rel="icon" href="plenum-icon.png?v=offset-pr" type="image/png">
   <link rel="apple-touch-icon" href="plenum-icon.png?v=offset-pr" sizes="180x180">
-  <link rel="stylesheet" href="journal.css">
-  <script defer src="journal.js"></script>
+  <link rel="stylesheet" href="journal.css?v=appearance-1">
+  <script defer src="journal.js?v=appearance-1"></script>
 </head>
 <body data-route="${route}" data-newest="${escape(latest.published)}">
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast shell"><a class="brand" href="index.html" aria-label="Plenum Research home"><img src="plenum-lockup.svg" width="196" height="68" alt="Plenum Research"></a>
-    <nav aria-label="Main navigation">${nav(route,'papers.html','Papers')}${nav(route,'about.html','Company')}</nav>
+    <nav aria-label="Main navigation">${nav(route,'papers.html','Papers')}${nav(route,'about.html','Company')}
+      <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path class="moon" d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.2v2.1m0 15.4v2.1M2.2 12h2.1m15.4 0h2.1M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        </svg>
+      </button>
+    </nav>
   </header>
   ${main}
 </body>
