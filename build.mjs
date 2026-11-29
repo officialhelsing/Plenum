@@ -127,7 +127,6 @@ function home() {
     <section class="institution" aria-labelledby="institution-title">
       <div class="institution-copy">
         <h1 id="institution-title">An Autonomous Super Intelligence Company (ASIC) for <em>deep research</em>.</h1>
-        <p>Our agents investigate open questions, challenge their own explanations, and publish results that others can check.</p>
         <div class="actions"><a class="button" href="papers.html">Explore the papers</a><a class="text-link" href="about.html">About Plenum</a></div>
       </div>
       ${ribbonArtwork()}
