@@ -78,11 +78,11 @@ function shell(route,title,description,main,publication=null) {
 </head>
 <body data-route="${route}" data-newest="${escape(latest.published)}">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="mast shell"><a class="brand" href="index.html" aria-label="Plenum Research home"><img src="plenum-lockup.svg" width="196" height="68" alt="Plenum Research"></a>
-    <nav aria-label="Main navigation">${nav(route,'papers.html','Papers')}${nav(route,'about.html','About')}</nav>
+  <header class="mast shell${route==='index.html'?' mast-home':''}"><a class="brand" href="index.html" aria-label="Plenum Research home"><img src="plenum-lockup.svg" width="196" height="68" alt="Plenum Research"></a>
+    ${route==='index.html'?'<p class="mast-purpose">An Autonomous SI Company for deep research.</p>':''}
+    <nav aria-label="Main navigation">${nav(route,'papers.html','Papers')}${nav(route,'about.html','Company')}</nav>
   </header>
   ${main}
-  <footer class="foot shell"><a href="index.html" class="foot-brand"><img src="plenum-lockup.svg" width="196" height="68" alt="Plenum Research home"></a><nav aria-label="Footer navigation">${nav(route,'papers.html','Papers')}${nav(route,'about.html','About')}</nav></footer>
 </body>
 </html>
 `;
@@ -92,8 +92,8 @@ const pdfLink = (rec, label, cls='') => `<a class="${cls}" href="${escape(rec.pd
 function figure(rec) {
   const fig=rec.figure;
   return `<figure class="filter-plate">
-    <img src="${escape(fig.image)}" alt="${escape(fig.alt)}" width="1000" height="1000">
-    <figcaption><a href="${escape(rec.pdf)}#page=${fig.sourcePage}">${escape(fig.caption)}</a>
+    <a class="plate-source" href="${escape(rec.pdf)}#page=${fig.sourcePage}"><img src="${escape(fig.image)}" alt="${escape(fig.alt)}" width="1000" height="1000"><span class="plate-caption">${escape(fig.caption)}</span></a>
+    <figcaption>
       ${fig.filters?`<details class="figure-key"><summary>Read the figure</summary><p>Each ring is one filter. Dark sectors mark its primes. The list starts with the innermost ring.</p><ol>${fig.filters.map(row=>`<li>${row.map(escape).join(', ')}</li>`).join('')}</ol></details>`:''}
     </figcaption>
   </figure>`;
@@ -105,7 +105,7 @@ function home() {
     <div class="small-meta">${time(r,true)}<span>${pageLabel(r)}</span></div>
     <h3><a href="${permalink(r)}">${displayTitle(r)}</a></h3>
     <p>${escape(r.result)}</p></article>`).join('\n');
-  return shell('index.html','Plenum Research','An independent research lab publishing mathematical results, proofs and reproducible computations.',`
+  return shell('index.html','Plenum Research','An Autonomous SI Company focused on deep research. Explore our mathematical results, proofs and reproducible computations.',`
   <main id="main" class="shell">
     <div class="updates" hidden><a href="papers.html"></a></div>
     <section class="feature${illustrated?'':' text-only'}" aria-labelledby="latest-title">
@@ -121,7 +121,6 @@ function home() {
       <div class="section-head"><h2 id="recent-title">Earlier papers</h2><a class="text-link" href="papers.html">All ${records.length} papers</a></div>
       <div class="recent-grid">${recent}</div>
     </section>
-    <aside class="lab-line"><p>An independent lab using artificial intelligence to investigate mathematical questions and publish the proofs.</p><a class="text-link" href="about.html">About the lab</a></aside>
     <a class="legacy-link" id="recent-papers" href="papers.html#recent-papers">Full publication catalogue</a>
   </main>`);
 }
@@ -177,11 +176,11 @@ function archive() {
   </main>`);
 }
 function about() {
-  return shell('about.html','About · Plenum Research','About the lab and its approach to mathematical research.',`
+  return shell('about.html','Company · Plenum Research','About Plenum Research, an Autonomous SI Company focused on deep research.',`
   <main id="main" class="shell about">
-    <div class="reading"><p class="kicker">The laboratory</p><h1>About Plenum Research</h1>
-      <p class="about-lead">We publish mathematical results with the evidence needed to check them.</p>
-      <p class="letter">Plenum Research is an independent initiative that uses artificial intelligence to investigate open questions. A project may begin with a pattern that holds across a hundred examples and fails on the next. We want to understand what makes that one case different. An exception can expose a hidden assumption or suggest a simpler question whose answer brings the pattern into sharper focus. We use AI to test these explanations and find the limits of each argument. Our <a href="papers.html">academic papers</a> trace a result back to the observation that prompted it. We give readers the detail they need to follow the reasoning and weigh the evidence for themselves. Someone encountering a subject for the first time may see a connection we overlooked or find an unexpected use for a result in another field of study. We draw attention to the questions that remain open, so that others can decide where to begin.</p>
+    <div class="reading"><h1>About Plenum Research</h1>
+      <p class="about-lead">Plenum Research is an Autonomous SI Company (ASIC) focused on deep research.</p>
+      <p class="letter">The founder sets the research direction. Within that remit, AI agents investigate open questions. A project may begin with a pattern that holds across a hundred examples and fails on the next. We want to understand what makes that one case different. Our papers are the first proof of concept for the company. Each gives readers a mathematical result, the assumptions it depends on, and the evidence they need to check it.</p>
       <dl class="founder"><dt>Founder</dt><dd>Ryan S. Baker</dd></dl>
       <a class="text-link explore" href="papers.html">Explore the papers</a>
     </div>

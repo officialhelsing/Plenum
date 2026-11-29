@@ -178,7 +178,10 @@ details { min-width: 0; scroll-margin-top: 1.25rem; }
 .foot-brand img { width: 7.4rem; height: auto; }
 .feature.text-only { display: block; max-width: 52rem; }
 .filter-plate { margin: 0; min-width: 0; align-self: center; width: 100%; }
-.filter-plate > img { width: min(100%,29rem); height: auto; margin: 0 auto; }
+.plate-source { display: block; width: min(100%,29rem); margin: 0 auto; text-align: center; text-decoration: none; }
+.plate-source img { width: 100%; height: auto; }
+.plate-caption { font-size: .83rem; font-weight: 600; text-decoration: underline; text-underline-offset: .18em; text-decoration-color: #b7b7b7; }
+.plate-source:hover .plate-caption { text-decoration-color: currentColor; }
 .filter-plate figcaption { text-align: center; color: var(--muted); font-size: .83rem; }
 .filter-plate figcaption > a { color: var(--ink); font-weight: 600; text-decoration-color: #b7b7b7; }
 .figure-key { font-size: .875rem; margin: 0 auto; max-width: 25rem; }
@@ -194,7 +197,7 @@ details { min-width: 0; scroll-margin-top: 1.25rem; }
 
 .letter { font: 400 clamp(1.05rem,1.3vw,1.17rem)/1.7 var(--sans); }
 @media (max-width: 44rem) {
-  .filter-plate > img { width: min(90%,17rem); }
+  .plate-source { width: min(90%,17rem); }
   .brand img { width: 8.4rem; }
   .archive-intro { max-width: 25rem; margin: 0; font-size: 1rem; }
   .archive-head { padding-top: 1rem; }
@@ -213,9 +216,18 @@ details { min-width: 0; scroll-margin-top: 1.25rem; }
   to { opacity: 1; transform: none; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .filter-plate > img { animation: trace-plate .95s cubic-bezier(.24,.65,.36,1) both; }
+  .plate-source img { animation: trace-plate .95s cubic-bezier(.24,.65,.36,1) both; }
   .feature-copy { animation: settle .45s ease-out; }
   details[open] > .evidence, .figure-key[open] ol { animation: settle .2s ease-out; }
   .button { transition: background-color .16s ease, transform .16s ease; }
   .button:active { transform: translateY(1px); }
+}
+
+.mast-home { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-content: center; }
+.mast-purpose { font: 400 .9375rem/1.45 var(--sans); color: var(--secondary); }
+main { padding-bottom: clamp(2rem,4vw,4rem); }
+@media (max-width: 44rem) {
+  .mast-home { grid-template-columns: 1fr auto; column-gap: 1rem; row-gap: .15rem; padding-block: .8rem .55rem; }
+  .mast-home nav { grid-row: 1; grid-column: 2; }
+  .mast-purpose { grid-column: 1/-1; grid-row: 2; font-size: .875rem; }
 }
