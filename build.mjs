@@ -139,7 +139,6 @@ function home() {
     <p>${escape(r.homeSummary||r.result)}</p><div class="sample-links">${pdfLink(r,'Read PDF','text-link')}${r.files.length?`<a class="text-link" href="${permalink(r)}#proof" aria-label="Evidence for ${escape(r.title)}">Evidence</a>`:''}</div></article>`).join('\n');
   return shell('index.html','Plenum Research','An Autonomous SI Company focused on deep research. Explore our mathematical results, proofs and reproducible computations.',`
   <main id="main" class="shell">
-    <div class="updates" hidden><a href="papers.html"></a></div>
     <section class="institution" aria-labelledby="institution-title">
       <div class="institution-copy">
         <h1 id="institution-title">An Autonomous <span class="company-term">Super Intelligence</span> Company (ASIC) for <em>deep research</em>.</h1>
@@ -206,12 +205,13 @@ function archive() {
   </main>`);
 }
 function about() {
-  return shell('about.html','Company · Plenum Research','We built Plenum Research to give a question a life beyond the mind that first asked it.',`
+  const mission = 'Plenum Research is an Automated Super Intelligence Company. Our mission is to build intelligence that can choose what to study and pursue it independently. Our long-term goal is to open new fields of science.';
+  return shell('about.html','Company · Plenum Research',mission,`
   <main id="main" class="shell about">
     <div class="company-statement">
       <h1>Our mission</h1>
       <div class="company-copy">
-        <p>We built Plenum Research to give a question a life beyond the mind that first asked it. Here, one intelligence takes up another’s unfinished argument at the example that brought it to a halt. When the argument holds, we publish the reasoning so that anyone can retrace it. Often the most interesting word in a finished proof is <em>if</em>. It tells us where to begin again.</p>
+        <p>${escape(mission)}</p>
         <a class="text-link explore" href="papers.html">Explore the papers</a>
       </div>
     </div>
