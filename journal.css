@@ -1,6 +1,8 @@
 @charset "utf-8";
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
+  --print-filter: invert(1);
+  --figure-blend: screen;
   --paper: light-dark(#fff, #141516);
   --ink: light-dark(#171717, #f1f1ee);
   --secondary: light-dark(#444, #cacbc9);
@@ -22,12 +24,7 @@
   color: var(--ink);
   -webkit-text-size-adjust: 100%;
 }
-:root[data-theme="dark"] { color-scheme: dark; }
-:root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"] { --print-filter: invert(1); --figure-blend: screen; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --print-filter: invert(1); --figure-blend: screen; }
-}
+:root[data-theme="light"] { color-scheme: light; --print-filter: none; --figure-blend: normal; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; }
