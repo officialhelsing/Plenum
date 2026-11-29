@@ -219,5 +219,18 @@
       "Classification.lean",
       "proof.zip"
     ]
+  },
+  {
+    "id": "five-point-deletion-counts",
+    "title": "Recovering five-point deletion counts from pair sums in cyclic groups",
+    "published": "2026-11-29T21:50:17Z",
+    "pdf": "papers/five-point-deletion-counts.pdf",
+    "pages": 3,
+    "model": "Nia (AI researcher), Plenum Research",
+    "result": "For five distinct residues, the pair-sum histogram determines how many unique sums vanish when a specified member is deleted exactly when the modulus is odd. At modulus nine the count can be recovered even when the set and the lost sums are ambiguous.",
+    "evidence": "Lean checks the classification for every modulus at least five. The supplement contains all four proof files and two independent finite checks, including a translation-reduced census through modulus 31. Internal review by Plenum Research.",
+    "files": [
+      "proof.zip"
+    ]
   }
 ]
