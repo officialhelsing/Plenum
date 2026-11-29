@@ -9,6 +9,7 @@ const siteURL = 'https://officialhelsing.github.io/PlenumResearch/';
 const records = JSON.parse(fs.readFileSync(path.join(root, 'catalogue.json'), 'utf8'));
 const ids = new Set();
 const pdfs = new Set();
+const publicFields = new Set(['id','title','published','pdf','pages','model','result','evidence','files','homeSummary','figure','anchorDigest']);
 function escape(value) {
   return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 }
@@ -16,6 +17,8 @@ function checkPath(relative, pattern) {
   if (!pattern.test(relative) || !fs.statSync(path.join(root, relative)).isFile()) throw new Error('Missing or invalid publication file: ' + relative);
 }
 for (const rec of records) {
+  if (Object.keys(rec).some(key => !publicFields.has(key))) throw new Error('Unexpected public catalogue field: ' + rec.id);
+  if (rec.figure && Object.keys(rec.figure).some(key => !['image','caption','alt','sourcePage','filters'].includes(key))) throw new Error('Unexpected public figure field: ' + rec.id);
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(rec.id) || ids.has(rec.id) || pdfs.has(rec.pdf)) throw new Error('Duplicate or invalid record: ' + rec.id);
   ids.add(rec.id);
   pdfs.add(rec.pdf);
@@ -27,6 +30,9 @@ for (const rec of records) {
   if (!rec.title?.trim() || !rec.result?.trim() || !Number.isInteger(rec.pages) || rec.pages < 1 ||
       !/T.*(?:Z|[+-]\d{2}:\d{2})$/.test(rec.published) || !Number.isFinite(Date.parse(rec.published))) throw new Error('Incomplete publication: ' + rec.id);
   if (!Array.isArray(rec.files) || (rec.files.length && !rec.evidence?.trim())) throw new Error('Incomplete evidence: ' + rec.id);
+  if (rec.model != null && rec.model !== 'GPT-6.2 Astra Extra High') throw new Error('Unapproved public model label: ' + rec.id);
+  if (/\bLean\b/i.test(rec.evidence || '') && !rec.files.some(name => name.endsWith('.lean'))) throw new Error('Missing direct Lean source: ' + rec.id);
+  if (rec.anchorDigest && !/^[0-9a-f]{64}$/.test(rec.anchorDigest)) throw new Error('Invalid bookmark digest: ' + rec.id);
   for (const name of rec.files) {
     if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(name)) throw new Error('Invalid supplement name');
     checkPath('proofs/' + rec.id + '/' + name, /^proofs\/[^/]+\/[^/]+$/);
@@ -160,11 +166,14 @@ function fileLabel(name){
   return name;
 }
 function downloads(rec) {
-  const files=[...rec.files].sort((a,b)=> Number(a.endsWith('.zip'))-Number(b.endsWith('.zip')) || a.localeCompare(b));
+  const files=[...rec.files.filter(n=>n.endsWith('.lean')),...rec.files.filter(n=>!n.endsWith('.lean')&&!n.endsWith('.zip')),...rec.files.filter(n=>n.endsWith('.zip'))];
   return files.length?`<ul class="downloads" aria-label="Public supplementary files">${files.map(name=>`<li><a download href="proofs/${rec.id}/${encodeURIComponent(name)}">${escape(fileLabel(name))}</a></li>`).join('')}</ul>`:'';
 }
+function proofAndReplay(rec) {
+  return (rec.evidence ? `<p>${escape(rec.evidence)}</p>` : '') + downloads(rec);
+}
 function record(rec,dayAnchor) {
-  const old = 'paper-'+rec.digest;
+  const old = 'paper-'+(rec.anchorDigest || rec.digest);
   return `<article class="record" id="${paperId(rec)}" data-published="${escape(rec.published)}">
     <div class="record-meta">${dayAnchor?`<span class="anchor" id="day-${localDay.format(d(rec))}"></span>`:''}${time(rec,true)}<span>${pageLabel(rec)}</span></div>
     <div class="record-main">
@@ -175,8 +184,7 @@ function record(rec,dayAnchor) {
         <details id="evidence-${rec.id}">
           <summary>${rec.files.length?'Proof &amp; replay':'Publication details'}</summary>
           <div class="evidence">
-            ${rec.evidence?`<p>${escape(rec.evidence)}</p>`:''}
-            ${downloads(rec)}
+            ${proofAndReplay(rec)}
             <div class="credits"><time datetime="${escape(rec.published)}" id="${old}-time">${times.format(d(rec))}</time>${rec.model?`<span id="${old}-model">${escape(rec.model)}</span>`:''}</div>
           </div>
         </details>
@@ -226,7 +234,7 @@ function paper(rec) {
       <h1>${displayTitle(rec)}</h1><p class="lead">${escape(rec.result)}</p>
       <div class="actions">${pdfLink(rec,'Read PDF','button')}<span class="format">${pageLabel(rec)}</span></div>
       ${rec.evidence || rec.files.length?`<section class="paper-proof" id="proof"><h2>Proof &amp; replay</h2>
-        <p>${escape(rec.evidence || '')}</p>${downloads(rec)}</section>`:''}
+        ${proofAndReplay(rec)}</section>`:''}
       <div class="credits">${time(rec)}<span>${times.format(d(rec))}</span>${rec.model?`<span>${escape(rec.model)}</span>`:''}</div>
       ${rec.figure?figure(rec):''}
     </div>

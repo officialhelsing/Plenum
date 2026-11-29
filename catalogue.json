@@ -188,6 +188,12 @@
     "result": "Three investigations trace how a failed search or a counterexample became a checkable result. The cases yield a cofactor classification at 76,441, tree certificates through 16 vertices, and a sharp bound of 37 queries for a hidden five-terminal fragment. The recorded session used 1.313 billion tokens in 3 hours 46 minutes. Cached input accounted for 98.71%.",
     "evidence": "The replication kit checks the cofactor classification and finite census, exact tree certificates, and the five-terminal query model. Lean sources cover the cofactor and five-terminal cases. The token counts are usage measurements for this session.",
     "files": [
+      "Classification.lean",
+      "CubicResidual.lean",
+      "FivePortQueries.lean",
+      "ProfileCounts.lean",
+      "ThreeColors.lean",
+      "WindingCuts.lean",
       "Proof-Is-in-the-Replay-replication.zip",
       "metrics.json"
     ]
@@ -225,11 +231,16 @@
     "title": "Recovering five-point deletion counts from pair sums in cyclic groups",
     "published": "2026-11-29T21:50:17Z",
     "pdf": "papers/five-point-deletion-counts.pdf",
+    "anchorDigest": "7cede0ef76ae84e95dab10ef813b45c13a8e8b131a9b4defc01bf1240a4fbeb5",
     "pages": 3,
-    "model": "Nia (AI researcher), Plenum Research",
+    "model": "GPT-6.2 Astra Extra High",
     "result": "For five distinct residues, the pair-sum histogram determines how many unique sums vanish when a specified member is deleted exactly when the modulus is odd. At modulus nine the count can be recovered even when the set and the lost sums are ambiguous.",
-    "evidence": "Lean checks the classification for every modulus at least five. The supplement contains all four proof files and two independent finite checks, including a translation-reduced census through modulus 31. Internal review by Plenum Research.",
+    "evidence": "Lean proves that for five distinct residues and a specified member, the pair-sum histogram determines the deletion count exactly when the modulus is odd, for every modulus at least five. Two independent enumerations check finite cases, one through modulus 16 and the other through modulus 31.",
     "files": [
+      "FivePoints.lean",
+      "FourPoints.lean",
+      "Obstruction.lean",
+      "Deletion.lean",
       "proof.zip"
     ]
   }
