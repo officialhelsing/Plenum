@@ -40,6 +40,7 @@ for (const rec of records) {
   rec.digest = createHash('sha256').update(fs.readFileSync(path.join(root, rec.pdf))).digest('hex');
 }
 if (!records.length) throw new Error('At least one paper is required.');
+const homeSelection = records.filter(rec => rec.homeSummary);
 records.sort((a, b) => Date.parse(b.published) - Date.parse(a.published) || a.id.localeCompare(b.id));
 
 const dates = new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',day:'numeric',month:'long',year:'numeric'});
@@ -138,8 +139,7 @@ function figure(rec) {
   </figure>`;
 }
 function home() {
-  const selected=records.filter(r=>r.homeSummary);
-  const highlights=(selected.length?selected:records.slice(0,3)).map(r=>`<article class="recent-entry">
+  const highlights=(homeSelection.length?homeSelection:records.slice(0,3)).map(r=>`<article class="recent-entry">
     <div class="small-meta">${time(r,true)}<span>${pageLabel(r)}</span></div>
     <h3><a href="${permalink(r)}">${displayTitle(r)}</a></h3>
     <p>${escape(r.homeSummary||r.result)}</p><div class="sample-links">${pdfLink(r,'Read PDF','text-link')}${r.files.length?`<a class="text-link" href="${permalink(r)}#proof" aria-label="Evidence for ${escape(r.title)}">Evidence</a>`:''}</div></article>`).join('\n');

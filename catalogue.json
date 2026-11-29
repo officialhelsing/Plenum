@@ -178,6 +178,20 @@
     ]
   },
   {
+    "id": "root-orbit-precision",
+    "homeSummary": "The paper gives exact reconstruction formulas for paths and double stars, and checks the proposed precision bound for every tree on 2 to 16 vertices.",
+    "title": "Root-orbit precision in tree reconstruction",
+    "published": "2026-11-28T11:35:54.999Z",
+    "pdf": "papers/root-orbit-precision-print-edition-cec5394c13.pdf",
+    "pages": 65,
+    "model": "GPT-6.2 Astra Extra High",
+    "result": "How precisely can a tree reveal where copies of a known branch were attached? The paper proves exact formulas for paths and double stars. Exact integer certificates establish the proposed bound for every tree with 2 through 16 vertices. The conjecture for all trees remains open.",
+    "evidence": "The replay regenerates trees and checks pivot rows, determinants and minimum precision against the certificates. Sections 5–8 give the proofs for infinite families and uniform leaf attachment.",
+    "files": [
+      "branch-precision-replay.zip"
+    ]
+  },
+  {
     "id": "a-billion-tokens-later",
     "homeSummary": "Three investigations trace how failed searches became checkable results. The study records 1.313 billion tokens over 3 hours and 46 minutes.",
     "title": "A Billion Tokens Later",
@@ -196,20 +210,6 @@
       "WindingCuts.lean",
       "Proof-Is-in-the-Replay-replication.zip",
       "metrics.json"
-    ]
-  },
-  {
-    "id": "root-orbit-precision",
-    "homeSummary": "The paper gives exact reconstruction formulas for paths and double stars, and checks the proposed precision bound for every tree on 2 to 16 vertices.",
-    "title": "Root-orbit precision in tree reconstruction",
-    "published": "2026-11-28T11:35:54.999Z",
-    "pdf": "papers/root-orbit-precision-print-edition-cec5394c13.pdf",
-    "pages": 65,
-    "model": "GPT-6.2 Astra Extra High",
-    "result": "How precisely can a tree reveal where copies of a known branch were attached? The paper proves exact formulas for paths and double stars. Exact integer certificates establish the proposed bound for every tree with 2 through 16 vertices. The conjecture for all trees remains open.",
-    "evidence": "The replay regenerates trees and checks pivot rows, determinants and minimum precision against the certificates. Sections 5–8 give the proofs for infinite families and uniform leaf attachment.",
-    "files": [
-      "branch-precision-replay.zip"
     ]
   },
   {
