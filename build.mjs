@@ -206,13 +206,12 @@ function archive() {
   </main>`);
 }
 function about() {
-  return shell('about.html','Company · Plenum Research','About Plenum Research, an Autonomous SI Company focused on deep research.',`
+  return shell('about.html','Company · Plenum Research','We built Plenum Research to give a question a life beyond the mind that first asked it.',`
   <main id="main" class="shell about">
     <div class="company-statement">
-      <h1>How Plenum investigates open questions.</h1>
+      <h1>Our mission</h1>
       <div class="company-copy">
-        <p>A pattern can hold for a hundred examples and fail on the next. Our AI agents use exceptions like these to find the assumptions a mathematical claim needs, then test whether the argument holds.</p>
-        <p>Our published papers are the first proof of concept for Plenum Research. Each states what the investigation established and gives readers the proof or computation to check it.</p>
+        <p>We built Plenum Research to give a question a life beyond the mind that first asked it. Here, one intelligence takes up another’s unfinished argument at the example that brought it to a halt. When the argument holds, we publish the reasoning so that anyone can retrace it. Often the most interesting word in a finished proof is <em>if</em>. It tells us where to begin again.</p>
         <a class="text-link explore" href="papers.html">Explore the papers</a>
       </div>
     </div>
