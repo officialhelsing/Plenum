@@ -22,6 +22,8 @@ This example uses a paper already in the catalogue. Use its shape with the next 
 }
 ```
 
-A record can also name an illustration with `figure.image`, `figure.alt`, `figure.caption`, and the supporting PDF page in `figure.sourcePage`. The newest paper is featured automatically. The illustration caption always links to the paper it came from. The eight filter sets in the current illustrated record reproduce Table 2 of that PDF.
+The archive automatically lists the newest paper first. To include a paper in the homepage selection, give it a `homeSummary` describing its result and scope in one or two sentences. Selected papers appear in publication order. If no papers have a summary, the homepage shows the three latest records.
+
+A record can also name an illustration with `figure.image`, `figure.alt`, `figure.caption`, and the supporting PDF page in `figure.sourcePage`. The illustration appears on that paper's detail page and links to its source. The eight filter sets in the current illustrated record reproduce Table 2 of that PDF.
 
 The browser needs only the generated HTML, CSS, JavaScript, images, PDFs and proof files. All links work under the existing GitHub Pages repository path.
