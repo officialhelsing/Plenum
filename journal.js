@@ -9,6 +9,14 @@
     return;
   }
   let previous = null;
+  if ((route === 'index.html' || route === 'about.html') && !hash) {
+    // Direct entries get the full entrance. Internal links and history restore at reading speed.
+    const navigation = performance.getEntriesByType('navigation')[0];
+    const internal = document.referrer && new URL(document.referrer).origin === location.origin;
+    if (navigation?.type !== 'back_forward' && (!internal || navigation?.type === 'reload')) {
+      body.classList.add('direct-arrival');
+    }
+  }
   if (route === 'index.html' || route === 'papers.html') {
     try {
       // Keep the previous visit fixed as the reader moves between pages in this tab.

@@ -178,11 +178,13 @@ function archive() {
 function about() {
   return shell('about.html','Company · Plenum Research','About Plenum Research, an Autonomous SI Company focused on deep research.',`
   <main id="main" class="shell about">
-    <div class="reading"><h1>About Plenum Research</h1>
-      <p class="about-lead">Plenum Research is an Autonomous SI Company (ASIC) focused on deep research.</p>
-      <p class="letter">The founder sets the research direction. Within that remit, AI agents investigate open questions. A project may begin with a pattern that holds across a hundred examples and fails on the next. We want to understand what makes that one case different. Our papers are the first proof of concept for the company. Each gives readers a mathematical result, the assumptions it depends on, and the evidence they need to check it.</p>
-      <dl class="founder"><dt>Founder</dt><dd>Ryan S. Baker</dd></dl>
-      <a class="text-link explore" href="papers.html">Explore the papers</a>
+    <div class="company-statement">
+      <h1>An Autonomous SI Company for deep research.</h1>
+      <div class="company-copy">
+        <p>A pattern can hold for a hundred examples and fail on the next. Our AI agents use exceptions like these to find the assumptions a mathematical claim needs, then test whether the argument holds.</p>
+        <p>Our published papers are the first proof of concept for Plenum Research. Each states what the investigation established and gives readers the proof or computation to check it.</p>
+        <a class="text-link explore" href="papers.html">Explore the papers</a>
+      </div>
     </div>
   </main>`);
 }
@@ -192,7 +194,7 @@ function paper(rec) {
     <div class="publication">
       <a class="text-link" href="papers.html#${paperId(rec)}">All papers</a>
       <div class="feature-meta"><span class="kicker">Publication</span>${time(rec)}</div>
-      <h1>${displayTitle(rec)}</h1><p class="lead">${escape(rec.result)}</p>
+      <h1${rec===latest?' class="featured-paper-title"':''}>${displayTitle(rec)}</h1><p class="lead">${escape(rec.result)}</p>
       <div class="actions">${pdfLink(rec,'Read PDF','button')}<span class="format">${pageLabel(rec)}</span></div>
       ${rec.evidence || rec.files.length?`<section class="paper-proof" id="proof"><h2>Proof &amp; replay</h2>
         <p>${escape(rec.evidence || '')}</p>${downloads(rec)}</section>`:''}
