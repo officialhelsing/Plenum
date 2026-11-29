@@ -70,6 +70,14 @@ h1 a:hover, h2 a:hover, h3 a:hover { text-decoration: underline; text-decoration
 .section-head { padding: 0 0 clamp(1rem,2vw,1.75rem); }
 .section-head h2 { font-size: clamp(1.85rem,3vw,2.55rem); line-height: 1.15; letter-spacing: -.045em; }
 .recent-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: clamp(1.7rem,4vw,3.8rem); padding-bottom: 1.5rem; }
+.recent-entry { display: flex; flex-direction: column; min-width: 0; }
+.sample-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.1rem; margin-top: auto; padding-top: .55rem; }
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 44.001rem) {
+    .recent-entry { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+    .recent-entry .small-meta { align-content: start; }
+  }
+}
 .small-meta, .record-meta, .credits { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem .75rem; color: var(--muted); font-size: .815rem; }
 .small-meta span::before, .credits span::before { content: "·"; padding-right: .65rem; }
 .recent-entry h3 { margin-block: .68rem .7rem; font-size: clamp(1.35rem, 1.8vw, 1.74rem); letter-spacing: -.028em; line-height: 1.17; }
@@ -214,23 +222,10 @@ details { min-width: 0; scroll-margin-top: 1.25rem; }
 .institution h1 { font: 500 clamp(3.05rem,5.55vw,5.4rem)/.995 var(--display); letter-spacing: -.064em; text-wrap: balance; max-width: 16ch; }
 .institution-copy > p { max-width: 43ch; margin-top: clamp(1.3rem,2.2vw,1.9rem); color: var(--secondary); font: 400 clamp(1.06rem,1.44vw,1.25rem)/1.5 var(--sans); }
 .institution .actions { margin-top: 1.35rem; }
-.visually-hidden,.method-radio { position: absolute; width: 1px; height: 1px; margin: -1px; clip-path: inset(50%); white-space: nowrap; overflow: hidden; }
-.research-method { position: relative; display: grid; grid-template-columns: repeat(3,max-content); justify-content: center; align-content: center; column-gap: 1.55rem; min-inline-size: 0; margin: 0; padding: 0; border: 0; }
-.method-art,.method-notes { grid-column: 1/-1; justify-self: center; }
-.method-art { grid-row: 1; width: min(40vw,38rem); aspect-ratio: 580/320; }
-.method-art svg { display: none; width: 100%; height: auto; }
-.method-plate > g { stroke: var(--linework); }
-.research-method label { grid-row: 2; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 .15rem; cursor: pointer; color: var(--muted); font: 500 .9375rem/1.3 var(--sans); text-decoration-thickness: 1px; text-underline-offset: .4em; }
-.method-radio:checked + label,.research-method label:hover { color: var(--ink); text-decoration: underline; }
-.method-radio:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
-.method-notes { grid-row: 3; width: min(34vw,28rem); min-height: 3.2em; color: var(--muted); font: 400 .94rem/1.5 var(--sans); text-align: center; }
-.method-notes p { display: none; text-wrap: pretty; }
-#method-explore:checked ~ :is(.method-art,.method-notes) .stage-explore,
-#method-test:checked ~ :is(.method-art,.method-notes) .stage-test,
-#method-verify:checked ~ :is(.method-art,.method-notes) .stage-verify { display: block; }
-.sample-links { display:flex; gap:1.1rem; margin-top:.35rem; }
+.ribbon { width: min(100%,38rem); justify-self: center; color: var(--linework); pointer-events: none; }
+.ribbon svg { display: block; width: 100%; height: auto; }
 .publication .filter-plate { margin-top:2.3rem; }
-@keyframes draw-method { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ribbon-drift { from { transform: translateY(4px); } to { transform: translateY(-7px); } }
 @keyframes settle {
   from { opacity: .55; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
@@ -244,7 +239,8 @@ details { min-width: 0; scroll-margin-top: 1.25rem; }
   ::view-transition-group(*) { animation-duration: 280ms; animation-timing-function: cubic-bezier(.22,.75,.22,1); }
   ::view-transition-new(root) { animation: page-in 220ms ease-out both; }
   ::view-transition-old(root) { animation: page-out 160ms ease-in both; }
-  .method-plate path { stroke-dasharray: 1; animation: draw-method 760ms cubic-bezier(.24,.66,.25,1) backwards; }
+  .ribbon svg { animation: ribbon-drift 5.8s ease-in-out infinite alternate; animation-play-state: paused; }
+  .ribbon.is-moving svg { animation-play-state: running; }
   .direct-arrival :where(.institution-copy h1,.institution-copy > p,.actions,.company-statement h1,.company-copy) { animation: settle 420ms cubic-bezier(.18,.72,.24,1) backwards; }
   .direct-arrival :is(.institution-copy > p,.company-copy) { animation-delay: 90ms; }
   .direct-arrival .actions { animation-delay: 135ms; }
@@ -268,7 +264,6 @@ main { padding-bottom: clamp(2rem,4vw,4rem); }
   .institution h1 { font-size: clamp(2.7rem,9.5vw,4rem); max-width: 18ch; }
   .institution-copy > p { margin-top: 1rem; }
   .institution .actions { margin-top: 1rem; }
-  .method-art { width:min(85vw,25rem); }
-  .method-plate path:nth-child(even):not(:last-child) { display: none; }
-  .method-notes { width:min(82vw,23rem); }
+  .ribbon { width: min(100%,25rem); }
+  .ribbon path:nth-child(even):not(:last-child) { display: none; }
 }

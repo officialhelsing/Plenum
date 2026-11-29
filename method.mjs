@@ -1,58 +1,39 @@
-// Each plate is an editorial drawing of an activity, independent of the catalogue.
-const stages = [
-  {
-    id: 'explore', label: 'Explore',
-    description: 'Start with an open question and develop several explanations worth testing.',
-    curves(u) {
-      return [
-        [33,187+2*u], [135,187], [171+15*u,181-141*u], [259+60*u,171-131*u],
-        [343+45*u,161-121*u], [411-40*u,205+109*u], [542-27*u,202+88*u]
-      ];
-    }
-  },
-  {
-    id: 'test', label: 'Test',
-    description: 'Look for a case that breaks the argument. Use the exception to revise its assumptions.',
-    curves(u) {
-      return [
-        [32,238-7*u], [164,238-9*u], [207-39*u,110+6*u], [319-42*u,78+44*u],
-        [463+55*u,38+41*u], [451-68*u,253+6*u], [306-41*u,248-29*u],
-        [180-7*u,244-33*u], [317+69*u,94-35*u], [534,128-7*u]
-      ];
-    }
-  },
-  {
-    id: 'verify', label: 'Verify',
-    description: 'Set out what the result covers and give readers the proof or computation to check it.',
-    curves(u) {
-      return [
-        [35+12*u,42+235*u], [147-29*u,36+249*u], [166+37*u,87+80*u], [265+11*u,134+52*u],
-        [344-15*u,178+42*u], [417+16*u,188-11*u], [536,188]
-      ];
-    }
-  }
-];
-
-function plate(stage) {
-  const paths = [];
-  const strands = 50;
-  for (let i = 0; i < strands; i++) {
-    const u = i / (strands-1);
-    const [start, ...controls] = stage.curves(u);
-    const point = ([x,y]) => x.toFixed(1)+' '+y.toFixed(1);
-    const d = 'M'+point(start)+' C'+controls.map(point).join(' ');
-    paths.push(`<path d="${d}" pathLength="1"/>`);
-  }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 320" class="method-plate stage-${stage.id}" aria-hidden="true" focusable="false"><g fill="none" stroke="#242524" stroke-width="1.45" stroke-linecap="round">${paths.join('')}</g></svg>`;
+// Matching cubic segments let the same ink line pass continuously through each pose.
+function wave(u) {
+  return [
+    [28,185+4*u], [94,185], [139,186-40*u], [194+18*u,155-70*u],
+    [251+24*u,123-96*u], [303+45*u,107-90*u], [343+37*u,130-55*u],
+    [415+11*u,170+22*u], [455-29*u,224+102*u], [547-17*u,198+62*u]
+  ];
 }
 
-export function researchMethod() {
-  const choices = stages.map(({id,label},index)=>`<input class="method-radio" type="radio" id="method-${id}" name="method" aria-describedby="note-${id}"${index===0?' checked':''}><label for="method-${id}">${label}</label>`).join('');
-  const notes = stages.map(({id,description})=>`<p class="stage-${id}" id="note-${id}">${description}</p>`).join('');
-  return `<fieldset class="research-method">
-    <legend class="visually-hidden">How we research</legend>
-    ${choices}
-    <div class="method-art" aria-hidden="true">${stages.map(plate).join('')}</div>
-    <div class="method-notes">${notes}</div>
-  </fieldset>`;
+function fold(u) {
+  return [
+    [31,224-6*u], [142,223-8*u], [209-36*u,97+5*u], [318-37*u,75+43*u],
+    [466+44*u,44+36*u], [453-61*u,257+7*u], [305-38*u,245-28*u],
+    [163-12*u,235-33*u], [327+65*u,90-28*u], [542,123-7*u]
+  ];
+}
+
+function fan(u) {
+  return [
+    [35+13*u,64+187*u], [103-13*u,61+196*u], [156+8*u,88+125*u], [220+11*u,109+79*u],
+    [286+10*u,132+36*u], [321+9*u,144+22*u], [364+6*u,152+14*u],
+    [420+8*u,162+6*u], [470,170-2*u], [543,169]
+  ];
+}
+
+function pathData(points) {
+  const [start,...controls] = points.map(pair => pair.map(n => n.toFixed(1)).join(' '));
+  return 'M'+start+' C'+controls.join(' ');
+}
+
+export function ribbonArtwork() {
+  const strands = 44;
+  const paths = Array.from({length:strands}, (_,i) => {
+    const u = i/(strands-1);
+    const [a,b,c] = [wave,fold,fan].map(pose => pathData(pose(u)));
+    return `<path d="${a}"><animate attributeName="d" begin="indefinite" dur="24s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.38;0.67;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="${a};${b};${c};${a}"/></path>`;
+  });
+  return `<div class="ribbon" aria-hidden="true"><svg viewBox="0 0 580 320" width="580" height="320" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">${paths.join('')}</g></svg></div>`;
 }
