@@ -1,6 +1,7 @@
 [
   {
     "id": "minimal-prime-filters",
+    "homeSummary": "At 76,441, eight minimal sets of divisor tests force the least search modulus from 16 to 660. Lean verifies the classification.",
     "title": "Minimal prime filters at 76,441 in the Erdős-Straus equation",
     "published": "2026-11-28T13:09:11.231Z",
     "pdf": "papers/minimal-prime-filters-at-76441-1abe250d04.pdf",
@@ -178,6 +179,7 @@
   },
   {
     "id": "a-billion-tokens-later",
+    "homeSummary": "Three investigations trace how failed searches became checkable results. The study records 1.313 billion tokens over 3 hours and 46 minutes.",
     "title": "A Billion Tokens Later",
     "published": "2026-11-28T12:43:18.773Z",
     "pdf": "papers/a-billion-tokens-later-323fdb2db8.pdf",
@@ -192,6 +194,7 @@
   },
   {
     "id": "root-orbit-precision",
+    "homeSummary": "The paper gives exact reconstruction formulas for paths and double stars, and checks the proposed precision bound for every tree on 2 to 16 vertices.",
     "title": "Root-orbit precision in tree reconstruction",
     "published": "2026-11-28T11:35:54.999Z",
     "pdf": "papers/root-orbit-precision-print-edition-cec5394c13.pdf",

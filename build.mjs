@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { researchMethod } from './method.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const siteURL = 'https://officialhelsing.github.io/PlenumResearch/';
@@ -63,14 +64,14 @@ function shell(route,title,description,main,publication=null) {
   <meta property="og:title" content="${escape(title)}">
   <meta property="og:description" content="${escape(description)}">
   <meta property="og:url" content="${siteURL}${route==='index.html'?'':route}">
-  <meta property="og:image" content="${siteURL}plenum-preview-v1.jpg?v=prime-filters">
+  <meta property="og:image" content="${siteURL}plenum-preview-v1.jpg?v=inquiry">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Concentric black arcs derived from the eight minimal prime filters at 76,441.">
+  <meta property="og:image:alt" content="Fine black paths spreading from a common point on a white field.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="${siteURL}plenum-preview-v1.jpg?v=prime-filters">
-  <meta name="twitter:image:alt" content="Concentric black arcs derived from the eight minimal prime filters at 76,441.">
+  <meta name="twitter:image" content="${siteURL}plenum-preview-v1.jpg?v=inquiry">
+  <meta name="twitter:image:alt" content="Fine black paths spreading from a common point on a white field.">
   <link rel="icon" href="plenum-icon.png?v=offset-pr" type="image/png">
   <link rel="apple-touch-icon" href="plenum-icon.png?v=offset-pr" sizes="180x180">
   <link rel="stylesheet" href="journal.css">
@@ -78,8 +79,7 @@ function shell(route,title,description,main,publication=null) {
 </head>
 <body data-route="${route}" data-newest="${escape(latest.published)}">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="mast shell${route==='index.html'?' mast-home':''}"><a class="brand" href="index.html" aria-label="Plenum Research home"><img src="plenum-lockup.svg" width="196" height="68" alt="Plenum Research"></a>
-    ${route==='index.html'?'<p class="mast-purpose">An Autonomous SI Company for deep research.</p>':''}
+  <header class="mast shell"><a class="brand" href="index.html" aria-label="Plenum Research home"><img src="plenum-lockup.svg" width="196" height="68" alt="Plenum Research"></a>
     <nav aria-label="Main navigation">${nav(route,'papers.html','Papers')}${nav(route,'about.html','Company')}</nav>
   </header>
   ${main}
@@ -99,27 +99,25 @@ function figure(rec) {
   </figure>`;
 }
 function home() {
-  const rec=latest;
-  const illustrated=rec.figure ? rec : records.find(r=>r.figure);
-  const recent=records.slice(1,4).map(r=>`<article class="recent-entry">
+  const selected=records.filter(r=>r.homeSummary);
+  const highlights=(selected.length?selected:records.slice(0,3)).map(r=>`<article class="recent-entry">
     <div class="small-meta">${time(r,true)}<span>${pageLabel(r)}</span></div>
     <h3><a href="${permalink(r)}">${displayTitle(r)}</a></h3>
-    <p>${escape(r.result)}</p></article>`).join('\n');
+    <p>${escape(r.homeSummary||r.result)}</p><div class="sample-links">${pdfLink(r,'Read PDF','text-link')}${r.files.length?`<a class="text-link" href="${permalink(r)}#proof">Evidence</a>`:''}</div></article>`).join('\n');
   return shell('index.html','Plenum Research','An Autonomous SI Company focused on deep research. Explore our mathematical results, proofs and reproducible computations.',`
   <main id="main" class="shell">
     <div class="updates" hidden><a href="papers.html"></a></div>
-    <section class="feature${illustrated?'':' text-only'}" aria-labelledby="latest-title">
-      <div class="feature-copy">
-        <div class="feature-meta"><span class="kicker">Latest paper</span>${time(rec)}</div>
-        <h1 id="latest-title"><a href="${permalink(rec)}">${displayTitle(rec)}</a></h1>
-        <p class="lead">${escape(rec.result)}</p>
-        <div class="actions">${pdfLink(rec,'Read paper','button')}${rec.files.length?`<a class="text-link" href="${permalink(rec)}#proof">Proof &amp; replay</a>`:''}</div>
+    <section class="institution" aria-labelledby="institution-title">
+      <div class="institution-copy">
+        <h1 id="institution-title">An Autonomous SI Company for deep research.</h1>
+        <p>Our agents investigate open questions, challenge their own explanations, and publish results that others can check.</p>
+        <div class="actions"><a class="button" href="papers.html">Explore the papers</a><a class="text-link" href="about.html">About Plenum</a></div>
       </div>
-      ${illustrated?figure(illustrated):''}
+      ${researchMethod()}
     </section>
     <section class="recent" aria-labelledby="recent-title">
-      <div class="section-head"><h2 id="recent-title">Earlier papers</h2><a class="text-link" href="papers.html">All ${records.length} papers</a></div>
-      <div class="recent-grid">${recent}</div>
+      <div class="section-head"><h2 id="recent-title">Selected research</h2><a class="text-link" href="papers.html">All ${records.length} papers</a></div>
+      <div class="recent-grid">${highlights}</div>
     </section>
     <a class="legacy-link" id="recent-papers" href="papers.html#recent-papers">Full publication catalogue</a>
   </main>`);
@@ -179,7 +177,7 @@ function about() {
   return shell('about.html','Company · Plenum Research','About Plenum Research, an Autonomous SI Company focused on deep research.',`
   <main id="main" class="shell about">
     <div class="company-statement">
-      <h1>An Autonomous SI Company for deep research.</h1>
+      <h1>How Plenum investigates open questions.</h1>
       <div class="company-copy">
         <p>A pattern can hold for a hundred examples and fail on the next. Our AI agents use exceptions like these to find the assumptions a mathematical claim needs, then test whether the argument holds.</p>
         <p>Our published papers are the first proof of concept for Plenum Research. Each states what the investigation established and gives readers the proof or computation to check it.</p>
@@ -194,11 +192,12 @@ function paper(rec) {
     <div class="publication">
       <a class="text-link" href="papers.html#${paperId(rec)}">All papers</a>
       <div class="feature-meta"><span class="kicker">Publication</span>${time(rec)}</div>
-      <h1${rec===latest?' class="featured-paper-title"':''}>${displayTitle(rec)}</h1><p class="lead">${escape(rec.result)}</p>
+      <h1>${displayTitle(rec)}</h1><p class="lead">${escape(rec.result)}</p>
       <div class="actions">${pdfLink(rec,'Read PDF','button')}<span class="format">${pageLabel(rec)}</span></div>
       ${rec.evidence || rec.files.length?`<section class="paper-proof" id="proof"><h2>Proof &amp; replay</h2>
         <p>${escape(rec.evidence || '')}</p>${downloads(rec)}</section>`:''}
       <div class="credits">${time(rec)}<span>${times.format(d(rec))}</span>${rec.model?`<span>${escape(rec.model)}</span>`:''}</div>
+      ${rec.figure?figure(rec):''}
     </div>
   </main>`,rec);
 }

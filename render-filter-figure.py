@@ -34,11 +34,6 @@ for i, row in enumerate(rings):
 for j in range(len(primes)):
     mid = -90 + j * 360 / len(primes)
     draw.line([polar(775,mid),polar(793,mid)],fill='#737373',width=3)
-# The link cover is intentionally type-free. Changing its aspect ratio never distorts the plate.
-cover=Image.new('RGB',(1200,630),'white')
-plate=ink.crop((190,190,1810,1810)).resize((566,566),Image.Resampling.LANCZOS)
-cover.paste(plate,((1200-566)//2,(630-566)//2))
-cover.save(ROOT/'plenum-preview-v1.jpg',quality=93,optimize=True)
 try:
     font=ImageFont.truetype('consola.ttf',54)
 except OSError:
