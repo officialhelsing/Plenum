@@ -1,0 +1,220 @@
+[
+  {
+    "id": "minimal-prime-filters",
+    "title": "Minimal prime filters at 76,441 in the Erdős-Straus equation",
+    "published": "2026-11-28T13:09:11.231Z",
+    "pdf": "papers/minimal-prime-filters-at-76441-1abe250d04.pdf",
+    "pages": 7,
+    "model": "GPT-6.2 Astra Extra High",
+    "result": "At 76,441, requiring a prime shifted cofactor raises the least search modulus from 16 to 660. No single prime-divisor test moves it above 16. The paper classifies all eight inclusion-minimal sets of tests that force the full jump to 660.",
+    "evidence": "Lean checks the eight minimal filters for arbitrary finite sets of primes and all positive search parameters at this input. The classification uses a nine-row certificate. A separate divisor enumeration reproduces the filter list.",
+    "files": [
+      "Classification.lean",
+      "SieveFrontier.lean",
+      "proof.zip"
+    ],
+    "figure": {
+      "image": "prime-filters.webp",
+      "caption": "The eight minimal filters at 76,441",
+      "alt": "Eight concentric rings with ten prime sectors. Dark sectors show which primes belong to each inclusion-minimal filter.",
+      "sourcePage": 4,
+      "filters": [
+        [
+          3,
+          11,
+          13
+        ],
+        [
+          3,
+          13,
+          47
+        ],
+        [
+          11,
+          13,
+          31,
+          293
+        ],
+        [
+          13,
+          31,
+          47,
+          293
+        ],
+        [
+          3,
+          5,
+          11,
+          47,
+          107,
+          151
+        ],
+        [
+          3,
+          11,
+          47,
+          67,
+          107,
+          151
+        ],
+        [
+          5,
+          11,
+          31,
+          47,
+          107,
+          151,
+          293
+        ],
+        [
+          11,
+          31,
+          47,
+          67,
+          107,
+          151,
+          293
+        ]
+      ]
+    }
+  },
+  {
+    "id": "exact-upper-band",
+    "title": "An exact upper band for shifted cofactors in the Erdős-Straus equation",
+    "published": "2026-11-28T13:03:34.608Z",
+    "pdf": "papers/an-exact-upper-band-for-shifted-cofactors-61c71a6000.pdf",
+    "pages": 6,
+    "model": "GPT-6.2 Astra Extra High",
+    "result": "For every integer n > 1 congruent to 1 modulo 24, only indices 7 and 11 can produce shifted cofactors in the upper band. Each occurs exactly when it divides n + 4. At n = 73, the two largest cofactors are 239 and 167.",
+    "evidence": "Lean checks the classification above the threshold ((n + 11)² + 4n)/44 and the ranking for n = 73 + 1848r, for all integers r ≥ 0. A separate enumeration covers one full residue period.",
+    "files": [
+      "Ranked.lean",
+      "proof.zip"
+    ]
+  },
+  {
+    "id": "residue-classes",
+    "title": "Residue classes and sharp cutoffs for shifted cofactors in the Erdős-Straus equation",
+    "published": "2026-11-28T13:01:44.018Z",
+    "pdf": "papers/shifted-cofactor-cutoff-laws-journal-2afef76801.pdf",
+    "pages": 5,
+    "model": "GPT-6.2 Astra Extra High",
+    "result": "Fix a cofactor one less than four times a positive power of an odd prime. Each step in the cutoff exponent admits two new residue classes. For cofactor 107, cutoffs of 4, 12, 36 and 108 cover one, three, five and seven classes respectively. The prime input 401 needs the full 108.",
+    "evidence": "Lean checks the least witness sizes, sharp uniform cutoffs for the odd-prime family and the Mersenne-prime case, and the resulting unit-fraction identity. The replay includes the fixed-cofactor tables.",
+    "files": [
+      "CofactorSpectrum.lean",
+      "proof.zip"
+    ]
+  },
+  {
+    "id": "pentagon-gluings",
+    "title": "Pentagon gluings and cubic edge colorings modulo three",
+    "published": "2026-11-28T13:01:35.341Z",
+    "pdf": "papers/pentagon-gluings-modulo-three-9e83a1c978.pdf",
+    "pages": 7,
+    "model": "GPT-6.2 Astra Extra High",
+    "result": "For a nonempty ring of paired, labelled pentagons joined as in the paper, count proper three-edge colorings up to a global permutation of the colors. The count is 2 modulo 3 if the cyclic orders match in parity at every block. One mismatched block makes it 0 modulo 3.",
+    "evidence": "Lean checks integer Smith-form certificates for the single-block matrices and proves the parity criterion for rings of arbitrary positive length. The replay rebuilds the finite calculation.",
+    "files": [
+      "PentagonSmith.lean",
+      "proof.zip"
+    ]
+  },
+  {
+    "id": "mersenne-moduli",
+    "title": "Mersenne cofactors in the Erdős-Straus equation",
+    "published": "2026-11-28T12:59:55.938Z",
+    "pdf": "papers/mersenne-cofactors-778e39c58b.pdf",
+    "pages": 6,
+    "model": "GPT-6.2 Astra Extra High",
+    "result": "Fix k = 2ᵐ − 1 with odd m ≥ 3. Exactly m input classes modulo k admit a witness, each with (m − 1)/2 ordered parameter pairs. Their least search moduli differ. Only the classes of −1 and −2 attain the largest minimum.",
+    "evidence": "Lean proves the multiplicity and minimum-modulus formulas for arbitrary odd exponents. The independent divisor check enumerates odd exponents from 3 through 19.",
+    "files": [
+      "Mersenne.lean",
+      "proof.zip"
+    ]
+  },
+  {
+    "id": "mersenne-expansions",
+    "title": "Mersenne shifted cofactors in the Erdős-Straus equation",
+    "published": "2026-11-28T12:59:17.241Z",
+    "pdf": "papers/mersenne-shifted-cofactors-71f68bd244.pdf",
+    "pages": 5,
+    "model": "GPT-6.2 Astra Extra High",
+    "result": "For k = 2ʰ − 1 and odd h ≥ 3, each of the h covered classes admits (h − 1)/2 ordered witnesses. For odd inputs greater than one, these witnesses give one ordered expansion in three classes and two in every other covered class.",
+    "evidence": "Lean verifies the bijection that counts witnesses and the criterion for equality of denominator triples. The paper also derives alternating witness counts for even exponents.",
+    "files": [
+      "Fibers.lean",
+      "proof.zip"
+    ]
+  },
+  {
+    "id": "largest-shifted-cofactors",
+    "title": "The largest shifted cofactors in the Erdős-Straus equation",
+    "published": "2026-11-28T12:59:01.196Z",
+    "pdf": "papers/largest-shifted-cofactors-bd181dd76f.pdf",
+    "pages": 7,
+    "model": "GPT-6.2 Astra Extra High",
+    "result": "Fix m ≥ 1 and r = 4m − 1. Among admissible cofactors k, only one to five values have excess k − r at least one fifth of its maximum. Divisibility of m by 2, 3 and 5 determines the list. The one-fifth threshold is sharp.",
+    "evidence": "Lean classifies the band over all positive search parameters and verifies the construction establishing sharpness. The supplemental code also checks explicit examples.",
+    "files": [
+      "UpperBand.lean",
+      "proof.zip"
+    ]
+  },
+  {
+    "id": "least-moduli",
+    "title": "Least moduli for fixed shifted cofactors in the Erdős-Straus equation",
+    "published": "2026-11-28T12:56:20.352Z",
+    "pdf": "papers/least-moduli-for-fixed-shifted-cofactors-270620b392.pdf",
+    "pages": 5,
+    "model": "GPT-6.2 Astra Extra High",
+    "result": "If q + 1 is four times a positive power of a prime, the first qualifying exponent gives the least search modulus for each input accepted by cofactor q. At q = 127 there are seven classes, with minima from 4 to 32. The prime input 379 attains 32.",
+    "evidence": "Lean checks the general decision rule, both optimality statements, and the unit-fraction identity. The replay regenerates the table from the original divisor tests.",
+    "files": [
+      "LeastModulus.lean",
+      "proof.zip"
+    ]
+  },
+  {
+    "id": "a-billion-tokens-later",
+    "title": "A Billion Tokens Later",
+    "published": "2026-11-28T12:43:18.773Z",
+    "pdf": "papers/a-billion-tokens-later-323fdb2db8.pdf",
+    "pages": 96,
+    "model": "GPT-6.2 Astra Extra High",
+    "result": "Three investigations trace how a failed search or a counterexample became a checkable result. The cases yield a cofactor classification at 76,441, tree certificates through 16 vertices, and a sharp bound of 37 queries for a hidden five-terminal fragment. The recorded session used 1.313 billion tokens in 3 hours 46 minutes. Cached input accounted for 98.71%.",
+    "evidence": "The replication kit checks the cofactor classification and finite census, exact tree certificates, and the five-terminal query model. Lean sources cover the cofactor and five-terminal cases. The token counts are usage measurements for this session.",
+    "files": [
+      "Proof-Is-in-the-Replay-replication.zip",
+      "metrics.json"
+    ]
+  },
+  {
+    "id": "root-orbit-precision",
+    "title": "Root-orbit precision in tree reconstruction",
+    "published": "2026-11-28T11:35:54.999Z",
+    "pdf": "papers/root-orbit-precision-print-edition-cec5394c13.pdf",
+    "pages": 65,
+    "model": "GPT-6.2 Astra Extra High",
+    "result": "How precisely can a tree reveal where copies of a known branch were attached? The paper proves exact formulas for paths and double stars. Exact integer certificates establish the proposed bound for every tree with 2 through 16 vertices. The conjecture for all trees remains open.",
+    "evidence": "The replay regenerates trees and checks pivot rows, determinants and minimum precision against the certificates. Sections 5–8 give the proofs for infinite families and uniform leaf attachment.",
+    "files": [
+      "branch-precision-replay.zip"
+    ]
+  },
+  {
+    "id": "prime-shifted-cofactors",
+    "title": "Prime shifted cofactors at 76,441 in the Erdős-Straus equation",
+    "published": "2026-11-28T11:31:37.829Z",
+    "pdf": "papers/prime-cofactors-at-76441-journal-r2-461c291390.pdf",
+    "pages": 7,
+    "model": "GPT-6.2 Astra Extra High",
+    "result": "At the prime 76,441, the only positive parameter triple with a prime shifted cofactor is (3, 55, 659), giving search modulus 660. The classification covers all positive parameters. In the paper’s census of 6,361 eligible primes through five million, this input alone attains the sharp cutoff multiplier.",
+    "evidence": "Lean checks all nine unordered rows and both orientations at 76,441. A separate computation verifies witnesses for the other 6,360 inputs. The census covers primes above 10,000 through 5,000,000 in six specified classes modulo 840, with no divisor of p + 1 congruent to 3 modulo 4.",
+    "files": [
+      "Classification.lean",
+      "proof.zip"
+    ]
+  }
+]

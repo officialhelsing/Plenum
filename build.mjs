@@ -1,0 +1,207 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+
+const root = path.dirname(fileURLToPath(import.meta.url));
+const siteURL = 'https://officialhelsing.github.io/PlenumResearch/';
+const records = JSON.parse(fs.readFileSync(path.join(root, 'catalogue.json'), 'utf8'));
+const ids = new Set();
+const pdfs = new Set();
+function escape(value) {
+  return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+}
+function checkPath(relative, pattern) {
+  if (!pattern.test(relative) || !fs.statSync(path.join(root, relative)).isFile()) throw new Error('Missing or invalid publication file: ' + relative);
+}
+for (const rec of records) {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(rec.id) || ids.has(rec.id) || pdfs.has(rec.pdf)) throw new Error('Duplicate or invalid record: ' + rec.id);
+  ids.add(rec.id);
+  pdfs.add(rec.pdf);
+  checkPath(rec.pdf, /^papers\/[A-Za-z0-9_-]+\.pdf$/);
+  if (rec.figure) {
+    checkPath(rec.figure.image, /^[A-Za-z0-9_-]+\.(?:png|webp|jpg)$/);
+    if (!rec.figure.alt || !rec.figure.caption || !Number.isInteger(rec.figure.sourcePage) || rec.figure.sourcePage < 1 || rec.figure.sourcePage > rec.pages) throw new Error('Invalid publication figure: ' + rec.id);
+  }
+  if (!rec.title?.trim() || !rec.result?.trim() || !Number.isInteger(rec.pages) || rec.pages < 1 ||
+      !/T.*(?:Z|[+-]\d{2}:\d{2})$/.test(rec.published) || !Number.isFinite(Date.parse(rec.published))) throw new Error('Incomplete publication: ' + rec.id);
+  if (!Array.isArray(rec.files) || (rec.files.length && !rec.evidence?.trim())) throw new Error('Incomplete evidence: ' + rec.id);
+  for (const name of rec.files) {
+    if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(name)) throw new Error('Invalid supplement name');
+    checkPath('proofs/' + rec.id + '/' + name, /^proofs\/[^/]+\/[^/]+$/);
+  }
+  rec.digest = createHash('sha256').update(fs.readFileSync(path.join(root, rec.pdf))).digest('hex');
+}
+if (!records.length) throw new Error('At least one paper is required.');
+records.sort((a, b) => Date.parse(b.published) - Date.parse(a.published) || a.id.localeCompare(b.id));
+
+const dates = new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',day:'numeric',month:'long',year:'numeric'});
+const shortDates = new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',day:'numeric',month:'short',year:'numeric'});
+const times = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',second:'2-digit',timeZoneName:'short'});
+const localDay = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
+const d = rec => new Date(rec.published);
+const time = (rec, short=false) => `<time datetime="${escape(rec.published)}">${(short?shortDates:dates).format(d(rec))}</time>`;
+const paperId = rec => 'paper-' + rec.id;
+const permalink = rec => paperId(rec) + '.html';
+const displayTitle = rec => escape(rec.title).replaceAll('Erdős-Straus','<span class="equation-name">Erdős-Straus</span>');
+const nav = (route, file, label) => `<a href="${file}"${route===file?' aria-current="page"':''}>${label}</a>`;
+const latest = records[0];
+function shell(route,title,description,main,publication=null) {
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>${escape(title)}</title>
+  <meta name="description" content="${escape(description)}">
+  <meta property="og:type" content="${publication?'article':'website'}">
+  ${publication?`<meta name="citation_title" content="${escape(publication.title)}">
+  <meta name="citation_publication_date" content="${localDay.format(d(publication)).replaceAll('-','/')}">
+  <meta name="citation_pdf_url" content="${siteURL}${escape(publication.pdf)}">`:''}
+  <meta property="og:site_name" content="Plenum Research">
+  <meta property="og:title" content="${escape(title)}">
+  <meta property="og:description" content="${escape(description)}">
+  <meta property="og:url" content="${siteURL}${route==='index.html'?'':route}">
+  <meta property="og:image" content="${siteURL}plenum-preview-v1.jpg?v=prime-filters">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Concentric black arcs derived from the eight minimal prime filters at 76,441.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="${siteURL}plenum-preview-v1.jpg?v=prime-filters">
+  <meta name="twitter:image:alt" content="Concentric black arcs derived from the eight minimal prime filters at 76,441.">
+  <link rel="icon" href="plenum-icon.png?v=offset-pr" type="image/png">
+  <link rel="apple-touch-icon" href="plenum-icon.png?v=offset-pr" sizes="180x180">
+  <link rel="stylesheet" href="journal.css">
+  <script defer src="journal.js"></script>
+</head>
+<body data-route="${route}" data-newest="${escape(latest.published)}">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast shell"><a class="brand" href="index.html" aria-label="Plenum Research home"><img src="plenum-lockup.svg" width="196" height="68" alt="Plenum Research"></a>
+    <nav aria-label="Main navigation">${nav(route,'papers.html','Papers')}${nav(route,'about.html','About')}</nav>
+  </header>
+  ${main}
+  <footer class="foot shell"><a href="index.html" class="foot-brand"><img src="plenum-lockup.svg" width="196" height="68" alt="Plenum Research home"></a><nav aria-label="Footer navigation">${nav(route,'papers.html','Papers')}${nav(route,'about.html','About')}</nav></footer>
+</body>
+</html>
+`;
+}
+const pageLabel = rec => rec.pages + (rec.pages===1?' page':' pages');
+const pdfLink = (rec, label, cls='') => `<a class="${cls}" href="${escape(rec.pdf)}" aria-label="${label}: ${escape(rec.title)}">${label}</a>`;
+function figure(rec) {
+  const fig=rec.figure;
+  return `<figure class="filter-plate">
+    <img src="${escape(fig.image)}" alt="${escape(fig.alt)}" width="1000" height="1000">
+    <figcaption><a href="${escape(rec.pdf)}#page=${fig.sourcePage}">${escape(fig.caption)}</a>
+      ${fig.filters?`<details class="figure-key"><summary>Read the figure</summary><p>Each ring is one filter. Dark sectors mark its primes. The list starts with the innermost ring.</p><ol>${fig.filters.map(row=>`<li>${row.map(escape).join(', ')}</li>`).join('')}</ol></details>`:''}
+    </figcaption>
+  </figure>`;
+}
+function home() {
+  const rec=latest;
+  const illustrated=rec.figure ? rec : records.find(r=>r.figure);
+  const recent=records.slice(1,4).map(r=>`<article class="recent-entry">
+    <div class="small-meta">${time(r,true)}<span>${pageLabel(r)}</span></div>
+    <h3><a href="${permalink(r)}">${displayTitle(r)}</a></h3>
+    <p>${escape(r.result)}</p></article>`).join('\n');
+  return shell('index.html','Plenum Research','An independent research lab publishing mathematical results, proofs and reproducible computations.',`
+  <main id="main" class="shell">
+    <div class="updates" hidden><a href="papers.html"></a></div>
+    <section class="feature${illustrated?'':' text-only'}" aria-labelledby="latest-title">
+      <div class="feature-copy">
+        <div class="feature-meta"><span class="kicker">Latest paper</span>${time(rec)}</div>
+        <h1 id="latest-title"><a href="${permalink(rec)}">${displayTitle(rec)}</a></h1>
+        <p class="lead">${escape(rec.result)}</p>
+        <div class="actions">${pdfLink(rec,'Read paper','button')}${rec.files.length?`<a class="text-link" href="${permalink(rec)}#proof">Proof &amp; replay</a>`:''}</div>
+      </div>
+      ${illustrated?figure(illustrated):''}
+    </section>
+    <section class="recent" aria-labelledby="recent-title">
+      <div class="section-head"><h2 id="recent-title">Earlier papers</h2><a class="text-link" href="papers.html">All ${records.length} papers</a></div>
+      <div class="recent-grid">${recent}</div>
+    </section>
+    <aside class="lab-line"><p>An independent lab using artificial intelligence to investigate mathematical questions and publish the proofs.</p><a class="text-link" href="about.html">About the lab</a></aside>
+    <a class="legacy-link" id="recent-papers" href="papers.html#recent-papers">Full publication catalogue</a>
+  </main>`);
+}
+function fileLabel(name){
+  if(name.endsWith('.zip')) return 'Replay bundle (ZIP)';
+  if(name.endsWith('.lean')) return name;
+  if(name==='metrics.json') return 'Token measurements (JSON)';
+  return name;
+}
+function downloads(rec) {
+  const files=[...rec.files].sort((a,b)=> Number(a.endsWith('.zip'))-Number(b.endsWith('.zip')) || a.localeCompare(b));
+  return files.length?`<ul class="downloads" aria-label="Public supplementary files">${files.map(name=>`<li><a download href="proofs/${rec.id}/${encodeURIComponent(name)}">${escape(fileLabel(name))}</a></li>`).join('')}</ul>`:'';
+}
+function record(rec,dayAnchor) {
+  const old = 'paper-'+rec.digest;
+  return `<article class="record" id="${paperId(rec)}" data-published="${escape(rec.published)}">
+    <div class="record-meta">${dayAnchor?`<span class="anchor" id="day-${localDay.format(d(rec))}"></span>`:''}${time(rec,true)}<span>${pageLabel(rec)}</span></div>
+    <div class="record-main">
+      <h2 id="${old}"><a href="${permalink(rec)}">${displayTitle(rec)}</a></h2>
+      <p class="result" id="${old}-summary">${escape(rec.result)}</p>
+      <div class="record-actions">
+        ${pdfLink(rec,'Read PDF','text-link')}
+        <details id="evidence-${rec.id}">
+          <summary>${rec.files.length?'Proof &amp; replay':'Publication details'}</summary>
+          <div class="evidence">
+            ${rec.evidence?`<p>${escape(rec.evidence)}</p>`:''}
+            ${downloads(rec)}
+            <div class="credits"><time datetime="${escape(rec.published)}" id="${old}-time">${times.format(d(rec))}</time>${rec.model?`<span id="${old}-model">${escape(rec.model)}</span>`:''}</div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </article>`;
+}
+function archive() {
+  let previous='';
+  const items=records.map(rec=>{
+    const day=localDay.format(d(rec)), first=day!==previous;
+    previous=day;
+    return record(rec,first);
+  }).join('\n');
+  return shell('papers.html','Papers · Plenum Research','The complete publication catalogue, with PDFs, proof sources, and replay files.',`
+  <main class="shell archive" id="main">
+    <header class="archive-head" id="recent-papers">
+      <h1>Papers</h1>
+      <p class="archive-intro">Mathematical results, proof sources and reproducible computations.</p>
+    </header>
+    <div class="archive-bar"><div class="sort"><span class="count" role="status" aria-live="polite">${records.length} papers</span><span>Newest first</span></div>
+      <div class="search" hidden><label for="search">Search papers</label><input id="search" type="search" placeholder="Title or keyword" autocomplete="off"></div></div>
+    <div class="updates" hidden><a href="papers.html"></a></div>
+    <div class="records">${items}</div>
+    <div class="empty" hidden><p>No papers match this search.</p><button type="button" class="text-link">Show all papers</button></div>
+  </main>`);
+}
+function about() {
+  return shell('about.html','About · Plenum Research','About the lab and its approach to mathematical research.',`
+  <main id="main" class="shell about">
+    <div class="reading"><p class="kicker">The laboratory</p><h1>About Plenum Research</h1>
+      <p class="about-lead">We publish mathematical results with the evidence needed to check them.</p>
+      <p class="letter">Plenum Research is an independent initiative that uses artificial intelligence to investigate open questions. A project may begin with a pattern that holds across a hundred examples and fails on the next. We want to understand what makes that one case different. An exception can expose a hidden assumption or suggest a simpler question whose answer brings the pattern into sharper focus. We use AI to test these explanations and find the limits of each argument. Our <a href="papers.html">academic papers</a> trace a result back to the observation that prompted it. We give readers the detail they need to follow the reasoning and weigh the evidence for themselves. Someone encountering a subject for the first time may see a connection we overlooked or find an unexpected use for a result in another field of study. We draw attention to the questions that remain open, so that others can decide where to begin.</p>
+      <dl class="founder"><dt>Founder</dt><dd>Ryan S. Baker</dd></dl>
+      <a class="text-link explore" href="papers.html">Explore the papers</a>
+    </div>
+  </main>`);
+}
+function paper(rec) {
+  return shell(permalink(rec),rec.title,rec.result,`
+  <main id="main" class="shell paper-page">
+    <div class="publication">
+      <a class="text-link" href="papers.html#${paperId(rec)}">All papers</a>
+      <div class="feature-meta"><span class="kicker">Publication</span>${time(rec)}</div>
+      <h1>${displayTitle(rec)}</h1><p class="lead">${escape(rec.result)}</p>
+      <div class="actions">${pdfLink(rec,'Read PDF','button')}<span class="format">${pageLabel(rec)}</span></div>
+      ${rec.evidence || rec.files.length?`<section class="paper-proof" id="proof"><h2>Proof &amp; replay</h2>
+        <p>${escape(rec.evidence || '')}</p>${downloads(rec)}</section>`:''}
+      <div class="credits">${time(rec)}<span>${times.format(d(rec))}</span>${rec.model?`<span>${escape(rec.model)}</span>`:''}</div>
+    </div>
+  </main>`,rec);
+}
+const pages = {'index.html':home(),'papers.html':archive(),'about.html':about()};
+for (const rec of records) pages[permalink(rec)] = paper(rec);
+for (const [name,content] of Object.entries(pages)) fs.writeFileSync(path.join(root,name),content.replace(/^[ \t]+$/gm,''),'utf8');
+console.log('Built ' + records.length + ' publications across ' + Object.keys(pages).length + ' static pages.');

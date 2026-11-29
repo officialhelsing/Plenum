@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 68" role="img" aria-labelledby="name">
+  <title id="name">Plenum Research monogram</title>
+  <defs>
+    <path id="r" d="M25 17h21c12 0 19 6 19 16 0 7-4 12-10 15l14 14H53L39 47h-3v15H25V17Zm11 10v10h10c5 0 8-1 8-5s-3-5-8-5H36Z" fill-rule="evenodd"/>
+    <mask id="step" maskUnits="userSpaceOnUse" x="0" y="0" width="72" height="68">
+      <rect width="72" height="68" fill="white"/>
+      <path d="M25 20h21c12 0 19 6 19 16 0 7-4 12-10 15l14 14H53L39 50h-3v15H25Z" fill="black" stroke="black" stroke-width="4" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <g fill="#181818">
+    <path mask="url(#step)" fill-rule="evenodd" d="M3 2h23c12 0 20 6 20 17S38 36 26 36H14v15H3V2Zm11 10v14h12c6 0 9-2 9-7s-3-7-9-7H14Z"/>
+    <use href="#r" transform="translate(0 3)"/>
+  </g>
+</svg>

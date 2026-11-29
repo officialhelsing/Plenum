@@ -1,0 +1,75 @@
+(() => {
+  'use strict';
+  const body = document.body;
+  const route = body.dataset.route;
+  const query = new URLSearchParams(location.search);
+  const hash = location.hash;
+  if (route === 'index.html' && (hash === '#recent-papers' || query.get('view') === 'dates' || /^#(?:paper-|evidence-|day-)/.test(hash))) {
+    location.replace('papers.html' + (hash || '#recent-papers'));
+    return;
+  }
+  let previous = null;
+  if (route === 'index.html' || route === 'papers.html') {
+    try {
+      // Keep the previous visit fixed as the reader moves between pages in this tab.
+      const key = 'plenum.publications.latest';
+      const sessionKey = 'plenum.publications.previous';
+      const mostRecent = localStorage.getItem(key);
+      if (sessionStorage.getItem(sessionKey + '.release') !== body.dataset.newest) {
+        sessionStorage.setItem(sessionKey, mostRecent || '');
+        sessionStorage.setItem(sessionKey + '.release', body.dataset.newest);
+      }
+      previous = sessionStorage.getItem(sessionKey);
+      if (!mostRecent || Date.parse(body.dataset.newest) > Date.parse(mostRecent)) localStorage.setItem(key, body.dataset.newest);
+    } catch { /* The catalogue also works with browser storage disabled. */ }
+  }
+  const notice = document.querySelector('.updates');
+  const sinceParam = Date.parse(query.get('since') || '');
+  const since = Number.isFinite(sinceParam) ? sinceParam : null;
+  if (notice && (since !== null || Date.parse(previous) < Date.parse(body.dataset.newest))) {
+    const link = notice.querySelector('a');
+    link.textContent = since !== null ? 'Showing papers published since your last visit. View all papers' : 'View papers published since your last visit';
+    link.href = since !== null ? 'papers.html' : 'papers.html?since=' + encodeURIComponent(previous);
+    notice.hidden = false;
+  }
+  if (route !== 'papers.html') return;
+  const input = document.querySelector('#search');
+  const count = document.querySelector('.count');
+  const empty = document.querySelector('.empty');
+  const articles = [...document.querySelectorAll('.record')];
+  const normalize = s => s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const rows = articles.map(el => ({el, text:normalize(el.textContent), date:Date.parse(el.dataset.published)}));
+  input.closest('.search').hidden = false;
+  input.value = query.get('q') || '';
+  function filter() {
+    const words = normalize(input.value.trim()).split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const row of rows) {
+      row.el.hidden = (since !== null && row.date <= since) || !words.every(word => row.text.includes(word));
+      if (!row.el.hidden) shown++;
+    }
+    count.textContent = (shown === rows.length ? rows.length : shown + ' of ' + rows.length) + (rows.length === 1 ? ' paper' : ' papers');
+    empty.hidden = shown !== 0;
+  }
+  input.addEventListener('input', () => {
+    filter();
+    const url = new URL(location.href);
+    if (input.value.trim()) url.searchParams.set('q',input.value.trim()); else url.searchParams.delete('q');
+    try { history.replaceState(null,'',url); } catch { /* Local-file browsers may restrict URL updates. */ }
+  });
+  empty.querySelector('button').addEventListener('click', () => {
+    if (since !== null) { location.assign('papers.html'); return; }
+    input.value = '';
+    input.dispatchEvent(new Event('input'));
+    input.focus();
+  });
+  function openBookmark() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    const details = target.closest('details');
+    if (details) { details.open = true; target.scrollIntoView({block:'start'}); }
+  }
+  filter();
+  openBookmark();
+  window.addEventListener('hashchange',openBookmark);
+})();

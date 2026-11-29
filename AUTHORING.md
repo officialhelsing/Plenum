@@ -1,0 +1,27 @@
+# Add a paper
+
+The publication source is `catalogue.json`. The generated home page, archive, and individual paper pages all read from the same records at build time.
+
+1. Put the approved PDF in `papers/`. Keep its filename stable once people start linking to it. Put any approved supplementary files in `proofs/<id>/`, using the exact published file bytes.
+2. Append one record to `catalogue.json`. Give it a permanent ID and the publication time with its time-zone offset. State the actual finding in `result` and explain what the proof or replay checks in `evidence`. Supply the public filenames in `files`. A publication without separate attachments can use an empty list.
+3. From this directory, run `node build.mjs`. The build checks the file references, generates the static pages, and sorts by publication time. To preview locally, run `node preview.mjs` and open `http://127.0.0.1:4817/`. Restart the preview process after adding a record to refresh its file list.
+
+This example uses a paper already in the catalogue. Use its shape with the next paper’s own values.
+
+```json
+{
+  "id": "pentagon-gluings",
+  "title": "Pentagon gluings and cubic edge colorings modulo three",
+  "published": "2026-11-28T13:01:35.341Z",
+  "pdf": "papers/pentagon-gluings-modulo-three-9e83a1c978.pdf",
+  "pages": 7,
+  "model": "GPT-6.2 Astra Extra High",
+  "result": "In a nonempty ring of the labelled pentagon blocks defined in the paper, the number of coloring orbits is 2 modulo 3 when the cyclic orders agree in parity in every block. A mismatch in any block gives 0 modulo 3.",
+  "evidence": "Lean checks the single-block Smith certificates and proves the parity criterion for rings of arbitrary positive length.",
+  "files": ["PentagonSmith.lean", "proof.zip"]
+}
+```
+
+A record can also name an illustration with `figure.image`, `figure.alt`, `figure.caption`, and the supporting PDF page in `figure.sourcePage`. The newest paper is featured automatically. The illustration caption always links to the paper it came from. The eight filter sets in the current illustrated record reproduce Table 2 of that PDF.
+
+The browser needs only the generated HTML, CSS, JavaScript, images, PDFs and proof files. All links work under the existing GitHub Pages repository path.
