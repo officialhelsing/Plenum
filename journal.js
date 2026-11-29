@@ -4,14 +4,15 @@
   const route = body.dataset.route;
   const toggle = document.querySelector('.theme-toggle');
   const root = document.documentElement;
-  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
   const themeKey = 'plenum.theme';
-  const themeColors = [...document.querySelectorAll('meta[name="theme-color"]')];
+  const colorScheme = document.querySelector('meta[name="color-scheme"]');
+  const themeColor = document.querySelector('meta[name="theme-color"]');
   function updateAppearance() {
-    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : systemTheme.matches;
+    const dark = root.dataset.theme !== 'light';
     toggle.setAttribute('aria-pressed', String(dark));
     toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
-    for (const meta of themeColors) meta.content = dark ? '#141516' : '#ffffff';
+    colorScheme.content = dark ? 'dark' : 'light';
+    themeColor.content = dark ? '#141516' : '#ffffff';
   }
   toggle.addEventListener('click', () => {
     const next = toggle.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
@@ -27,7 +28,6 @@
     } catch {}
     updateAppearance();
   }
-  systemTheme.addEventListener('change', updateAppearance);
   window.addEventListener('pageshow', restoreAppearance);
   window.addEventListener('storage', event => {
     if (event.key === themeKey || event.key === null) restoreAppearance();
