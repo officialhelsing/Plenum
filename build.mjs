@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { researchMethod } from './method.mjs';
+import { ribbonArtwork } from './method.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const siteURL = 'https://officialhelsing.github.io/PlenumResearch/';
@@ -84,8 +84,8 @@ function shell(route,title,description,main,publication=null) {
   <meta name="twitter:image:alt" content="Fine black paths spreading from a common point on a white field.">
   <link rel="icon" href="plenum-icon.png?v=offset-pr" type="image/png">
   <link rel="apple-touch-icon" href="plenum-icon.png?v=offset-pr" sizes="180x180">
-  <link rel="stylesheet" href="journal.css?v=appearance-2">
-  <script defer src="journal.js?v=appearance-2"></script>
+  <link rel="stylesheet" href="journal.css?v=ribbon-1">
+  <script defer src="journal.js?v=ribbon-1"></script>
 </head>
 <body data-route="${route}" data-newest="${escape(latest.published)}">
   <a class="skip" href="#main">Skip to content</a>
@@ -120,7 +120,7 @@ function home() {
   const highlights=(selected.length?selected:records.slice(0,3)).map(r=>`<article class="recent-entry">
     <div class="small-meta">${time(r,true)}<span>${pageLabel(r)}</span></div>
     <h3><a href="${permalink(r)}">${displayTitle(r)}</a></h3>
-    <p>${escape(r.homeSummary||r.result)}</p><div class="sample-links">${pdfLink(r,'Read PDF','text-link')}${r.files.length?`<a class="text-link" href="${permalink(r)}#proof">Evidence</a>`:''}</div></article>`).join('\n');
+    <p>${escape(r.homeSummary||r.result)}</p><div class="sample-links">${pdfLink(r,'Read PDF','text-link')}${r.files.length?`<a class="text-link" href="${permalink(r)}#proof" aria-label="Evidence for ${escape(r.title)}">Evidence</a>`:''}</div></article>`).join('\n');
   return shell('index.html','Plenum Research','An Autonomous SI Company focused on deep research. Explore our mathematical results, proofs and reproducible computations.',`
   <main id="main" class="shell">
     <div class="updates" hidden><a href="papers.html"></a></div>
@@ -130,7 +130,7 @@ function home() {
         <p>Our agents investigate open questions, challenge their own explanations, and publish results that others can check.</p>
         <div class="actions"><a class="button" href="papers.html">Explore the papers</a><a class="text-link" href="about.html">About Plenum</a></div>
       </div>
-      ${researchMethod()}
+      ${ribbonArtwork()}
     </section>
     <section class="recent" aria-labelledby="recent-title">
       <div class="section-head"><h2 id="recent-title">Selected research</h2><a class="text-link" href="papers.html">All ${records.length} papers</a></div>

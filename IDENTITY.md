@@ -20,6 +20,6 @@ Set display titles in Helvetica Neue or Arial, with regular weight and tight spa
 
 Name the result, the domain in which it holds, and what a reader can check. Give an exact bound where there is one. Distinguish a formal theorem from a finite enumeration.
 
-The homepage illustrates the research method. Three editable line drawings in `method.mjs` accompany exploration, testing, and verification. The curves are illustrations of these activities. The text-free sharing cover uses the exploration drawing. Selected publications sit beneath the company introduction.
+The homepage pairs the company introduction with a floating ribbon of fine lines. Its curves move through a wave, a fold and an open fan. Edit the three poses in `method.mjs`. Readers who prefer reduced motion see the still wave. Selected publications sit beneath the introduction, with their reading links on a shared baseline.
 
 Use the papers as the source of illustrations on individual publication pages. The ring plate maps the eight inclusion-minimal filters in Table 2 of *Minimal prime filters at 76,441*. A ring corresponds to one filter, a sector to one prime, and a solid arc to membership. The data lives in `catalogue.json` and the renderer is `render-filter-figure.py`.

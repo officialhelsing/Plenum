@@ -40,6 +40,35 @@
     location.replace('papers.html' + (hash || '#recent-papers'));
     return;
   }
+  const ribbon = document.querySelector('.ribbon');
+  if (ribbon) {
+    const drawing = ribbon.querySelector('svg');
+    const motion = matchMedia('screen and (prefers-reduced-motion: no-preference)');
+    let inView = false;
+    let started = false;
+    drawing.pauseAnimations();
+    function syncMotion() {
+      const moving = inView && motion.matches && !document.hidden;
+      ribbon.classList.toggle('is-moving', moving);
+      if (!moving) {
+        drawing.pauseAnimations();
+        if (!motion.matches) drawing.setCurrentTime(0);
+        return;
+      }
+      if (!started) {
+        drawing.setCurrentTime(0);
+        for (const strand of drawing.querySelectorAll('animate')) strand.beginElement();
+        started = true;
+      }
+      drawing.unpauseAnimations();
+    }
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncMotion();
+    }).observe(ribbon);
+    motion.addEventListener('change', syncMotion);
+    document.addEventListener('visibilitychange', syncMotion);
+  }
   let previous = null;
   if ((route === 'index.html' || route === 'about.html') && !hash) {
     // Direct entries get the full entrance. Internal links and history restore at reading speed.
