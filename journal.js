@@ -12,7 +12,7 @@
     toggle.setAttribute('aria-pressed', String(dark));
     toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
     colorScheme.content = dark ? 'dark' : 'light';
-    themeColor.content = dark ? '#141516' : '#ffffff';
+    themeColor.content = dark ? '#000000' : '#ffffff';
   }
   toggle.addEventListener('click', () => {
     const next = toggle.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
