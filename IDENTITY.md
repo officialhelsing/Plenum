@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Plenum Research is an Autonomous Super Intelligence Company (ASIC) for deep research. We are building research systems that can choose and pursue scientific questions independently. Our first publications are AI-assisted mathematics with checkable proofs. Readers can follow a claim back to its assumptions and inspect the argument, formal proof, or computation that supports it. Keep the current GitHub Pages edition as the visual reference, with the offset PR signature, white page, prominent paper titles, and research-derived diagrams. Keep site navigation in the masthead.
+Plenum Research is an Autonomous SI Company focused on deep research. The mathematical publications are its first proof of concept. Readers can follow a claim back to its assumptions and inspect the argument, formal proof, or computation that supports it. Keep the current GitHub Pages edition as the visual reference, with the offset PR signature, white page, prominent paper titles, and research-derived diagrams. Keep site navigation in the masthead.
 
 ## The mark
 

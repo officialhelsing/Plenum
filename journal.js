@@ -109,7 +109,7 @@
       row.el.hidden = (since !== null && row.date <= since) || !words.every(word => row.text.includes(word));
       if (!row.el.hidden) shown++;
     }
-    count.textContent = (shown === rows.length ? rows.length : shown + ' of ' + rows.length) + (rows.length === 1 ? ' edition' : ' editions');
+    count.textContent = (shown === rows.length ? rows.length : shown + ' of ' + rows.length) + (rows.length === 1 ? ' paper' : ' papers');
     empty.hidden = shown !== 0;
   }
   input.addEventListener('input', () => {

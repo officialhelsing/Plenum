@@ -1,0 +1,20 @@
+{
+  "id": "fixed-cofactor-study",
+  "title": "Least moduli and witness multiplicities for fixed shifted cofactors",
+  "published": "2026-11-30T02:14:34Z",
+  "pages": 3,
+  "result": "One exponent calculation gives the least modulus for a prime-power cofactor parameter. For Mersenne cofactors, two diagonals count witnesses and identify when they give the same unit fractions. This edition joins four earlier notes.",
+  "evidence": "The supplement contains the four original formal proof packages in separate directories, the editable paper, and a new arithmetic cross-check for exponents 3 through 17.",
+  "files": [
+    "replay.py",
+    "manuscript.html",
+    "proof.zip"
+  ],
+  "pdf": "papers/fixed-cofactor-study.pdf",
+  "supplementFor": [
+    "least-moduli",
+    "residue-classes",
+    "mersenne-moduli",
+    "mersenne-expansions"
+  ]
+}

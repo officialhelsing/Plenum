@@ -1,29 +1,14 @@
 [
   {
-    "id": "root-orbit-precision",
-    "title": "Root-orbit precision in tree reconstruction",
-    "published": "2026-11-28T11:35:54.999Z",
-    "pdf": "papers/root-orbit-precision-reader-edition.pdf",
-    "pages": 65,
-    "model": "GPT-6.2 Astra Extra High",
-    "result": "How precisely can a tree reveal where copies of a known branch were attached? The paper proves exact formulas for paths and double stars. Exact integer certificates establish the proposed bound for every tree with 2 through 16 vertices. The conjecture for all trees remains open.",
-    "evidence": "The replay regenerates trees and checks pivot rows, determinants and minimum precision against the certificates. Sections 5–8 give the proofs for infinite families and uniform leaf attachment.",
-    "files": [
-      "branch-precision-replay.zip"
-    ],
-    "anchorDigest": "cec5394c13b9d8a345d263aa39af8cecacccf43c8b925a37b29f6506233e0b0c",
-    "archivePdf": "papers/root-orbit-precision-print-edition-cec5394c13.pdf",
-    "homeSummary": "How much forest data identifies a branch’s attachment site? Paths and double stars have exact formulas. The conjectured bound has reproducible certificates for every tree of orders 2 through 16."
-  },
-  {
     "id": "minimal-prime-filters",
+    "homeSummary": "At 76,441, eight minimal sets of divisor tests force the least search modulus from 16 to 660. Lean verifies the classification.",
     "title": "Minimal prime filters at 76,441 in the Erdős-Straus equation",
     "published": "2026-11-28T13:09:11.231Z",
     "pdf": "papers/minimal-prime-filters-reader-edition.pdf",
     "pages": 7,
     "model": "GPT-6.2 Astra Extra High",
-    "result": "A follow-up to the nine-row classification at 76,441. Eight inclusion-minimal sets of prime-divisor tests force the first successful modulus to 660.",
-    "evidence": "Lean checks the eight minimal filters for arbitrary finite sets of primes and all positive search parameters at this input. The classification uses a nine-row certificate. A separate divisor enumeration reproduces the filter list.",
+    "result": "At 76,441, requiring a prime shifted cofactor raises the least search modulus from 16 to 660. No single prime-divisor test moves it above 16. The paper classifies all eight inclusion-minimal sets of tests that force the full jump to 660.",
+    "evidence": "Lean checks the eight minimal filters for arbitrary finite sets of primes and all positive search parameters at this input. The classification uses a nine-row certificate. A separate divisor enumeration reproduces the filter list. The nine-row table comes from the companion paper on prime shifted cofactors at 76,441.",
     "files": [
       "Classification.lean",
       "SieveFrontier.lean",
@@ -93,9 +78,8 @@
         ]
       ]
     },
-    "anchorDigest": "1abe250d044421333e57b7be7d257e2f4d3bcce60b0d17bc083bbef9852cb6b8",
     "archivePdf": "papers/minimal-prime-filters-at-76441-1abe250d04.pdf",
-    "homeSummary": "Using the divisor table for 76,441, this follow-up finds the eight minimal sets of tests that raise the least search modulus from 16 to 660. Lean verifies the classification."
+    "anchorDigest": "1abe250d044421333e57b7be7d257e2f4d3bcce60b0d17bc083bbef9852cb6b8"
   },
   {
     "id": "exact-upper-band",
@@ -110,8 +94,8 @@
       "Ranked.lean",
       "reader-edition.zip"
     ],
-    "anchorDigest": "61c71a60006776222a362a4a2c1dd4760121bc0762ca37efc6f91015ad9031e3",
-    "archivePdf": "papers/an-exact-upper-band-for-shifted-cofactors-61c71a6000.pdf"
+    "archivePdf": "papers/an-exact-upper-band-for-shifted-cofactors-61c71a6000.pdf",
+    "anchorDigest": "61c71a60006776222a362a4a2c1dd4760121bc0762ca37efc6f91015ad9031e3"
   },
   {
     "id": "residue-classes",
@@ -120,14 +104,14 @@
     "pdf": "papers/residue-classes-reader-edition.pdf",
     "pages": 5,
     "model": "GPT-6.2 Astra Extra High",
-    "result": "Earlier note in the consolidated fixed-cofactor study. Fix a cofactor one less than four times a positive power of an odd prime. Each step in the cutoff exponent admits two new residue classes. For cofactor 107, cutoffs of 4, 12, 36 and 108 cover one, three, five and seven classes respectively. The prime input 401 needs the full 108.",
-    "evidence": "Lean checks the least witness sizes, sharp uniform cutoffs for the odd-prime family and the Mersenne-prime case, and the resulting unit-fraction identity. The replay includes the fixed-cofactor tables.",
+    "result": "Fix a cofactor one less than four times a positive power of an odd prime. Each step in the cutoff exponent admits two new residue classes. For cofactor 107, cutoffs of 4, 12, 36 and 108 cover one, three, five and seven classes respectively. The prime input 401 needs the full 108.",
+    "evidence": "Lean checks the least witness sizes, sharp uniform cutoffs for the odd-prime family and the Mersenne-prime case, and the resulting unit-fraction identity. The replay includes the fixed-cofactor tables. The prime-power cutoff formula also appears in Least moduli for fixed shifted cofactors.",
     "files": [
       "CofactorSpectrum.lean",
       "reader-edition.zip"
     ],
-    "anchorDigest": "2afef76801309016266e60701e7a0b3a90648bf31945132b7ef04889d660d863",
-    "archivePdf": "papers/shifted-cofactor-cutoff-laws-journal-2afef76801.pdf"
+    "archivePdf": "papers/shifted-cofactor-cutoff-laws-journal-2afef76801.pdf",
+    "anchorDigest": "2afef76801309016266e60701e7a0b3a90648bf31945132b7ef04889d660d863"
   },
   {
     "id": "pentagon-gluings",
@@ -136,14 +120,14 @@
     "pdf": "papers/pentagon-gluings-reader-edition.pdf",
     "pages": 7,
     "model": "GPT-6.2 Astra Extra High",
-    "result": "Chartrand and Harary classified the four underlying graphs and their labelling counts in 1967. This paper counts their proper three-edge colorings, organizes the counts by parity and studies the associated matrix ring.",
+    "result": "For a nonempty ring of paired, labelled pentagons joined as in the paper, count proper three-edge colorings up to a global permutation of the colors. The count is 2 modulo 3 if the cyclic orders match in parity at every block. One mismatched block makes it 0 modulo 3. Chartrand and Harary classified the four underlying graphs in 1967.",
     "evidence": "Lean checks integer Smith-form certificates for the single-block matrices and proves the parity criterion for rings of arbitrary positive length. The replay rebuilds the finite calculation.",
     "files": [
       "PentagonSmith.lean",
       "reader-edition.zip"
     ],
-    "anchorDigest": "9e83a1c97828778f04091f0eec20e096020ea392cdd24dc02c78f52ac2996ed5",
-    "archivePdf": "papers/pentagon-gluings-modulo-three-9e83a1c978.pdf"
+    "archivePdf": "papers/pentagon-gluings-modulo-three-9e83a1c978.pdf",
+    "anchorDigest": "9e83a1c97828778f04091f0eec20e096020ea392cdd24dc02c78f52ac2996ed5"
   },
   {
     "id": "mersenne-moduli",
@@ -152,14 +136,14 @@
     "pdf": "papers/mersenne-moduli-reader-edition.pdf",
     "pages": 6,
     "model": "GPT-6.2 Astra Extra High",
-    "result": "Earlier note in the consolidated fixed-cofactor study. Fix k = 2ᵐ − 1 with odd m ≥ 3. Exactly m input classes modulo k admit a witness, each with (m − 1)/2 ordered parameter pairs. Their least search moduli differ. Only the classes of −1 and −2 attain the largest minimum.",
-    "evidence": "Lean proves the multiplicity and minimum-modulus formulas for arbitrary odd exponents. The independent divisor check enumerates odd exponents from 3 through 19.",
+    "result": "Fix k = 2ᵐ − 1 with odd m ≥ 3. Exactly m input classes modulo k admit a witness, each with (m − 1)/2 ordered parameter pairs. Their least search moduli differ. Only the classes of −1 and −2 attain the largest minimum.",
+    "evidence": "Lean proves the multiplicity and minimum-modulus formulas for arbitrary odd exponents. The independent divisor check enumerates odd exponents from 3 through 19. Its minimum-modulus formula is covered in Least moduli, and the witness count also appears in Mersenne shifted cofactors.",
     "files": [
       "Mersenne.lean",
       "reader-edition.zip"
     ],
-    "anchorDigest": "778e39c58bd4e6ff9fff100ee2c16dcc3a1062d4d3095aeb02a2eb9cccce2e81",
-    "archivePdf": "papers/mersenne-cofactors-778e39c58b.pdf"
+    "archivePdf": "papers/mersenne-cofactors-778e39c58b.pdf",
+    "anchorDigest": "778e39c58bd4e6ff9fff100ee2c16dcc3a1062d4d3095aeb02a2eb9cccce2e81"
   },
   {
     "id": "mersenne-expansions",
@@ -168,14 +152,14 @@
     "pdf": "papers/mersenne-expansions-reader-edition.pdf",
     "pages": 5,
     "model": "GPT-6.2 Astra Extra High",
-    "result": "Earlier note in the consolidated fixed-cofactor study. For k = 2ʰ − 1 and odd h ≥ 3, each of the h covered classes admits (h − 1)/2 ordered witnesses. For odd inputs greater than one, these witnesses give one ordered expansion in three classes and two in every other covered class.",
-    "evidence": "Lean verifies the bijection that counts witnesses and the criterion for equality of denominator triples. The paper also derives alternating witness counts for even exponents.",
+    "result": "For k = 2ʰ − 1 and odd h ≥ 3, each of the h covered classes admits (h − 1)/2 ordered witnesses. For odd inputs greater than one, these witnesses give one ordered expansion in three classes and two in every other covered class.",
+    "evidence": "Lean verifies the bijection that counts witnesses and the criterion for equality of denominator triples. The paper also derives alternating witness counts for even exponents. The odd-exponent witness and expansion counts also appear in Mersenne cofactors.",
     "files": [
       "Fibers.lean",
       "reader-edition.zip"
     ],
-    "anchorDigest": "71f68bd244439a595a60c87de7a85eb21184553e38171e14d21e22252a21083e",
-    "archivePdf": "papers/mersenne-shifted-cofactors-71f68bd244.pdf"
+    "archivePdf": "papers/mersenne-shifted-cofactors-71f68bd244.pdf",
+    "anchorDigest": "71f68bd244439a595a60c87de7a85eb21184553e38171e14d21e22252a21083e"
   },
   {
     "id": "largest-shifted-cofactors",
@@ -190,8 +174,8 @@
       "UpperBand.lean",
       "reader-edition.zip"
     ],
-    "anchorDigest": "bd181dd76fafb77befcfb1a9526feeb331888526c3ea72ca471cb90308947a5c",
-    "archivePdf": "papers/largest-shifted-cofactors-bd181dd76f.pdf"
+    "archivePdf": "papers/largest-shifted-cofactors-bd181dd76f.pdf",
+    "anchorDigest": "bd181dd76fafb77befcfb1a9526feeb331888526c3ea72ca471cb90308947a5c"
   },
   {
     "id": "least-moduli",
@@ -200,24 +184,41 @@
     "pdf": "papers/least-moduli-reader-edition.pdf",
     "pages": 5,
     "model": "GPT-6.2 Astra Extra High",
-    "result": "Earlier note in the consolidated fixed-cofactor study. If q + 1 is four times a positive power of a prime, the first qualifying exponent gives the least search modulus for each input accepted by cofactor q. At q = 127 there are seven classes, with minima from 4 to 32. The prime input 379 attains 32.",
-    "evidence": "Lean checks the general decision rule, both optimality statements, and the unit-fraction identity. The replay regenerates the table from the original divisor tests.",
+    "result": "If q + 1 is four times a positive power of a prime, the first qualifying exponent gives the least search modulus for each input accepted by cofactor q. At q = 127 there are seven classes, with minima from 4 to 32. The prime input 379 attains 32.",
+    "evidence": "Lean checks the general decision rule, both optimality statements, and the unit-fraction identity. The replay regenerates the table from the original divisor tests. The Mersenne cutoff calculation also appears in the Mersenne cofactor notes.",
     "files": [
       "LeastModulus.lean",
       "reader-edition.zip"
     ],
-    "anchorDigest": "270620b3923e0ddf322d9b3d60840b04ac184532179937b5c373a57fcf62e389",
-    "archivePdf": "papers/least-moduli-for-fixed-shifted-cofactors-270620b392.pdf"
+    "archivePdf": "papers/least-moduli-for-fixed-shifted-cofactors-270620b392.pdf",
+    "anchorDigest": "270620b3923e0ddf322d9b3d60840b04ac184532179937b5c373a57fcf62e389"
+  },
+  {
+    "id": "root-orbit-precision",
+    "homeSummary": "The paper gives exact reconstruction formulas for paths and double stars, and checks the proposed precision bound for every tree on 2 to 16 vertices.",
+    "title": "Root-orbit precision in tree reconstruction",
+    "published": "2026-11-28T11:35:54.999Z",
+    "pdf": "papers/root-orbit-precision-reader-edition.pdf",
+    "pages": 65,
+    "model": "GPT-6.2 Astra Extra High",
+    "result": "How precisely can a tree reveal where copies of a known branch were attached? The paper proves exact formulas for paths and double stars. Exact integer certificates establish the proposed bound for every tree with 2 through 16 vertices. The conjecture for all trees remains open.",
+    "evidence": "The replay regenerates trees and checks pivot rows, determinants and minimum precision against the certificates. Sections 5–8 give the proofs for infinite families and uniform leaf attachment.",
+    "files": [
+      "branch-precision-replay.zip"
+    ],
+    "archivePdf": "papers/root-orbit-precision-print-edition-cec5394c13.pdf",
+    "anchorDigest": "cec5394c13b9d8a345d263aa39af8cecacccf43c8b925a37b29f6506233e0b0c"
   },
   {
     "id": "a-billion-tokens-later",
+    "homeSummary": "Three investigations trace how failed searches became checkable results. The study records 1.313 billion tokens over 3 hours and 46 minutes.",
     "title": "A Billion Tokens Later",
     "published": "2026-11-28T12:43:18.773Z",
     "pdf": "papers/a-billion-tokens-later-reader-edition.pdf",
     "pages": 96,
     "model": "GPT-6.2 Astra Extra High",
-    "result": "A founder-directed AI research sprint is documented through three case papers on shifted cofactors, rooted trees and cubic edge coloring. Two of the papers are also listed individually. The reported 1.313 billion tokens include 98.71% cached input.",
-    "evidence": "The cofactor case includes a Lean classification and the tree case supplies exact rank certificates. FivePortQueries.lean checks supporting rejection and error lemmas. The 37-test theorem, its randomized optimum and the small-cut reduction use written proofs and finite checks. The four technical notes for §§8–11 are in the replay ZIP. Case data give anonymous statuses and aggregate counts.",
+    "result": "Three investigations trace how a failed search or a counterexample became a checkable result. The cases yield a cofactor classification at 76,441, tree certificates through 16 vertices, and a sharp bound of 37 queries for a hidden five-terminal fragment. The recorded session used 1.313 billion tokens in 3 hours 46 minutes. Cached input accounted for 98.71%.",
+    "evidence": "The cofactor case includes a Lean classification and the tree case supplies exact rank certificates. FivePortQueries.lean checks supporting rejection and error lemmas. The 37-test theorem, its randomized optimum and the small-cut reduction use written proofs and finite checks. The four technical notes for §§8–11 are in the replay ZIP. Case data give anonymous statuses and aggregate counts. The 37 labelled tests use the five-terminal completion shapes of Cameron, Chetwynd and Watkins (1987).",
     "files": [
       "Classification.lean",
       "CubicResidual.lean",
@@ -230,9 +231,8 @@
       "five-terminal-gluing-tests.pdf",
       "reader-edition.zip"
     ],
-    "anchorDigest": "323fdb2db848c943cbd49484183418a1429d2a7ad40810d9930cfb6e4e39bc86",
     "archivePdf": "papers/a-billion-tokens-later-323fdb2db8.pdf",
-    "homeSummary": "A retrospective on three investigations in arithmetic, trees and graph coloring. The volume includes the papers, their replay files and an account of how the research was directed."
+    "anchorDigest": "323fdb2db848c943cbd49484183418a1429d2a7ad40810d9930cfb6e4e39bc86"
   },
   {
     "id": "prime-shifted-cofactors",
@@ -241,14 +241,14 @@
     "pdf": "papers/prime-shifted-cofactors-reader-edition.pdf",
     "pages": 7,
     "model": "GPT-6.2 Astra Extra High",
-    "result": "At 76,441 the cofactor 659 is the only prime cofactor in this parametrization. Mizony and Gardes recorded the corresponding witness in 2012. The enumeration excludes the other possibilities and establishes the least modulus of 660.",
+    "result": "At the prime 76,441, the only positive parameter triple with a prime shifted cofactor is (3, 55, 659), giving search modulus 660. The classification covers all positive parameters. In the paper’s census of 6,361 eligible primes through five million, this input alone attains the sharp cutoff multiplier. Mizony and Gardes recorded the 659 witness in 2012.",
     "evidence": "Lean checks all nine unordered rows and both orientations at 76,441. A separate computation verifies witnesses for the other 6,360 inputs. The census covers primes above 10,000 through 5,000,000 in six specified classes modulo 840, with no divisor of p + 1 congruent to 3 modulo 4.",
     "files": [
       "Classification.lean",
       "reader-edition.zip"
     ],
-    "anchorDigest": "461c29139015af8fe7dfcdb4cce4f8111b05146f4ae80d884da3dc6c0306c4e9",
-    "archivePdf": "papers/prime-cofactors-at-76441-journal-r2-461c291390.pdf"
+    "archivePdf": "papers/prime-cofactors-at-76441-journal-r2-461c291390.pdf",
+    "anchorDigest": "461c29139015af8fe7dfcdb4cce4f8111b05146f4ae80d884da3dc6c0306c4e9"
   },
   {
     "id": "five-point-deletion-counts",
@@ -267,19 +267,5 @@
       "Deletion.lean",
       "proof.zip"
     ]
-  },
-  {
-    "id": "fixed-cofactor-study",
-    "title": "Least moduli and witness multiplicities for fixed shifted cofactors",
-    "published": "2026-11-30T02:14:34Z",
-    "pages": 3,
-    "result": "One exponent calculation gives the least modulus for a prime-power cofactor parameter. For Mersenne cofactors, two diagonals count witnesses and identify when they give the same unit fractions. This edition joins four earlier notes.",
-    "evidence": "The supplement contains the four original formal proof packages in separate directories, the editable paper, and a new arithmetic cross-check for exponents 3 through 17.",
-    "files": [
-      "replay.py",
-      "manuscript.html",
-      "proof.zip"
-    ],
-    "pdf": "papers/fixed-cofactor-study.pdf"
   }
 ]
