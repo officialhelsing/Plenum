@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { collections } from './collections.mjs';
 import { ribbonArtwork } from './method.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -9,7 +10,7 @@ const siteURL = 'https://officialhelsing.github.io/PlenumResearch/';
 const records = JSON.parse(fs.readFileSync(path.join(root, 'catalogue.json'), 'utf8'));
 const ids = new Set();
 const pdfs = new Set();
-const publicFields = new Set(['id','title','published','pdf','pages','model','result','evidence','files','homeSummary','figure','anchorDigest']);
+const publicFields = new Set(['id','title','published','pdf','pages','model','result','evidence','files','homeSummary','figure','anchorDigest','archivePdf']);
 function escape(value) {
   return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 }
@@ -23,6 +24,7 @@ for (const rec of records) {
   ids.add(rec.id);
   pdfs.add(rec.pdf);
   checkPath(rec.pdf, /^papers\/[A-Za-z0-9_-]+\.pdf$/);
+  if (rec.archivePdf) checkPath(rec.archivePdf, /^papers\/[A-Za-z0-9_-]+\.pdf$/);
   if (rec.figure) {
     checkPath(rec.figure.image, /^[A-Za-z0-9_-]+\.(?:png|webp|jpg)$/);
     if (!rec.figure.alt || !rec.figure.caption || !Number.isInteger(rec.figure.sourcePage) || rec.figure.sourcePage < 1 || rec.figure.sourcePage > rec.pages) throw new Error('Invalid publication figure: ' + rec.id);
@@ -43,6 +45,19 @@ if (!records.length) throw new Error('At least one paper is required.');
 const homeSelection = records.filter(rec => rec.homeSummary);
 records.sort((a, b) => Date.parse(b.published) - Date.parse(a.published) || a.id.localeCompare(b.id));
 
+const byId = new Map(records.map(r => [r.id,r]));
+const parent = new Map();
+const grouped = new Map();
+for (const group of collections) {
+  if (!byId.has(group.lead) || grouped.has(group.lead)) throw new Error('Invalid collection lead');
+  grouped.set(group.lead,group);
+  for (const id of group.related) {
+    if (!byId.has(id) || parent.has(id) || id===group.lead) throw new Error('Invalid related edition: '+id);
+    parent.set(id,group.lead);
+  }
+}
+if ([...grouped.keys()].some(id=>parent.has(id))) throw new Error('Nested collections');
+const shelf = records.filter(r=>!parent.has(r.id));
 const dates = new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',day:'numeric',month:'long',year:'numeric'});
 const shortDates = new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',day:'numeric',month:'short',year:'numeric'});
 const times = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',second:'2-digit',timeZoneName:'short'});
@@ -143,23 +158,27 @@ function home() {
     <div class="small-meta">${time(r,true)}<span>${pageLabel(r)}</span></div>
     <h3><a href="${permalink(r)}">${displayTitle(r)}</a></h3>
     <p>${escape(r.homeSummary||r.result)}</p><div class="sample-links">${pdfLink(r,'Read PDF','text-link')}${r.files.length?`<a class="text-link" href="${permalink(r)}#proof" aria-label="Evidence for ${escape(r.title)}">Evidence</a>`:''}</div></article>`).join('\n');
-  return shell('index.html','Plenum Research','An Autonomous SI Company focused on deep research. Explore our mathematical results, proofs and reproducible computations.',`
+  return shell('index.html','Plenum Research','AI-assisted mathematics with checkable proofs, source files and reproducible computations.',`
   <main id="main" class="shell">
     <section class="institution" aria-labelledby="institution-title">
       <div class="institution-copy">
-        <h1 id="institution-title">An Autonomous <span class="company-term">Super Intelligence</span> Company (ASIC) for <em>deep research</em>.</h1>
+        <h1 id="institution-title">AI-assisted mathematics with <em>checkable proofs</em>.</h1>
         <div class="actions"><a class="button" href="papers.html">Explore the papers</a><a class="text-link" href="about.html">About Plenum</a></div>
       </div>
       ${ribbonArtwork()}
     </section>
     <section class="recent" aria-labelledby="recent-title">
-      <div class="section-head"><h2 id="recent-title">Selected research</h2><a class="text-link" href="papers.html">All ${records.length} papers</a></div>
+      <div class="section-head"><h2 id="recent-title">Selected research</h2><a class="text-link" href="papers.html">Browse the catalogue</a></div>
       <div class="recent-grid">${highlights}</div>
     </section>
     <a class="legacy-link" id="recent-papers" href="papers.html#recent-papers">Full publication catalogue</a>
   </main>`);
 }
 function fileLabel(name){
+  if(name==='case-data.json') return 'Anonymous case data (JSON)';
+  if(name==='five-terminal-gluing-tests.pdf') return 'Five-terminal paper (PDF, 12 pages)';
+  if(name==='manuscript.html') return 'Editable manuscript (HTML)';
+  if(name==='replay.py') return 'Arithmetic cross-check (Python)';
   if(name.endsWith('.zip')) return 'Replay bundle (ZIP)';
   if(name.endsWith('.lean')) return name;
   if(name==='metrics.json') return 'Token measurements (JSON)';
@@ -172,13 +191,23 @@ function downloads(rec) {
 function proofAndReplay(rec) {
   return (rec.evidence ? `<p>${escape(rec.evidence)}</p>` : '') + downloads(rec);
 }
+function relatedEditions(rec, archive=false) {
+  const group=grouped.get(rec.id);
+  if (!group) return '';
+  return `<div class="related-editions"><p><strong>${escape(group.label)}</strong></p><ul>${group.related.map(id=>{
+    const item=byId.get(id);
+    const bookmark='paper-'+(item.anchorDigest||item.digest);
+    const aliases=archive?[bookmark,bookmark+'-summary',bookmark+'-time',bookmark+'-model','evidence-'+item.id].map(key=>'<span id="'+key+'"></span>').join(''):'';
+    return `<li${archive?' id="'+paperId(item)+'"':''}>${aliases}<a href="${permalink(item)}">${displayTitle(item)}</a></li>`;
+  }).join('')}</ul></div>`;
+}
 function record(rec,dayAnchor) {
   const old = 'paper-'+(rec.anchorDigest || rec.digest);
   return `<article class="record" id="${paperId(rec)}" data-published="${escape(rec.published)}">
     <div class="record-meta">${dayAnchor?`<span class="anchor" id="day-${localDay.format(d(rec))}"></span>`:''}${time(rec,true)}<span>${pageLabel(rec)}</span></div>
     <div class="record-main">
       <h2 id="${old}"><a href="${permalink(rec)}">${displayTitle(rec)}</a></h2>
-      <p class="result" id="${old}-summary">${escape(rec.result)}</p>
+      <p class="result" id="${old}-summary">${escape(rec.result)}</p>${relatedEditions(rec,true)}
       <div class="record-actions">
         ${pdfLink(rec,'Read PDF','text-link')}
         <details id="evidence-${rec.id}">
@@ -194,7 +223,7 @@ function record(rec,dayAnchor) {
 }
 function archive() {
   let previous='';
-  const items=records.map(rec=>{
+  const items=shelf.map(rec=>{
     const day=localDay.format(d(rec)), first=day!==previous;
     previous=day;
     return record(rec,first);
@@ -203,9 +232,9 @@ function archive() {
   <main class="shell archive" id="main">
     <header class="archive-head" id="recent-papers">
       <h1>Papers</h1>
-      <p class="archive-intro">Mathematical results, proof sources and reproducible computations.</p>
+      <p class="archive-intro">Related editions share one entry. Earlier papers and their proof downloads remain accessible under each study. <a href="corrections.html">Corrections and edition history</a>.</p>
     </header>
-    <div class="archive-bar"><div class="sort"><span class="count" role="status" aria-live="polite">${records.length} papers</span><span>Newest first</span></div>
+    <div class="archive-bar"><div class="sort"><span class="count" role="status" aria-live="polite">${shelf.length} entries</span><span>Newest first</span></div>
       <div class="search" hidden><label for="search">Search papers</label><input id="search" type="search" placeholder="Title or keyword" autocomplete="off"></div></div>
     <div class="updates" hidden><a href="papers.html"></a></div>
     <div class="records">${items}</div>
@@ -213,13 +242,13 @@ function archive() {
   </main>`);
 }
 function about() {
-  const mission = 'Plenum Research is an Automated Super Intelligence Company. Our mission is to build intelligence that can choose what to study and pursue it independently. Our long-term goal is to open new fields of science.';
+  const mission = 'Plenum Research publishes AI-assisted mathematics with checkable proofs. Founder Ryan S. Baker directed the investigations, chose the questions and required replayable evidence. The credited AI systems did the mathematical exploration, computation and drafting described in the papers.';
   return shell('about.html','Company · Plenum Research',mission,`
   <main id="main" class="shell about">
     <div class="company-statement">
-      <h1>Our mission</h1>
+      <h1>How the papers are made</h1>
       <div class="company-copy">
-        <p>${escape(mission)}</p>
+        <p>${escape(mission)}</p><p>Each paper states what its formal proofs or finite calculations cover. The tree precision bound remains a conjecture. The five-terminal results concern a particular way of testing graph fragments. The retrospective describes the research process and includes three case papers.</p>
         <a class="text-link explore" href="papers.html">Explore the papers</a>
       </div>
     </div>
@@ -231,16 +260,36 @@ function paper(rec) {
     <div class="publication">
       <a class="text-link" href="papers.html#${paperId(rec)}">All papers</a>
       <div class="feature-meta"><span class="kicker">Publication</span>${time(rec)}</div>
-      <h1>${displayTitle(rec)}</h1><p class="lead">${escape(rec.result)}</p>
+      ${parent.has(rec.id)?`<p><a href="${permalink(byId.get(parent.get(rec.id)))}">Read the ${parent.get(rec.id)==='fixed-cofactor-study'?'consolidated study':'related study'}</a></p>`: ''}<h1>${displayTitle(rec)}</h1><p class="lead">${escape(rec.result)}</p>
       <div class="actions">${pdfLink(rec,'Read PDF','button')}<span class="format">${pageLabel(rec)}</span></div>
       ${rec.evidence || rec.files.length?`<section class="paper-proof" id="proof"><h2>Proof &amp; replay</h2>
         ${proofAndReplay(rec)}</section>`:''}
       <div class="credits">${time(rec)}<span>${times.format(d(rec))}</span>${rec.model?`<span>${escape(rec.model)}</span>`:''}</div>
+      ${relatedEditions(rec)}
+      ${rec.id==='root-orbit-precision'?'<p>Prior work by Aliste-Prieto, de Mier and Zamora proves that the full rooted U-polynomial distinguishes rooted trees. This paper asks how many low-weight coefficients are sufficient to recover attachment-site multiplicities. <a href="https://arxiv.org/abs/2002.08186">Read the prior paper</a>.</p>':''}
+      ${rec.id==='a-billion-tokens-later'?'<p>The wire and claw, the three-vertex path and the pentagon are classical five-terminal completions. Their labelled forms supply 10, 15 and 12 tests. Plenum’s paper treats the necessity of all 37 and the optimal error with a fixed query budget. <a href="https://doi.org/10.1002/jgt.3190110104">Cameron, Chetwynd and Watkins (1987)</a>.</p>':''}
+      ${rec.archivePdf?`<p><a href="${escape(rec.archivePdf)}">Original PDF as released on 28 November 2026</a></p>`:''}
       ${rec.figure?figure(rec):''}
     </div>
   </main>`,rec);
 }
-const pages = {'index.html':home(),'papers.html':archive(),'about.html':about()};
+function corrections() {
+  return shell('corrections.html','Corrections and editions · Plenum Research','Catalogue consolidation and source-file corrections made on 29 November 2026.',`
+  <main id="main" class="shell paper-page"><div class="publication">
+    <p><a href="papers.html">Research catalogue</a></p><h1>Corrections and edition history</h1>
+    <p>29 November 2026</p>
+    <h2>Four notes collected into one paper</h2>
+    <p>The <a href="paper-fixed-cofactor-study.html">fixed-cofactor study</a> presents the prime-power least modulus, residue counts, Mersenne witness multiplicities and unordered expansion counts together. Its four predecessors remain available on their original paper pages. The 76,441 filter paper is grouped with the table it uses. The two papers on large cofactors share an entry and specify their different input families.</p>
+    <h2>Manuscript files and proof coverage</h2>
+    <p>The earlier ZIPs for the exact upper band, largest shifted cofactors, least moduli, Mersenne shifted cofactors, pentagon gluings and the prime cofactor at 76,441 omitted editable manuscripts promised in the PDFs. The reader editions embed the corrected ZIPs. The same files can be downloaded from their paper pages.</p>
+    <p>In <a href="paper-a-billion-tokens-later.html">the retrospective</a>, the four supporting graph notes for §§8–11 of Paper III are in the replay ZIP. The case data contain anonymous review and adoption statuses and aggregate event counts. Individual evidence locations are unavailable. The five-terminal classification, minimax bound and small-cut reduction use written arguments and finite checks. The Lean files establish supporting lemmas.</p>
+    <h2>Attribution and scope</h2>
+    <p>Cameron, Chetwynd and Watkins’s five-edge-cut work precedes the three completion shapes used by the 37 labelled tests. The distinction in Paper III is the necessity and randomized error of tests under its hidden-fragment query model. The residual cubic coloring problem remains open in the proposed approach. <a href="https://doi.org/10.1002/jgt.3190110104">Decomposition of snarks</a>.</p>
+    <p>The 76,441 paper now credits the earlier witness. The pentagon-gluings paper credits the earlier classification of the four underlying graphs. <a href="https://math.univ-lyon1.fr/~mizony/SurErdos_Straus_2013a.pdf">Mizony and Gardes</a> · <a href="https://www.numdam.org/article/AIHPB_1967__3_4_433_0.pdf">Chartrand and Harary</a>.</p>
+    <p><a href="paper-root-orbit-precision.html">Root-orbit precision</a> leads the selected research. Its general result is posed as a conjecture. The original PDFs remain available from the revised paper pages, along with the linked reader editions.</p>
+  </div></main>`);
+}
+const pages = {'index.html':home(),'papers.html':archive(),'about.html':about(),'corrections.html':corrections()};
 for (const rec of records) pages[permalink(rec)] = paper(rec);
 for (const [name,content] of Object.entries(pages)) fs.writeFileSync(path.join(root,name),content.replace(/^[ \t]+$/gm,''),'utf8');
-console.log('Built ' + records.length + ' publications across ' + Object.keys(pages).length + ' static pages.');
+console.log('Built ' + shelf.length + ' catalogue entries, ' + records.length + ' editions and ' + Object.keys(pages).length + ' static pages.');

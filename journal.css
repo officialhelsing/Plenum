@@ -269,3 +269,8 @@ main { padding-bottom: clamp(2rem,4vw,4rem); }
   .ribbon { width: min(92%,23rem); }
   .ribbon path:nth-child(even):not(:last-child) { display: none; }
 }
+
+.related-editions {margin: 1rem 0; font-size: .94em;}
+.related-editions p {margin: 0 0 .3rem;}
+.related-editions ul {margin: 0; padding-inline-start: 1.25em;}
+.related-editions li {margin-block: .2rem;}

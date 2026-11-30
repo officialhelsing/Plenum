@@ -1,0 +1,194 @@
+{
+  "model_observations": {
+    "Cofactors": [
+      {
+        "utc": "2026-11-28T10:54:17.965Z",
+        "model": "gpt-6.2-astra"
+      },
+      {
+        "utc": "2026-11-28T11:06:55.325Z",
+        "model": "gpt-6.2-astra"
+      }
+    ],
+    "Root orbits": [
+      {
+        "utc": "2026-11-28T10:56:44.498Z",
+        "model": "gpt-6.2-astra"
+      }
+    ],
+    "Five terminals": [
+      {
+        "utc": "2026-11-28T11:29:54.848Z",
+        "model": "gpt-6.2-astra"
+      }
+    ]
+  },
+  "observed_utc": "2026-11-28T10:32:18.234795+00:00",
+  "claims": [
+    {
+      "review": "passed",
+      "adoption": "unassessed"
+    },
+    {
+      "review": "passed",
+      "adoption": "adopted"
+    },
+    {
+      "review": "passed",
+      "adoption": "adopted"
+    },
+    {
+      "review": "passed",
+      "adoption": "adopted"
+    },
+    {
+      "review": "unassessed",
+      "adoption": "adopted"
+    },
+    {
+      "review": "passed",
+      "adoption": "adopted"
+    },
+    {
+      "review": "passed",
+      "adoption": "adopted"
+    },
+    {
+      "review": "unassessed",
+      "adoption": "adopted"
+    },
+    {
+      "review": "passed",
+      "adoption": "adopted"
+    },
+    {
+      "review": "unassessed",
+      "adoption": "adopted"
+    },
+    {
+      "review": "passed",
+      "adoption": "adopted"
+    },
+    {
+      "review": "passed",
+      "adoption": "adopted"
+    },
+    {
+      "review": "passed",
+      "adoption": "adopted"
+    },
+    {
+      "review": "passed",
+      "adoption": "adopted"
+    },
+    {
+      "review": "passed",
+      "adoption": "adopted"
+    },
+    {
+      "review": "passed",
+      "adoption": "adopted"
+    },
+    {
+      "review": "passed",
+      "adoption": "adopted"
+    },
+    {
+      "review": "passed",
+      "adoption": "adopted"
+    },
+    {
+      "review": "passed",
+      "adoption": "adopted"
+    },
+    {
+      "review": "passed",
+      "adoption": "adopted"
+    },
+    {
+      "review": "passed",
+      "adoption": "adopted"
+    },
+    {
+      "review": "passed",
+      "adoption": "adopted"
+    },
+    {
+      "review": "passed",
+      "adoption": "adopted"
+    },
+    {
+      "review": "unassessed",
+      "adoption": "unassessed"
+    },
+    {
+      "review": "passed",
+      "adoption": "unassessed"
+    },
+    {
+      "review": "passed",
+      "adoption": "unassessed"
+    },
+    {
+      "review": "passed",
+      "adoption": "unassessed"
+    },
+    {
+      "review": "passed",
+      "adoption": "adopted"
+    },
+    {
+      "review": "passed",
+      "adoption": "pending"
+    },
+    {
+      "review": "unassessed",
+      "adoption": "pending"
+    },
+    {
+      "review": "passed",
+      "adoption": "adopted"
+    },
+    {
+      "review": "unassessed",
+      "adoption": "adopted"
+    },
+    {
+      "review": "passed",
+      "adoption": "pending"
+    },
+    {
+      "review": "passed",
+      "adoption": "adopted"
+    },
+    {
+      "review": "unassessed",
+      "adoption": "already_underway"
+    },
+    {
+      "review": "unassessed",
+      "adoption": "pending"
+    },
+    {
+      "review": "passed",
+      "adoption": "unassessed"
+    },
+    {
+      "review": "passed",
+      "adoption": "pending"
+    },
+    {
+      "review": "passed",
+      "adoption": "adopted"
+    },
+    {
+      "review": "passed",
+      "adoption": "adopted"
+    }
+  ],
+  "impact_event_counts": {
+    "obligation_closed": 23,
+    "research_used": 28,
+    "assignment_changed": 18
+  }
+}

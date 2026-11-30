@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#141516">
+  <style>
+    :where(html) { color-scheme: dark; background: #141516; }
+    :where(html[data-theme="light"]) { color-scheme: light; background: #fff; }
+  </style>
+  <script>
+    const root = document.documentElement;
+    root.classList.add('js');
+    try {
+      if (localStorage.getItem('plenum.theme') === 'light') {
+        root.dataset.theme = 'light';
+        document.querySelector('meta[name="color-scheme"]').content = 'light';
+        document.querySelector('meta[name="theme-color"]').content = '#ffffff';
+      }
+    } catch {}
+    const entry = performance.getEntriesByType('navigation')[0];
+    const internal = document.referrer && new URL(document.referrer).origin === location.origin;
+    if (entry?.type === 'reload' || (entry?.type !== 'back_forward' && !internal)) {
+      root.classList.add('page-arrival');
+      function revealImage(event) {
+        if (event.target instanceof HTMLImageElement) event.target.classList.add('image-ready');
+      }
+      document.addEventListener('load', revealImage, true);
+      document.addEventListener('error', revealImage, true);
+    }
+  </script>
+  <title>Least moduli and witness multiplicities for fixed shifted cofactors</title>
+  <meta name="description" content="One exponent calculation gives the least modulus for a prime-power cofactor parameter. For Mersenne cofactors, two diagonals count witnesses and identify when they give the same unit fractions. This edition joins four earlier notes.">
+  <meta property="og:type" content="article">
+  <meta name="citation_title" content="Least moduli and witness multiplicities for fixed shifted cofactors">
+  <meta name="citation_publication_date" content="2026/11/29">
+  <meta name="citation_pdf_url" content="https://officialhelsing.github.io/PlenumResearch/papers/fixed-cofactor-study.pdf">
+  <meta property="og:site_name" content="Plenum Research">
+  <meta property="og:title" content="Least moduli and witness multiplicities for fixed shifted cofactors">
+  <meta property="og:description" content="One exponent calculation gives the least modulus for a prime-power cofactor parameter. For Mersenne cofactors, two diagonals count witnesses and identify when they give the same unit fractions. This edition joins four earlier notes.">
+  <meta property="og:url" content="https://officialhelsing.github.io/PlenumResearch/paper-fixed-cofactor-study.html">
+  <meta property="og:image" content="https://officialhelsing.github.io/PlenumResearch/plenum-preview-v1.jpg?v=inquiry">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fine black paths spreading from a common point on a white field.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://officialhelsing.github.io/PlenumResearch/plenum-preview-v1.jpg?v=inquiry">
+  <meta name="twitter:image:alt" content="Fine black paths spreading from a common point on a white field.">
+  <link rel="icon" href="plenum-icon.png?v=offset-pr" type="image/png">
+  <link rel="apple-touch-icon" href="plenum-icon.png?v=offset-pr" sizes="180x180">
+  <link rel="stylesheet" href="journal.css?v=arrival-1">
+  <script defer src="journal.js?v=arrival-1"></script>
+</head>
+<body data-route="paper-fixed-cofactor-study.html" data-newest="2026-11-30T02:14:34Z">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast shell"><a class="brand" href="index.html" aria-label="Plenum Research home"><img src="plenum-lockup.svg" width="196" height="68" alt="Plenum Research"></a>
+    <nav aria-label="Main navigation"><a href="papers.html">Papers</a><a href="about.html">Company</a>
+      <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="true" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path class="moon" d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.2v2.1m0 15.4v2.1M2.2 12h2.1m15.4 0h2.1M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main" class="shell paper-page">
+    <div class="publication">
+      <a class="text-link" href="papers.html#paper-fixed-cofactor-study">All papers</a>
+      <div class="feature-meta"><span class="kicker">Publication</span><time datetime="2026-11-30T02:14:34Z">29 November 2026</time></div>
+      <h1>Least moduli and witness multiplicities for fixed shifted cofactors</h1><p class="lead">One exponent calculation gives the least modulus for a prime-power cofactor parameter. For Mersenne cofactors, two diagonals count witnesses and identify when they give the same unit fractions. This edition joins four earlier notes.</p>
+      <div class="actions"><a class="button" href="papers/fixed-cofactor-study.pdf" aria-label="Read PDF: Least moduli and witness multiplicities for fixed shifted cofactors">Read PDF</a><span class="format">3 pages</span></div>
+      <section class="paper-proof" id="proof"><h2>Proof &amp; replay</h2>
+        <p>The supplement contains the four original formal proof packages in separate directories, the editable paper, and a new arithmetic cross-check for exponents 3 through 17.</p><ul class="downloads" aria-label="Public supplementary files"><li><a download href="proofs/fixed-cofactor-study/replay.py">Arithmetic cross-check (Python)</a></li><li><a download href="proofs/fixed-cofactor-study/manuscript.html">Editable manuscript (HTML)</a></li><li><a download href="proofs/fixed-cofactor-study/proof.zip">Replay bundle (ZIP)</a></li></ul></section>
+      <div class="credits"><time datetime="2026-11-30T02:14:34Z">29 November 2026</time><span>9:14:34 PM EST</span></div>
+      <div class="related-editions"><p><strong>Four earlier notes</strong></p><ul><li><a href="paper-least-moduli.html">Least moduli for fixed shifted cofactors in the <span class="equation-name">Erdős-Straus</span> equation</a></li><li><a href="paper-residue-classes.html">Residue classes and sharp cutoffs for shifted cofactors in the <span class="equation-name">Erdős-Straus</span> equation</a></li><li><a href="paper-mersenne-expansions.html">Mersenne shifted cofactors in the <span class="equation-name">Erdős-Straus</span> equation</a></li><li><a href="paper-mersenne-moduli.html">Mersenne cofactors in the <span class="equation-name">Erdős-Straus</span> equation</a></li></ul></div>
+
+
+
+
+    </div>
+  </main>
+</body>
+</html>
