@@ -158,11 +158,11 @@ function home() {
     <div class="small-meta">${time(r,true)}<span>${pageLabel(r)}</span></div>
     <h3><a href="${permalink(r)}">${displayTitle(r)}</a></h3>
     <p>${escape(r.homeSummary||r.result)}</p><div class="sample-links">${pdfLink(r,'Read PDF','text-link')}${r.files.length?`<a class="text-link" href="${permalink(r)}#proof" aria-label="Evidence for ${escape(r.title)}">Evidence</a>`:''}</div></article>`).join('\n');
-  return shell('index.html','Plenum Research','AI-assisted mathematics with checkable proofs, source files and reproducible computations.',`
+  return shell('index.html','Plenum Research','An Autonomous Super Intelligence Company (ASIC) for deep research. Read our AI-assisted mathematics papers and check their proofs.',`
   <main id="main" class="shell">
     <section class="institution" aria-labelledby="institution-title">
       <div class="institution-copy">
-        <h1 id="institution-title">AI-assisted mathematics with <em>checkable proofs</em>.</h1>
+        <h1 id="institution-title">An Autonomous <span class="company-term">Super Intelligence</span> Company (ASIC) for <em>deep research</em>.</h1>
         <div class="actions"><a class="button" href="papers.html">Explore the papers</a><a class="text-link" href="about.html">About Plenum</a></div>
       </div>
       ${ribbonArtwork()}
@@ -242,13 +242,15 @@ function archive() {
   </main>`);
 }
 function about() {
-  const mission = 'Plenum Research publishes AI-assisted mathematics with checkable proofs. Founder Ryan S. Baker directed the investigations, chose the questions and required replayable evidence. The credited AI systems did the mathematical exploration, computation and drafting described in the papers.';
+  const mission = 'Plenum Research is an Autonomous Super Intelligence Company (ASIC). We are building research systems that can choose a scientific question and pursue it independently.';
   return shell('about.html','Company · Plenum Research',mission,`
   <main id="main" class="shell about">
     <div class="company-statement">
-      <h1>How the papers are made</h1>
+      <h1>What we’re building</h1>
       <div class="company-copy">
-        <p>${escape(mission)}</p><p>Each paper states what its formal proofs or finite calculations cover. The tree precision bound remains a conjecture. The five-terminal results concern a particular way of testing graph fragments. The retrospective describes the research process and includes three case papers.</p>
+        <p>${escape(mission)}</p>
+        <p>Our first publications are AI-assisted mathematics with checkable proofs. Founder Ryan S. Baker chose the questions, directed the investigations and required replayable evidence. The AI systems credited in the papers developed the mathematics, ran the computations and drafted the manuscripts.</p>
+        <p>Each paper states what its proofs and calculations cover. For example, the tree paper proves exact formulas for paths and double stars. Its bound for general trees remains a conjecture.</p>
         <a class="text-link explore" href="papers.html">Explore the papers</a>
       </div>
     </div>
