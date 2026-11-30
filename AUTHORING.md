@@ -28,3 +28,7 @@ The archive automatically lists the newest paper first. To include a paper in th
 A record can also name an illustration with `figure.image`, `figure.alt`, `figure.caption`, and the supporting PDF page in `figure.sourcePage`. The illustration appears on that paper's detail page and links to its source. The eight filter sets in the current illustrated record reproduce Table 2 of that PDF.
 
 The browser needs only the generated HTML, CSS, JavaScript, images, PDFs and proof files. All links work under the existing GitHub Pages repository path.
+
+## Related editions
+
+Use an existing entry in collections.mjs for a follow-up or a superseded note. Its first paper gives readers a starting point. Keep every original PDF, proof download and permanent page address. When a reader edition changes, preserve the preceding PDF in archivePdf and the original content bookmark in anchorDigest. The catalogue counts entries. Individual paper pages identify each edition.

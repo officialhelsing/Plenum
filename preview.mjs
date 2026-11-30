@@ -5,11 +5,12 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const records = JSON.parse(fs.readFileSync(path.join(root,'catalogue.json'),'utf8'));
-const paths = new Set(['index.html','about.html','papers.html','journal.css','journal.js','plenum-mark.svg','plenum-lockup.svg','plenum-preview-v1.jpg','plenum-icon.png','catalogue.json']);
+const paths = new Set(['index.html','about.html','papers.html','corrections.html','journal.css','journal.js','plenum-mark.svg','plenum-lockup.svg','plenum-preview-v1.jpg','plenum-icon.png','catalogue.json']);
 for (const row of records) {
   paths.add('paper-'+row.id+'.html');
   if (row.figure) paths.add(row.figure.image);
   paths.add(row.pdf);
+  if (row.archivePdf) paths.add(row.archivePdf);
   for (const name of row.files) paths.add('proofs/'+row.id+'/'+name);
 }
 const types = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json','.pdf':'application/pdf','.lean':'text/plain; charset=utf-8','.zip':'application/zip','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg'};
