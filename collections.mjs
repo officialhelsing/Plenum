@@ -1,4 +1,4 @@
-// Each publication has one shelf entry. Subordinate editions retain their permanent pages and PDFs.
+// Related papers share links while retaining individual catalogue rows, permanent pages and PDFs.
 export const collections = [
   {
     lead: 'fixed-cofactor-study',

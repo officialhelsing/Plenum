@@ -57,7 +57,6 @@ for (const group of collections) {
   }
 }
 if ([...grouped.keys()].some(id=>parent.has(id))) throw new Error('Nested collections');
-const shelf = records.filter(r=>!parent.has(r.id));
 const dates = new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',day:'numeric',month:'long',year:'numeric'});
 const shortDates = new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',day:'numeric',month:'short',year:'numeric'});
 const times = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',second:'2-digit',timeZoneName:'short'});
@@ -168,7 +167,7 @@ function home() {
       ${ribbonArtwork()}
     </section>
     <section class="recent" aria-labelledby="recent-title">
-      <div class="section-head"><h2 id="recent-title">Selected research</h2><a class="text-link" href="papers.html">Browse the catalogue</a></div>
+      <div class="section-head"><h2 id="recent-title">Selected research</h2><a class="text-link" href="papers.html">All ${records.length} editions</a></div>
       <div class="recent-grid">${highlights}</div>
     </section>
     <a class="legacy-link" id="recent-papers" href="papers.html#recent-papers">Full publication catalogue</a>
@@ -191,14 +190,18 @@ function downloads(rec) {
 function proofAndReplay(rec) {
   return (rec.evidence ? `<p>${escape(rec.evidence)}</p>` : '') + downloads(rec);
 }
-function relatedEditions(rec, archive=false) {
+function parentLink(rec) {
+  const lead = parent.get(rec.id);
+  if (!lead) return '';
+  const label = lead==='fixed-cofactor-study' ? 'Read the consolidated study' : 'Read the related study';
+  return `<p class="related-editions"><a href="${permalink(byId.get(lead))}">${label}</a></p>`;
+}
+function relatedEditions(rec) {
   const group=grouped.get(rec.id);
   if (!group) return '';
   return `<div class="related-editions"><p><strong>${escape(group.label)}</strong></p><ul>${group.related.map(id=>{
     const item=byId.get(id);
-    const bookmark='paper-'+(item.anchorDigest||item.digest);
-    const aliases=archive?[bookmark,bookmark+'-summary',bookmark+'-time',bookmark+'-model','evidence-'+item.id].map(key=>'<span id="'+key+'"></span>').join(''):'';
-    return `<li${archive?' id="'+paperId(item)+'"':''}>${aliases}<a href="${permalink(item)}">${displayTitle(item)}</a></li>`;
+    return `<li><a href="${permalink(item)}">${displayTitle(item)}</a></li>`;
   }).join('')}</ul></div>`;
 }
 function record(rec,dayAnchor) {
@@ -207,7 +210,7 @@ function record(rec,dayAnchor) {
     <div class="record-meta">${dayAnchor?`<span class="anchor" id="day-${localDay.format(d(rec))}"></span>`:''}${time(rec,true)}<span>${pageLabel(rec)}</span></div>
     <div class="record-main">
       <h2 id="${old}"><a href="${permalink(rec)}">${displayTitle(rec)}</a></h2>
-      <p class="result" id="${old}-summary">${escape(rec.result)}</p>${relatedEditions(rec,true)}
+      <p class="result" id="${old}-summary">${escape(rec.result)}</p>${parentLink(rec)}
       <div class="record-actions">
         ${pdfLink(rec,'Read PDF','text-link')}
         <details id="evidence-${rec.id}">
@@ -223,7 +226,7 @@ function record(rec,dayAnchor) {
 }
 function archive() {
   let previous='';
-  const items=shelf.map(rec=>{
+  const items=records.map(rec=>{
     const day=localDay.format(d(rec)), first=day!==previous;
     previous=day;
     return record(rec,first);
@@ -232,9 +235,8 @@ function archive() {
   <main class="shell archive" id="main">
     <header class="archive-head" id="recent-papers">
       <h1>Papers</h1>
-      <p class="archive-intro">Related editions share one entry. Earlier papers and their proof downloads remain accessible under each study. <a href="corrections.html">Corrections and edition history</a>.</p>
     </header>
-    <div class="archive-bar"><div class="sort"><span class="count" role="status" aria-live="polite">${shelf.length} entries</span><span>Newest first</span></div>
+    <div class="archive-bar"><div class="sort"><span class="count" role="status" aria-live="polite">${records.length} editions</span><span>Newest first</span></div>
       <div class="search" hidden><label for="search">Search papers</label><input id="search" type="search" placeholder="Title or keyword" autocomplete="off"></div></div>
     <div class="updates" hidden><a href="papers.html"></a></div>
     <div class="records">${items}</div>
@@ -262,7 +264,7 @@ function paper(rec) {
     <div class="publication">
       <a class="text-link" href="papers.html#${paperId(rec)}">All papers</a>
       <div class="feature-meta"><span class="kicker">Publication</span>${time(rec)}</div>
-      ${parent.has(rec.id)?`<p><a href="${permalink(byId.get(parent.get(rec.id)))}">Read the ${parent.get(rec.id)==='fixed-cofactor-study'?'consolidated study':'related study'}</a></p>`: ''}<h1>${displayTitle(rec)}</h1><p class="lead">${escape(rec.result)}</p>
+      ${parentLink(rec)}<h1>${displayTitle(rec)}</h1><p class="lead">${escape(rec.result)}</p>
       <div class="actions">${pdfLink(rec,'Read PDF','button')}<span class="format">${pageLabel(rec)}</span></div>
       ${rec.evidence || rec.files.length?`<section class="paper-proof" id="proof"><h2>Proof &amp; replay</h2>
         ${proofAndReplay(rec)}</section>`:''}
@@ -281,7 +283,7 @@ function corrections() {
     <p><a href="papers.html">Research catalogue</a></p><h1>Corrections and edition history</h1>
     <p>29 November 2026</p>
     <h2>Four notes collected into one paper</h2>
-    <p>The <a href="paper-fixed-cofactor-study.html">fixed-cofactor study</a> presents the prime-power least modulus, residue counts, Mersenne witness multiplicities and unordered expansion counts together. Its four predecessors remain available on their original paper pages. The 76,441 filter paper is grouped with the table it uses. The two papers on large cofactors share an entry and specify their different input families.</p>
+    <p>The <a href="paper-fixed-cofactor-study.html">fixed-cofactor study</a> presents the prime-power least modulus, residue counts, Mersenne witness multiplicities and unordered expansion counts together. Its four predecessors remain available on their original paper pages. The 76,441 filter paper links to the paper that supplies its table. The two papers on large cofactors identify their complementary input families. Each edition has its own catalogue listing.</p>
     <h2>Manuscript files and proof coverage</h2>
     <p>The earlier ZIPs for the exact upper band, largest shifted cofactors, least moduli, Mersenne shifted cofactors, pentagon gluings and the prime cofactor at 76,441 omitted editable manuscripts promised in the PDFs. The reader editions embed the corrected ZIPs. The same files can be downloaded from their paper pages.</p>
     <p>In <a href="paper-a-billion-tokens-later.html">the retrospective</a>, the four supporting graph notes for §§8–11 of Paper III are in the replay ZIP. The case data contain anonymous review and adoption statuses and aggregate event counts. Individual evidence locations are unavailable. The five-terminal classification, minimax bound and small-cut reduction use written arguments and finite checks. The Lean files establish supporting lemmas.</p>
@@ -294,4 +296,4 @@ function corrections() {
 const pages = {'index.html':home(),'papers.html':archive(),'about.html':about(),'corrections.html':corrections()};
 for (const rec of records) pages[permalink(rec)] = paper(rec);
 for (const [name,content] of Object.entries(pages)) fs.writeFileSync(path.join(root,name),content.replace(/^[ \t]+$/gm,''),'utf8');
-console.log('Built ' + shelf.length + ' catalogue entries, ' + records.length + ' editions and ' + Object.keys(pages).length + ' static pages.');
+console.log('Built ' + records.length + ' listed editions and ' + Object.keys(pages).length + ' static pages.');

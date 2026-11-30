@@ -31,4 +31,4 @@ The browser needs only the generated HTML, CSS, JavaScript, images, PDFs and pro
 
 ## Related editions
 
-Use an existing entry in collections.mjs for a follow-up or a superseded note. Its first paper gives readers a starting point. Keep every original PDF, proof download and permanent page address. When a reader edition changes, preserve the preceding PDF in archivePdf and the original content bookmark in anchorDigest. The catalogue counts entries. Individual paper pages identify each edition.
+Record related editions in collections.mjs. The leading paper gives readers a starting point. Keep every original PDF, proof download and permanent page address. When a reader edition changes, preserve the preceding PDF in archivePdf and the original content bookmark in anchorDigest. The catalogue lists and counts individual editions. Each related paper keeps a visible row, a permanent page and a direct PDF link.

@@ -1,5 +1,21 @@
 [
   {
+    "id": "root-orbit-precision",
+    "title": "Root-orbit precision in tree reconstruction",
+    "published": "2026-11-28T11:35:54.999Z",
+    "pdf": "papers/root-orbit-precision-reader-edition.pdf",
+    "pages": 65,
+    "model": "GPT-6.2 Astra Extra High",
+    "result": "How precisely can a tree reveal where copies of a known branch were attached? The paper proves exact formulas for paths and double stars. Exact integer certificates establish the proposed bound for every tree with 2 through 16 vertices. The conjecture for all trees remains open.",
+    "evidence": "The replay regenerates trees and checks pivot rows, determinants and minimum precision against the certificates. Sections 5–8 give the proofs for infinite families and uniform leaf attachment.",
+    "files": [
+      "branch-precision-replay.zip"
+    ],
+    "anchorDigest": "cec5394c13b9d8a345d263aa39af8cecacccf43c8b925a37b29f6506233e0b0c",
+    "archivePdf": "papers/root-orbit-precision-print-edition-cec5394c13.pdf",
+    "homeSummary": "How much forest data identifies a branch’s attachment site? Paths and double stars have exact formulas. The conjectured bound has reproducible certificates for every tree of orders 2 through 16."
+  },
+  {
     "id": "minimal-prime-filters",
     "title": "Minimal prime filters at 76,441 in the Erdős-Straus equation",
     "published": "2026-11-28T13:09:11.231Z",
@@ -78,7 +94,8 @@
       ]
     },
     "anchorDigest": "1abe250d044421333e57b7be7d257e2f4d3bcce60b0d17bc083bbef9852cb6b8",
-    "archivePdf": "papers/minimal-prime-filters-at-76441-1abe250d04.pdf"
+    "archivePdf": "papers/minimal-prime-filters-at-76441-1abe250d04.pdf",
+    "homeSummary": "Using the divisor table for 76,441, this follow-up finds the eight minimal sets of tests that raise the least search modulus from 16 to 660. Lean verifies the classification."
   },
   {
     "id": "exact-upper-band",
@@ -193,22 +210,6 @@
     "archivePdf": "papers/least-moduli-for-fixed-shifted-cofactors-270620b392.pdf"
   },
   {
-    "id": "root-orbit-precision",
-    "title": "Root-orbit precision in tree reconstruction",
-    "published": "2026-11-28T11:35:54.999Z",
-    "pdf": "papers/root-orbit-precision-reader-edition.pdf",
-    "pages": 65,
-    "model": "GPT-6.2 Astra Extra High",
-    "result": "How precisely can a tree reveal where copies of a known branch were attached? The paper proves exact formulas for paths and double stars. Exact integer certificates establish the proposed bound for every tree with 2 through 16 vertices. The conjecture for all trees remains open.",
-    "evidence": "The replay regenerates trees and checks pivot rows, determinants and minimum precision against the certificates. Sections 5–8 give the proofs for infinite families and uniform leaf attachment.",
-    "files": [
-      "branch-precision-replay.zip"
-    ],
-    "anchorDigest": "cec5394c13b9d8a345d263aa39af8cecacccf43c8b925a37b29f6506233e0b0c",
-    "archivePdf": "papers/root-orbit-precision-print-edition-cec5394c13.pdf",
-    "homeSummary": "How much forest data identifies a branch’s attachment site? Paths and double stars have exact formulas. The conjectured bound has reproducible certificates for every tree of orders 2 through 16."
-  },
-  {
     "id": "a-billion-tokens-later",
     "title": "A Billion Tokens Later",
     "published": "2026-11-28T12:43:18.773Z",
@@ -230,7 +231,8 @@
       "reader-edition.zip"
     ],
     "anchorDigest": "323fdb2db848c943cbd49484183418a1429d2a7ad40810d9930cfb6e4e39bc86",
-    "archivePdf": "papers/a-billion-tokens-later-323fdb2db8.pdf"
+    "archivePdf": "papers/a-billion-tokens-later-323fdb2db8.pdf",
+    "homeSummary": "A retrospective on three investigations in arithmetic, trees and graph coloring. The volume includes the papers, their replay files and an account of how the research was directed."
   },
   {
     "id": "prime-shifted-cofactors",
@@ -264,8 +266,7 @@
       "Obstruction.lean",
       "Deletion.lean",
       "proof.zip"
-    ],
-    "homeSummary": "A short counting theorem. For five residues, a pair-sum histogram determines how many unique sums disappear after a marked deletion exactly when the modulus is odd."
+    ]
   },
   {
     "id": "fixed-cofactor-study",
