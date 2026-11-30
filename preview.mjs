@@ -5,8 +5,9 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const records = JSON.parse(fs.readFileSync(path.join(root,'catalogue.json'),'utf8'));
-const paths = new Set(['index.html','about.html','papers.html','corrections.html','journal.css','journal.js','plenum-mark.svg','plenum-lockup.svg','plenum-preview-v1.jpg','plenum-icon.png','catalogue.json']);
-for (const row of records) {
+const paths = new Set(['index.html','about.html','papers.html','journal.css','journal.js','plenum-mark.svg','plenum-lockup.svg','plenum-preview-v1.jpg','plenum-icon.png','catalogue.json']);
+const supplement=JSON.parse(fs.readFileSync(path.join(root,'cofactor-supplement.json'),'utf8'));
+for (const row of [...records,supplement]) {
   paths.add('paper-'+row.id+'.html');
   if (row.figure) paths.add(row.figure.image);
   paths.add(row.pdf);
