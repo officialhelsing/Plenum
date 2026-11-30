@@ -3,7 +3,7 @@
   color-scheme: dark;
   --print-filter: invert(1);
   --figure-blend: screen;
-  --paper: light-dark(#fff, #141516);
+  --paper: light-dark(#fff, #000);
   --ink: light-dark(#171717, #f1f1ee);
   --secondary: light-dark(#444, #cacbc9);
   --muted: light-dark(#606060, #aaadab);
@@ -27,7 +27,10 @@
 :root[data-theme="light"] { color-scheme: light; --print-filter: none; --figure-blend: normal; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; }
+body { margin: 0; isolation: isolate; }
+#starfield { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+:root[data-theme="light"] #starfield { display: none; }
+@media print { #starfield { display: none; } }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 a:hover, summary:hover { color: var(--accent); }

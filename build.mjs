@@ -63,9 +63,9 @@ function shell(route,title,description,main,publication=null) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#141516">
+  <meta name="theme-color" content="#000000">
   <style>
-    :where(html) { color-scheme: dark; background: #141516; }
+    :where(html) { color-scheme: dark; background: #000; }
     :where(html[data-theme="light"]) { color-scheme: light; background: #fff; }
   </style>
   <script>
@@ -109,10 +109,12 @@ function shell(route,title,description,main,publication=null) {
   <meta name="twitter:image:alt" content="Fine black paths spreading from a common point on a white field.">
   <link rel="icon" href="plenum-icon.png?v=offset-pr" type="image/png">
   <link rel="apple-touch-icon" href="plenum-icon.png?v=offset-pr" sizes="180x180">
-  <link rel="stylesheet" href="journal.css?v=arrival-1">
-  <script defer src="journal.js?v=arrival-1"></script>
+  <link rel="stylesheet" href="journal.css?v=oled-1">
+  <script defer src="journal.js?v=oled-1"></script>
+  <script defer src="starfield.js?v=oled-1"></script>
 </head>
 <body data-route="${route}" data-newest="${escape(latest.published)}">
+  <canvas id="starfield" aria-hidden="true"></canvas>
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast shell"><a class="brand" href="index.html" aria-label="Plenum Research home"><img src="plenum-lockup.svg" width="196" height="68" alt="Plenum Research"></a>
     <nav aria-label="Main navigation">${nav(route,'papers.html','Papers')}${nav(route,'about.html','Company')}
