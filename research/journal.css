@@ -161,9 +161,9 @@ details { min-width: 0; scroll-margin-top: 1.25rem; }
       background-color: var(--muted);
       background-image:
         radial-gradient(ellipse 12% 140% at 50% 115%,
-          light-dark(#007687, #d1f6ff) 0%, light-dark(#08758a, #a7e7f1) 27%, transparent 100%),
-        linear-gradient(105deg, light-dark(#146769, #79c6c6),
-          light-dark(#295b97, #78a9e5) 52%, light-dark(#494c8b, #9c9edc));
+          light-dark(#906e00, #fff5bf) 0%, light-dark(#986700, #ffdf85) 27%, transparent 100%),
+        linear-gradient(105deg, light-dark(#806000, #ffe268),
+          light-dark(#995405, #ffad45) 52%, light-dark(#ab420a, #ff803b));
       background-size: 200% 100%, 100% 100%;
       background-repeat: no-repeat;
       background-position: 52% center, center;
