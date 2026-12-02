@@ -127,7 +127,7 @@ function shell(route,title,description,main,publication=null) {
     <div class="identity"><a class="brand" href="../" aria-label="Plenum home"><img src="plenum-lockup.svg?v=knot-1" width="103" height="30" alt="Plenum"></a>
       <a class="division-name" href="./">Research</a>
     </div>
-    <nav aria-label="Main navigation">${nav(route,'papers.html','Papers',Boolean(publication))}<a href="../">Company</a></nav>
+    <nav aria-label="Main navigation"><a href="../">Company</a>${nav(route,'papers.html','Papers',Boolean(publication))}</nav>
       <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="true" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
           <path class="moon" d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z"/>
