@@ -56,6 +56,7 @@ const paperId = rec => 'paper-' + rec.id;
 const permalink = rec => paperId(rec) + '.html';
 const displayTitle = rec => escape(rec.title).replaceAll('Erdős-Straus','<span class="equation-name">Erdős-Straus</span>');
 const latest = records[0];
+const journalStyles = { 'index.html': 'frontier-wave-1', 'papers.html': 'paper-order-2' };
 function shell(route,title,description,main,publication=null) {
   const preview = ['plenum-preview-v1.jpg?v=inquiry', 'Fine black paths spreading from a common point on a white field.'];
   return `<!doctype html>
@@ -112,7 +113,7 @@ function shell(route,title,description,main,publication=null) {
   <link rel="icon" href="plenum-icon.png?v=knot-1" type="image/png" sizes="180x180">
   <link rel="icon" href="plenum-mark.svg?v=knot-1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
-  <link rel="stylesheet" href="journal.css?v=${route === 'papers.html' ? 'paper-order-2' : 'nav-1'}">
+  <link rel="stylesheet" href="journal.css?v=${journalStyles[route] ?? 'nav-1'}">
   <link rel="stylesheet" href="../masthead.css?v=nav-2">
   <script defer src="journal.js?v=${route === 'papers.html' ? 'paper-order-2' : 'research-1'}"></script>
   <script defer src="starfield.js?v=oled-1"></script>
@@ -147,7 +148,7 @@ function research() {
     <section class="institution" aria-labelledby="institution-title">
       <div class="institution-copy">
         <h1 id="institution-title">An Autonomous <span class="company-term">Super Intelligence</span> Company (ASIC) for <em>deep research</em>.</h1>
-        <div class="actions"><a class="button" href="papers.html">Explore the papers</a><span class="format">Powered by <strong>Frontier™</strong></span></div>
+        <div class="actions"><a class="button" href="papers.html">Explore the papers</a><span class="format">Powered by <strong class="frontier-wordmark">Frontier™</strong></span></div>
       </div>
       ${ribbonArtwork()}
     </section>
