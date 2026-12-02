@@ -130,6 +130,28 @@ details { min-width: 0; scroll-margin-top: 1.25rem; }
 .publication h1 { font-size: clamp(2.15rem,4.5vw,3.7rem); letter-spacing: -.045em; line-height: 1.06; text-wrap: balance; }
 .publication .lead { max-width: 68ch; }
 .format { color: var(--muted); font-size: .9rem; }
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  @media screen and (forced-colors: none) {
+    .frontier-wordmark {
+      --slate: light-dark(#4e596b, #b0b9c8);
+      --iris: light-dark(#685983, #cab9dd);
+      --sea: light-dark(#426d73, #a5cac8);
+      background-color: var(--muted);
+      background-image: repeating-linear-gradient(90deg, var(--slate) 0%, var(--iris) 16%, var(--sea) 34%, var(--slate) 50%);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .frontier-wordmark { animation: frontier-wave 12s linear infinite; }
+    }
+  }
+}
+@keyframes frontier-wave {
+  from { background-position-x: 100%; }
+  to { background-position-x: 0%; }
+}
 .paper-proof { margin-top: 2.2rem; padding-top: 1.2rem;  scroll-margin-top: 1rem; }
 .paper-proof h2 { font-size: 1.65rem; letter-spacing: -.035em; margin-bottom: .5rem; }
 .paper-proof p { color: var(--secondary); }
