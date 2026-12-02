@@ -65,29 +65,27 @@ main.landing { padding-bottom: 0; }
 .name-note > summary:focus-visible { outline: none; }
 .name-note > summary:focus-visible .note-toggle { outline: 2px solid currentColor; outline-offset: 3px; }
 .name-epigraph { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.15rem; }
-.name-epigraph q, .quotation-period h2, .quotation-list blockquote {
-  border-inline-start: 2px solid color-mix(in srgb, var(--muted) 75%, var(--paper));
-}
-.name-epigraph q {
-  padding-inline-start: .375rem;
-  font: italic 1.16rem/1.45 Georgia, serif;
-  white-space: nowrap;
-}
+.name-epigraph q { font: italic 1.16rem/1.45 Georgia, serif; white-space: nowrap; }
 .name-credit { justify-self: start; color: var(--muted); font-size: .8125rem; text-decoration: none; }
 .name-credit:is(:hover,:focus-visible) { color: var(--ink); text-decoration: underline; }
 .note-toggle { display: inline-flex; align-items: center; justify-self: end; gap: .65rem; min-height: 44px; font-size: .875rem; }
 .note-arrow { flex: none; }
 .name-note[open] .note-arrow { transform: rotate(180deg); }
 .name-note > summary:hover .note-toggle { color: var(--muted); }
-.name-reading { --quote-indent: .75rem; padding-block: clamp(2.5rem,6vw,5.5rem) clamp(4rem,8vw,8rem); scroll-margin-top: 2rem; }
+.name-reading { padding-block: clamp(2.5rem,6vw,5.5rem) clamp(4rem,8vw,8rem); scroll-margin-top: 2rem; }
 .quotation-period { display: grid; grid-template-columns: minmax(10rem,.53fr) minmax(0,1.47fr); align-items: baseline; column-gap: clamp(2rem,6vw,6rem); }
 .quotation-period + .quotation-period { margin-top: clamp(4rem,8vw,8rem); }
-.quotation-period h2, .quotation-list blockquote { padding-inline-start: var(--quote-indent); }
-.quotation-period h2 { font: 500 .85rem/1.5 "Helvetica Neue", Arial, sans-serif; color: var(--muted); letter-spacing: normal; }
+.quotation-period > h2 {
+  border-inline-start: 2px solid color-mix(in srgb, var(--muted) 75%, var(--paper));
+  padding-inline-start: .75rem;
+  font: 500 .85rem/1.5 "Helvetica Neue", Arial, sans-serif;
+  color: var(--muted);
+  letter-spacing: normal;
+}
 .quotation-list { max-width: 44rem; }
 .quotation-list figure + figure { margin-top: clamp(2rem,4vw,3.75rem); }
 .quotation-list blockquote { margin: 0; font: 400 clamp(1.4rem,2.35vw,2.15rem)/1.32 Georgia, serif; letter-spacing: -.021em; text-wrap: pretty; }
-.quotation-list figcaption { margin-top: .35rem; padding-inline-start: calc(var(--quote-indent) + 2px); color: var(--muted); font-size: .875rem; }
+.quotation-list figcaption { margin-top: .35rem; color: var(--muted); font-size: .875rem; }
 .quotation-list figcaption a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .quotation-list figcaption a:is(:hover,:focus-visible) { color: var(--ink); text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) {
@@ -109,10 +107,9 @@ main.landing { padding-bottom: 0; }
     grid-column: 1 / -1;
     font-family: "Times New Roman", Times, serif;
     font-size: min(1.08rem, 3.65vw);
-    font-size: min(1.08rem, 4.1cqi);
+    font-size: min(1.08rem, 4.2cqi);
     letter-spacing: -.012em;
   }
-  .name-credit { padding-inline-start: calc(.375rem + 2px); }
   .quotation-period { grid-template-columns: minmax(0,1fr); row-gap: 1.35rem; }
 }
 @media (max-width: 24rem) {
