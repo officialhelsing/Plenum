@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <style>
+    :where(html) { color-scheme: dark; background: #000; }
+    :where(html[data-theme="light"]) { color-scheme: light; background: #fff; }
+  </style>
+  <script>
+    const root = document.documentElement;
+    root.classList.add('js');
+    try {
+      if (localStorage.getItem('plenum.theme') === 'light') {
+        root.dataset.theme = 'light';
+        document.querySelector('meta[name="color-scheme"]').content = 'light';
+        document.querySelector('meta[name="theme-color"]').content = '#ffffff';
+      }
+    } catch {}
+    const entry = performance.getEntriesByType('navigation')[0];
+    const internal = document.referrer && new URL(document.referrer).origin === location.origin;
+    if (entry?.type === 'reload' || (entry?.type !== 'back_forward' && !internal)) {
+      root.classList.add('page-arrival');
+      function revealImage(event) {
+        if (event.target instanceof HTMLImageElement) event.target.classList.add('image-ready');
+      }
+      document.addEventListener('load', revealImage, true);
+      document.addEventListener('error', revealImage, true);
+    }
+  </script>
+  <title>Prime filter explorer · Plenum Research</title>
+  <meta name="description" content="Explore the eight minimal prime filters at 76,441 and trace each set back to the proof.">
+  <meta property="og:type" content="website">
+
+  <meta property="og:site_name" content="Plenum Research">
+  <meta property="og:title" content="Prime filter explorer · Plenum Research">
+  <meta property="og:description" content="Explore the eight minimal prime filters at 76,441 and trace each set back to the proof.">
+  <meta property="og:url" content="https://officialhelsing.github.io/PlenumResearch/filters.html">
+  <meta property="og:image" content="https://officialhelsing.github.io/PlenumResearch/plenum-preview-v1.jpg?v=inquiry">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fine black paths spreading from a common point on a white field.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://officialhelsing.github.io/PlenumResearch/plenum-preview-v1.jpg?v=inquiry">
+  <meta name="twitter:image:alt" content="Fine black paths spreading from a common point on a white field.">
+  <link rel="alternate" type="application/json" title="Research catalogue" href="entries.json">
+  <link rel="icon" href="plenum-icon.png?v=knot-1" type="image/png" sizes="180x180">
+  <link rel="icon" href="plenum-mark.svg?v=knot-1" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
+  <link rel="stylesheet" href="journal.css?v=studio-1">
+  <link rel="stylesheet" href="platform.css?v=research-1"><script defer src="platform.js?v=research-1"></script>
+  <script defer src="journal.js?v=research-1"></script>
+  <script defer src="starfield.js?v=oled-1"></script>
+</head>
+<body data-route="filters.html" data-newest="2026-11-29T21:50:17Z">
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast shell">
+    <div class="identity"><a class="brand" href="../Plenum/" aria-label="Plenum home"><img src="plenum-lockup.svg?v=knot-1" width="103" height="30" alt="Plenum"></a>
+      <a class="division-name" href="./">Research</a>
+    </div>
+    <nav aria-label="Main navigation"><a href="papers.html">Papers</a><a href="filters.html" aria-current="page">Explorer</a><a href="../Plenum/">Company</a></nav>
+      <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="true" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path class="moon" d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.2v2.1m0 15.4v2.1M2.2 12h2.1m15.4 0h2.1M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        </svg>
+      </button>
+  </header>
+
+  <main id="main" class="shell platform explorer"><header class="library-intro"><a class="quiet-link" href="../Plenum/technology.html?kind=Tool">← Browser tools</a><h1>Prime filter explorer</h1>
+    <p>At 76,441, eight minimal sets of prime tests raise the least search modulus from 16 to 660. Explore the sets in the published classification.</p></header>
+    <section class="filter-layout" aria-label="Prime filters"><figure><img src="prime-filters.webp" width="1000" height="1000" alt="Eight concentric rings with ten prime sectors. Dark sectors show which primes belong to each inclusion-minimal filter."><figcaption>Each ring represents a minimal set. The innermost ring is set 1.</figcaption></figure>
+      <div><fieldset id="prime-options" hidden><legend>Show sets containing every selected prime</legend><label><input type="checkbox" value="3"><span>3</span></label><label><input type="checkbox" value="5"><span>5</span></label><label><input type="checkbox" value="11"><span>11</span></label><label><input type="checkbox" value="13"><span>13</span></label><label><input type="checkbox" value="31"><span>31</span></label><label><input type="checkbox" value="47"><span>47</span></label><label><input type="checkbox" value="67"><span>67</span></label><label><input type="checkbox" value="107"><span>107</span></label><label><input type="checkbox" value="151"><span>151</span></label><label><input type="checkbox" value="293"><span>293</span></label></fieldset>
+        <p class="collection-count" id="prime-count" role="status">8 sets</p>
+        <ol class="prime-sets"><li value="1" data-primes="3 11 13"><span>3 · 11 · 13</span></li><li value="2" data-primes="3 13 47"><span>3 · 13 · 47</span></li><li value="3" data-primes="11 13 31 293"><span>11 · 13 · 31 · 293</span></li><li value="4" data-primes="13 31 47 293"><span>13 · 31 · 47 · 293</span></li><li value="5" data-primes="3 5 11 47 107 151"><span>3 · 5 · 11 · 47 · 107 · 151</span></li><li value="6" data-primes="3 11 47 67 107 151"><span>3 · 11 · 47 · 67 · 107 · 151</span></li><li value="7" data-primes="5 11 31 47 107 151 293"><span>5 · 11 · 31 · 47 · 107 · 151 · 293</span></li><li value="8" data-primes="11 31 47 67 107 151 293"><span>11 · 31 · 47 · 67 · 107 · 151 · 293</span></li></ol>
+        <button class="quiet-link" id="clear-primes" type="button" hidden>Clear selection</button></div>
+    </section><section class="reading-band"><h2>Check the result</h2><div><p>Lean checks the eight minimal filters for arbitrary finite sets of primes and all positive search parameters at this input. The classification uses a nine-row certificate. A separate divisor enumeration reproduces the filter list. The nine-row table comes from the companion paper on prime shifted cofactors at 76,441.</p><div class="tool-actions"><a class="quiet-link" href="paper-minimal-prime-filters.html">Read the paper <span aria-hidden="true">↗</span></a><a class="quiet-link" href="paper-minimal-prime-filters.html#proof">Proof and replay <span aria-hidden="true">↗</span></a></div></div></section>
+  </main>
+</body>
+</html>

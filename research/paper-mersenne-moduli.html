@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <style>
+    :where(html) { color-scheme: dark; background: #000; }
+    :where(html[data-theme="light"]) { color-scheme: light; background: #fff; }
+  </style>
+  <script>
+    const root = document.documentElement;
+    root.classList.add('js');
+    try {
+      if (localStorage.getItem('plenum.theme') === 'light') {
+        root.dataset.theme = 'light';
+        document.querySelector('meta[name="color-scheme"]').content = 'light';
+        document.querySelector('meta[name="theme-color"]').content = '#ffffff';
+      }
+    } catch {}
+    const entry = performance.getEntriesByType('navigation')[0];
+    const internal = document.referrer && new URL(document.referrer).origin === location.origin;
+    if (entry?.type === 'reload' || (entry?.type !== 'back_forward' && !internal)) {
+      root.classList.add('page-arrival');
+      function revealImage(event) {
+        if (event.target instanceof HTMLImageElement) event.target.classList.add('image-ready');
+      }
+      document.addEventListener('load', revealImage, true);
+      document.addEventListener('error', revealImage, true);
+    }
+  </script>
+  <title>Mersenne cofactors in the Erdős-Straus equation</title>
+  <meta name="description" content="Fix k = 2ᵐ − 1 with odd m ≥ 3. Exactly m input classes modulo k admit a witness, each with (m − 1)/2 ordered parameter pairs. Their least search moduli differ. Only the classes of −1 and −2 attain the largest minimum.">
+  <meta property="og:type" content="article">
+  <meta name="citation_title" content="Mersenne cofactors in the Erdős-Straus equation">
+  <meta name="citation_publication_date" content="2026/11/28">
+  <meta name="citation_pdf_url" content="https://officialhelsing.github.io/PlenumResearch/papers/mersenne-moduli-reader-edition.pdf">
+  <meta property="og:site_name" content="Plenum Research">
+  <meta property="og:title" content="Mersenne cofactors in the Erdős-Straus equation">
+  <meta property="og:description" content="Fix k = 2ᵐ − 1 with odd m ≥ 3. Exactly m input classes modulo k admit a witness, each with (m − 1)/2 ordered parameter pairs. Their least search moduli differ. Only the classes of −1 and −2 attain the largest minimum.">
+  <meta property="og:url" content="https://officialhelsing.github.io/PlenumResearch/paper-mersenne-moduli.html">
+  <meta property="og:image" content="https://officialhelsing.github.io/PlenumResearch/plenum-preview-v1.jpg?v=inquiry">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fine black paths spreading from a common point on a white field.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://officialhelsing.github.io/PlenumResearch/plenum-preview-v1.jpg?v=inquiry">
+  <meta name="twitter:image:alt" content="Fine black paths spreading from a common point on a white field.">
+  <link rel="alternate" type="application/json" title="Research catalogue" href="entries.json">
+  <link rel="icon" href="plenum-icon.png?v=knot-1" type="image/png" sizes="180x180">
+  <link rel="icon" href="plenum-mark.svg?v=knot-1" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
+  <link rel="stylesheet" href="journal.css?v=studio-1">
+
+  <script defer src="journal.js?v=research-1"></script>
+  <script defer src="starfield.js?v=oled-1"></script>
+</head>
+<body data-route="paper-mersenne-moduli.html" data-newest="2026-11-29T21:50:17Z">
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast shell">
+    <div class="identity"><a class="brand" href="../Plenum/" aria-label="Plenum home"><img src="plenum-lockup.svg?v=knot-1" width="103" height="30" alt="Plenum"></a>
+      <a class="division-name" href="./">Research</a>
+    </div>
+    <nav aria-label="Main navigation"><a href="papers.html" aria-current="location">Papers</a><a href="filters.html">Explorer</a><a href="../Plenum/">Company</a></nav>
+      <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="true" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path class="moon" d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.2v2.1m0 15.4v2.1M2.2 12h2.1m15.4 0h2.1M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        </svg>
+      </button>
+  </header>
+
+  <main id="main" class="shell paper-page">
+    <div class="publication">
+      <a class="text-link" href="papers.html#paper-mersenne-moduli">All papers</a>
+      <div class="feature-meta"><span class="kicker">Publication</span><time datetime="2026-11-28T12:59:55.938Z">28 November 2026</time></div>
+      <h1>Mersenne cofactors in the <span class="equation-name">Erdős-Straus</span> equation</h1><p class="lead">Fix k = 2ᵐ − 1 with odd m ≥ 3. Exactly m input classes modulo k admit a witness, each with (m − 1)/2 ordered parameter pairs. Their least search moduli differ. Only the classes of −1 and −2 attain the largest minimum.</p>
+      <div class="actions"><a class="button" href="papers/mersenne-moduli-reader-edition.pdf" aria-label="Read PDF: Mersenne cofactors in the Erdős-Straus equation">Read PDF</a><span class="format">6 pages</span></div>
+      <section class="paper-proof" id="proof"><h2>Proof &amp; replay</h2>
+        <p>Lean proves the multiplicity and minimum-modulus formulas for arbitrary odd exponents. The independent divisor check enumerates odd exponents from 3 through 19. Its minimum-modulus formula is covered in Least moduli, and the witness count also appears in Mersenne shifted cofactors.</p><p><a href="paper-fixed-cofactor-study.html">Comparison of the four cofactor notes</a></p><ul class="downloads" aria-label="Public supplementary files"><li><a download href="proofs/mersenne-moduli/Mersenne.lean">Mersenne.lean</a></li><li><a download href="proofs/mersenne-moduli/reader-edition.zip">Replay bundle (ZIP)</a></li></ul></section>
+      <div class="credits"><time datetime="2026-11-28T12:59:55.938Z">28 November 2026</time><span>7:59:55 AM EST</span><span>GPT-6.2 Astra Extra High</span></div>
+
+
+      <p><a href="papers/mersenne-cofactors-778e39c58b.pdf">Original PDF as released on 28 November 2026</a></p>
+
+    </div>
+  </main>
+</body>
+</html>
