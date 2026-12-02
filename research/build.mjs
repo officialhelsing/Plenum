@@ -116,7 +116,7 @@ function shell(route,title,description,main,publication=null) {
   <link rel="icon" href="plenum-icon.png?v=knot-1" type="image/png" sizes="180x180">
   <link rel="icon" href="plenum-mark.svg?v=knot-1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
-  <link rel="stylesheet" href="journal.css?v=mast-2">
+  <link rel="stylesheet" href="journal.css?v=${route === 'index.html' ? 'journal-restored-1' : 'mast-2'}">
   <script defer src="journal.js?v=research-1"></script>
   <script defer src="starfield.js?v=oled-1"></script>
 </head>
@@ -156,13 +156,12 @@ function research() {
     <div class="small-meta">${time(r,true)}<span>${pageLabel(r)}</span></div>
     <h3><a href="${permalink(r)}">${displayTitle(r)}</a></h3>
     <p>${escape(r.homeSummary||r.result)}</p><div class="sample-links">${pdfLink(r,'Read PDF','text-link')}${r.files.length?`<a class="text-link" href="${permalink(r)}#proof" aria-label="Evidence for ${escape(r.title)}">Evidence</a>`:''}</div></article>`).join('\n');
-  return shell('index.html','Plenum Research','Mathematical results from Plenum Research, with formal proofs and reproducible computations.',`
+  return shell('index.html','Plenum Research','An Autonomous SI Company focused on deep research. Explore our mathematical results, proofs and reproducible computations.',`
   <main id="main" class="shell">
     <section class="institution" aria-labelledby="institution-title">
       <div class="institution-copy">
-        <h1 id="institution-title">Research</h1>
-        <p class="division-intro">Explore our mathematical results and the proofs, code and data you can use to check them.</p>
-        <div class="actions"><a class="button" href="papers.html">Explore the papers</a></div>
+        <h1 id="institution-title">An Autonomous <span class="company-term">Super Intelligence</span> Company (ASIC) for <em>deep research</em>.</h1>
+        <div class="actions"><a class="button" href="papers.html">Explore the papers</a><a class="text-link" href="about.html">About Plenum</a></div>
       </div>
       ${ribbonArtwork()}
     </section>
@@ -231,6 +230,19 @@ function archive() {
     <div class="empty" hidden><p>No papers match this search.</p><button type="button" class="text-link">Show all papers</button></div>
   </main>`);
 }
+function about() {
+  const mission = 'Plenum Research is an Autonomous Super Intelligence Company. Our mission is to build intelligence that can choose what to study and pursue it independently. Our long-term goal is to open new fields of science.';
+  return shell('about.html','Company · Plenum Research',mission,`
+  <main id="main" class="shell about">
+    <div class="company-statement">
+      <h1>Our mission</h1>
+      <div class="company-copy">
+        <p>${escape(mission)}</p>
+        <a class="text-link explore" href="papers.html">Explore the papers</a>
+      </div>
+    </div>
+  </main>`);
+}
 function moved(destination, label) {
   const canonical = new URL(destination, siteURL).href;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -268,7 +280,7 @@ const catalogue = researchCatalogue(records, cofactorSupplement, artifact);
 fs.writeFileSync(path.join(root, 'entries.json'), JSON.stringify(catalogue, null, 2) + '\n');
 const pages = {
   'index.html': research(), 'papers.html': archive(), 'filters.html': moved('paper-minimal-prime-filters.html', 'Minimal prime filters at 76,441'),
-  'research.html': moved('./', 'Plenum Research'), 'about.html': moved('../about.html', 'Plenum'),
+  'research.html': moved('./', 'Plenum Research'), 'about.html': about(),
   'technology.html': moved('papers.html', 'Plenum Research papers')
 };
 for (const rec of [...records,cofactorSupplement]) pages[permalink(rec)] = paper(rec);

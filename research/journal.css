@@ -268,13 +268,12 @@ main { padding-bottom: clamp(2rem,4vw,4rem); }
 }
 @media (max-width: 44rem) {
   .institution { grid-template-columns: minmax(0,1fr); gap: 1.125rem; padding-block: 1.6rem 1.9rem; }
+  .institution h1 { font-size: clamp(1.95rem,calc(1.6rem + 1.55vw),2.25rem); }
   .institution .actions { margin-top: 1.125rem; }
   .ribbon { width: min(92%,23rem); }
   .ribbon path:nth-child(even):not(:last-child) { display: none; }
 }
 
-.institution h1 { font: 500 clamp(3.8rem, 8vw, 8rem)/1.02 var(--display); letter-spacing: -.065em; }
-.division-intro { max-width: 36ch; margin-top: 1.2rem; color: var(--secondary); font-size: clamp(1.1rem, 1.8vw, 1.55rem); line-height: 1.4; text-wrap: pretty; }
 @media (max-width: 46rem) {
   .mast { grid-template-columns: 1fr auto; grid-template-areas: "identity theme" "nav nav"; row-gap: 0; padding-block: .7rem .25rem; }
   .mast nav { gap: clamp(.7rem, 3.8vw, 1.45rem); flex-wrap: wrap; }

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Plenum is an autonomous superintelligence company. Plenum Research publishes mathematical papers and their supporting evidence. Readers can follow a claim back to its assumptions and inspect the argument, formal proof, or computation that supports it. Keep the current GitHub Pages edition as the visual reference, with the woven knot, white page, prominent paper titles, and research-derived diagrams. Keep site navigation in the masthead.
+Plenum Research is an autonomous superintelligence company within Plenum. Plenum Research publishes mathematical papers and their supporting evidence. Readers can follow a claim back to its assumptions and inspect the argument, formal proof, or computation that supports it. Keep the current GitHub Pages edition as the visual reference, with the woven knot, white page, prominent paper titles, and research-derived diagrams. Keep site navigation in the masthead.
 
 ## The mark
 
