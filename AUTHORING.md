@@ -1,6 +1,6 @@
 # Add a paper
 
-The same build publishes the technology directory and its machine-readable catalogue. Each public paper or supplement contributes its article link and the byte lengths and SHA-256 digests of its hosted files. Browser tools are listed in `platform.mjs`. Give each new public tool a unique permanent ID, a working local URL, a product area, and a short description. The read-only interface is described in `openapi.json`; stable IDs are available to clients at `technology.json`.
+The Research build also publishes `entries.json`, the research feed used by the company directory. Each paper or supplement contributes its article link and the byte lengths and SHA-256 digests of its hosted files. The legacy `technology.json` and older web links remain available for existing clients.
 
 The publication source is `catalogue.json`. The generated Research landing page, archive, and individual paper pages all read from the same records at build time.
 

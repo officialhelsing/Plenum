@@ -70,7 +70,7 @@
     document.addEventListener('visibilitychange', syncMotion);
   }
   let previous = null;
-  if (route === 'research.html' || route === 'papers.html') {
+  if (route === 'index.html' || route === 'papers.html') {
     try {
       // Keep the previous visit fixed as the reader moves between pages in this tab.
       const key = 'plenum.publications.latest';
