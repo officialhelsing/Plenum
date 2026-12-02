@@ -93,7 +93,10 @@ h1 a:hover, h2 a:hover, h3 a:hover { text-decoration: underline; text-decoration
 .search label { font-size: .875rem; font-weight: 600; }
 .search input { border: 1px solid var(--edge); border-radius: 2px; background: var(--field); color: var(--ink); padding: .5rem .75rem; min-height: 44px; width: 13rem; font: 1rem/1.3 var(--sans); }
 .sort { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; }
-.sort select { min-height: 44px; padding: .45rem .6rem; border: 1px solid var(--edge); border-radius: 2px; background-color: var(--field); color: var(--ink); font: inherit; cursor: pointer; }
+.paper-order { display: flex; align-items: center; gap: .65rem; }
+.paper-order button { min-height: 44px; min-width: 44px; padding: 0 .2rem; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.paper-order button:hover, .paper-order button[aria-pressed="true"] { color: var(--ink); }
+.paper-order button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: .28em; }
 .archive-bar {  padding: .58rem 0; display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: .875rem; }
 .record { display: grid; grid-template-columns: minmax(7.5rem, .21fr) minmax(0,1fr); gap: 2rem; padding: 1.85rem 0; scroll-margin-top: 1rem; }
 .record-meta { display: block; line-height: 1.6; padding-top: .12rem; }

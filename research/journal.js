@@ -105,21 +105,24 @@
     if (value) url.searchParams.set(name, value); else url.searchParams.delete(name);
     try { history.replaceState(null, '', url); } catch { /* Local-file browsers may restrict URL updates. */ }
   }
-  const order = document.getElementById('paper-order');
+  const order = document.querySelector('.paper-order');
   if (order) {
     const list = document.querySelector('.records');
-    function applyOrder() {
+    const buttons = order.querySelectorAll('button');
+    function applyOrder(value) {
       // The server renders newest first, with a stable order for simultaneous releases.
-      const sorted = order.value === 'oldest' ? [...rows].sort((a, b) => a.date - b.date) : rows;
+      const sorted = value === 'oldest' ? [...rows].sort((a, b) => a.date - b.date) : rows;
       list.append(...sorted.map(row => row.el));
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button.value === value));
     }
-    order.value = query.get('order') === 'oldest' ? 'oldest' : 'newest';
-    if (order.value === 'oldest') applyOrder();
+    if (query.get('order') === 'oldest') applyOrder('oldest');
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        applyOrder(button.value);
+        saveParam('order', button.value === 'oldest' ? 'oldest' : '');
+      });
+    }
     order.hidden = false;
-    order.addEventListener('change', () => {
-      applyOrder();
-      saveParam('order', order.value === 'oldest' ? 'oldest' : '');
-    });
   }
   input.closest('.search').hidden = false;
   input.value = query.get('q') || '';
