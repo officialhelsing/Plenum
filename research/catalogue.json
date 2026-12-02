@@ -256,5 +256,18 @@
       "Deletion.lean",
       "proof.zip"
     ]
+  },
+  {
+    "id": "projective-simplex",
+    "title": "Two copies of the projective simplex suffice in even characteristic",
+    "published": "2026-12-02T11:03:22Z",
+    "pdf": "papers/projective-simplex.pdf",
+    "pages": 5,
+    "result": "Over a finite field of characteristic two with at least four elements, let N be the number of projective points. Two servers on each point can serve every list of N + 1 simultaneous linear requests, including repetitions. Each request uses at most two servers, and 2N servers is optimal. This settles the remaining case of Open Problem 3.13 of Kılıç, Ravagnani and Salizzoni.",
+    "evidence": "Lean proves that the weighted permutation sum used in the proof is nonzero. Sections 3 and 4 deduce the existence of disjoint recovery sets and prove the matching storage lower bound. The downloadable bundle includes the editable manuscript, Lean source, numerical checks and replay instructions.",
+    "files": [
+      "Shift.lean",
+      "proof.zip"
+    ]
   }
 ]
