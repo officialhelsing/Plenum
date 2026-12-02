@@ -38,27 +38,13 @@ h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { font-family: var(--display); font-weight: 500; }
 .equation-name { white-space: nowrap; }
 img { display: block; max-width: 100%; }
-h1 a, h2 a, h3 a, .brand, .foot a, .mast nav a { text-decoration: none; }
+h1 a, h2 a, h3 a, .foot a { text-decoration: none; }
 h1 a:hover, h2 a:hover, h3 a:hover { text-decoration: underline; text-decoration-thickness: .035em; }
 .shell { width: min(100% - clamp(2.5rem, 8vw, 8.5rem), 78rem); margin-inline: auto; }
 .skip, .skip:hover { position: absolute; top: .5rem; left: 1rem; z-index: 2; padding: .6rem 1rem; color: var(--paper); background: var(--action); transform: translateY(-160%); }
 .skip:focus { transform: none; }
-.mast { display: grid; grid-template-columns: 1fr auto auto; grid-template-areas: "identity nav theme"; align-items: center; gap: 1.5rem; min-height: 6.8rem; }
-.identity { grid-area: identity; display: flex; align-items: center; gap: .5rem; }
-.brand, .division-name { min-height: 44px; display: inline-flex; align-items: center; }
-.brand img { width: 103px; height: 30px; filter: var(--print-filter,none); }
-.division-name { color: var(--secondary); font: italic 400 1.2rem/1 var(--display); letter-spacing: -.036em; text-decoration: none; }
-.mast nav { grid-area: nav; }
-.mast .theme-toggle { grid-area: theme; }
-.mast nav, .foot nav { display: flex; align-items: center; gap: clamp(1.2rem, 2.2vw, 2.25rem); }
-.mast nav a, .foot nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9375rem; }
-.mast nav a { position: relative; }
-.theme-toggle { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; color: var(--ink); background: transparent; cursor: pointer; }
-.js .theme-toggle[hidden] { display: grid !important; visibility: hidden; }
-.theme-toggle:hover, .theme-toggle:focus-visible { background: var(--surface); }
-.theme-toggle[aria-pressed="false"] .sun, .theme-toggle[aria-pressed="true"] .moon { display: none; }
-.mast nav a::after { content: ""; position: absolute; inset: auto 0 .48rem; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; }
-.mast nav a[aria-current]::after, .mast nav a:hover::after, .mast nav a:focus-visible::after { transform: scaleX(1); }
+.foot nav { display: flex; align-items: center; gap: clamp(1.2rem, 2.2vw, 2.25rem); }
+.foot nav a { display: inline-flex; align-items: center; min-height: 44px; }
 .feature { display: grid; grid-template-columns: minmax(0,1.07fr) minmax(0,.93fr); gap: clamp(2.5rem, 6vw, 5.5rem); padding-block: clamp(2rem, 4vw, 4rem) clamp(3rem,6vw,6rem); align-items: center; }
 .feature-copy { align-self: center; padding-block: .25rem; }
 .feature-meta, .small-meta, .record-meta, .credits, .sort, .kicker { font-family: var(--mono); font-variant-numeric: tabular-nums; }
@@ -154,9 +140,7 @@ details { min-width: 0; scroll-margin-top: 1.25rem; }
 }
 @media (max-width: 44rem) {
   .shell { width: calc(100% - 2.5rem); }
-  .mast { min-height: 4.9rem; gap: .65rem; }
-  .mast nav, .foot nav { gap: 1rem; }
-  .mast nav a { font-size: .875rem; }
+  .foot nav { gap: 1rem; }
   .feature { display: flex; flex-direction: column; align-items: stretch; gap: 1.9rem; padding: 2rem 0 2.75rem; }
 
 
@@ -194,7 +178,7 @@ details { min-width: 0; scroll-margin-top: 1.25rem; }
   .actions { gap: 1rem; }
 }
 @media print {
-  .mast nav, .mast .theme-toggle, .foot, .search, .skip, .updates, .empty, .lab-line, .actions { display: none !important; }
+  .foot, .search, .skip, .updates, .empty, .lab-line, .actions { display: none !important; }
   .shell { width: 100%; }
   .record { break-inside: avoid; }
 }
@@ -238,31 +222,19 @@ details { min-width: 0; scroll-margin-top: 1.25rem; }
   to { opacity: 1; transform: none; }
 }
 @keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes page-out { from { opacity: 1; } to { opacity: 0; } }
 @media screen and (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-  .mast .brand { view-transition-name: plenum-brand; }
-  .mast nav { view-transition-name: plenum-navigation; }
-  ::view-transition-group(*) { animation-duration: 280ms; animation-timing-function: cubic-bezier(.22,.75,.22,1); }
-  ::view-transition-new(root) { animation: page-in 220ms ease-out both; }
-  ::view-transition-old(root) { animation: page-out 160ms ease-in both; }
   .ribbon svg { animation: ribbon-drift 5.8s ease-in-out infinite alternate; animation-play-state: paused; }
   .ribbon.is-moving svg { animation-play-state: running; }
-  .page-arrival body { animation: page-in 360ms cubic-bezier(.24,.64,.32,1) backwards; }
-  .page-arrival img { opacity: 0; transition: opacity 240ms ease-out; }
-  .page-arrival img.image-ready { opacity: 1; }
-  .page-arrival :is(.theme-toggle,.search,.updates):not([hidden]) { animation: page-in 180ms ease-out backwards; }
+  .page-arrival main { animation: page-in 360ms cubic-bezier(.24,.64,.32,1) backwards; }
+  .page-arrival main img { opacity: 0; transition: opacity 240ms ease-out; }
+  .page-arrival main img.image-ready { opacity: 1; }
+  .page-arrival main :is(.search,.updates):not([hidden]) { animation: page-in 180ms ease-out backwards; }
   details[open] > .evidence, .figure-key[open] ol { animation: settle .2s ease-out; }
-  .mast nav a::after { transition: transform 160ms ease-out; }
   .button { transition: background-color .16s ease, transform .16s ease; }
   .button:active { transform: translateY(1px); }
 }
 
 main { padding-bottom: clamp(2rem,4vw,4rem); }
-@media (max-width: 23rem) {
-  .mast { gap: .25rem; }
-  .mast nav { gap: .45rem; }
-}
 @media print {
   :root, :root[data-theme] { color-scheme: light !important; --print-filter: none !important; --figure-blend: normal !important; }
 }
@@ -272,9 +244,4 @@ main { padding-bottom: clamp(2rem,4vw,4rem); }
   .institution .actions { margin-top: 1.125rem; }
   .ribbon { width: min(92%,23rem); }
   .ribbon path:nth-child(even):not(:last-child) { display: none; }
-}
-
-@media (max-width: 46rem) {
-  .mast { grid-template-columns: 1fr auto; grid-template-areas: "identity theme" "nav nav"; row-gap: 0; padding-block: .7rem .25rem; }
-  .mast nav { gap: clamp(.7rem, 3.8vw, 1.45rem); flex-wrap: wrap; }
 }
