@@ -31,25 +31,27 @@
     }
   </script>
   <title>Plenum Cyber</title>
-  <meta name="description" content="Defensive security for software releases, signing keys and recovery.">
+  <meta name="description" content="Defensive tools for software release integrity. Compare file fingerprints in your browser.">
   <meta property="og:type" content="website">
 
   <meta property="og:site_name" content="Plenum">
   <meta property="og:title" content="Plenum Cyber">
-  <meta property="og:description" content="Defensive security for software releases, signing keys and recovery.">
+  <meta property="og:description" content="Defensive tools for software release integrity. Compare file fingerprints in your browser.">
   <meta property="og:url" content="https://officialhelsing.github.io/PlenumResearch/cyber.html">
-  <meta property="og:image" content="https://officialhelsing.github.io/PlenumResearch/plenum-preview-v1.jpg?v=inquiry">
+  <meta property="og:image" content="https://officialhelsing.github.io/PlenumResearch/trust-stack-share.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Fine black paths spreading from a common point on a white field.">
+  <meta property="og:image:alt" content="Plenum Cyber with an exploded circuit assembly.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://officialhelsing.github.io/PlenumResearch/plenum-preview-v1.jpg?v=inquiry">
-  <meta name="twitter:image:alt" content="Fine black paths spreading from a common point on a white field.">
+  <meta name="twitter:image" content="https://officialhelsing.github.io/PlenumResearch/trust-stack-share.jpg">
+  <meta name="twitter:image:alt" content="Plenum Cyber with an exploded circuit assembly.">
+
   <link rel="icon" href="plenum-icon.png?v=knot-1" type="image/png" sizes="180x180">
   <link rel="icon" href="plenum-mark.svg?v=knot-1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
-  <link rel="stylesheet" href="journal.css?v=plenum-areas-1">
+  <link rel="stylesheet" href="journal.css?v=studio-1">
+  <link rel="stylesheet" href="platform.css?v=studio-1"><script defer src="platform.js?v=studio-1"></script>
   <script defer src="journal.js?v=plenum-areas-1"></script>
   <script defer src="starfield.js?v=oled-1"></script>
 </head>
@@ -60,7 +62,7 @@
     <div class="identity"><a class="brand" href="index.html" aria-label="Plenum home"><img src="plenum-lockup.svg?v=knot-1" width="103" height="30" alt="Plenum"></a>
       <a class="division-name" href="cyber.html">Cyber</a>
     </div>
-    <nav aria-label="Main navigation"><a href="research.html">Research</a><a href="cyber.html" aria-current="page">Cyber</a><a href="about.html">Company</a></nav>
+    <nav aria-label="Main navigation"><a href="technology.html">Technology</a><a href="research.html">Research</a><a href="cyber.html" aria-current="page">Cyber</a><a href="about.html">Company</a></nav>
       <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="true" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
           <path class="moon" d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z"/>
@@ -69,16 +71,25 @@
       </button>
   </header>
 
-  <main id="main" class="shell cyber-page">
-    <header class="cyber-intro">
-      <h1>Cyber</h1><p class="division-intro">We build defensive security products for the people who sign, ship and maintain software.</p>
-    </header>
-    <section class="cyber-focus" aria-labelledby="cyber-focus-title">
-      <div><h2 id="cyber-focus-title">Software release security</h2><p>Our products are in development. These questions guide the work.</p></div>
-      <dl><div><dt>Authenticity</dt><dd>How can an operator verify who signed a release and whether its contents changed?</dd></div>
-        <div><dt>Recovery</dt><dd>If a signing key is lost, who can authorize a replacement?</dd></div>
-        <div><dt>Evidence</dt><dd>Which records would let a second operator check that decision independently?</dd></div></dl>
+  <main id="main" class="shell platform cyber-platform">
+    <section class="studio-hero"><div class="studio-copy"><h1>Plenum<br><em>Cyber.</em></h1>
+      <p>Defensive security for the people who sign, ship and verify software.</p>
+      <a class="solid-link" href="#file-check">Check a file <span aria-hidden="true">↓</span></a></div>
+      <figure class="studio-art"><img src="trust-stack.webp" width="1400" height="1060" fetchpriority="high" alt="An exploded study of layered circuit plates surrounding a verification core."></figure>
     </section>
-  </main>
+    <section class="workbench" id="file-check" aria-labelledby="file-tool-title">
+      <div class="workbench-copy"><span class="tool-label">Browser tool</span><h2 id="file-tool-title">File integrity check</h2>
+        <p>Compare a file with a SHA-256 fingerprint from a trusted source. A matching digest gives strong evidence that you have the publisher’s copy.</p>
+        <p class="small-note">Files stay on this device. Up to 64 MiB per file.</p></div>
+      <div class="tool-panel" id="integrity-tool" data-example="papers/minimal-prime-filters-reader-edition.pdf" data-digest="dbeb51a50f89ed3309ac6b510b813e5b399c9a76d15d69669a963c29b454f9e5">
+        <noscript><p>Enable JavaScript to calculate a fingerprint in this browser.</p></noscript>
+        <form id="integrity-form"><label for="file-input">File to check</label><input id="file-input" type="file">
+          <label for="digest-input">Expected SHA-256 <span>(optional)</span></label><input id="digest-input" autocomplete="off" spellcheck="false" placeholder="64 hexadecimal characters">
+          <div class="tool-actions"><button type="submit" class="solid-link" disabled>Check file</button><button type="button" id="sample-check" class="quiet-link" disabled>Try a published paper</button></div>
+        </form><div id="check-status" role="status" aria-live="polite"></div><div id="check-result" hidden><code id="checked-hash"></code><button type="button" id="save-check" class="quiet-link">Save result as JSON</button></div>
+      </div>
+    </section>
+    <section class="reading-band"><h2>Reading a fingerprint</h2><div><p>Get the expected digest from the publisher through a trusted channel. Recompute it after downloading or transferring a file. A different digest means the bytes differ.</p><p>A fingerprint comparison alone cannot establish who signed a release or whether the software is safe to run.</p></div></section>
+  </main><footer class="platform-foot shell"><a href="index.html">Plenum</a><nav aria-label="Resources"><a href="technology.html">Technology</a><a href="papers.html">Papers</a><a href="technology.json">Catalogue JSON</a></nav></footer>
 </body>
 </html>

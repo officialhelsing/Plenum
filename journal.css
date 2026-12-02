@@ -273,31 +273,9 @@ main { padding-bottom: clamp(2rem,4vw,4rem); }
   .ribbon path:nth-child(even):not(:last-child) { display: none; }
 }
 
-.plenum-intro { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: center; gap: 2rem; padding-block: clamp(3rem, 7vw, 7rem); }
-.plenum-intro h1, .cyber-intro h1, .institution h1 { font: 500 clamp(3.8rem, 8vw, 8rem)/1.02 var(--display); letter-spacing: -.065em; }
+.institution h1 { font: 500 clamp(3.8rem, 8vw, 8rem)/1.02 var(--display); letter-spacing: -.065em; }
 .division-intro { max-width: 36ch; margin-top: 1.2rem; color: var(--secondary); font-size: clamp(1.1rem, 1.8vw, 1.55rem); line-height: 1.4; text-wrap: pretty; }
-.hero-knot { width: clamp(8rem, 19vw, 16rem); aspect-ratio: 1; justify-self: center; background: var(--ink); mask: url("plenum-mark.svg?v=knot-1") center / contain no-repeat; }
-.areas { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(1.5rem, 5vw, 5rem); }
-.areas a { display: grid; grid-template-columns: 1fr auto; align-content: start; gap: .6rem 1rem; border-top: 1px solid var(--edge); padding-block: 1.4rem; text-decoration: none; }
-.area-name, .cyber-focus h2 { font: 500 clamp(1.75rem, 3vw, 2.65rem)/1.13 var(--display); letter-spacing: -.045em; }
-.area-summary { grid-row: 2; max-width: 38ch; color: var(--secondary); }
-.area-arrow { grid-column: 2; grid-row: 1; align-self: center; font-size: 1.65rem; line-height: 1; }
-.areas a:hover .area-name, .areas a:focus-visible .area-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-.cyber-intro { padding-block: clamp(2.25rem, 6vw, 6rem); }
-.cyber-focus { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); gap: clamp(2rem, 7vw, 7rem); padding-block: 1.5rem; border-top: 1px solid var(--edge); }
-.cyber-focus p { max-width: 34ch; margin-top: .8rem; color: var(--secondary); }
-.cyber-focus dl { margin: 0; }
-.cyber-focus dl div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding-block: 1rem; border-bottom: 1px solid var(--edge); }
-.cyber-focus dl div:first-child { padding-top: .3rem; }
-.cyber-focus dt { font-weight: 600; }
-.cyber-focus dd { color: var(--secondary); margin: 0; }
-@media (max-width: 42rem) {
+@media (max-width: 46rem) {
   .mast { grid-template-columns: 1fr auto; grid-template-areas: "identity theme" "nav nav"; row-gap: 0; padding-block: .7rem .25rem; }
-  .mast nav { gap: 1.45rem; }
-  .plenum-intro { grid-template-columns: 1fr; position: relative; gap: 0; padding-block: 2.25rem; }
-  .plenum-intro h1 { padding-right: 3.7rem; }
-  .hero-knot { position: absolute; right: 0; top: 2.65rem; width: 3rem; }
-  .areas, .cyber-focus { grid-template-columns: minmax(0,1fr); gap: 0; }
-  .cyber-focus dl { margin-top: 1.5rem; }
-  .cyber-focus dl div { grid-template-columns: minmax(0,1fr); gap: .25rem; }
+  .mast nav { gap: clamp(.7rem, 3.8vw, 1.45rem); flex-wrap: wrap; }
 }
