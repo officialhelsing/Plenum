@@ -133,11 +133,19 @@ details { min-width: 0; scroll-margin-top: 1.25rem; }
 @supports (background-clip: text) or (-webkit-background-clip: text) {
   @media screen and (forced-colors: none) {
     .frontier-wordmark {
-      --slate: light-dark(#4e596b, #b0b9c8);
-      --iris: light-dark(#685983, #cab9dd);
-      --sea: light-dark(#426d73, #a5cac8);
+      --rose: light-dark(#ba3452, #ff8196);
       background-color: var(--muted);
-      background-image: repeating-linear-gradient(90deg, var(--slate) 0%, var(--iris) 16%, var(--sea) 34%, var(--slate) 50%);
+      background-image: repeating-linear-gradient(
+        90deg,
+        var(--rose) 0%,
+        light-dark(#a64b0a, #ffac73) 7%,
+        light-dark(#876500, #f5d26f) 14%,
+        light-dark(#237247, #72d9a5) 21%,
+        light-dark(#087184, #71d5df) 29%,
+        light-dark(#3962bd, #86acff) 36%,
+        light-dark(#8052b3, #c49aff) 43%,
+        var(--rose) 50%
+      );
       background-size: 200% 100%;
       -webkit-background-clip: text;
       background-clip: text;
