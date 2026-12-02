@@ -65,7 +65,7 @@ main.landing { padding-bottom: 0; }
 .name-note > summary:focus-visible { outline: none; }
 .name-note > summary:focus-visible .note-toggle { outline: 2px solid currentColor; outline-offset: 3px; }
 .name-epigraph { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.15rem; }
-.name-epigraph q { font: italic 1.16rem/1.45 Georgia, serif; }
+.name-epigraph q { font: italic 1.16rem/1.45 Georgia, serif; white-space: nowrap; }
 .name-credit { justify-self: start; color: var(--muted); font-size: .8125rem; text-decoration: none; }
 .name-credit:is(:hover,:focus-visible) { color: var(--ink); text-decoration: underline; }
 .note-toggle { display: inline-flex; align-items: center; justify-self: end; gap: .65rem; min-height: 44px; font-size: .875rem; }
@@ -95,10 +95,19 @@ main.landing { padding-bottom: 0; }
   }
   .intro-copy h1 { max-width: 14ch; font-size: clamp(2.9rem, 9.5vw, 4.4rem); }
   .orbit { width: min(100%, 28rem); }
-  .name-note > summary { row-gap: 0; column-gap: .5rem; padding-block: .75rem .4rem; }
+  .name-note > summary { container-type: inline-size; row-gap: 0; column-gap: .5rem; padding-block: .75rem .4rem; }
   .name-epigraph { display: contents; }
-  .name-epigraph q { grid-column: 1 / -1; font-size: 1.08rem; }
+  .name-epigraph q {
+    grid-column: 1 / -1;
+    font-family: "Times New Roman", Times, serif;
+    font-size: min(1.08rem, 3.65vw);
+    font-size: min(1.08rem, 4.2cqi);
+    letter-spacing: -.012em;
+  }
   .quotation-period { grid-template-columns: minmax(0,1fr); row-gap: 1.35rem; }
+}
+@media (max-width: 24rem) {
+  .name-note > summary { margin-inline: -.5rem; }
 }
 @media print {
   .knot-scene { display: none; }
