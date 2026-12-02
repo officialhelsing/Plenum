@@ -2,14 +2,6 @@
   "schemaVersion": 1,
   "entries": [
     {
-      "id": "prime-filter-explorer",
-      "title": "Prime filter explorer",
-      "area": "Research",
-      "kind": "Tool",
-      "url": "filters.html",
-      "summary": "Explore the eight minimal prime filters at 76,441 and trace each set back to the proof."
-    },
-    {
       "id": "five-point-deletion-counts",
       "title": "Recovering five-point deletion counts from pair sums in cyclic groups",
       "area": "Research",

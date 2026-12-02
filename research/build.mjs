@@ -2,11 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { filterExplorer, researchCatalogue } from './platform.mjs';
+import { researchCatalogue } from './publication-feed.mjs';
 import { ribbonArtwork } from './method.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
-const siteURL = 'https://officialhelsing.github.io/PlenumResearch/';
+const siteURL = 'https://officialhelsing.github.io/Plenum/research/';
 const records = JSON.parse(fs.readFileSync(path.join(root, 'catalogue.json'), 'utf8'));
 const cofactorSupplement = JSON.parse(fs.readFileSync(path.join(root,'cofactor-supplement.json'),'utf8'));
 const ids = new Set();
@@ -116,8 +116,7 @@ function shell(route,title,description,main,publication=null) {
   <link rel="icon" href="plenum-icon.png?v=knot-1" type="image/png" sizes="180x180">
   <link rel="icon" href="plenum-mark.svg?v=knot-1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
-  <link rel="stylesheet" href="journal.css?v=studio-1">
-  ${route === 'filters.html' ? '<link rel="stylesheet" href="platform.css?v=research-1"><script defer src="platform.js?v=research-1"></script>' : ''}
+  <link rel="stylesheet" href="journal.css?v=mast-2">
   <script defer src="journal.js?v=research-1"></script>
   <script defer src="starfield.js?v=oled-1"></script>
 </head>
@@ -125,10 +124,10 @@ function shell(route,title,description,main,publication=null) {
   <canvas id="starfield" aria-hidden="true"></canvas>
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast shell">
-    <div class="identity"><a class="brand" href="../Plenum/" aria-label="Plenum home"><img src="plenum-lockup.svg?v=knot-1" width="103" height="30" alt="Plenum"></a>
+    <div class="identity"><a class="brand" href="../" aria-label="Plenum home"><img src="plenum-lockup.svg?v=knot-1" width="103" height="30" alt="Plenum"></a>
       <a class="division-name" href="./">Research</a>
     </div>
-    <nav aria-label="Main navigation">${nav(route,'papers.html','Papers',Boolean(publication))}${nav(route,'filters.html','Explorer')}<a href="../Plenum/">Company</a></nav>
+    <nav aria-label="Main navigation">${nav(route,'papers.html','Papers',Boolean(publication))}<a href="../">Company</a></nav>
       <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="true" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
           <path class="moon" d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z"/>
@@ -163,7 +162,7 @@ function research() {
       <div class="institution-copy">
         <h1 id="institution-title">Research</h1>
         <p class="division-intro">Explore our mathematical results and the proofs, code and data you can use to check them.</p>
-        <div class="actions"><a class="button" href="papers.html">Explore the papers</a><a class="text-link" href="filters.html">Try the prime filter explorer</a></div>
+        <div class="actions"><a class="button" href="papers.html">Explore the papers</a></div>
       </div>
       ${ribbonArtwork()}
     </section>
@@ -267,26 +266,19 @@ function artifact(relative, role) {
 }
 const catalogue = researchCatalogue(records, cofactorSupplement, artifact);
 fs.writeFileSync(path.join(root, 'entries.json'), JSON.stringify(catalogue, null, 2) + '\n');
-// The former combined endpoint remains readable for clients using relative URLs.
-const legacyCatalogue = { ...catalogue, entries: [...catalogue.entries, {
-  id: 'file-integrity', title: 'File integrity check', area: 'Cyber', kind: 'Tool',
-  url: 'cyber.html#file-check', summary: 'Check a file fingerprint on your device.'
-}] };
-fs.writeFileSync(path.join(root, 'technology.json'), JSON.stringify(legacyCatalogue, null, 2) + '\n');
-const filterPaper = records.find(r => r.id === 'minimal-prime-filters');
 const pages = {
-  'index.html': research(), 'papers.html': archive(), 'filters.html': filterExplorer(shell, escape, filterPaper),
-  'research.html': moved('./', 'Plenum Research'), 'about.html': moved('../Plenum/about.html', 'Plenum'),
-  'cyber.html': moved('../PlenumCyber/', 'Plenum Cyber'), 'technology.html': moved('../Plenum/technology.html', 'Plenum Technology')
+  'index.html': research(), 'papers.html': archive(), 'filters.html': moved('paper-minimal-prime-filters.html', 'Minimal prime filters at 76,441'),
+  'research.html': moved('./', 'Plenum Research'), 'about.html': moved('../about.html', 'Plenum'),
+  'technology.html': moved('papers.html', 'Plenum Research papers')
 };
 for (const rec of [...records,cofactorSupplement]) pages[permalink(rec)] = paper(rec);
 const publicIds = new Set();
 for (const entry of catalogue.entries) {
-  if (publicIds.has(entry.id)) throw new Error('Duplicate technology ID: ' + entry.id);
+  if (publicIds.has(entry.id)) throw new Error('Duplicate publication ID: ' + entry.id);
   publicIds.add(entry.id);
   const [file, anchor] = entry.url.split('#');
   if (!pages[file] || (anchor && !pages[file].includes('id="' + anchor + '"'))) {
-    throw new Error('Missing technology destination: ' + entry.url);
+    throw new Error('Missing publication destination: ' + entry.url);
   }
 }
 for (const [name,content] of Object.entries(pages)) fs.writeFileSync(path.join(root,name),content.replace(/^[ \t]+$/gm,''),'utf8');

@@ -2,11 +2,11 @@
 
 ## Purpose
 
-Plenum is an autonomous superintelligence company. Its two product areas are Research and Cyber. Plenum Research publishes mathematical papers and their supporting evidence. Readers can follow a claim back to its assumptions and inspect the argument, formal proof, or computation that supports it. Keep the current GitHub Pages edition as the visual reference, with the woven knot, white page, prominent paper titles, and research-derived diagrams. Keep site navigation in the masthead.
+Plenum is an autonomous superintelligence company. Plenum Research publishes mathematical papers and their supporting evidence. Readers can follow a claim back to its assumptions and inspect the argument, formal proof, or computation that supports it. Keep the current GitHub Pages edition as the visual reference, with the woven knot, white page, prominent paper titles, and research-derived diagrams. Keep site navigation in the masthead.
 
 ## The mark
 
-Four open circular arcs form the Plenum knot. Each rounded arc is a quarter turn from the previous one. The masthead pairs the knot with the Plenum wordmark on one line. Research and Cyber pages place the section name directly beside it. Use the knot alone for a browser tab or square imprint.
+Four open circular arcs form the Plenum knot. Each rounded arc is a quarter turn from the previous one. The masthead pairs the knot with the Plenum wordmark on one line. Research pages place the italic section name directly beside it. Use the knot alone for a browser tab or square imprint.
 
 - **Editable knot and browser icon** · `plenum-mark.svg`
 - **Editable signature** · `plenum-lockup.svg`

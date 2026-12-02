@@ -47,7 +47,7 @@ h1 a:hover, h2 a:hover, h3 a:hover { text-decoration: underline; text-decoration
 .identity { grid-area: identity; display: flex; align-items: center; gap: .5rem; }
 .brand, .division-name { min-height: 44px; display: inline-flex; align-items: center; }
 .brand img { width: 103px; height: 30px; filter: var(--print-filter,none); }
-.division-name { color: var(--secondary); font: 400 1.2rem/1 var(--display); letter-spacing: -.036em; text-decoration: none; }
+.division-name { color: var(--secondary); font: italic 400 1.2rem/1 var(--display); letter-spacing: -.036em; text-decoration: none; }
 .mast nav { grid-area: nav; }
 .mast .theme-toggle { grid-area: theme; }
 .mast nav, .foot nav { display: flex; align-items: center; gap: clamp(1.2rem, 2.2vw, 2.25rem); }
