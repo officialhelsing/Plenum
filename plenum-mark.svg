@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" role="img" aria-labelledby="title">
+  <title id="title">Plenum knot</title>
+  <style>
+    svg { color: #171717; }
+    @media (prefers-color-scheme: dark) { svg { color: #f5f5f5; } }
+    @media (max-width: 32px) { .loops { stroke-width: 2.65; } }
+  </style>
+  <g class="loops" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round">
+    <path id="loop" d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21"/>
+    <use href="#loop" transform="rotate(90 18 18)"/>
+    <use href="#loop" transform="rotate(180 18 18)"/>
+    <use href="#loop" transform="rotate(270 18 18)"/>
+  </g>
+</svg>
