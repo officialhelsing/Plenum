@@ -147,7 +147,7 @@ function research() {
     <section class="institution" aria-labelledby="institution-title">
       <div class="institution-copy">
         <h1 id="institution-title">An Autonomous <span class="company-term">Super Intelligence</span> Company (ASIC) for <em>deep research</em>.</h1>
-        <div class="actions"><a class="button" href="papers.html">Explore the papers</a><a class="text-link" href="about.html">About Plenum Research</a></div>
+        <div class="actions"><a class="button" href="papers.html">Explore the papers</a><span class="format">Powered by <strong>Frontier™</strong></span></div>
       </div>
       ${ribbonArtwork()}
     </section>
