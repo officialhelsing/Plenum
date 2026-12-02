@@ -172,6 +172,26 @@ details { min-width: 0; scroll-margin-top: 1.25rem; }
 .publication h1 { font-size: clamp(2.15rem,4.5vw,3.7rem); letter-spacing: -.045em; line-height: 1.06; text-wrap: balance; }
 .publication .lead { max-width: 68ch; }
 .format { color: var(--muted); font-size: .9rem; }
+.frontier-link { padding-block: .85rem; text-decoration-color: var(--edge); }
+.frontier-link:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+.frontier-view {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: #000;
+  overflow: hidden;
+}
+.frontier-view::backdrop { background: transparent; }
+.frontier-view img { display: block; width: 100%; height: 100%; object-fit: contain; }
+html:has(.frontier-view[open]) { overflow: hidden; scrollbar-gutter: auto; }
+body:has(.frontier-view[open]) { padding-inline-end: var(--frontier-gutter); }
 @supports (background-clip: text) or (-webkit-background-clip: text) {
   @media screen and (forced-colors: none) {
     .frontier-wordmark {
