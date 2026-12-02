@@ -4,6 +4,8 @@ The Research build also publishes `entries.json`, the public research feed. Each
 
 The publication source is `catalogue.json`. The generated Research landing page, archive, and individual paper pages all read from the same records at build time.
 
+Identify a published paper by title and publication date. Keep internal edition labels out of the manuscript, PDF metadata, catalogue entry and public download names.
+
 1. Put the approved PDF in `papers/`. Keep its filename stable once people start linking to it. Put any approved supplementary files in `proofs/<id>/`, using the exact published file bytes.
 2. Append one record to `catalogue.json`. Give it a permanent ID and the publication time with its time-zone offset. State the actual finding in `result` and explain what the proof or replay checks in `evidence`. Supply the public filenames in `files`. A publication without separate attachments can use an empty list.
 3. For a Lean-backed result, list the main theorem’s `.lean` file first, followed by its supporting modules and the replay ZIP. Publish the same source bytes that are in the verified bundle. Use the verified public model designation for the credit line. Omit that field if the model is unknown. Check the public copy of the PDF, its metadata and attachments, and the unpacked bundle before release.

@@ -2,6 +2,34 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "projective-simplex",
+      "title": "Two copies of the projective simplex suffice in even characteristic",
+      "area": "Research",
+      "kind": "Paper",
+      "url": "https://officialhelsing.github.io/Plenum/research/paper-projective-simplex.html",
+      "summary": "Over a finite field of characteristic two with at least four elements, let N be the number of projective points. Two servers on each point can serve every list of N + 1 simultaneous linear requests, including repetitions. Each request uses at most two servers, and 2N servers is optimal. This settles the remaining case of Open Problem 3.13 of Kılıç, Ravagnani and Salizzoni.",
+      "artifacts": [
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/papers/projective-simplex.pdf",
+          "role": "publication",
+          "bytes": 276884,
+          "sha256": "d949fc186ea2f4d5ef3640e42a6b38c8f5bedc6052d2c9335493e978b3dcde03"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/projective-simplex/Shift.lean",
+          "role": "supplementary-file",
+          "bytes": 14729,
+          "sha256": "44e62683631e7137fbbc47e7904995a2ec3f47d6642b40d6a4fb3fe9e22a7621"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/projective-simplex/proof.zip",
+          "role": "supplementary-file",
+          "bytes": 16397,
+          "sha256": "7109acb8aa6776a00b06a522d6bfc3d58094f9fb49399ad0d277fad837961180"
+        }
+      ]
+    },
+    {
       "id": "five-point-deletion-counts",
       "title": "Recovering five-point deletion counts from pair sums in cyclic groups",
       "area": "Research",
