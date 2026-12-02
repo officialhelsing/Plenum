@@ -57,7 +57,7 @@ const paperId = rec => 'paper-' + rec.id;
 const permalink = rec => paperId(rec) + '.html';
 const displayTitle = rec => escape(rec.title).replaceAll('Erdős-Straus','<span class="equation-name">Erdős-Straus</span>');
 const latest = records[0];
-const journalStyles = { 'index.html': 'findings-2', 'papers.html': 'paper-order-2' };
+const journalStyles = { 'index.html': 'frontier-sunrise-1', 'papers.html': 'paper-order-2' };
 function shell(route,title,description,main,publication=null) {
   const preview = ['plenum-preview-v1.jpg?v=inquiry', 'Fine black paths spreading from a common point on a white field.'];
   return `<!doctype html>
