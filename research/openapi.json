@@ -1,0 +1,136 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Plenum public technology catalogue",
+    "version": "1.0.0",
+    "description": "Read the public Plenum library and discover published artifacts. Resource URLs are relative to the catalogue URL."
+  },
+  "servers": [
+    {
+      "url": "https://officialhelsing.github.io/PlenumResearch"
+    }
+  ],
+  "paths": {
+    "/technology.json": {
+      "get": {
+        "operationId": "getPlenumCatalogue",
+        "summary": "List public Plenum tools, papers and supplements",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Public technology catalogue",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Catalogue"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Catalogue": {
+        "type": "object",
+        "required": [
+          "schemaVersion",
+          "entries"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "type": "integer",
+            "const": 1
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Entry"
+            }
+          }
+        }
+      },
+      "Entry": {
+        "type": "object",
+        "required": [
+          "id",
+          "area",
+          "kind",
+          "title",
+          "summary",
+          "url"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "area": {
+            "type": "string",
+            "enum": [
+              "Research",
+              "Cyber"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "Tool",
+              "Paper",
+              "Supplement"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "artifacts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Artifact"
+            }
+          }
+        }
+      },
+      "Artifact": {
+        "type": "object",
+        "required": [
+          "url",
+          "bytes",
+          "sha256",
+          "role"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "publication",
+              "supplementary-file",
+              "archived-edition",
+              "figure"
+            ]
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    }
+  }
+}
