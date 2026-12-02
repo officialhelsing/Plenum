@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { orbitArtwork } from './orbit-shape.mjs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -49,3 +50,9 @@ const html = template.replace('{{COUNT}}',String(catalogue.entries.length)).repl
 fs.writeFileSync(path.join(root,'technology.html'),html);
 fs.writeFileSync(path.join(root,'technology.json'),JSON.stringify(catalogue,null,2)+'\n');
 console.log('Built directory with '+catalogue.entries.length+' entries.');
+
+const homeFile = path.join(root, 'index.html');
+const home = fs.readFileSync(homeFile, 'utf8');
+const orbitSlot = /<!-- orbit:start -->[\s\S]*?<!-- orbit:end -->/;
+if (!orbitSlot.test(home)) throw Error('Missing homepage orbit slot.');
+fs.writeFileSync(homeFile, home.replace(orbitSlot, () => '<!-- orbit:start -->' + orbitArtwork() + '<!-- orbit:end -->'));
