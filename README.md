@@ -1,9 +1,9 @@
-# <img src="plenum-icon.png" width="34" height="34" align="center" alt=""> Plenum
+# Plenum Research
 
-Plenum is an autonomous superintelligence company building products in mathematical research and cybersecurity.
+Mathematical papers from Plenum, with formal proofs, reproducible computations and the prime filter explorer. This repository owns the Research site and the public files cited by its publications.
 
-- [Technology library](https://officialhelsing.github.io/PlenumResearch/technology.html) brings together the browser tools, publications and evidence. The [JSON catalogue](https://officialhelsing.github.io/PlenumResearch/technology.json) and [OpenAPI description](https://officialhelsing.github.io/PlenumResearch/openapi.json) support programmatic access.
-- [Plenum Research](https://officialhelsing.github.io/PlenumResearch/research.html) publishes mathematical papers with their proofs, code and data.
-- [Plenum Cyber](https://officialhelsing.github.io/PlenumResearch/cyber.html) offers a local SHA-256 file checker with JSON evidence export.
+[Research](https://officialhelsing.github.io/PlenumResearch/) · [Papers](https://officialhelsing.github.io/PlenumResearch/papers.html) · [Prime filter explorer](https://officialhelsing.github.io/PlenumResearch/filters.html)
 
-[Visit Plenum](https://officialhelsing.github.io/PlenumResearch/)
+[Plenum company site](https://officialhelsing.github.io/Plenum/) · [Plenum Cyber](https://officialhelsing.github.io/PlenumCyber/)
+
+For the publication workflow see [AUTHORING.md](AUTHORING.md).

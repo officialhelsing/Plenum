@@ -1,4 +1,4 @@
-# Plenum
+# Plenum Research
 
 ## Purpose
 
@@ -20,6 +20,6 @@ Set display titles in Helvetica Neue or Arial, with regular weight and tight spa
 
 Name the result, the domain in which it holds, and what a reader can check. Give an exact bound where there is one. Distinguish a formal theorem from a finite enumeration.
 
-The homepage pairs the company introduction with a warm metal trefoil. The Cyber page uses a separate cyan exploded circuit assembly. Both lead to working tools in the Technology library. The Research landing page pairs the publication introduction with a floating ribbon of fine lines. Its curves move through a wave, a fold and an open fan. Edit the three poses in `method.mjs`. Readers who prefer reduced motion see the still wave. Selected publications sit beneath the introduction, with their reading links on a shared baseline.
+The Research landing page pairs the publication introduction with a floating ribbon of fine lines. Its curves move through a wave, a fold and an open fan. Edit the three poses in `method.mjs`. Readers who prefer reduced motion see the still wave. Selected publications sit beneath the introduction, with their reading links on a shared baseline.
 
 Use the papers as the source of illustrations on individual publication pages. The ring plate maps the eight inclusion-minimal filters in Table 2 of *Minimal prime filters at 76,441*. A ring corresponds to one filter, a sector to one prime, and a solid arc to membership. The data lives in `catalogue.json` and the renderer is `render-filter-figure.py`.

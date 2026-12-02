@@ -10,14 +10,6 @@
       "summary": "Explore the eight minimal prime filters at 76,441 and trace each set back to the proof."
     },
     {
-      "id": "file-integrity",
-      "title": "File integrity check",
-      "area": "Cyber",
-      "kind": "Tool",
-      "url": "cyber.html#file-check",
-      "summary": "Compute a file’s SHA-256 fingerprint on your device, compare it with a reference and save the result."
-    },
-    {
       "id": "five-point-deletion-counts",
       "title": "Recovering five-point deletion counts from pair sums in cyclic groups",
       "area": "Research",
@@ -524,6 +516,14 @@
           "sha256": "fa5f21dd91f9b94bade2f9d92622a9e4c5fed076b48820091ac8bf11c24080cd"
         }
       ]
+    },
+    {
+      "id": "file-integrity",
+      "title": "File integrity check",
+      "area": "Cyber",
+      "kind": "Tool",
+      "url": "cyber.html#file-check",
+      "summary": "Check a file fingerprint on your device."
     }
   ]
 }
