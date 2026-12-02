@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Plenum public technology catalogue",
+    "title": "Plenum publication catalogue",
     "version": "1.0.0",
-    "description": "Read the public Plenum library and discover published artifacts. Resource URLs are relative to the catalogue URL."
+    "description": "Read the public journal catalogue and discover published evidence."
   },
   "servers": [
     {
@@ -14,7 +14,7 @@
     "/technology.json": {
       "get": {
         "operationId": "getPlenumCatalogue",
-        "summary": "List public Plenum tools, papers and supplements",
+        "summary": "List public papers and supplements",
         "security": [],
         "responses": {
           "200": {
@@ -69,14 +69,12 @@
           "area": {
             "type": "string",
             "enum": [
-              "Research",
-              "Cyber"
+              "Research"
             ]
           },
           "kind": {
             "type": "string",
             "enum": [
-              "Tool",
               "Paper",
               "Supplement"
             ]
