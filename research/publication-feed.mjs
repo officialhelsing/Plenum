@@ -5,7 +5,6 @@ export function researchCatalogue(records, supplement, artifact) {
     artifacts: [
       artifact(r.pdf, 'publication'),
       ...r.files.map(name => artifact('proofs/' + r.id + '/' + name, 'supplementary-file')),
-      ...(r.archivePdf ? [artifact(r.archivePdf, 'archived-edition')] : []),
       ...(r.figure ? [artifact(r.figure.image, 'figure')] : [])
     ]
   }));

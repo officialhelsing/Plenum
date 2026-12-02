@@ -1,0 +1,48 @@
+/* Reserve the same right-hand columns on every route, including before the theme script runs. */
+html { scrollbar-gutter: stable; }
+.mast {
+  width: min(calc(100% - clamp(2.5rem, 8vw, 8.5rem)), 78rem);
+  min-height: 6.8rem;
+  margin-inline: auto;
+  display: grid;
+  grid-template: "identity nav theme" auto / minmax(0,1fr) auto 44px;
+  align-items: center;
+  column-gap: clamp(1rem, 2.2vw, 2rem);
+  color: light-dark(#191a18, #f3f3ef);
+  font: 400 1rem/1.5 "Helvetica Neue", Arial, sans-serif;
+}
+.mast a { color: inherit; }
+.mast .identity { grid-area: identity; display: flex; align-items: center; gap: .5rem; }
+.mast .brand, .mast .division-name, .mast nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.mast .brand img { display: block; width: 103px; height: 30px; filter: invert(1); }
+:root[data-theme="light"] .mast .brand img { filter: none; }
+.mast .division-name { font-size: 1.2rem; font-style: italic; letter-spacing: -.036em; color: light-dark(#565955, #cacbc9); }
+.mast nav { grid-area: nav; justify-self: end; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 clamp(1.2rem, 2.2vw, 2.25rem); }
+.mast nav a { position: relative; font-size: .9375rem; white-space: nowrap; }
+.mast nav a:is([aria-current],:hover,:focus-visible) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em; }
+.mast .theme-toggle {
+  grid-area: theme;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.mast .theme-toggle:is(:hover,:focus-visible) { background: light-dark(#f5f5f1, #202224); }
+.mast .theme-toggle[hidden] { display: none; }
+.mast .theme-toggle[aria-pressed="true"] .moon, .mast .theme-toggle[aria-pressed="false"] .sun { display: none; }
+@media (max-width: 40rem) {
+  .mast { grid-template: "identity theme" auto "nav nav" auto / minmax(0,1fr) 44px; min-height: 0; padding-block: .65rem .2rem; }
+  .mast nav { gap: 0 1.25rem; }
+  .mast nav a { font-size: .875rem; }
+}
+@media print {
+  .mast { min-height: 0; }
+  .mast .brand img { filter: none; }
+  .mast nav, .mast .theme-toggle { display: none; }
+}

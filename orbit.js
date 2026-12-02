@@ -2,7 +2,6 @@ import { knotMesh } from './orbit-shape.mjs?v=fold-1';
 
 const figure = document.querySelector('.orbit');
 const canvas = figure.querySelector('canvas');
-const control = figure.querySelector('button');
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 const gl = canvas.getContext('webgl2', {alpha: true, antialias: true, powerPreference: 'low-power'});
 
@@ -171,7 +170,7 @@ function renderer() {
   };
 }
 
-let draw = renderer(), visible = false, paused = false, elapsed = 0, previous = null, handle = 0;
+let draw = renderer(), visible = false, elapsed = 0, previous = null, handle = 0;
 function paint() {
   if (draw) {
     draw(elapsed);
@@ -191,10 +190,9 @@ function frame(now) {
 function sync() {
   cancelAnimationFrame(handle);
   previous = null;
-  control.hidden = !draw || !motion.matches;
   if (!motion.matches) elapsed = 0;
   paint();
-  if (draw && visible && !paused && motion.matches && !document.hidden) handle = requestAnimationFrame(frame);
+  if (draw && visible && motion.matches && !document.hidden) handle = requestAnimationFrame(frame);
 }
 
 canvas.addEventListener('webglcontextlost', event => {
@@ -205,12 +203,6 @@ canvas.addEventListener('webglcontextlost', event => {
   sync();
 });
 canvas.addEventListener('webglcontextrestored', () => { draw = renderer(); sync(); });
-control.addEventListener('click', () => {
-  paused = !paused;
-  control.dataset.paused = String(paused);
-  control.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
-  sync();
-});
 new ResizeObserver(paint).observe(figure);
 new MutationObserver(paint).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
 new IntersectionObserver(([entry]) => {visible = entry.isIntersecting; sync();}).observe(figure);

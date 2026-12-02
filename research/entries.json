@@ -80,12 +80,6 @@
           "sha256": "23754c03de001558a33b2ed9efdeacd8b2a2ef9f1c687e24ef988145543c9666"
         },
         {
-          "url": "papers/minimal-prime-filters-at-76441-1abe250d04.pdf",
-          "role": "archived-edition",
-          "bytes": 266357,
-          "sha256": "1abe250d044421333e57b7be7d257e2f4d3bcce60b0d17bc083bbef9852cb6b8"
-        },
-        {
           "url": "prime-filters.webp",
           "role": "figure",
           "bytes": 72158,
@@ -118,12 +112,6 @@
           "role": "supplementary-file",
           "bytes": 58032,
           "sha256": "26f2d459307356deb4cf9770e439d2b2c6dc6289ef28724fa4480692babffd74"
-        },
-        {
-          "url": "papers/an-exact-upper-band-for-shifted-cofactors-61c71a6000.pdf",
-          "role": "archived-edition",
-          "bytes": 197278,
-          "sha256": "61c71a60006776222a362a4a2c1dd4760121bc0762ca37efc6f91015ad9031e3"
         }
       ]
     },
@@ -152,12 +140,6 @@
           "role": "supplementary-file",
           "bytes": 19729,
           "sha256": "3c6530382ae42dec6e5df42e6c890eed62e2338cba6645f57f3b7a7c33da3c8c"
-        },
-        {
-          "url": "papers/shifted-cofactor-cutoff-laws-journal-2afef76801.pdf",
-          "role": "archived-edition",
-          "bytes": 181879,
-          "sha256": "2afef76801309016266e60701e7a0b3a90648bf31945132b7ef04889d660d863"
         }
       ]
     },
@@ -186,12 +168,6 @@
           "role": "supplementary-file",
           "bytes": 21870,
           "sha256": "81bd4395148c777f589bfa70c237befa38f1fc7e33f84c1502dc53223a490551"
-        },
-        {
-          "url": "papers/pentagon-gluings-modulo-three-9e83a1c978.pdf",
-          "role": "archived-edition",
-          "bytes": 188810,
-          "sha256": "9e83a1c97828778f04091f0eec20e096020ea392cdd24dc02c78f52ac2996ed5"
         }
       ]
     },
@@ -220,12 +196,6 @@
           "role": "supplementary-file",
           "bytes": 21110,
           "sha256": "4199b713e9646762313e17d5ffe2fd6d93dea792ae32dff3e292d73b3122770e"
-        },
-        {
-          "url": "papers/mersenne-cofactors-778e39c58b.pdf",
-          "role": "archived-edition",
-          "bytes": 192315,
-          "sha256": "778e39c58bd4e6ff9fff100ee2c16dcc3a1062d4d3095aeb02a2eb9cccce2e81"
         }
       ]
     },
@@ -254,12 +224,6 @@
           "role": "supplementary-file",
           "bytes": 51304,
           "sha256": "8300278e8686edc5ab758798e83afc20d49b706e65ab2bf5146858b1c58adad7"
-        },
-        {
-          "url": "papers/mersenne-shifted-cofactors-71f68bd244.pdf",
-          "role": "archived-edition",
-          "bytes": 182054,
-          "sha256": "71f68bd244439a595a60c87de7a85eb21184553e38171e14d21e22252a21083e"
         }
       ]
     },
@@ -288,12 +252,6 @@
           "role": "supplementary-file",
           "bytes": 45537,
           "sha256": "2a2e3a8a067cf82ca9cdd830836ffcf6d4d23fcfe9d3ca7c7c9eac27c8212d2a"
-        },
-        {
-          "url": "papers/largest-shifted-cofactors-bd181dd76f.pdf",
-          "role": "archived-edition",
-          "bytes": 188913,
-          "sha256": "bd181dd76fafb77befcfb1a9526feeb331888526c3ea72ca471cb90308947a5c"
         }
       ]
     },
@@ -322,12 +280,6 @@
           "role": "supplementary-file",
           "bytes": 17887,
           "sha256": "f419838975b7612ec77ab00ec234539f49fa0c8b3fc3fd606b873e51220e430b"
-        },
-        {
-          "url": "papers/least-moduli-for-fixed-shifted-cofactors-270620b392.pdf",
-          "role": "archived-edition",
-          "bytes": 175349,
-          "sha256": "270620b3923e0ddf322d9b3d60840b04ac184532179937b5c373a57fcf62e389"
         }
       ]
     },
@@ -404,12 +356,6 @@
           "role": "supplementary-file",
           "bytes": 604616,
           "sha256": "55956f952da95aa59392f4df7812dfd62164ba90b39c2cbca8866b742b705729"
-        },
-        {
-          "url": "papers/a-billion-tokens-later-323fdb2db8.pdf",
-          "role": "archived-edition",
-          "bytes": 2856121,
-          "sha256": "323fdb2db848c943cbd49484183418a1429d2a7ad40810d9930cfb6e4e39bc86"
         }
       ]
     },
@@ -432,12 +378,6 @@
           "role": "supplementary-file",
           "bytes": 448979,
           "sha256": "b3b48396260be0095df170b4153db554725aa9826ed82ca0d7db18900df13352"
-        },
-        {
-          "url": "papers/root-orbit-precision-print-edition-cec5394c13.pdf",
-          "role": "archived-edition",
-          "bytes": 2079978,
-          "sha256": "cec5394c13b9d8a345d263aa39af8cecacccf43c8b925a37b29f6506233e0b0c"
         }
       ]
     },
@@ -466,12 +406,6 @@
           "role": "supplementary-file",
           "bytes": 87252,
           "sha256": "4588a693e6ab51a4918ebbbc2a7874e2707900cfebfdc23d6dde9f8c4ca6d01d"
-        },
-        {
-          "url": "papers/prime-cofactors-at-76441-journal-r2-461c291390.pdf",
-          "role": "archived-edition",
-          "bytes": 269525,
-          "sha256": "461c29139015af8fe7dfcdb4cce4f8111b05146f4ae80d884da3dc6c0306c4e9"
         }
       ]
     },

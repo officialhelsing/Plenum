@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { researchCatalogue } from './publication-feed.mjs';
 import { ribbonArtwork } from './method.mjs';
+import { masthead } from '../masthead.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const siteURL = 'https://officialhelsing.github.io/Plenum/research/';
@@ -25,7 +26,6 @@ for (const rec of [...records,cofactorSupplement]) {
   ids.add(rec.id);
   pdfs.add(rec.pdf);
   checkPath(rec.pdf, /^papers\/[A-Za-z0-9_-]+\.pdf$/);
-  if (rec.archivePdf) checkPath(rec.archivePdf, /^papers\/[A-Za-z0-9_-]+\.pdf$/);
   if (rec.figure) {
     checkPath(rec.figure.image, /^[A-Za-z0-9_-]+\.(?:png|webp|jpg)$/);
     if (!rec.figure.alt || !rec.figure.caption || !Number.isInteger(rec.figure.sourcePage) || rec.figure.sourcePage < 1 || rec.figure.sourcePage > rec.pages) throw new Error('Invalid publication figure: ' + rec.id);
@@ -55,10 +55,6 @@ const time = (rec, short=false) => `<time datetime="${escape(rec.published)}">${
 const paperId = rec => 'paper-' + rec.id;
 const permalink = rec => paperId(rec) + '.html';
 const displayTitle = rec => escape(rec.title).replaceAll('Erdős-Straus','<span class="equation-name">Erdős-Straus</span>');
-function nav(route, file, label, inSection = false) {
-  const current = route === file ? 'page' : inSection ? 'location' : '';
-  return `<a href="${file}"${current ? ' aria-current="' + current + '"' : ''}>${label}</a>`;
-}
 const latest = records[0];
 function shell(route,title,description,main,publication=null) {
   const preview = ['plenum-preview-v1.jpg?v=inquiry', 'Fine black paths spreading from a common point on a white field.'];
@@ -116,25 +112,15 @@ function shell(route,title,description,main,publication=null) {
   <link rel="icon" href="plenum-icon.png?v=knot-1" type="image/png" sizes="180x180">
   <link rel="icon" href="plenum-mark.svg?v=knot-1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
-  <link rel="stylesheet" href="journal.css?v=${route === 'index.html' ? 'journal-restored-1' : 'mast-2'}">
+  <link rel="stylesheet" href="journal.css?v=nav-1">
+  <link rel="stylesheet" href="../masthead.css?v=nav-1">
   <script defer src="journal.js?v=research-1"></script>
   <script defer src="starfield.js?v=oled-1"></script>
 </head>
 <body data-route="${route}" data-newest="${escape(latest.published)}">
   <canvas id="starfield" aria-hidden="true"></canvas>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="mast shell">
-    <div class="identity"><a class="brand" href="../" aria-label="Plenum home"><img src="plenum-lockup.svg?v=knot-1" width="103" height="30" alt="Plenum"></a>
-      <a class="division-name" href="./">Research</a>
-    </div>
-    <nav aria-label="Main navigation"><a href="../">Company</a>${nav(route,'papers.html','Papers',Boolean(publication))}</nav>
-      <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="true" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-          <path class="moon" d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z"/>
-          <g class="sun"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.2v2.1m0 15.4v2.1M2.2 12h2.1m15.4 0h2.1M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
-        </svg>
-      </button>
-  </header>
+  ${masthead('research/' + route)}
   ${main}
 </body>
 </html>
@@ -267,7 +253,6 @@ function paper(rec) {
         return `<li><a href="${permalink(note)}">${displayTitle(note)}</a></li>`;
       }).join('')}</ul>`:''}
       ${rec.id==='a-billion-tokens-later'?'<p>The claw and wire, the three-vertex path and the pentagon give 10, 15 and 12 labelled tests. The paper studies the necessity of all 37 and the optimal error for a fixed query budget. <a href="https://doi.org/10.1002/jgt.3190110104">Cameron, Chetwynd and Watkins, Decomposition of snarks (1987)</a>.</p>':''}
-      ${rec.archivePdf?`<p><a href="${escape(rec.archivePdf)}">Original PDF as released on 28 November 2026</a></p>`:''}
       ${rec.figure?figure(rec):''}
     </div>
   </main>`,rec);

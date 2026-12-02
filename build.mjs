@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import { orbitArtwork } from './orbit-shape.mjs';
+import { masthead } from './masthead.mjs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -20,8 +21,21 @@ const catalogue = { ...feed, entries: feed.entries.map(row => ({
 fs.writeFileSync(path.join(root,'technology.json'),JSON.stringify(catalogue,null,2)+'\n');
 console.log('Indexed '+catalogue.entries.length+' publications.');
 
-const homeFile = path.join(root, 'index.html');
-const home = fs.readFileSync(homeFile, 'utf8');
-const orbitSlot = /<!-- orbit:start -->[\s\S]*?<!-- orbit:end -->/;
-if (!orbitSlot.test(home)) throw Error('Missing homepage orbit slot.');
-fs.writeFileSync(homeFile, home.replace(orbitSlot, () => '<!-- orbit:start -->' + orbitArtwork() + '<!-- orbit:end -->'));
+function fillSlot(html, name, content) {
+  const start = '<!-- ' + name + ':start -->';
+  const end = '<!-- ' + name + ':end -->';
+  const from = html.indexOf(start), to = html.indexOf(end);
+  if (from < 0 || to < from || html.lastIndexOf(start) !== from || html.lastIndexOf(end) !== to) {
+    throw Error('Missing or ambiguous HTML slot: ' + name);
+  }
+  return html.slice(0, from + start.length) + '\n' + content + '\n' + html.slice(to);
+}
+
+for (const file of ['index.html', 'about.html']) {
+  const fullPath = path.join(root, file);
+  let html = fillSlot(fs.readFileSync(fullPath, 'utf8'), 'masthead', masthead(file));
+  if (file === 'index.html') {
+    html = fillSlot(html, 'orbit', orbitArtwork());
+  }
+  fs.writeFileSync(fullPath, html);
+}

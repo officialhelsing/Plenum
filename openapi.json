@@ -115,7 +115,6 @@
             "enum": [
               "publication",
               "supplementary-file",
-              "archived-edition",
               "figure"
             ]
           },
