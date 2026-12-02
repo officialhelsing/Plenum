@@ -66,7 +66,7 @@ main.landing { padding-bottom: 0; }
 .name-note > summary:focus-visible .note-toggle { outline: 2px solid currentColor; outline-offset: 3px; }
 .name-epigraph { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.15rem; }
 .name-epigraph q { font: italic 1.16rem/1.45 Georgia, serif; white-space: nowrap; }
-.name-credit { justify-self: start; color: var(--muted); font-size: .8125rem; text-decoration: none; }
+.name-credit { justify-self: start; color: var(--muted); font-size: .8125rem; white-space: nowrap; text-decoration: none; }
 .name-credit:is(:hover,:focus-visible) { color: var(--ink); text-decoration: underline; }
 .note-toggle { display: inline-flex; align-items: center; justify-self: end; gap: .65rem; min-height: 44px; font-size: .875rem; }
 .note-arrow { flex: none; }
@@ -85,9 +85,33 @@ main.landing { padding-bottom: 0; }
 .quotation-list { max-width: 44rem; }
 .quotation-list figure + figure { margin-top: clamp(2rem,4vw,3.75rem); }
 .quotation-list blockquote { margin: 0; font: 400 clamp(1.4rem,2.35vw,2.15rem)/1.32 Georgia, serif; letter-spacing: -.021em; text-wrap: pretty; }
-.quotation-list figcaption { margin-top: .35rem; color: var(--muted); font-size: .875rem; }
-.quotation-list figcaption a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.quotation-list figcaption { container: citation / inline-size; margin-top: .35rem; color: var(--muted); font-size: .75rem; }
+.quotation-list figcaption a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: clamp(.75rem, 3.1cqi, .8125rem);
+  white-space: nowrap;
+  text-decoration: none;
+}
 .quotation-list figcaption a:is(:hover,:focus-visible) { color: var(--ink); text-decoration: underline; }
+.full-citation { display: none; }
+@container citation (min-width: 20.75rem) {
+  .cite-brief .full-citation { display: inline; }
+  .cite-brief .short-citation { display: none; }
+}
+@container citation (min-width: 23.25rem) {
+  .cite-medium .full-citation { display: inline; }
+  .cite-medium .short-citation { display: none; }
+}
+@container citation (min-width: 27rem) {
+  .cite-wide .full-citation { display: inline; }
+  .cite-wide .short-citation { display: none; }
+}
+@container citation (min-width: 36rem) {
+  .cite-long .full-citation { display: inline; }
+  .cite-long .short-citation { display: none; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .note-arrow { transition: transform 180ms ease; }
 }
