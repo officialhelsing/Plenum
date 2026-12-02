@@ -112,9 +112,9 @@ function shell(route,title,description,main,publication=null) {
   <link rel="icon" href="plenum-icon.png?v=knot-1" type="image/png" sizes="180x180">
   <link rel="icon" href="plenum-mark.svg?v=knot-1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
-  <link rel="stylesheet" href="journal.css?v=nav-1">
+  <link rel="stylesheet" href="journal.css?v=${route === 'papers.html' ? 'paper-order-1' : 'nav-1'}">
   <link rel="stylesheet" href="../masthead.css?v=nav-2">
-  <script defer src="journal.js?v=research-1"></script>
+  <script defer src="journal.js?v=${route === 'papers.html' ? 'paper-order-1' : 'research-1'}"></script>
   <script defer src="starfield.js?v=oled-1"></script>
 </head>
 <body data-route="${route}" data-newest="${escape(latest.published)}">
@@ -209,7 +209,11 @@ function archive() {
     <header class="archive-head" id="recent-papers">
       <h1>Papers</h1>
     </header>
-    <div class="archive-bar"><div class="sort"><span class="count" role="status" aria-live="polite">${records.length} papers</span><span>Newest first</span></div>
+    <div class="archive-bar"><div class="sort"><span class="count" role="status" aria-live="polite">${records.length} papers</span>
+      <select id="paper-order" aria-label="Sort papers by publication date" hidden>
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+      </select><noscript><span>Newest first</span></noscript></div>
       <div class="search" hidden><label for="search">Search papers</label><input id="search" type="search" placeholder="Title or keyword" autocomplete="off"></div></div>
     <div class="updates" hidden><a href="papers.html"></a></div>
     <div class="records">${items}</div>
