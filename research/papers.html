@@ -50,9 +50,9 @@
   <link rel="icon" href="plenum-icon.png?v=knot-1" type="image/png" sizes="180x180">
   <link rel="icon" href="plenum-mark.svg?v=knot-1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
-  <link rel="stylesheet" href="journal.css?v=paper-order-1">
+  <link rel="stylesheet" href="journal.css?v=paper-order-2">
   <link rel="stylesheet" href="../masthead.css?v=nav-2">
-  <script defer src="journal.js?v=paper-order-1"></script>
+  <script defer src="journal.js?v=paper-order-2"></script>
   <script defer src="starfield.js?v=oled-1"></script>
 </head>
 <body data-route="papers.html" data-newest="2026-11-29T21:50:17Z">
@@ -74,10 +74,10 @@
       <h1>Papers</h1>
     </header>
     <div class="archive-bar"><div class="sort"><span class="count" role="status" aria-live="polite">12 papers</span>
-      <select id="paper-order" aria-label="Sort papers by publication date" hidden>
-        <option value="newest">Newest first</option>
-        <option value="oldest">Oldest first</option>
-      </select><noscript><span>Newest first</span></noscript></div>
+      <div class="paper-order" role="group" aria-label="Sort papers by publication date" hidden>
+        <button type="button" value="newest" aria-pressed="true">Newest</button>
+        <button type="button" value="oldest" aria-pressed="false">Oldest</button>
+      </div><noscript><span>Newest first</span></noscript></div>
       <div class="search" hidden><label for="search">Search papers</label><input id="search" type="search" placeholder="Title or keyword" autocomplete="off"></div></div>
     <div class="updates" hidden><a href="papers.html"></a></div>
     <div class="records"><article class="record" id="paper-five-point-deletion-counts" data-published="2026-11-29T21:50:17Z">
