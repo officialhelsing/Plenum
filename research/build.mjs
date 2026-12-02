@@ -9,6 +9,7 @@ import { masthead } from '../masthead.mjs';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const siteURL = 'https://officialhelsing.github.io/Plenum/research/';
 const records = JSON.parse(fs.readFileSync(path.join(root, 'catalogue.json'), 'utf8'));
+const findings = JSON.parse(fs.readFileSync(path.join(root, 'findings.json'), 'utf8'));
 const cofactorSupplement = JSON.parse(fs.readFileSync(path.join(root,'cofactor-supplement.json'),'utf8'));
 const ids = new Set();
 const pdfs = new Set();
@@ -56,7 +57,7 @@ const paperId = rec => 'paper-' + rec.id;
 const permalink = rec => paperId(rec) + '.html';
 const displayTitle = rec => escape(rec.title).replaceAll('Erdős-Straus','<span class="equation-name">Erdős-Straus</span>');
 const latest = records[0];
-const journalStyles = { 'index.html': 'frontier-tide-1', 'papers.html': 'paper-order-2' };
+const journalStyles = { 'index.html': 'findings-2', 'papers.html': 'paper-order-2' };
 function shell(route,title,description,main,publication=null) {
   const preview = ['plenum-preview-v1.jpg?v=inquiry', 'Fine black paths spreading from a common point on a white field.'];
   return `<!doctype html>
@@ -139,6 +140,20 @@ function figure(rec) {
   </figure>`;
 }
 function research() {
+  if (new Set(findings.map(f => f.paper)).size !== findings.length) throw new Error('Duplicate illustrated finding');
+  const illustrated = findings.map(({paper, title, summary, alt}) => {
+    const rec = records.find(record => record.id === paper);
+    if (!rec || !title || !summary || !alt) throw new Error('Incomplete illustrated finding: ' + paper);
+    const image = 'findings/' + rec.id + '.webp';
+    checkPath(image, /^findings\/[a-z0-9-]+\.webp$/);
+    return `<article class="finding">
+      <a class="finding-link" href="${permalink(rec)}" aria-labelledby="finding-${rec.id}" aria-describedby="diagram-${rec.id}">
+        <img id="diagram-${rec.id}" src="${image}?v=2" alt="${escape(alt)}" width="1040" height="600" loading="lazy" decoding="async">
+        <h3 id="finding-${rec.id}">${escape(title)}<span aria-hidden="true">→</span></h3>
+      </a>
+      <p>${escape(summary)}</p>
+    </article>`;
+  }).join('\n');
   const highlights=(homeSelection.length?homeSelection:records.slice(0,3)).map(r=>`<article class="recent-entry">
     <div class="small-meta">${time(r,true)}<span>${pageLabel(r)}</span></div>
     <h3><a href="${permalink(r)}">${displayTitle(r)}</a></h3>
@@ -155,6 +170,10 @@ function research() {
     <section class="recent" aria-labelledby="recent-title">
       <div class="section-head"><h2 id="recent-title">Selected research</h2><a class="text-link" href="papers.html">All ${records.length} papers</a></div>
       <div class="recent-grid">${highlights}</div>
+    </section>
+    <section class="findings" id="findings" aria-labelledby="findings-title">
+      <div class="section-head"><h2 id="findings-title">Findings in brief</h2></div>
+      <div class="finding-grid">${illustrated}</div>
     </section>
     <a class="legacy-link" id="recent-papers" href="papers.html#recent-papers">Full publication catalogue</a>
   </main>`);

@@ -1,0 +1,38 @@
+[
+  {
+    "paper": "pentagon-gluings",
+    "title": "One swap, two fewer colorings",
+    "summary": "Give the three edges at each vertex different colors. The aligned pentagons have five colorings up to renaming the colors. Swapping labels 3 and 4 on one pentagon leaves three.",
+    "alt": "Two graphs join the matching vertices of nested pentagons. The inner cycle on the right visits 0, 1, 2, 4, 3. In each example, three differently colored edges meet at every vertex."
+  },
+  {
+    "paper": "residue-classes",
+    "title": "Two new remainders at a time",
+    "summary": "For cofactor 107, a search limit of 4 admits one input remainder modulo 107. Each tripling adds two more, reaching seven at 108. The prime 401 first qualifies there.",
+    "alt": "Remainder 103 enters at cutoff 4. Remainders 95 and 71 enter at 12, 106 and 104 at 36, and 98 and 80 at 108. Each line continues through every larger cutoff shown."
+  },
+  {
+    "paper": "five-point-deletion-counts",
+    "title": "Three sums disappear either way",
+    "summary": "Two five-point sets give the same tally of pair sums modulo nine. Removing zero erases 1, 3 and 5 from one tally and 2, 3 and 4 from the other.",
+    "alt": "Two nine-position dials mark the sets {0, 1, 3, 5, 6} and {0, 2, 3, 4, 6}. The three highlighted spokes from zero on each dial lead to the sums lost when zero is removed."
+  },
+  {
+    "paper": "exact-upper-band",
+    "title": "A gap between 39 and 167",
+    "summary": "In the search for three unit fractions that add up to 4/73, six shifted cofactors qualify. Four cluster between 7 and 39. The other two reach 167 and 239.",
+    "alt": "Six stems on a common linear scale reach 7, 11, 15, 39, 167 and 239. The shaded upper band begins at 167 and contains the two tallest stems."
+  },
+  {
+    "paper": "mersenne-expansions",
+    "title": "Two routes to the same fractions",
+    "summary": "With the cofactor fixed at 31, both paths for 4/61 give 1/16 + 1/488 + 1/976. For 4/89, the same search produces two different triples of denominators.",
+    "alt": "For 4/61 the paths for (1, 8) and (2, 2) meet at one denominator triple. For 4/89 the paths for (1, 1) and (4, 2) end at separate triples."
+  },
+  {
+    "paper": "largest-shifted-cofactors",
+    "title": "When all five cofactors appear",
+    "summary": "Each mark is a cofactor at least a fifth of the way from the input 4m − 1 to its largest cofactor. All five rows line up exactly when m is a multiple of 30.",
+    "alt": "Five rows show the qualifying indices for m from 1 to 30. Index 1 occurs throughout, indices 2 and 4 at even inputs, index 3 at multiples of three and index 5 at multiples of five. All five rows light up at 30."
+  }
+]
