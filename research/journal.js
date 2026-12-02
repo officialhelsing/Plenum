@@ -100,6 +100,27 @@
   const articles = [...document.querySelectorAll('.record')];
   const normalize = s => s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   const rows = articles.map(el => ({el, text:normalize(el.textContent), date:Date.parse(el.dataset.published)}));
+  function saveParam(name, value) {
+    const url = new URL(location.href);
+    if (value) url.searchParams.set(name, value); else url.searchParams.delete(name);
+    try { history.replaceState(null, '', url); } catch { /* Local-file browsers may restrict URL updates. */ }
+  }
+  const order = document.getElementById('paper-order');
+  if (order) {
+    const list = document.querySelector('.records');
+    function applyOrder() {
+      // The server renders newest first, with a stable order for simultaneous releases.
+      const sorted = order.value === 'oldest' ? [...rows].sort((a, b) => a.date - b.date) : rows;
+      list.append(...sorted.map(row => row.el));
+    }
+    order.value = query.get('order') === 'oldest' ? 'oldest' : 'newest';
+    if (order.value === 'oldest') applyOrder();
+    order.hidden = false;
+    order.addEventListener('change', () => {
+      applyOrder();
+      saveParam('order', order.value === 'oldest' ? 'oldest' : '');
+    });
+  }
   input.closest('.search').hidden = false;
   input.value = query.get('q') || '';
   function filter() {
@@ -114,9 +135,7 @@
   }
   input.addEventListener('input', () => {
     filter();
-    const url = new URL(location.href);
-    if (input.value.trim()) url.searchParams.set('q',input.value.trim()); else url.searchParams.delete('q');
-    try { history.replaceState(null,'',url); } catch { /* Local-file browsers may restrict URL updates. */ }
+    saveParam('q', input.value.trim());
   });
   empty.querySelector('button').addEventListener('click', () => {
     if (since !== null) { location.assign('papers.html'); return; }
