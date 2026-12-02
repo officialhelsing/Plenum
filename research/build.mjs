@@ -57,7 +57,8 @@ const paperId = rec => 'paper-' + rec.id;
 const permalink = rec => paperId(rec) + '.html';
 const displayTitle = rec => escape(rec.title).replaceAll('Erdős-Straus','<span class="equation-name">Erdős-Straus</span>');
 const latest = records[0];
-const journalStyles = { 'index.html': 'frontier-sunrise-1', 'papers.html': 'paper-search-2' };
+const journalStyles = { 'index.html': 'frontier-portrait-1', 'papers.html': 'paper-search-2' };
+const frontierArtwork = '<img src="frontier-portrait.png" width="960" height="960" alt="A halftone portrait of Jesus surrounded by code and prismatic light">';
 function shell(route,title,description,main,publication=null) {
   const preview = ['plenum-preview-v1.jpg?v=inquiry', 'Fine black paths spreading from a common point on a white field.'];
   return `<!doctype html>
@@ -163,7 +164,7 @@ function research() {
     <section class="institution" aria-labelledby="institution-title">
       <div class="institution-copy">
         <h1 id="institution-title">An Autonomous <span class="company-term">Super Intelligence</span> Company (ASIC) for <em>deep research</em>.</h1>
-        <div class="actions"><a class="button" href="papers.html">Explore the papers</a><span class="format">Powered by <strong class="frontier-wordmark">Frontier™</strong></span></div>
+        <div class="actions"><a class="button" href="papers.html">Explore the papers</a><span class="format">Powered by <a class="frontier-link" href="frontier.html"><strong class="frontier-wordmark">Frontier™</strong></a></span></div>
       </div>
       ${ribbonArtwork()}
     </section>
@@ -176,7 +177,9 @@ function research() {
       <div class="finding-grid">${illustrated}</div>
     </section>
     <a class="legacy-link" id="recent-papers" href="papers.html#recent-papers">Full publication catalogue</a>
-  </main>`);
+  </main>
+  <template id="frontier-art"><dialog class="frontier-view" aria-label="Frontier artwork" autofocus>${frontierArtwork}</dialog></template>
+  <script defer src="frontier.js?v=portrait-1"></script>`);
 }
 function fileLabel(name){
   if(name==='case-data.json') return 'Anonymous case data (JSON)';
@@ -290,6 +293,12 @@ fs.writeFileSync(path.join(root, 'entries.json'), JSON.stringify(catalogue, null
 const pages = {
   'index.html': research(), 'papers.html': archive(), 'filters.html': moved('paper-minimal-prime-filters.html', 'Minimal prime filters at 76,441'),
   'research.html': moved('./', 'Plenum Research'), 'about.html': about(),
+  'frontier.html': `<!doctype html><html lang="en"><head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><title>Frontier™ · Plenum Research</title>
+  <script>location.replace('./#frontier');</script>
+  <noscript><meta http-equiv="refresh" content="3;url=./"></noscript>
+  <style>body{margin:0;background:#000}img{display:block;width:100%;height:100dvh;object-fit:contain}</style>
+  </head><body><a href="./" aria-label="Return to Plenum Research">${frontierArtwork}</a></body></html>\n`,
   'technology.html': moved('papers.html', 'Plenum Research papers')
 };
 for (const rec of [...records,cofactorSupplement]) pages[permalink(rec)] = paper(rec);

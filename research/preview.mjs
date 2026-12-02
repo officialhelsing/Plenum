@@ -15,6 +15,7 @@ for (const {paper} of JSON.parse(fs.readFileSync(path.join(root, 'findings.json'
   paths.add('findings/' + paper + '.webp');
 }
 const supplement=JSON.parse(fs.readFileSync(path.join(root,'cofactor-supplement.json'),'utf8'));
+for (const file of ['frontier.html', 'frontier.js', 'frontier-portrait.png']) paths.add(file);
 for (const row of [...records,supplement]) {
   paths.add('paper-'+row.id+'.html');
   if (row.figure) paths.add(row.figure.image);
