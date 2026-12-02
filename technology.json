@@ -1,0 +1,529 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "prime-filter-explorer",
+      "title": "Prime filter explorer",
+      "area": "Research",
+      "kind": "Tool",
+      "url": "filters.html",
+      "summary": "Explore the eight minimal prime filters at 76,441 and trace each set back to the proof."
+    },
+    {
+      "id": "file-integrity",
+      "title": "File integrity check",
+      "area": "Cyber",
+      "kind": "Tool",
+      "url": "cyber.html#file-check",
+      "summary": "Compute a file’s SHA-256 fingerprint on your device, compare it with a reference and save the result."
+    },
+    {
+      "id": "five-point-deletion-counts",
+      "title": "Recovering five-point deletion counts from pair sums in cyclic groups",
+      "area": "Research",
+      "kind": "Paper",
+      "url": "paper-five-point-deletion-counts.html",
+      "summary": "For five distinct residues, the pair-sum histogram determines how many unique sums vanish when a specified member is deleted exactly when the modulus is odd. At modulus nine the count can be recovered even when the set and the lost sums are ambiguous.",
+      "artifacts": [
+        {
+          "url": "papers/five-point-deletion-counts.pdf",
+          "role": "publication",
+          "bytes": 242948,
+          "sha256": "4cd0d65030c84e753743f24e1b5edb5ce2f2b0be7b351256598c2418ac20df71"
+        },
+        {
+          "url": "proofs/five-point-deletion-counts/FivePoints.lean",
+          "role": "supplementary-file",
+          "bytes": 13917,
+          "sha256": "dc93ea1312e7cd6198c9c3cc9fb0e7c9044debdb587d084c8e6e8d5de1b606e5"
+        },
+        {
+          "url": "proofs/five-point-deletion-counts/FourPoints.lean",
+          "role": "supplementary-file",
+          "bytes": 3590,
+          "sha256": "94ff0ae0e3966e62a892dfb494c98f3e457c700f6fc050e56dcbe728c35b6c5d"
+        },
+        {
+          "url": "proofs/five-point-deletion-counts/Obstruction.lean",
+          "role": "supplementary-file",
+          "bytes": 1679,
+          "sha256": "aff1eb80f5fdabd262a9e5d9f34f726905896af97063558f7b456b4e4f683341"
+        },
+        {
+          "url": "proofs/five-point-deletion-counts/Deletion.lean",
+          "role": "supplementary-file",
+          "bytes": 9305,
+          "sha256": "d0743e799c45c48f00a8bcb063f4dff2b843ed3262ffc1970de2eaea1f859a64"
+        },
+        {
+          "url": "proofs/five-point-deletion-counts/proof.zip",
+          "role": "supplementary-file",
+          "bytes": 14279,
+          "sha256": "045152adfbeee0f1047c798bc66673a0acded153e157a701f73bfb0763f860da"
+        }
+      ]
+    },
+    {
+      "id": "minimal-prime-filters",
+      "title": "Minimal prime filters at 76,441 in the Erdős-Straus equation",
+      "area": "Research",
+      "kind": "Paper",
+      "url": "paper-minimal-prime-filters.html",
+      "summary": "At 76,441, eight minimal sets of divisor tests force the least search modulus from 16 to 660. Lean verifies the classification.",
+      "artifacts": [
+        {
+          "url": "papers/minimal-prime-filters-reader-edition.pdf",
+          "role": "publication",
+          "bytes": 489355,
+          "sha256": "dbeb51a50f89ed3309ac6b510b813e5b399c9a76d15d69669a963c29b454f9e5"
+        },
+        {
+          "url": "proofs/minimal-prime-filters/Classification.lean",
+          "role": "supplementary-file",
+          "bytes": 10439,
+          "sha256": "ddc1f6755ba65aba3bfdb982ef3de510142c4bbbd9f72fb40b8cdd38db444e21"
+        },
+        {
+          "url": "proofs/minimal-prime-filters/SieveFrontier.lean",
+          "role": "supplementary-file",
+          "bytes": 15894,
+          "sha256": "ac939b3c58334f871ff2ae384d8e3e31bd59d12a77dcf12e30fa350393263641"
+        },
+        {
+          "url": "proofs/minimal-prime-filters/reader-edition.zip",
+          "role": "supplementary-file",
+          "bytes": 85618,
+          "sha256": "23754c03de001558a33b2ed9efdeacd8b2a2ef9f1c687e24ef988145543c9666"
+        },
+        {
+          "url": "papers/minimal-prime-filters-at-76441-1abe250d04.pdf",
+          "role": "archived-edition",
+          "bytes": 266357,
+          "sha256": "1abe250d044421333e57b7be7d257e2f4d3bcce60b0d17bc083bbef9852cb6b8"
+        },
+        {
+          "url": "prime-filters.webp",
+          "role": "figure",
+          "bytes": 72158,
+          "sha256": "2f54d237094a0eb880b7a6ba78dd72702bd1ec101effe4776fe1474c70524890"
+        }
+      ]
+    },
+    {
+      "id": "exact-upper-band",
+      "title": "An exact upper band for shifted cofactors in the Erdős-Straus equation",
+      "area": "Research",
+      "kind": "Paper",
+      "url": "paper-exact-upper-band.html",
+      "summary": "For every integer n > 1 congruent to 1 modulo 24, only indices 7 and 11 can produce shifted cofactors in the upper band. Each occurs exactly when it divides n + 4. At n = 73, the two largest cofactors are 239 and 167.",
+      "artifacts": [
+        {
+          "url": "papers/exact-upper-band-reader-edition.pdf",
+          "role": "publication",
+          "bytes": 582589,
+          "sha256": "356501579ef2cc3290f93d14370843c12ea136a31e631a680fe3c362a651a1e1"
+        },
+        {
+          "url": "proofs/exact-upper-band/Ranked.lean",
+          "role": "supplementary-file",
+          "bytes": 9783,
+          "sha256": "85b10031614fc6183dec393c12f885d20502f3a896a3c1f93e4d9041fc994541"
+        },
+        {
+          "url": "proofs/exact-upper-band/reader-edition.zip",
+          "role": "supplementary-file",
+          "bytes": 58032,
+          "sha256": "26f2d459307356deb4cf9770e439d2b2c6dc6289ef28724fa4480692babffd74"
+        },
+        {
+          "url": "papers/an-exact-upper-band-for-shifted-cofactors-61c71a6000.pdf",
+          "role": "archived-edition",
+          "bytes": 197278,
+          "sha256": "61c71a60006776222a362a4a2c1dd4760121bc0762ca37efc6f91015ad9031e3"
+        }
+      ]
+    },
+    {
+      "id": "residue-classes",
+      "title": "Residue classes and sharp cutoffs for shifted cofactors in the Erdős-Straus equation",
+      "area": "Research",
+      "kind": "Paper",
+      "url": "paper-residue-classes.html",
+      "summary": "Fix a cofactor one less than four times a positive power of an odd prime. Each step in the cutoff exponent admits two new residue classes. For cofactor 107, cutoffs of 4, 12, 36 and 108 cover one, three, five and seven classes respectively. The prime input 401 needs the full 108.",
+      "artifacts": [
+        {
+          "url": "papers/residue-classes-reader-edition.pdf",
+          "role": "publication",
+          "bytes": 421619,
+          "sha256": "b4097d2321d9e42bfabb1be088d30c9a31d90cae2b2463023321d862eb7ad0fc"
+        },
+        {
+          "url": "proofs/residue-classes/CofactorSpectrum.lean",
+          "role": "supplementary-file",
+          "bytes": 14987,
+          "sha256": "7bca5ca711519284a433d6e2fc523eee8449d3b3b30ba44806d5ad5db7954255"
+        },
+        {
+          "url": "proofs/residue-classes/reader-edition.zip",
+          "role": "supplementary-file",
+          "bytes": 19729,
+          "sha256": "3c6530382ae42dec6e5df42e6c890eed62e2338cba6645f57f3b7a7c33da3c8c"
+        },
+        {
+          "url": "papers/shifted-cofactor-cutoff-laws-journal-2afef76801.pdf",
+          "role": "archived-edition",
+          "bytes": 181879,
+          "sha256": "2afef76801309016266e60701e7a0b3a90648bf31945132b7ef04889d660d863"
+        }
+      ]
+    },
+    {
+      "id": "pentagon-gluings",
+      "title": "Pentagon gluings and cubic edge colorings modulo three",
+      "area": "Research",
+      "kind": "Paper",
+      "url": "paper-pentagon-gluings.html",
+      "summary": "For a nonempty ring of paired, labelled pentagons joined as in the paper, count proper three-edge colorings up to a global permutation of the colors. The count is 2 modulo 3 if the cyclic orders match in parity at every block. One mismatched block makes it 0 modulo 3. Chartrand and Harary classified the four underlying graphs in 1967.",
+      "artifacts": [
+        {
+          "url": "papers/pentagon-gluings-reader-edition.pdf",
+          "role": "publication",
+          "bytes": 323691,
+          "sha256": "781b8da3f1cc8ec7c873570fa303b227063740b926394d7504f736bbc6a4e5d9"
+        },
+        {
+          "url": "proofs/pentagon-gluings/PentagonSmith.lean",
+          "role": "supplementary-file",
+          "bytes": 15790,
+          "sha256": "a3fd8ffc31b26a1db28605debfbd329c08205394d4030c1def9fd9be78e8c79e"
+        },
+        {
+          "url": "proofs/pentagon-gluings/reader-edition.zip",
+          "role": "supplementary-file",
+          "bytes": 21870,
+          "sha256": "81bd4395148c777f589bfa70c237befa38f1fc7e33f84c1502dc53223a490551"
+        },
+        {
+          "url": "papers/pentagon-gluings-modulo-three-9e83a1c978.pdf",
+          "role": "archived-edition",
+          "bytes": 188810,
+          "sha256": "9e83a1c97828778f04091f0eec20e096020ea392cdd24dc02c78f52ac2996ed5"
+        }
+      ]
+    },
+    {
+      "id": "mersenne-moduli",
+      "title": "Mersenne cofactors in the Erdős-Straus equation",
+      "area": "Research",
+      "kind": "Paper",
+      "url": "paper-mersenne-moduli.html",
+      "summary": "Fix k = 2ᵐ − 1 with odd m ≥ 3. Exactly m input classes modulo k admit a witness, each with (m − 1)/2 ordered parameter pairs. Their least search moduli differ. Only the classes of −1 and −2 attain the largest minimum.",
+      "artifacts": [
+        {
+          "url": "papers/mersenne-moduli-reader-edition.pdf",
+          "role": "publication",
+          "bytes": 498192,
+          "sha256": "639e1c3aadf2c43cf323ed9bc8b218252d14a6b951be94c7e1567b3f2b91afe3"
+        },
+        {
+          "url": "proofs/mersenne-moduli/Mersenne.lean",
+          "role": "supplementary-file",
+          "bytes": 15443,
+          "sha256": "898b338d5f2bffd22fe50a83c71f5e33c7c5ac8f19d9ff8404885fb8e24047cb"
+        },
+        {
+          "url": "proofs/mersenne-moduli/reader-edition.zip",
+          "role": "supplementary-file",
+          "bytes": 21110,
+          "sha256": "4199b713e9646762313e17d5ffe2fd6d93dea792ae32dff3e292d73b3122770e"
+        },
+        {
+          "url": "papers/mersenne-cofactors-778e39c58b.pdf",
+          "role": "archived-edition",
+          "bytes": 192315,
+          "sha256": "778e39c58bd4e6ff9fff100ee2c16dcc3a1062d4d3095aeb02a2eb9cccce2e81"
+        }
+      ]
+    },
+    {
+      "id": "mersenne-expansions",
+      "title": "Mersenne shifted cofactors in the Erdős-Straus equation",
+      "area": "Research",
+      "kind": "Paper",
+      "url": "paper-mersenne-expansions.html",
+      "summary": "For k = 2ʰ − 1 and odd h ≥ 3, each of the h covered classes admits (h − 1)/2 ordered witnesses. For odd inputs greater than one, these witnesses give one ordered expansion in three classes and two in every other covered class.",
+      "artifacts": [
+        {
+          "url": "papers/mersenne-expansions-reader-edition.pdf",
+          "role": "publication",
+          "bytes": 524318,
+          "sha256": "0c889f9d431c2f60cb6a83f6e1319c042837a8fc9fda298ad7698f031d70d3c8"
+        },
+        {
+          "url": "proofs/mersenne-expansions/Fibers.lean",
+          "role": "supplementary-file",
+          "bytes": 15495,
+          "sha256": "353bbdff1914f61ea4a390b93298e0091735d008cab50cf3bec30436ad4efe73"
+        },
+        {
+          "url": "proofs/mersenne-expansions/reader-edition.zip",
+          "role": "supplementary-file",
+          "bytes": 51304,
+          "sha256": "8300278e8686edc5ab758798e83afc20d49b706e65ab2bf5146858b1c58adad7"
+        },
+        {
+          "url": "papers/mersenne-shifted-cofactors-71f68bd244.pdf",
+          "role": "archived-edition",
+          "bytes": 182054,
+          "sha256": "71f68bd244439a595a60c87de7a85eb21184553e38171e14d21e22252a21083e"
+        }
+      ]
+    },
+    {
+      "id": "largest-shifted-cofactors",
+      "title": "The largest shifted cofactors in the Erdős-Straus equation",
+      "area": "Research",
+      "kind": "Paper",
+      "url": "paper-largest-shifted-cofactors.html",
+      "summary": "Fix m ≥ 1 and r = 4m − 1. Among admissible cofactors k, only one to five values have excess k − r at least one fifth of its maximum. Divisibility of m by 2, 3 and 5 determines the list. The one-fifth threshold is sharp.",
+      "artifacts": [
+        {
+          "url": "papers/largest-shifted-cofactors-reader-edition.pdf",
+          "role": "publication",
+          "bytes": 526810,
+          "sha256": "6a190b239b88ec3f2c37331b65d7a4f3a5d9fe35384484be823849a75442a27f"
+        },
+        {
+          "url": "proofs/largest-shifted-cofactors/UpperBand.lean",
+          "role": "supplementary-file",
+          "bytes": 7953,
+          "sha256": "12ed999ea5deb14e766770b663bd10c06695c920c33026789a0743cab231908f"
+        },
+        {
+          "url": "proofs/largest-shifted-cofactors/reader-edition.zip",
+          "role": "supplementary-file",
+          "bytes": 45537,
+          "sha256": "2a2e3a8a067cf82ca9cdd830836ffcf6d4d23fcfe9d3ca7c7c9eac27c8212d2a"
+        },
+        {
+          "url": "papers/largest-shifted-cofactors-bd181dd76f.pdf",
+          "role": "archived-edition",
+          "bytes": 188913,
+          "sha256": "bd181dd76fafb77befcfb1a9526feeb331888526c3ea72ca471cb90308947a5c"
+        }
+      ]
+    },
+    {
+      "id": "least-moduli",
+      "title": "Least moduli for fixed shifted cofactors in the Erdős-Straus equation",
+      "area": "Research",
+      "kind": "Paper",
+      "url": "paper-least-moduli.html",
+      "summary": "If q + 1 is four times a positive power of a prime, the first qualifying exponent gives the least search modulus for each input accepted by cofactor q. At q = 127 there are seven classes, with minima from 4 to 32. The prime input 379 attains 32.",
+      "artifacts": [
+        {
+          "url": "papers/least-moduli-reader-edition.pdf",
+          "role": "publication",
+          "bytes": 407514,
+          "sha256": "01b4cf5241dd3a9ed453640797f945af66244906a97029ff51e5bffbbd47ff2d"
+        },
+        {
+          "url": "proofs/least-moduli/LeastModulus.lean",
+          "role": "supplementary-file",
+          "bytes": 7003,
+          "sha256": "bdab7aaecf2d4d85973f2171502be9cd0361505df6c4626412e8fa5615c8130d"
+        },
+        {
+          "url": "proofs/least-moduli/reader-edition.zip",
+          "role": "supplementary-file",
+          "bytes": 17887,
+          "sha256": "f419838975b7612ec77ab00ec234539f49fa0c8b3fc3fd606b873e51220e430b"
+        },
+        {
+          "url": "papers/least-moduli-for-fixed-shifted-cofactors-270620b392.pdf",
+          "role": "archived-edition",
+          "bytes": 175349,
+          "sha256": "270620b3923e0ddf322d9b3d60840b04ac184532179937b5c373a57fcf62e389"
+        }
+      ]
+    },
+    {
+      "id": "a-billion-tokens-later",
+      "title": "A Billion Tokens Later",
+      "area": "Research",
+      "kind": "Paper",
+      "url": "paper-a-billion-tokens-later.html",
+      "summary": "Three investigations trace how failed searches became checkable results. The study records 1.313 billion tokens over 3 hours and 46 minutes.",
+      "artifacts": [
+        {
+          "url": "papers/a-billion-tokens-later-reader-edition.pdf",
+          "role": "publication",
+          "bytes": 2929022,
+          "sha256": "cbbef50283d4243a8afeddf8c4a49cf1c49748d2801d4dcee1fd35ab2e757d43"
+        },
+        {
+          "url": "proofs/a-billion-tokens-later/Classification.lean",
+          "role": "supplementary-file",
+          "bytes": 10439,
+          "sha256": "ddc1f6755ba65aba3bfdb982ef3de510142c4bbbd9f72fb40b8cdd38db444e21"
+        },
+        {
+          "url": "proofs/a-billion-tokens-later/CubicResidual.lean",
+          "role": "supplementary-file",
+          "bytes": 2854,
+          "sha256": "d3bcc6356add8ffd5e5930cf143f95aeb428ef3ca87672720b8563074c8932bd"
+        },
+        {
+          "url": "proofs/a-billion-tokens-later/FivePortQueries.lean",
+          "role": "supplementary-file",
+          "bytes": 2017,
+          "sha256": "1789eaac30101b39ed7bff1acff1da1ac49f255f96fd08eb1a010a686dbb7b3d"
+        },
+        {
+          "url": "proofs/a-billion-tokens-later/ProfileCounts.lean",
+          "role": "supplementary-file",
+          "bytes": 2811,
+          "sha256": "d1e6411e85c45dd8a3ccb74b1179ed9027ea07728ccc742607b8b4dedc872232"
+        },
+        {
+          "url": "proofs/a-billion-tokens-later/ThreeColors.lean",
+          "role": "supplementary-file",
+          "bytes": 1742,
+          "sha256": "bda623a891288e2860a92eae53ad2f9438f5a9f34e969e73ef91b95c29ab82b9"
+        },
+        {
+          "url": "proofs/a-billion-tokens-later/WindingCuts.lean",
+          "role": "supplementary-file",
+          "bytes": 4244,
+          "sha256": "aefdcc84b496763a9ae254499d03243baa17b29b0977a4fb6c74465d8441182c"
+        },
+        {
+          "url": "proofs/a-billion-tokens-later/metrics.json",
+          "role": "supplementary-file",
+          "bytes": 17443,
+          "sha256": "1734f8c1b41f9340e418b7510f2755985070b6de530e73a20fabaced0b4b621a"
+        },
+        {
+          "url": "proofs/a-billion-tokens-later/case-data.json",
+          "role": "supplementary-file",
+          "bytes": 3413,
+          "sha256": "19fd16185c775e7f8ffc0f0cda8471393727e2c1bbe868980b7f841769113841"
+        },
+        {
+          "url": "proofs/a-billion-tokens-later/five-terminal-gluing-tests.pdf",
+          "role": "supplementary-file",
+          "bytes": 827023,
+          "sha256": "22b080c1bf705c4871ace4915190c4ba959fd0688c1e30cc188510ce7debf067"
+        },
+        {
+          "url": "proofs/a-billion-tokens-later/reader-edition.zip",
+          "role": "supplementary-file",
+          "bytes": 604616,
+          "sha256": "55956f952da95aa59392f4df7812dfd62164ba90b39c2cbca8866b742b705729"
+        },
+        {
+          "url": "papers/a-billion-tokens-later-323fdb2db8.pdf",
+          "role": "archived-edition",
+          "bytes": 2856121,
+          "sha256": "323fdb2db848c943cbd49484183418a1429d2a7ad40810d9930cfb6e4e39bc86"
+        }
+      ]
+    },
+    {
+      "id": "root-orbit-precision",
+      "title": "Root-orbit precision in tree reconstruction",
+      "area": "Research",
+      "kind": "Paper",
+      "url": "paper-root-orbit-precision.html",
+      "summary": "The paper gives exact reconstruction formulas for paths and double stars, and checks the proposed precision bound for every tree on 2 to 16 vertices.",
+      "artifacts": [
+        {
+          "url": "papers/root-orbit-precision-reader-edition.pdf",
+          "role": "publication",
+          "bytes": 2100926,
+          "sha256": "87a47b31617ea185983e4fc19b0ee274123f5e9386a2532c919a4c50b464eac0"
+        },
+        {
+          "url": "proofs/root-orbit-precision/branch-precision-replay.zip",
+          "role": "supplementary-file",
+          "bytes": 448979,
+          "sha256": "b3b48396260be0095df170b4153db554725aa9826ed82ca0d7db18900df13352"
+        },
+        {
+          "url": "papers/root-orbit-precision-print-edition-cec5394c13.pdf",
+          "role": "archived-edition",
+          "bytes": 2079978,
+          "sha256": "cec5394c13b9d8a345d263aa39af8cecacccf43c8b925a37b29f6506233e0b0c"
+        }
+      ]
+    },
+    {
+      "id": "prime-shifted-cofactors",
+      "title": "Prime shifted cofactors at 76,441 in the Erdős-Straus equation",
+      "area": "Research",
+      "kind": "Paper",
+      "url": "paper-prime-shifted-cofactors.html",
+      "summary": "At the prime 76,441, the only positive parameter triple with a prime shifted cofactor is (3, 55, 659), giving search modulus 660. The classification covers all positive parameters. In the paper’s census of 6,361 eligible primes through five million, this input alone attains the sharp cutoff multiplier. Mizony and Gardes recorded the 659 witness in 2012.",
+      "artifacts": [
+        {
+          "url": "papers/prime-shifted-cofactors-reader-edition.pdf",
+          "role": "publication",
+          "bytes": 585347,
+          "sha256": "85968ebb1541d32e406d18b27367842691cf25192ec09e9280bebcf55e1719e9"
+        },
+        {
+          "url": "proofs/prime-shifted-cofactors/Classification.lean",
+          "role": "supplementary-file",
+          "bytes": 10439,
+          "sha256": "ddc1f6755ba65aba3bfdb982ef3de510142c4bbbd9f72fb40b8cdd38db444e21"
+        },
+        {
+          "url": "proofs/prime-shifted-cofactors/reader-edition.zip",
+          "role": "supplementary-file",
+          "bytes": 87252,
+          "sha256": "4588a693e6ab51a4918ebbbc2a7874e2707900cfebfdc23d6dde9f8c4ca6d01d"
+        },
+        {
+          "url": "papers/prime-cofactors-at-76441-journal-r2-461c291390.pdf",
+          "role": "archived-edition",
+          "bytes": 269525,
+          "sha256": "461c29139015af8fe7dfcdb4cce4f8111b05146f4ae80d884da3dc6c0306c4e9"
+        }
+      ]
+    },
+    {
+      "id": "fixed-cofactor-study",
+      "title": "Least moduli and witness multiplicities for fixed shifted cofactors",
+      "area": "Research",
+      "kind": "Supplement",
+      "url": "paper-fixed-cofactor-study.html",
+      "summary": "One exponent calculation gives the least modulus for a prime-power cofactor parameter. For Mersenne cofactors, two diagonals count witnesses and identify when they give the same unit fractions. This edition joins four earlier notes.",
+      "artifacts": [
+        {
+          "url": "papers/fixed-cofactor-study.pdf",
+          "role": "publication",
+          "bytes": 254124,
+          "sha256": "18624ac87f657d661616f87b8cfda7aa247a1e50c6a1bb99bee4cfeb0c90e282"
+        },
+        {
+          "url": "proofs/fixed-cofactor-study/replay.py",
+          "role": "supplementary-file",
+          "bytes": 1438,
+          "sha256": "3dde24f0be2c7ee65fc8d0a12d037c60970cc698f5c90a00038a1a477f3df78e"
+        },
+        {
+          "url": "proofs/fixed-cofactor-study/manuscript.html",
+          "role": "supplementary-file",
+          "bytes": 9019,
+          "sha256": "379b1105a13844c91fe7cbbb7a8305cff3b2bdea86bb5705048b33b22bf8a42c"
+        },
+        {
+          "url": "proofs/fixed-cofactor-study/proof.zip",
+          "role": "supplementary-file",
+          "bytes": 34811,
+          "sha256": "fa5f21dd91f9b94bade2f9d92622a9e4c5fed076b48820091ac8bf11c24080cd"
+        }
+      ]
+    }
+  ]
+}

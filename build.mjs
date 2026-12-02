@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { platformPages, technologyCatalogue } from './platform.mjs';
 import { ribbonArtwork } from './method.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -60,8 +61,12 @@ function nav(route, file, label, inSection = false) {
 }
 const latest = records[0];
 function shell(route,title,description,main,publication=null) {
-  const inResearch = route === 'research.html' || route === 'papers.html' || Boolean(publication);
+  const inResearch = route === 'research.html' || route === 'papers.html' || route === 'filters.html' || Boolean(publication);
   const section = inResearch ? 'Research' : route === 'cyber.html' ? 'Cyber' : '';
+  const platform = ['index.html','cyber.html','technology.html','filters.html'].includes(route);
+  const preview = route === 'cyber.html' ? ['trust-stack-share.jpg', 'Plenum Cyber with an exploded circuit assembly.']
+    : route === 'index.html' || route === 'technology.html' ? ['woven-alloy-share.jpg', 'Plenum with a woven metal trefoil.']
+    : ['plenum-preview-v1.jpg?v=inquiry', 'Fine black paths spreading from a common point on a white field.'];
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -104,18 +109,20 @@ function shell(route,title,description,main,publication=null) {
   <meta property="og:title" content="${escape(title)}">
   <meta property="og:description" content="${escape(description)}">
   <meta property="og:url" content="${siteURL}${route==='index.html'?'':route}">
-  <meta property="og:image" content="${siteURL}plenum-preview-v1.jpg?v=inquiry">
+  <meta property="og:image" content="${siteURL}${preview[0]}">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Fine black paths spreading from a common point on a white field.">
+  <meta property="og:image:alt" content="${preview[1]}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="${siteURL}plenum-preview-v1.jpg?v=inquiry">
-  <meta name="twitter:image:alt" content="Fine black paths spreading from a common point on a white field.">
+  <meta name="twitter:image" content="${siteURL}${preview[0]}">
+  <meta name="twitter:image:alt" content="${preview[1]}">
+  ${route === 'technology.html' ? '<link rel="alternate" type="application/json" href="technology.json">' : ''}
   <link rel="icon" href="plenum-icon.png?v=knot-1" type="image/png" sizes="180x180">
   <link rel="icon" href="plenum-mark.svg?v=knot-1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
-  <link rel="stylesheet" href="journal.css?v=plenum-areas-1">
+  <link rel="stylesheet" href="journal.css?v=studio-1">
+  ${platform ? '<link rel="stylesheet" href="platform.css?v=studio-1"><script defer src="platform.js?v=studio-1"></script>' : ''}
   <script defer src="journal.js?v=plenum-areas-1"></script>
   <script defer src="starfield.js?v=oled-1"></script>
 </head>
@@ -126,7 +133,7 @@ function shell(route,title,description,main,publication=null) {
     <div class="identity"><a class="brand" href="index.html" aria-label="Plenum home"><img src="plenum-lockup.svg?v=knot-1" width="103" height="30" alt="Plenum"></a>
       ${section ? `<a class="division-name" href="${section.toLowerCase()}.html">${section}</a>` : ''}
     </div>
-    <nav aria-label="Main navigation">${nav(route,'research.html','Research',inResearch)}${nav(route,'cyber.html','Cyber')}${nav(route,'about.html','Company')}</nav>
+    <nav aria-label="Main navigation">${nav(route,'technology.html','Technology')}${nav(route,'research.html','Research',inResearch)}${nav(route,'cyber.html','Cyber')}${nav(route,'about.html','Company')}</nav>
       <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="true" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
           <path class="moon" d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z"/>
@@ -150,35 +157,6 @@ function figure(rec) {
     </figcaption>
   </figure>`;
 }
-function home() {
-  return shell('index.html','Plenum','Plenum builds products in mathematical research and cybersecurity.',`
-  <main id="main" class="shell">
-    <section class="plenum-intro" aria-labelledby="plenum-title">
-      <div><h1 id="plenum-title">Plenum</h1>
-        <p class="division-intro">An autonomous superintelligence company building products in mathematical research and cybersecurity.</p></div>
-      <div class="hero-knot" aria-hidden="true"></div>
-    </section>
-    <nav class="areas" aria-label="Product areas">
-      <a href="research.html"><span class="area-name">Research</span><span class="area-summary">Mathematical papers, formal proofs and reproducible computations.</span><span class="area-arrow" aria-hidden="true">→</span></a>
-      <a href="cyber.html"><span class="area-name">Cyber</span><span class="area-summary">Defensive security for teams that build and distribute software.</span><span class="area-arrow" aria-hidden="true">→</span></a>
-    </nav>
-    <a class="legacy-link" id="recent-papers" href="papers.html#recent-papers">Full publication catalogue</a>
-  </main>`);
-}
-function cyber() {
-  return shell('cyber.html','Plenum Cyber','Defensive security for software releases, signing keys and recovery.',`
-  <main id="main" class="shell cyber-page">
-    <header class="cyber-intro">
-      <h1>Cyber</h1><p class="division-intro">We build defensive security products for the people who sign, ship and maintain software.</p>
-    </header>
-    <section class="cyber-focus" aria-labelledby="cyber-focus-title">
-      <div><h2 id="cyber-focus-title">Software release security</h2><p>Our products are in development. These questions guide the work.</p></div>
-      <dl><div><dt>Authenticity</dt><dd>How can an operator verify who signed a release and whether its contents changed?</dd></div>
-        <div><dt>Recovery</dt><dd>If a signing key is lost, who can authorize a replacement?</dd></div>
-        <div><dt>Evidence</dt><dd>Which records would let a second operator check that decision independently?</dd></div></dl>
-    </section>
-  </main>`);
-}
 function research() {
   const highlights=(homeSelection.length?homeSelection:records.slice(0,3)).map(r=>`<article class="recent-entry">
     <div class="small-meta">${time(r,true)}<span>${pageLabel(r)}</span></div>
@@ -190,7 +168,7 @@ function research() {
       <div class="institution-copy">
         <h1 id="institution-title">Research</h1>
         <p class="division-intro">Explore our mathematical results and the proofs, code and data you can use to check them.</p>
-        <div class="actions"><a class="button" href="papers.html">Explore the papers</a><a class="text-link" href="#recent-title">Selected research</a></div>
+        <div class="actions"><a class="button" href="papers.html">Explore the papers</a><a class="text-link" href="filters.html">Try the prime filter explorer</a></div>
       </div>
       ${ribbonArtwork()}
     </section>
@@ -293,7 +271,23 @@ function paper(rec) {
     </div>
   </main>`,rec);
 }
-const pages = {'index.html':home(),'research.html':research(),'cyber.html':cyber(),'papers.html':archive(),'about.html':about()};
+function artifact(relative, role) {
+  const data = fs.readFileSync(path.join(root, relative));
+  return { url: relative, role, bytes: data.length, sha256: createHash('sha256').update(data).digest('hex') };
+}
+const catalogue = technologyCatalogue(records, cofactorSupplement, artifact);
+fs.writeFileSync(path.join(root, 'technology.json'), JSON.stringify(catalogue, null, 2) + '\n');
+const filterPaper = records.find(r => r.id === 'minimal-prime-filters');
+const pages = { ...platformPages({ shell, escape, catalogue, records, filterPaper }), 'research.html': research(), 'papers.html': archive(), 'about.html': about() };
 for (const rec of [...records,cofactorSupplement]) pages[permalink(rec)] = paper(rec);
+const publicIds = new Set();
+for (const entry of catalogue.entries) {
+  if (publicIds.has(entry.id)) throw new Error('Duplicate technology ID: ' + entry.id);
+  publicIds.add(entry.id);
+  const [file, anchor] = entry.url.split('#');
+  if (!pages[file] || (anchor && !pages[file].includes('id="' + anchor + '"'))) {
+    throw new Error('Missing technology destination: ' + entry.url);
+  }
+}
 for (const [name,content] of Object.entries(pages)) fs.writeFileSync(path.join(root,name),content.replace(/^[ \t]+$/gm,''),'utf8');
 console.log('Built ' + records.length + ' publications across ' + Object.keys(pages).length + ' static pages.');
