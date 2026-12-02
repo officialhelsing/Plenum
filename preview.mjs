@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const records = JSON.parse(fs.readFileSync(path.join(root,'catalogue.json'),'utf8'));
-const paths = new Set(['index.html','about.html','papers.html','journal.css','journal.js','starfield.js','plenum-mark.svg','plenum-lockup.svg','plenum-preview-v1.jpg','plenum-icon.png','catalogue.json']);
+const paths = new Set(['index.html','about.html','research.html','cyber.html','papers.html','journal.css','journal.js','starfield.js','plenum-mark.svg','plenum-lockup.svg','plenum-preview-v1.jpg','plenum-icon.png','catalogue.json']);
 const supplement=JSON.parse(fs.readFileSync(path.join(root,'cofactor-supplement.json'),'utf8'));
 for (const row of [...records,supplement]) {
   paths.add('paper-'+row.id+'.html');
@@ -29,4 +29,4 @@ http.createServer((request,response)=>{
     if (request.method==='HEAD') response.end();
     else fs.createReadStream(target).on('error',()=>response.destroy()).pipe(response);
   });
-}).listen(port,'127.0.0.1',()=>console.log('Plenum Research preview at http://127.0.0.1:'+port+'/'));
+}).listen(port,'127.0.0.1',()=>console.log('Plenum preview at http://127.0.0.1:'+port+'/'));

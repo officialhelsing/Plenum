@@ -1,6 +1,6 @@
 # Add a paper
 
-The publication source is `catalogue.json`. The generated home page, archive, and individual paper pages all read from the same records at build time.
+The publication source is `catalogue.json`. The generated Research landing page, archive, and individual paper pages all read from the same records at build time.
 
 1. Put the approved PDF in `papers/`. Keep its filename stable once people start linking to it. Put any approved supplementary files in `proofs/<id>/`, using the exact published file bytes.
 2. Append one record to `catalogue.json`. Give it a permanent ID and the publication time with its time-zone offset. State the actual finding in `result` and explain what the proof or replay checks in `evidence`. Supply the public filenames in `files`. A publication without separate attachments can use an empty list.
@@ -23,7 +23,7 @@ This example uses a paper already in the catalogue. Use its shape with the next 
 }
 ```
 
-The archive automatically lists the newest paper first. To include a paper in the homepage selection, give it a `homeSummary` describing its result and scope in one or two sentences. Selected papers appear in the order of their records in `catalogue.json`. If no papers have a summary, the homepage shows the three latest records.
+The archive automatically lists the newest paper first. To include a paper on the Research landing page, give it a `homeSummary` describing its result and scope in one or two sentences. Selected papers appear in the order of their records in `catalogue.json`. If no papers have a summary, the Research page shows the three latest records.
 
 A record can also name an illustration with `figure.image`, `figure.alt`, `figure.caption`, and the supporting PDF page in `figure.sourcePage`. The illustration appears on that paper's detail page and links to its source. The eight filter sets in the current illustrated record reproduce Table 2 of that PDF.
 
