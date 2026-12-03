@@ -116,7 +116,8 @@ function shell(route,title,description,main,publication=null) {
   <link rel="icon" href="plenum-mark.svg?v=knot-1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
   <link rel="stylesheet" href="journal.css?v=${journalStyles[route] ?? 'nav-1'}">
-  <link rel="stylesheet" href="../masthead.css?v=nav-2">
+  <link rel="stylesheet" href="../masthead.css?v=nav-3">
+  <script defer src="../scroll.js"></script>
   <script defer src="journal.js?v=${route === 'papers.html' ? 'paper-order-2' : 'research-1'}"></script>
 </head>
 <body data-route="${route}" data-newest="${escape(latest.published)}">
