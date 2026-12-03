@@ -1,0 +1,45 @@
+.torus {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  min-height: min(52rem, calc(100svh - var(--mast-height)));
+}
+main.torus { padding-block: 1rem clamp(1rem, 4svh, 3rem); }
+.torus h1 {
+  font-size: clamp(2.6rem, 4.85vw, 4.35rem);
+  letter-spacing: -.064em;
+  text-wrap: balance;
+  margin-bottom: .45em;
+}
+.torus p {
+  max-width: 43ch;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 1.43vw, 1.28rem);
+  line-height: 1.53;
+  text-wrap: pretty;
+}
+.torus article a {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 44px;
+  margin-top: 1.25rem;
+  font-size: .94rem;
+  text-decoration: none;
+}
+.torus article a:is(:hover,:focus-visible) { text-decoration: underline; }
+.torus figure { width: 100%; justify-self: center; }
+.torus .orbit { margin-inline: auto; }
+@media (min-width: 48.01rem) {
+  .torus figure { max-width: max(18rem, calc((96svh - var(--mast-height) - 1rem) * 1.2)); }
+}
+@media (max-width: 48rem) {
+  .torus { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-content: center; }
+  .torus figure { max-width: min(23rem, 46svh); }
+  .torus article { max-width: 29rem; justify-self: center; }
+  .torus h1 { font-size: clamp(2.2rem, 9.6vw, 3.1rem); }
+}
+@media print {
+  .torus article a { display: none; }
+}
