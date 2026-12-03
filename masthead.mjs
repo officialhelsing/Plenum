@@ -1,10 +1,8 @@
 import { posix as path } from 'node:path';
 
-// This order is shared by every public page. Add destinations at the end.
 const destinations = [
   { label: 'About', page: 'about.html', researchPage: 'research/about.html' },
-  { label: 'Research', page: 'research/index.html' },
-  { label: 'Papers', page: 'research/papers.html' }
+  { label: 'Research', page: 'research/index.html' }
 ];
 
 export function masthead(page) {
@@ -13,8 +11,6 @@ export function masthead(page) {
   const href = target => path.relative(directory, target).replace(/(^|\/)index\.html$/, '$1') || './';
   let section = page;
   if (page === 'index.html') section = 'about.html';
-  if (page.startsWith('research/paper-')) section = 'research/papers.html';
-
   const links = destinations.map(destination => {
     const target = research && destination.researchPage ? destination.researchPage : destination.page;
     let current = '';

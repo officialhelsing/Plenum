@@ -252,7 +252,6 @@ function about() {
       <h1>Our mission</h1>
       <div class="company-copy">
         <p>${escape(mission)}</p>
-        <a class="text-link explore" href="papers.html">Explore the papers</a>
       </div>
     </div>
   </main>`);
