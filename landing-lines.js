@@ -28,15 +28,25 @@
   const duration = 650;
   const swapAt = 280;
   copy.style.setProperty('--line-duration', duration + 'ms');
-  let current = 0;
+  const lastKey = 'plenum.lastHeading';
+  let previous;
+  try { previous = sessionStorage.getItem(lastKey); } catch {}
+  let remaining = [];
   let visible = false;
   let timer;
 
-  function show(index) {
-    current = index;
-    const [heading, text] = lines[index];
+  function showNext() {
+    // Draw without replacement. A new round or reload can still contain the last line.
+    if (!remaining.length) remaining = lines.slice();
+    const skip = remaining.findIndex(([heading]) => heading === previous);
+    const choices = remaining.length - (skip < 0 ? 0 : 1);
+    let index = Math.floor(Math.random() * choices);
+    if (skip >= 0 && index >= skip) index++;
+    const [heading, text] = remaining.splice(index, 1)[0];
     title.textContent = heading;
     question.textContent = text;
+    previous = heading;
+    try { sessionStorage.setItem(lastKey, heading); } catch {}
   }
 
   function captureText() {
@@ -47,11 +57,7 @@
   function schedule() {
     clearTimeout(timer);
     copy.classList.remove('is-shifting');
-    if (reduced.matches) {
-      if (current) show(0);
-      return;
-    }
-    if (visible && !document.hidden) timer = setTimeout(advance, 8000);
+    if (!reduced.matches && visible && !document.hidden) timer = setTimeout(advance, 8000);
   }
 
   function advance() {
@@ -60,7 +66,7 @@
     captureText();
     copy.classList.add('is-shifting');
     timer = setTimeout(() => {
-      show((current + 1) % lines.length);
+      showNext();
       // Let a few strips of the previous line linger across the cut.
       const echo = 85;
       timer = setTimeout(() => {
@@ -70,7 +76,7 @@
     }, swapAt);
   }
 
-  show(0);
+  showNext();
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     schedule();
