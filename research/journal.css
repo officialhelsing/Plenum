@@ -199,12 +199,9 @@ body:has(.frontier-view[open]) { padding-inline-end: var(--frontier-gutter); }
       background-color: var(--muted);
       background-image:
         radial-gradient(ellipse 13% 170% at 50% 110%,
-          light-dark(#455467, #ced9e9) 0%, light-dark(#647184, #fff) 37%,
-          light-dark(#465467, #e0ebfa) 49%, transparent 88%),
+          #ced9e9 0%, #fff 37%, #e0ebfa 49%, transparent 88%),
         linear-gradient(174deg,
-          light-dark(#27303c, #adb9c9) 12%, light-dark(#566373, #f8fbff) 44%,
-          light-dark(#121921, #8593a5) 52%, light-dark(#485567, #e3eaf1) 78%,
-          light-dark(#25303d, #acb6c3) 98%);
+          #adb9c9 12%, #f8fbff 44%, #8593a5 52%, #e3eaf1 78%, #acb6c3 98%);
       background-size: 200% 100%, 100% 100%;
       background-repeat: no-repeat;
       background-position: 52% center, center;
@@ -212,8 +209,16 @@ body:has(.frontier-view[open]) { padding-inline-end: var(--frontier-gutter); }
       background-clip: text;
       color: transparent;
     }
+    :root[data-theme="light"] .frontier-wordmark {
+      background-image:
+        radial-gradient(ellipse 16% 185% at 50% 112%,
+          #6b7787 0%, #6b7787 35%, #02060c 62%, transparent 96%),
+        linear-gradient(174deg,
+          #080e16 12%, #3f5063 44%, #010308 50%, #131a25 76%, #435264 98%);
+    }
     @media (prefers-reduced-motion: no-preference) {
       .frontier-wordmark { animation: frontier-wave 4.8s cubic-bezier(.4, .14, .32, .88) infinite; }
+      :root[data-theme="light"] .frontier-wordmark { animation-timing-function: linear; }
     }
   }
 }
