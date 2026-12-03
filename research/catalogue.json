@@ -259,14 +259,16 @@
   },
   {
     "id": "projective-simplex",
-    "title": "Two copies of the projective simplex suffice in even characteristic",
+    "title": "Optimal functional batch codes from the doubled projective simplex",
     "published": "2026-12-02T11:03:22Z",
     "pdf": "papers/projective-simplex.pdf",
-    "pages": 4,
-    "result": "Over a finite field of characteristic two with at least four elements, let N be the number of projective points. Two servers on each point can serve every list of N + 1 simultaneous linear requests, including repetitions. Each request uses at most two servers, and 2N servers is optimal. This settles the remaining case of Open Problem 3.13 of Kılıç, Ravagnani and Salizzoni.",
-    "evidence": "Lean proves that the weighted permutation sum used in the proof is nonzero. Sections 3 and 4 deduce the existence of disjoint recovery sets and prove the matching storage lower bound. The downloadable bundle includes the editable manuscript, Lean source, numerical checks and replay instructions.",
+    "pages": 5,
+    "result": "Let N be the number of one-dimensional subspaces of a positive-dimensional vector space over a finite field. Two copies of each projective direction serve every list of N + 1 requests, including repetitions. Each request uses at most two columns, and no shorter code can serve every list. This answers Open Problem 3.13 of Kılıç, Ravagnani and Salizzoni.",
+    "evidence": "The Lean proof covers the doubled construction and the minimum length over all competing codes, including those with unrestricted recovery sets. On 3 December 2026, an independent internal AI referee compared the theorem with the published question and rebuilt all 12 Lean modules from the PDF attachments. This preprint has not undergone external peer review.",
     "files": [
-      "Shift.lean",
+      "Simplex.lean",
+      "ProjectiveSimplex-Lean.zip",
+      "journal.html",
       "proof.zip"
     ],
     "anchorDigest": "d949fc186ea2f4d5ef3640e42a6b38c8f5bedc6052d2c9335493e978b3dcde03"

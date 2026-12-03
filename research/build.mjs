@@ -179,7 +179,10 @@ function research() {
   <template id="frontier-art"><dialog class="frontier-view" aria-label="Frontier artwork" autofocus>${frontierArtwork}</dialog></template>
   <script defer src="frontier.js?v=glitch-1"></script>`);
 }
-function fileLabel(name){
+function fileLabel(name, paperId){
+  if(paperId==='projective-simplex' && name==='proof.zip') return 'Complete supplement (ZIP)';
+  if(name==='ProjectiveSimplex-Lean.zip') return 'Full Lean project and replay instructions (ZIP)';
+  if(name==='journal.html') return 'Editable manuscript (HTML)';
   if(name==='case-data.json') return 'Anonymous case data (JSON)';
   if(name==='five-terminal-gluing-tests.pdf') return 'Five-terminal paper (PDF, 10 pages)';
   if(name==='manuscript.html') return 'Editable manuscript (HTML)';
@@ -191,7 +194,7 @@ function fileLabel(name){
 }
 function downloads(rec) {
   const files=[...rec.files.filter(n=>n.endsWith('.lean')),...rec.files.filter(n=>!n.endsWith('.lean')&&!n.endsWith('.zip')),...rec.files.filter(n=>n.endsWith('.zip'))];
-  return files.length?`<ul class="downloads" aria-label="Public supplementary files">${files.map(name=>`<li><a download href="proofs/${rec.id}/${encodeURIComponent(name)}">${escape(fileLabel(name))}</a></li>`).join('')}</ul>`:'';
+  return files.length?`<ul class="downloads" aria-label="Public supplementary files">${files.map(name=>`<li><a download href="proofs/${rec.id}/${encodeURIComponent(name)}">${escape(fileLabel(name, rec.id))}</a></li>`).join('')}</ul>`:'';
 }
 function proofAndReplay(rec) {
   const overlap = cofactorSupplement.supplementFor.includes(rec.id)
