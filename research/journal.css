@@ -185,11 +185,13 @@ details { min-width: 0; scroll-margin-top: 1.25rem; }
   padding: 0;
   border: 0;
   outline: 0;
-  background: #000;
+  background: transparent;
   overflow: hidden;
 }
 .frontier-view::backdrop { background: transparent; }
-.frontier-view img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.frontier-view img { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.frontier-view:has(canvas) img { opacity: 0; }
+.frontier-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
 html:has(.frontier-view[open]) { overflow: hidden; scrollbar-gutter: auto; }
 body:has(.frontier-view[open]) { padding-inline-end: var(--frontier-gutter); }
 @supports (background-clip: text) or (-webkit-background-clip: text) {

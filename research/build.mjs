@@ -57,7 +57,7 @@ const paperId = rec => 'paper-' + rec.id;
 const permalink = rec => paperId(rec) + '.html';
 const displayTitle = rec => escape(rec.title).replaceAll('Erdős-Straus','<span class="equation-name">Erdős-Straus</span>');
 const latest = records[0];
-const journalStyles = { 'index.html': 'frontier-portrait-1', 'papers.html': 'paper-search-2' };
+const journalStyles = { 'index.html': 'frontier-glitch-1', 'papers.html': 'paper-search-2' };
 const frontierArtwork = '<img src="frontier-portrait.png" width="960" height="960" alt="A halftone portrait of Jesus surrounded by code and prismatic light">';
 function shell(route,title,description,main,publication=null) {
   const preview = ['plenum-preview-v1.jpg?v=inquiry', 'Fine black paths spreading from a common point on a white field.'];
@@ -179,7 +179,7 @@ function research() {
     <a class="legacy-link" id="recent-papers" href="papers.html#recent-papers">Full publication catalogue</a>
   </main>
   <template id="frontier-art"><dialog class="frontier-view" aria-label="Frontier artwork" autofocus>${frontierArtwork}</dialog></template>
-  <script defer src="frontier.js?v=portrait-1"></script>`);
+  <script defer src="frontier.js?v=glitch-1"></script>`);
 }
 function fileLabel(name){
   if(name==='case-data.json') return 'Anonymous case data (JSON)';
