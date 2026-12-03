@@ -12,8 +12,8 @@
         {
           "url": "https://officialhelsing.github.io/Plenum/research/papers/projective-simplex.pdf",
           "role": "publication",
-          "bytes": 276884,
-          "sha256": "d949fc186ea2f4d5ef3640e42a6b38c8f5bedc6052d2c9335493e978b3dcde03"
+          "bytes": 335079,
+          "sha256": "071d4ad964bb437f07f9da99f618e044cb3048e92703ec7e55a34f8b2d875dce"
         },
         {
           "url": "https://officialhelsing.github.io/Plenum/research/proofs/projective-simplex/Shift.lean",
@@ -40,8 +40,8 @@
         {
           "url": "https://officialhelsing.github.io/Plenum/research/papers/five-point-deletion-counts.pdf",
           "role": "publication",
-          "bytes": 242948,
-          "sha256": "4cd0d65030c84e753743f24e1b5edb5ce2f2b0be7b351256598c2418ac20df71"
+          "bytes": 298973,
+          "sha256": "ada17c851aaf41031087444a0b58139c636f7447d4122149b2d36a9fe7595dd2"
         },
         {
           "url": "https://officialhelsing.github.io/Plenum/research/proofs/five-point-deletion-counts/FivePoints.lean",
@@ -86,8 +86,8 @@
         {
           "url": "https://officialhelsing.github.io/Plenum/research/papers/minimal-prime-filters-reader-edition.pdf",
           "role": "publication",
-          "bytes": 489355,
-          "sha256": "dbeb51a50f89ed3309ac6b510b813e5b399c9a76d15d69669a963c29b454f9e5"
+          "bytes": 555285,
+          "sha256": "cb4eed5ed9a9b3969940a5e34dc5093ae38a016988c2fe84ed476410dd22c76c"
         },
         {
           "url": "https://officialhelsing.github.io/Plenum/research/proofs/minimal-prime-filters/Classification.lean",
@@ -126,8 +126,8 @@
         {
           "url": "https://officialhelsing.github.io/Plenum/research/papers/exact-upper-band-reader-edition.pdf",
           "role": "publication",
-          "bytes": 582589,
-          "sha256": "356501579ef2cc3290f93d14370843c12ea136a31e631a680fe3c362a651a1e1"
+          "bytes": 645791,
+          "sha256": "2c72dc193660265ef8d2488caf88feb284ac6d3d3d4c15fd49ad2edb1fd7d531"
         },
         {
           "url": "https://officialhelsing.github.io/Plenum/research/proofs/exact-upper-band/Ranked.lean",
@@ -154,8 +154,8 @@
         {
           "url": "https://officialhelsing.github.io/Plenum/research/papers/residue-classes-reader-edition.pdf",
           "role": "publication",
-          "bytes": 421619,
-          "sha256": "b4097d2321d9e42bfabb1be088d30c9a31d90cae2b2463023321d862eb7ad0fc"
+          "bytes": 481107,
+          "sha256": "d8f4b7038b80f108fc8a7521bd0e75005770363a92ca0824cef9ccc75299efef"
         },
         {
           "url": "https://officialhelsing.github.io/Plenum/research/proofs/residue-classes/CofactorSpectrum.lean",
@@ -182,8 +182,8 @@
         {
           "url": "https://officialhelsing.github.io/Plenum/research/papers/pentagon-gluings-reader-edition.pdf",
           "role": "publication",
-          "bytes": 323691,
-          "sha256": "781b8da3f1cc8ec7c873570fa303b227063740b926394d7504f736bbc6a4e5d9"
+          "bytes": 382418,
+          "sha256": "af571c22e11f9e3ce511ba53be27384906c21d529cd6f725349ab5c9a5a4c75c"
         },
         {
           "url": "https://officialhelsing.github.io/Plenum/research/proofs/pentagon-gluings/PentagonSmith.lean",
@@ -210,8 +210,8 @@
         {
           "url": "https://officialhelsing.github.io/Plenum/research/papers/mersenne-moduli-reader-edition.pdf",
           "role": "publication",
-          "bytes": 498192,
-          "sha256": "639e1c3aadf2c43cf323ed9bc8b218252d14a6b951be94c7e1567b3f2b91afe3"
+          "bytes": 556056,
+          "sha256": "5267b39f187f99966e60c1e7e9d50d705378ef2440faea07b2408674d362f499"
         },
         {
           "url": "https://officialhelsing.github.io/Plenum/research/proofs/mersenne-moduli/Mersenne.lean",
@@ -238,8 +238,8 @@
         {
           "url": "https://officialhelsing.github.io/Plenum/research/papers/mersenne-expansions-reader-edition.pdf",
           "role": "publication",
-          "bytes": 524318,
-          "sha256": "0c889f9d431c2f60cb6a83f6e1319c042837a8fc9fda298ad7698f031d70d3c8"
+          "bytes": 586598,
+          "sha256": "7f043a6058edfc4a886dbecd32e8c078fbc2061e02ee4a6116ddfa7277e7b156"
         },
         {
           "url": "https://officialhelsing.github.io/Plenum/research/proofs/mersenne-expansions/Fibers.lean",
@@ -266,8 +266,8 @@
         {
           "url": "https://officialhelsing.github.io/Plenum/research/papers/largest-shifted-cofactors-reader-edition.pdf",
           "role": "publication",
-          "bytes": 526810,
-          "sha256": "6a190b239b88ec3f2c37331b65d7a4f3a5d9fe35384484be823849a75442a27f"
+          "bytes": 584386,
+          "sha256": "b15bca07418a04e272fe5f04e695246086205c586ff3f567bafc092a63a2a809"
         },
         {
           "url": "https://officialhelsing.github.io/Plenum/research/proofs/largest-shifted-cofactors/UpperBand.lean",
@@ -294,8 +294,8 @@
         {
           "url": "https://officialhelsing.github.io/Plenum/research/papers/least-moduli-reader-edition.pdf",
           "role": "publication",
-          "bytes": 407514,
-          "sha256": "01b4cf5241dd3a9ed453640797f945af66244906a97029ff51e5bffbbd47ff2d"
+          "bytes": 464294,
+          "sha256": "1f1d434bda24b8387f6a5de586e25241a8b42d4cc313c1af3f59992c66ffb765"
         },
         {
           "url": "https://officialhelsing.github.io/Plenum/research/proofs/least-moduli/LeastModulus.lean",
@@ -322,8 +322,8 @@
         {
           "url": "https://officialhelsing.github.io/Plenum/research/papers/a-billion-tokens-later-reader-edition.pdf",
           "role": "publication",
-          "bytes": 2929022,
-          "sha256": "cbbef50283d4243a8afeddf8c4a49cf1c49748d2801d4dcee1fd35ab2e757d43"
+          "bytes": 4617488,
+          "sha256": "69b71edfa7e745a3ac42079cb0b07caf08984ff2a4af7c7adb4a20801bad6aba"
         },
         {
           "url": "https://officialhelsing.github.io/Plenum/research/proofs/a-billion-tokens-later/Classification.lean",
@@ -376,8 +376,8 @@
         {
           "url": "https://officialhelsing.github.io/Plenum/research/proofs/a-billion-tokens-later/five-terminal-gluing-tests.pdf",
           "role": "supplementary-file",
-          "bytes": 827023,
-          "sha256": "22b080c1bf705c4871ace4915190c4ba959fd0688c1e30cc188510ce7debf067"
+          "bytes": 1044512,
+          "sha256": "7dc047c24e935b733c0f375525a23192c57960e13c96cd2c884d371404c5c164"
         },
         {
           "url": "https://officialhelsing.github.io/Plenum/research/proofs/a-billion-tokens-later/reader-edition.zip",
@@ -398,8 +398,8 @@
         {
           "url": "https://officialhelsing.github.io/Plenum/research/papers/root-orbit-precision-reader-edition.pdf",
           "role": "publication",
-          "bytes": 2100926,
-          "sha256": "87a47b31617ea185983e4fc19b0ee274123f5e9386a2532c919a4c50b464eac0"
+          "bytes": 3627808,
+          "sha256": "9c38c654196b5c769c0c4524ba99a5c9ce8c87fc2a3fedaf17383686931d383d"
         },
         {
           "url": "https://officialhelsing.github.io/Plenum/research/proofs/root-orbit-precision/branch-precision-replay.zip",
@@ -420,8 +420,8 @@
         {
           "url": "https://officialhelsing.github.io/Plenum/research/papers/prime-shifted-cofactors-reader-edition.pdf",
           "role": "publication",
-          "bytes": 585347,
-          "sha256": "85968ebb1541d32e406d18b27367842691cf25192ec09e9280bebcf55e1719e9"
+          "bytes": 655780,
+          "sha256": "f5dfe09533fc91c9d34a72a6c8cc024ba2f4ce903568aa52b50c60a450f49a4c"
         },
         {
           "url": "https://officialhelsing.github.io/Plenum/research/proofs/prime-shifted-cofactors/Classification.lean",
@@ -448,8 +448,8 @@
         {
           "url": "https://officialhelsing.github.io/Plenum/research/papers/fixed-cofactor-study.pdf",
           "role": "publication",
-          "bytes": 254124,
-          "sha256": "18624ac87f657d661616f87b8cfda7aa247a1e50c6a1bb99bee4cfeb0c90e282"
+          "bytes": 313408,
+          "sha256": "51f13b45b333dc1864387c3a58a4aadc746f17ecedc8993301e5ca02dd44a416"
         },
         {
           "url": "https://officialhelsing.github.io/Plenum/research/proofs/fixed-cofactor-study/replay.py",
