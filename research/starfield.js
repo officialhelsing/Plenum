@@ -4,7 +4,7 @@
     const canvas = document.getElementById('starfield');
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+    const motion = matchMedia('(min-width: 44.001rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
     let frame = 0;
     function visible() {
         return document.documentElement.dataset.theme !== 'light' && !document.hidden;
@@ -33,19 +33,20 @@
     });
 
     window.addEventListener('mousemove', (e) => {
+        if (!motion.matches) return;
         targetMouseX = e.clientX;
         targetMouseY = e.clientY;
     });
 
 
     function resizeCanvas() {
+        if (distantStars.length && canvas.width === window.innerWidth && canvas.height === window.innerHeight) return;
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
         initDistantStars();
     }
     window.addEventListener('resize', () => {
-        resizeCanvas();
-        syncMotion();
+        if (motion.matches && visible()) resizeCanvas();
     });
 
     let distantStars = [];
@@ -96,8 +97,6 @@
             });
         }
     }
-
-    resizeCanvas();
 
     function spawnShootingStar() {
         if (Math.random() < 0.004 && shootingStars.length < 1) {
@@ -208,7 +207,17 @@
     function syncMotion() {
         cancelAnimationFrame(frame);
         frame = 0;
-        if (visible()) renderStars();
+        if (!motion.matches) {
+            // A fixed-size tile stays anchored when mobile browser bars change height.
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            canvas.style.background = 'url("starfield-still.png") left top / 960px 960px repeat';
+            return;
+        }
+        canvas.style.background = '';
+        if (visible()) {
+            resizeCanvas();
+            renderStars();
+        }
     }
     new MutationObserver(syncMotion).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
     motion.addEventListener('change', syncMotion);

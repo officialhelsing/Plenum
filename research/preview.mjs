@@ -11,6 +11,7 @@ const company = new Set(['index.html', 'about.html', 'technology.html', 'technol
   'plenum-lockup.svg', 'plenum-mark.svg', 'plenum-icon.png']);
 const records = JSON.parse(fs.readFileSync(path.join(root,'catalogue.json'),'utf8'));
 const paths = new Set(['index.html','entries.json','technology.html','filters.html','about.html','research.html','papers.html','journal.css','journal.js','starfield.js','plenum-mark.svg','plenum-lockup.svg','plenum-preview-v1.jpg','plenum-icon.png','catalogue.json']);
+paths.add('starfield-still.png');
 for (const {paper} of JSON.parse(fs.readFileSync(path.join(root, 'findings.json'), 'utf8'))) {
   paths.add('findings/' + paper + '.webp');
 }

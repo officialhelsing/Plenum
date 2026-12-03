@@ -118,7 +118,7 @@ function shell(route,title,description,main,publication=null) {
   <link rel="stylesheet" href="journal.css?v=${journalStyles[route] ?? 'nav-1'}">
   <link rel="stylesheet" href="../masthead.css?v=nav-2">
   <script defer src="journal.js?v=${route === 'papers.html' ? 'paper-order-2' : 'research-1'}"></script>
-  <script defer src="starfield.js?v=oled-1"></script>
+  <script defer src="starfield.js?v=still-1"></script>
 </head>
 <body data-route="${route}" data-newest="${escape(latest.published)}">
   <canvas id="starfield" aria-hidden="true"></canvas>
