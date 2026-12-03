@@ -51,6 +51,27 @@ main.landing { padding-bottom: 0; }
 :root[data-theme="light"] .orbit-art { background-image: url("plenum-fold-light.webp"); }
 .orbit.rendered .orbit-art { visibility: hidden; }
 .knot-scene { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* The still and the WebGL canvas are opaque. Screen the light across both
+   so that the black edges of the artwork disappear into the page. */
+@media screen and (forced-colors: none) {
+  html:has(.landing-intro), body:has(.landing-intro) { overflow-x: clip; }
+  .landing-intro .orbit { isolation: isolate; }
+  :root:not([data-theme="light"]) .landing-intro .orbit::after {
+    content: "";
+    position: absolute;
+    inset: -24% -18%;
+    background: center / 100% 100% no-repeat url("orbit-light.svg");
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+}
+@keyframes orbit-light {
+  from { transform: rotate(-8deg) scale(.97); opacity: .78; }
+  to { transform: rotate(11deg) scale(1.04); opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .landing-intro .orbit::after { animation: orbit-light 16s ease-in-out infinite alternate; }
+}
 .name-note > summary {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
