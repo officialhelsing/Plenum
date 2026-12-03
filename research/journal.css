@@ -172,8 +172,7 @@ details { min-width: 0; scroll-margin-top: 1.25rem; }
 .publication h1 { font-size: clamp(2.15rem,4.5vw,3.7rem); letter-spacing: -.045em; line-height: 1.06; text-wrap: balance; }
 .publication .lead { max-width: 68ch; }
 .format { color: var(--muted); font-size: .9rem; }
-.frontier-link { padding-block: .85rem; text-decoration-color: var(--edge); }
-.frontier-link:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+.frontier-link { padding-block: .85rem; text-decoration: none; }
 .frontier-view {
   position: fixed;
   inset: 0;
@@ -199,10 +198,13 @@ body:has(.frontier-view[open]) { padding-inline-end: var(--frontier-gutter); }
     .frontier-wordmark {
       background-color: var(--muted);
       background-image:
-        radial-gradient(ellipse 12% 140% at 50% 115%,
-          light-dark(#906e00, #fff5bf) 0%, light-dark(#986700, #ffdf85) 27%, transparent 100%),
-        linear-gradient(105deg, light-dark(#806000, #ffe268),
-          light-dark(#995405, #ffad45) 52%, light-dark(#ab420a, #ff803b));
+        radial-gradient(ellipse 13% 170% at 50% 110%,
+          light-dark(#455467, #ced9e9) 0%, light-dark(#647184, #fff) 37%,
+          light-dark(#465467, #e0ebfa) 49%, transparent 88%),
+        linear-gradient(174deg,
+          light-dark(#27303c, #adb9c9) 12%, light-dark(#566373, #f8fbff) 44%,
+          light-dark(#121921, #8593a5) 52%, light-dark(#485567, #e3eaf1) 78%,
+          light-dark(#25303d, #acb6c3) 98%);
       background-size: 200% 100%, 100% 100%;
       background-repeat: no-repeat;
       background-position: 52% center, center;
@@ -211,7 +213,7 @@ body:has(.frontier-view[open]) { padding-inline-end: var(--frontier-gutter); }
       color: transparent;
     }
     @media (prefers-reduced-motion: no-preference) {
-      .frontier-wordmark { animation: frontier-wave 6.8s cubic-bezier(.4, .14, .32, .88) infinite; }
+      .frontier-wordmark { animation: frontier-wave 4.8s cubic-bezier(.4, .14, .32, .88) infinite; }
     }
   }
 }
