@@ -183,7 +183,7 @@ function research() {
 }
 function fileLabel(name){
   if(name==='case-data.json') return 'Anonymous case data (JSON)';
-  if(name==='five-terminal-gluing-tests.pdf') return 'Five-terminal paper (PDF, 12 pages)';
+  if(name==='five-terminal-gluing-tests.pdf') return 'Five-terminal paper (PDF, 10 pages)';
   if(name==='manuscript.html') return 'Editable manuscript (HTML)';
   if(name==='replay.py') return 'Arithmetic cross-check (Python)';
   if(name.endsWith('.zip')) return 'Replay bundle (ZIP)';
