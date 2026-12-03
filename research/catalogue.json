@@ -272,5 +272,18 @@
       "proof.zip"
     ],
     "anchorDigest": "d949fc186ea2f4d5ef3640e42a6b38c8f5bedc6052d2c9335493e978b3dcde03"
+  },
+  {
+    "id": "three-color-one-defect-repair",
+    "title": "Three-Color One-Defect Repair",
+    "published": "2026-12-03T10:55:48+00:00",
+    "pdf": "papers/three-color-one-defect-repair.pdf",
+    "pages": 3,
+    "result": "Flagship conjecture (open). Can a single fixed palette of three-color Wang tiles encode the halting problem when each move changes one tile and leaves at most one broken bond? The paper proves restrictions on any such palette and gives a five-tile example that cannot be repaired.",
+    "evidence": "Lean rules out every finite repair of the five-tile example on the integer plane. The bundle includes the editable manuscript, the written two-color decision proof, and the programs that check all 32,768 binary palettes containing the blank. The three-color conjecture remains open.",
+    "files": [
+      "RepairObstruction.lean",
+      "proof.zip"
+    ]
   }
 ]

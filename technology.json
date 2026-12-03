@@ -2,6 +2,34 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "three-color-one-defect-repair",
+      "title": "Three-Color One-Defect Repair",
+      "area": "Research",
+      "kind": "Paper",
+      "url": "https://officialhelsing.github.io/Plenum/research/paper-three-color-one-defect-repair.html",
+      "summary": "Flagship conjecture (open). Can a single fixed palette of three-color Wang tiles encode the halting problem when each move changes one tile and leaves at most one broken bond? The paper proves restrictions on any such palette and gives a five-tile example that cannot be repaired.",
+      "artifacts": [
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/papers/three-color-one-defect-repair.pdf",
+          "role": "publication",
+          "bytes": 238515,
+          "sha256": "fad934361bf950bb18f63ab1ca539d110aee1689d61ae8d9cc26a523b6077850"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/three-color-one-defect-repair/RepairObstruction.lean",
+          "role": "supplementary-file",
+          "bytes": 3069,
+          "sha256": "c1fe26de28bea61a2f2d3b93a45106b55abfffe20bc755b91cb55c06ddcf61eb"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/three-color-one-defect-repair/proof.zip",
+          "role": "supplementary-file",
+          "bytes": 19552,
+          "sha256": "aec02139bf821ea0a932da198982a43c2cdf49ba827152ad181495bd9bfffcc3"
+        }
+      ]
+    },
+    {
       "id": "projective-simplex",
       "title": "Optimal functional batch codes from the doubled projective simplex",
       "area": "Research",
