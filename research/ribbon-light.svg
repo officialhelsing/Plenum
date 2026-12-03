@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" preserveAspectRatio="none">
+  <defs>
+    <radialGradient id="fade">
+      <stop offset="0" stop-color="white"/>
+      <stop offset=".46" stop-color="white" stop-opacity=".83"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="edge">
+      <rect width="960" height="540" fill="url(#fade)"/>
+    </mask>
+    <filter id="diffuse" x="-50%" y="-100%" width="200%" height="300%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="42"/>
+    </filter>
+    <filter id="soft" x="-40%" y="-80%" width="180%" height="260%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+  </defs>
+  <g mask="url(#edge)" fill="none">
+    <g filter="url(#diffuse)">
+      <path d="M30 405 C350 412 412 40 923 201" stroke="#b3cfdc" stroke-width="145" opacity=".15"/>
+      <path d="M60 90 C490 55 449 561 900 305" stroke="#dfdac6" stroke-width="95" opacity=".095"/>
+    </g>
+    <g filter="url(#soft)">
+      <path d="M42 432 C485 448 442 45 945 211" stroke="#b5cfdb" stroke-width="17" opacity=".11"/>
+      <path d="M62 439 C460 450 499 98 938 207" stroke="#c5dfe5" stroke-width="5" opacity=".14"/>
+    </g>
+  </g>
+</svg>

@@ -27,9 +27,6 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; isolation: isolate; }
-#starfield { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-:root[data-theme="light"] #starfield { display: none; }
-@media print { #starfield { display: none; } }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 a:hover, summary:hover { color: var(--accent); }
@@ -310,8 +307,27 @@ body:has(.frontier-view[open]) { padding-inline-end: var(--frontier-gutter); }
 .institution h1 { max-width: 23ch; font: 400 clamp(2.15rem,3.55vw,3.25rem)/1.09 var(--display); letter-spacing: -.044em; text-wrap: balance; }
 .institution h1 :is(.company-term, em) { white-space: nowrap; }
 .institution .actions { margin-top: 1.5rem; gap: 1.25rem; }
-.ribbon { width: min(100%,33rem); justify-self: center; color: var(--linework); pointer-events: none; }
+.ribbon { position: relative; isolation: isolate; width: min(100%,33rem); justify-self: center; color: var(--linework); pointer-events: none; }
 .ribbon svg { display: block; width: 100%; height: auto; }
+/* Keep the reflected light local to the ribbon, away from the paper list. */
+@media screen and (forced-colors: none) {
+  html:has(> body[data-route="index.html"]), body[data-route="index.html"] { overflow-x: clip; }
+  :root:not([data-theme="light"]) .institution .ribbon::before {
+    content: "";
+    position: absolute;
+    inset: -38% -42%;
+    z-index: -1;
+    background: center / 100% 100% no-repeat url("ribbon-light.svg");
+  }
+}
+@keyframes reflected-light {
+  from { transform: translate(-3%, 2%) rotate(-4deg); opacity: .72; }
+  to { transform: translate(3%, -2%) rotate(5deg); opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .institution .ribbon::before { animation: reflected-light 16s ease-in-out infinite alternate paused; }
+  .institution .ribbon.is-moving::before { animation-play-state: running; }
+}
 .publication .filter-plate { margin-top:2.3rem; }
 @keyframes ribbon-drift { from { transform: translateY(4px); } to { transform: translateY(-7px); } }
 @keyframes settle {
