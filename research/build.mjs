@@ -120,7 +120,6 @@ function shell(route,title,description,main,publication=null) {
   <script defer src="journal.js?v=${route === 'papers.html' ? 'paper-order-2' : 'research-1'}"></script>
 </head>
 <body data-route="${route}" data-newest="${escape(latest.published)}">
-  <a class="skip" href="#main">Skip to content</a>
   ${masthead('research/' + route)}
   ${main}
 </body>
