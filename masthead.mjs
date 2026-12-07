@@ -19,8 +19,9 @@ export function masthead(page) {
     return `<a href="${href(target)}"${current}>${destination.label}</a>`;
   });
   const division = research ? `<a class="division-name" href="${href('research/index.html')}" aria-label="Plenum Research home">Research</a>` : '';
+  const knot = `<svg class="brand-knot" aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round"><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(90 18 18)"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(180 18 18)"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(270 18 18)"/></svg>`;
   return `<header class="mast">
-  <div class="identity"><a class="brand" href="${href('index.html')}" aria-label="Plenum home"><img src="${href('plenum-lockup.svg')}?v=knot-1" alt="Plenum" width="103" height="30"></a>${division}</div>
+  <div class="identity"><a class="brand" href="${href('index.html')}" aria-label="Plenum home">${knot}<span class="brand-word">Plenum</span></a>${division}</div>
   <nav aria-label="Main navigation">${links.join('')}</nav>
   <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="true" hidden>
     <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">

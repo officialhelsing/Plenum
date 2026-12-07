@@ -49,8 +49,15 @@ html.at-top { touch-action: pan-x pan-down pinch-zoom; }
 .mast a { color: inherit; }
 .mast .identity { grid-area: identity; display: flex; align-items: center; gap: .5rem; }
 .mast .brand, .mast .division-name, .mast nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.mast .brand { gap: .6875rem; }
+.mast .brand-knot { display: block; width: 28px; height: 28px; flex: none; transform-origin: center; }
+.mast .brand-word { font: 500 1.25rem/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: -.036em; }
 .mast .brand img { display: block; width: 103px; height: 30px; filter: invert(1); }
 :root[data-theme="light"] .mast .brand img { filter: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .mast .brand-knot { transition: transform 650ms cubic-bezier(.22, 1, .36, 1); }
+  .mast .identity:is(:hover, :focus-within) .brand-knot { transform: rotate(45deg); }
+}
 .mast .division-name { font-size: 1.2rem; font-style: italic; letter-spacing: -.036em; color: light-dark(#565955, #cacbc9); }
 .mast nav { grid-area: nav; justify-self: end; display: flex; flex-wrap: nowrap; justify-content: flex-end; gap: clamp(1.2rem, 2.2vw, 2.25rem); }
 .mast nav a { position: relative; font-size: .9375rem; white-space: nowrap; }
@@ -82,6 +89,9 @@ html.at-top { touch-action: pan-x pan-down pinch-zoom; }
   }
   .mast .identity { container: mast-identity / inline-size; gap: .25rem; }
   .mast .brand, .mast .division-name { flex: none; }
+  .mast .brand { gap: .5rem; }
+  .mast .brand-knot { width: 23px; height: 23px; }
+  .mast .brand-word { font-size: 1.04rem; }
   .mast .brand img { width: 5.25rem; height: auto; max-width: none; }
   .mast .division-name { font-size: 1rem; white-space: nowrap; }
   .mast nav { gap: clamp(.35rem, 1.75vw, .75rem); }
@@ -89,6 +99,7 @@ html.at-top { touch-action: pan-x pan-down pinch-zoom; }
 }
 /* Use the knot from the same lockup when the full division signature cannot fit. */
 @container mast-identity (max-width: 9.25rem) {
+  .mast .brand:not(:only-child) .brand-word { display: none; }
   .mast .brand:not(:only-child) img { width: 1.75rem; height: 1.75rem; object-fit: cover; object-position: left; }
 }
 @media (width < 20rem) {
