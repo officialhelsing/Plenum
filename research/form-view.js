@@ -364,18 +364,25 @@ void main() {
 }`;
 
 
-function renderer() {
+async function renderer() {
   if (!gl) return null;
   const program = gl.createProgram();
   for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
     const shader = gl.createShader(type);
     gl.shaderSource(shader, source);
     gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return null;
     gl.attachShader(program, shader);
     gl.deleteShader(shader);
   }
+  const parallel = gl.getExtension('KHR_parallel_shader_compile');
   gl.linkProgram(program);
+  // Let the browser paint the still and the transition while the GPU links.
+  if (parallel) {
+    while (!gl.isContextLost() && !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) {
+      await new Promise(requestAnimationFrame);
+    }
+  }
+  if (gl.isContextLost()) return null;
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(program));return null; }
   gl.useProgram(program);
   let mesh,previousGraph=-1;
@@ -554,7 +561,7 @@ if(home){
   });
 }
 
-let draw = renderer(), visible = false, elapsed = 0, previous = null, handle = 0;
+let draw = null, visible = false, elapsed = 0, previous = null, handle = 0;
 function paint() {
   pose(elapsed);
   if (draw) {
@@ -616,7 +623,12 @@ canvas.addEventListener('webglcontextlost', event => {
   canvas.hidden = true;
   sync();
 });
-canvas.addEventListener('webglcontextrestored', () => { draw = renderer(); sync(); });
+async function prepareRenderer() {
+  draw = await renderer();
+  sync();
+}
+canvas.addEventListener('webglcontextrestored', prepareRenderer);
+prepareRenderer();
 if ('ResizeObserver' in window) new ResizeObserver(paint).observe(figure);
 else window.addEventListener('resize', paint);
 new MutationObserver(()=>{updateStill();paint();}).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});

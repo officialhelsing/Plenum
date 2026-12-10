@@ -1,0 +1,31 @@
+/* Keep document navigation native. Both snapshots stay underneath the dust. */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .mast { view-transition-name: navigation-bar; }
+  html[data-passage]::view-transition-group(navigation-bar) { z-index: 3; animation: none; }
+  html[data-passage]::view-transition { background: var(--paper); pointer-events: none; }
+  html[data-passage]::view-transition-group(root) { animation: none; }
+  html[data-passage]::view-transition-old(root) {
+    animation: depart var(--passage-time) ease-in both;
+    mix-blend-mode: normal;
+  }
+  html[data-passage]::view-transition-new(root) {
+    animation: arrive var(--passage-time) ease-out both;
+    mix-blend-mode: normal;
+  }
+  html[data-passage]::view-transition-group(grains) { z-index: 2; animation: none; }
+  html[data-passage]::view-transition-new(grains) { animation: none; mix-blend-mode: normal; }
+  @keyframes depart { 0% {opacity: 1} 47%, 100% {opacity: 0} }
+  @keyframes arrive { 0%, 46% {opacity: 0} 94%, 100% {opacity: 1} }
+}
+.passage-dust {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  pointer-events: none;
+  z-index: 12;
+  view-transition-name: grains;
+}
+@media print, (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .passage-dust { display: none; }
+}

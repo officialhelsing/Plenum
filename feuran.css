@@ -10,7 +10,6 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.feuran canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .feuran.ready { background: transparent; }
 .feuran.lit { opacity: .6; }
 .torus .feuran { margin-inline: -9.5%; }
@@ -31,7 +30,7 @@
 }
 @media print {
   .feuran.ready { background: center / contain no-repeat url("feuran.webp"); filter: invert(1); }
-  .feuran canvas { display: none; }
+  .feuran-field { display: none; }
 }
 
 @media (max-width: 48rem) {
@@ -61,7 +60,7 @@
   main.torus:has(.feuran) { gap: .5rem; }
 }
 
-/* FEURAN wordmark â€” a single moving band of wing colors. */
+/* FEURAN wordmark — a single moving band of wing colors. */
 .feuran-name { position: relative; width: fit-content; }
 .feuran-name canvas {
   pointer-events: none;
@@ -125,19 +124,24 @@
   visibility: hidden;
 }
 [data-entrance="settling"] :is(.mast, .intro-copy) { visibility: visible; }
-[data-entrance] .landing-intro .feuran {
-  animation: none;
-  background: none;
-  filter: none;
+/* Keep the visual surface stable when the skip control disappears. */
+@media screen {
+  :root .feuran.ready, :root[data-theme="light"] .feuran.ready,
+  [data-entrance] .landing-intro .feuran {
+    animation: none;
+    background: none;
+    filter: none;
+  }
+  .feuran-field {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+  }
+  :root[data-theme="light"] .feuran-field { filter: invert(1) hue-rotate(180deg); }
 }
-[data-entrance] .feuran canvas {
-  position: fixed;
-  z-index: 2;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-:root[data-theme="light"][data-entrance] .feuran canvas { filter: invert(1) hue-rotate(180deg); }
 [data-entrance] .skip-entrance {
   display: block;
   position: fixed;
@@ -165,22 +169,11 @@
 [data-entrance] main.landing { overflow: visible; }
 
 /* A single canvas and one continuous clock span both page layouts. */
-html[data-flight] { overflow: hidden; scrollbar-gutter: auto; }
-[data-flight] body { padding-inline-end: var(--flight-gutter, 0px); }
-[data-flight] :is(.mast, main) {
+html[data-flight] { overflow: hidden; }
+[data-flight] main {
   opacity: var(--flight-copy, 1);
   pointer-events: none;
 }
-.flight-field {
-  position: fixed;
-  z-index: 10;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  mix-blend-mode: screen;
-}
-:root[data-theme="light"] .flight-field {
-  filter: invert(1) hue-rotate(180deg);
-  mix-blend-mode: multiply;
+@media (prefers-reduced-motion: no-preference) {
+  .feuran-name canvas { animation: appear .65s ease-out both; }
 }

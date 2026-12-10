@@ -1,5 +1,9 @@
-(() => {
+(function startLines() {
   const copy = document.querySelector('.intro-copy');
+  if (!copy) {
+    document.addEventListener('plenum-home', startLines, {once:true});
+    return;
+  }
   const title = copy.querySelector('h1');
   const question = copy.querySelector('p');
   const lines = [

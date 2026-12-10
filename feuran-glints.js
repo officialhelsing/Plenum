@@ -9,7 +9,7 @@ const light = () => document.documentElement.dataset.theme === 'light';
 let points = [], bright = [], frame, last = 0, visible = true, unit, wave;
 
 function setType() {
-  if (!title.isConnected || document.documentElement.hasAttribute('data-flight')) return;
+  if (!title?.isConnected) return;
   const style = getComputedStyle(title);
   const box = title.getBoundingClientRect();
   const em = parseFloat(style.fontSize);
@@ -143,9 +143,8 @@ function sync() {
   frame = requestAnimationFrame(animate);
 }
 
-if (ink) {
+if (ink && title) {
   title.append(layer);
-  document.addEventListener('feuran-settled',setType);
   new ResizeObserver(setType).observe(title);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();}).observe(title);
   document.fonts.ready.then(setType);

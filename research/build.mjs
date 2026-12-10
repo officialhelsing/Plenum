@@ -66,6 +66,7 @@ function shell(route,title,description,main,publication=null) {
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <style media="(prefers-reduced-motion: no-preference) and (forced-colors: none)">@view-transition { navigation: auto; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#000000">
@@ -117,7 +118,9 @@ function shell(route,title,description,main,publication=null) {
   <link rel="icon" href="plenum-mark.svg?v=knot-1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
   <link rel="stylesheet" href="journal.css?v=${journalStyles[route] ?? 'nav-1'}">
-  <link rel="stylesheet" href="../masthead.css?v=nav-4">${route === 'p-vs-np.html' || route === 'index.html' ? '\n  <link rel="stylesheet" href="p-vs-np.css">' : ''}
+  <link rel="stylesheet" href="../masthead.css?v=nav-4">
+  <link rel="stylesheet" href="../passage.css">
+  <script src="../passage.js" blocking="render" defer></script>${route === 'p-vs-np.html' || route === 'index.html' ? '\n  <link rel="stylesheet" href="p-vs-np.css?v=row-2">' : ''}
 ${route === 'index.html' || forms.some(f=>route===f.id+'.html') ? '  <link rel="stylesheet" href="forms.css"><script type="module" src="form-view.js"></script>\n' : ''}  <script defer src="../scroll.js"></script>
   <script defer src="journal.js?v=${route === 'papers.html' ? 'paper-order-2' : 'research-1'}"></script>
 </head>
@@ -167,7 +170,7 @@ function research() {
       </div>
       ${artwork(forms[0], true)}
     </section>
-    <a class="problem-link" href="p-vs-np.html"><span>P vs NP</span><span>Our approach to the Millennium Prize Problem</span><span aria-hidden="true">→</span></a>
+    <a class="problem-link" href="p-vs-np.html"><span>P vs NP</span><span>Our approach to the <span class="problem-long">Millennium Prize Problem</span><span class="problem-short">problem</span></span><span aria-hidden="true">→</span></a>
     <section class="recent" aria-labelledby="recent-title">
       <div class="section-head"><h2 id="recent-title">Selected research</h2><a class="text-link" href="papers.html">All ${records.length} papers</a></div>
       <div class="recent-grid">${highlights}</div>
