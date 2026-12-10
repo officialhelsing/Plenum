@@ -2,6 +2,52 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "sparse-audit-conjecture",
+      "title": "The Sparse Audit Conjecture",
+      "area": "Research",
+      "kind": "Paper",
+      "url": "https://officialhelsing.github.io/Plenum/research/paper-sparse-audit-conjecture.html",
+      "summary": "Flagship conjecture (open). A proof would give a power lower bound on the binary incidence rank of every projective plane of sufficiently large power-of-two order. How much entropy does a binary table need if any one observed bit can be flipped while protecting the other observations and preserving the law?",
+      "artifacts": [
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/papers/sparse-audit-conjecture.pdf",
+          "role": "publication",
+          "bytes": 290833,
+          "sha256": "fe8aed73b2cf1e0b82068610b55216d6ba86b0d5f733ef27bcd8433003195e92"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/sparse-audit-conjecture/PlanePanel.lean",
+          "role": "supplementary-file",
+          "bytes": 771,
+          "sha256": "7aea14cb050d28d0f4ca47d6eca4af3fedf4b50425c57a502a92f635a91ad919"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/sparse-audit-conjecture/SparseAudit.lean",
+          "role": "supplementary-file",
+          "bytes": 2200,
+          "sha256": "3fe03a83599304130071f54099650e6f66a8b1e98366debf2329635136735ff0"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/sparse-audit-conjecture/RepairBarriers.lean",
+          "role": "supplementary-file",
+          "bytes": 1978,
+          "sha256": "e318e46f331beca4fbc71b619cd6f56c4965b4165475713713f9b9d0430507d0"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/sparse-audit-conjecture/ParityOrbits.lean",
+          "role": "supplementary-file",
+          "bytes": 2876,
+          "sha256": "378e5d03b67c4480239da269b0f0b67459ed0736d798efc1a678bcde95e60daa"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/sparse-audit-conjecture/proof.zip",
+          "role": "supplementary-file",
+          "bytes": 34981,
+          "sha256": "3df745e7b5bb53b2145cc0d1a2c1ec9d2456668fa7a45fe19c45d8ea54b3d162"
+        }
+      ]
+    },
+    {
       "id": "three-color-one-defect-repair",
       "title": "Three-Color One-Defect Repair",
       "area": "Research",

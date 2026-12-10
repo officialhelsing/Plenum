@@ -285,5 +285,21 @@
       "RepairObstruction.lean",
       "proof.zip"
     ]
+  },
+  {
+    "id": "sparse-audit-conjecture",
+    "title": "The Sparse Audit Conjecture",
+    "published": "2026-12-10T12:29:38+00:00",
+    "pdf": "papers/sparse-audit-conjecture.pdf",
+    "pages": 5,
+    "result": "Flagship conjecture (open). A proof would give a power lower bound on the binary incidence rank of every projective plane of sufficiently large power-of-two order. How much entropy does a binary table need if any one observed bit can be flipped while protecting the other observations and preserving the law?",
+    "evidence": "The paper proves the conditional projective-plane implication and gives finite bounds. The minimum at order two is three bits. At order four the smallest admissible orbit has 400 to 512 tables, with 512 exact under fixed parity. The bundle includes the editable manuscript, written proofs, four Lean files, five finite checkers and pinned replay instructions. The asymptotic entropy bound remains open.",
+    "files": [
+      "PlanePanel.lean",
+      "SparseAudit.lean",
+      "RepairBarriers.lean",
+      "ParityOrbits.lean",
+      "proof.zip"
+    ]
   }
 ]
