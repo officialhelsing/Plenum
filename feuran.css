@@ -60,3 +60,113 @@
   .torus figure:has(.feuran) { max-width: 26svh; }
   main.torus:has(.feuran) { gap: .5rem; }
 }
+
+/* FEURAN wordmark — a single moving band of wing colors. */
+.feuran-name { position: relative; width: fit-content; }
+.feuran-name canvas {
+  pointer-events: none;
+  position: absolute;
+  inset: -.42em;
+  width: calc(100% + .84em);
+  height: calc(100% + .84em);
+}
+@media print, (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .feuran-name canvas { display: none; }
+}
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  @media screen and (forced-colors: none) {
+    .feuran-name {
+      --ice: #86b9eb;
+      --blue: #badcff;
+      --silver: #f4faff;
+      --pearl: #fff4dd;
+      --gold: #e8ad5c;
+      --amber: #ffda97;
+      background-color: var(--ink);
+      background-image: linear-gradient(108deg,
+        var(--ice) 4%, var(--blue) 17%, var(--silver) 27%, var(--pearl) 35%,
+        var(--gold) 48%, var(--amber) 56%, var(--pearl) 65%,
+        var(--silver) 73%, var(--blue) 83%, var(--ice) 96%);
+      background-size: 150% 100%;
+      background-repeat: repeat-x;
+      background-position: 0% center;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    :root[data-theme="light"] .feuran-name {
+      --ice: #2b5989;
+      --blue: #3e6383;
+      --silver: #172737;
+      --pearl: #453829;
+      --gold: #945916;
+      --amber: #85521c;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .feuran-name { animation: feuran-wave 5.4s linear infinite; }
+    }
+  }
+}
+/* A 150% tile has 50% excess width. Moving by -300% of that excess
+   moves one full tile right, with exactly the same colors at the seam. */
+@keyframes feuran-wave {
+  from { background-position: 0% center; }
+  to { background-position: -300% center; }
+}
+
+.skip-entrance { display: none; }
+[data-entrance] { overflow: hidden; }
+[data-entrance] :is(.mast, .intro-copy) {
+  position: relative;
+  z-index: 3;
+  opacity: var(--arrival-copy, 0);
+  transform: translateY(calc(10px * (1 - var(--arrival-copy, 0))));
+  pointer-events: none;
+  visibility: hidden;
+}
+[data-entrance="settling"] :is(.mast, .intro-copy) { visibility: visible; }
+[data-entrance] .landing-intro .feuran {
+  animation: none;
+  background: none;
+  filter: none;
+}
+[data-entrance] .feuran canvas {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+:root[data-theme="light"][data-entrance] .feuran canvas { filter: invert(1) hue-rotate(180deg); }
+[data-entrance] .skip-entrance {
+  display: block;
+  position: fixed;
+  z-index: 4;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.skip-entrance span {
+  position: absolute;
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+  right: 4vw;
+  font-size: .9rem;
+  opacity: 0;
+  transition: opacity .2s;
+}
+.skip-entrance:focus-visible span { opacity: 1; text-decoration: underline; }
+:root[data-entered] .feuran { animation: none; }
+
+:is([data-entrance], [data-entered]) :is(.mast, .intro-copy h1, .intro-copy p) { animation: none !important; }
+[data-entrance] main.landing { overflow: visible; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-dispersing] :is(.intro-copy, .torus article) {
+    opacity: .18;
+    transition: opacity 240ms ease-in;
+  }
+}

@@ -3,7 +3,7 @@
   const title = copy.querySelector('h1');
   const question = copy.querySelector('p');
   const lines = [
-    [title.innerText, question.textContent],
+    [Array.from(title.childNodes, node => node.nodeName === 'BR' ? '\n' : node.textContent).join(''), question.textContent],
     ['A shadow\nin motion', 'How many dimensions does it take to cast this shadow?'],
     ['Before the\nfirst axiom', 'What must a mind believe before it can prove anything?'],
     ['The first\nexception', 'How long can a false idea look exactly like the truth?'],
@@ -81,6 +81,7 @@
     visible = entry.isIntersecting;
     schedule();
   }).observe(copy);
+  document.addEventListener('feuran-ready', schedule);
   document.addEventListener('visibilitychange', schedule);
   reduced.addEventListener('change', schedule);
 })();
