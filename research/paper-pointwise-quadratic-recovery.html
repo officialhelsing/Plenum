@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <style media="(prefers-reduced-motion: no-preference) and (forced-colors: none)">@view-transition { navigation: auto; }</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <style>
+    :where(html) { color-scheme: dark; background: #000; }
+    :where(html[data-theme="light"]) { color-scheme: light; background: #fff; }
+  </style>
+  <script>
+    const root = document.documentElement;
+    root.classList.add('js');
+    try {
+      if (localStorage.getItem('plenum.theme') === 'light') {
+        root.dataset.theme = 'light';
+        document.querySelector('meta[name="color-scheme"]').content = 'light';
+        document.querySelector('meta[name="theme-color"]').content = '#ffffff';
+      }
+    } catch {}
+    const entry = performance.getEntriesByType('navigation')[0];
+    const internal = document.referrer && new URL(document.referrer).origin === location.origin;
+    if (entry?.type === 'reload' || (entry?.type !== 'back_forward' && !internal)) {
+      root.classList.add('page-arrival');
+      function revealImage(event) {
+        if (event.target instanceof HTMLImageElement) event.target.classList.add('image-ready');
+      }
+      document.addEventListener('load', revealImage, true);
+      document.addEventListener('error', revealImage, true);
+    }
+  </script>
+  <title>Pointwise quadratic certificates for seed recovery</title>
+  <meta name="description" content="A finite computation over the 32-element field distinguishes two ways to recover a seed bit. In a specific encoding of 1,024 seeds, degree-two certificates exclude the wrong value in all 10,240 seed-coordinate cases. A single formula for any coordinate across all seeds requires degree three.">
+  <meta property="og:type" content="article">
+  <meta name="citation_title" content="Pointwise quadratic certificates for seed recovery">
+  <meta name="citation_publication_date" content="2026/12/10">
+  <meta name="citation_pdf_url" content="https://officialhelsing.github.io/Plenum/research/papers/pointwise-quadratic-recovery.pdf">
+  <meta property="og:site_name" content="Plenum Research">
+  <meta property="og:title" content="Pointwise quadratic certificates for seed recovery">
+  <meta property="og:description" content="A finite computation over the 32-element field distinguishes two ways to recover a seed bit. In a specific encoding of 1,024 seeds, degree-two certificates exclude the wrong value in all 10,240 seed-coordinate cases. A single formula for any coordinate across all seeds requires degree three.">
+  <meta property="og:url" content="https://officialhelsing.github.io/Plenum/research/paper-pointwise-quadratic-recovery.html">
+  <meta property="og:image" content="https://officialhelsing.github.io/Plenum/research/plenum-preview-v1.jpg?v=inquiry">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fine black paths spreading from a common point on a white field.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://officialhelsing.github.io/Plenum/research/plenum-preview-v1.jpg?v=inquiry">
+  <meta name="twitter:image:alt" content="Fine black paths spreading from a common point on a white field.">
+  <link rel="alternate" type="application/json" title="Research catalogue" href="entries.json">
+  <link rel="icon" href="plenum-icon.png?v=knot-1" type="image/png" sizes="180x180">
+  <link rel="icon" href="plenum-mark.svg?v=knot-1" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
+  <link rel="stylesheet" href="journal.css?v=nav-1">
+  <link rel="stylesheet" href="../masthead.css?v=nav-4">
+  <link rel="stylesheet" href="../passage.css">
+  <script src="../passage.js" blocking="render" defer></script>
+  <script defer src="../scroll.js"></script>
+  <script defer src="journal.js?v=research-1"></script>
+</head>
+<body data-route="paper-pointwise-quadratic-recovery.html" data-newest="2026-12-10T12:34:30+00:00">
+  <header class="mast">
+  <div class="identity"><a class="brand" href="../" aria-label="Plenum home"><svg class="brand-knot" aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round"><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(90 18 18)"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(180 18 18)"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(270 18 18)"/></svg><span class="brand-word">Plenum</span></a><a class="division-name" href="./" aria-label="Plenum Research home">Research</a></div>
+  <nav aria-label="Main navigation"><a href="about.html">About</a><a href="./">Research</a></nav>
+  <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="true" hidden>
+    <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path class="moon" d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z"/>
+      <g class="sun"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.2v2.1m0 15.4v2.1M2.2 12h2.1m15.4 0h2.1M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+    </svg>
+  </button>
+</header>
+
+  <main id="main" class="shell paper-page">
+    <div class="publication">
+      <a class="text-link" href="papers.html#paper-pointwise-quadratic-recovery">All papers</a>
+      <div class="feature-meta"><span class="kicker">Publication</span><time datetime="2026-12-10T12:34:30+00:00">10 December 2026</time></div>
+      <h1>Pointwise quadratic certificates for seed recovery</h1><p class="lead">A finite computation over the 32-element field distinguishes two ways to recover a seed bit. In a specific encoding of 1,024 seeds, degree-two certificates exclude the wrong value in all 10,240 seed-coordinate cases. A single formula for any coordinate across all seeds requires degree three.</p>
+      <div class="actions"><a class="button" href="papers/pointwise-quadratic-recovery.pdf" aria-label="Read PDF: Pointwise quadratic certificates for seed recovery">Read PDF</a><span class="format">3 pages</span></div>
+      <section class="paper-proof" id="proof"><h2>Proof &amp; replay</h2>
+        <p>The Python verifier exhausts all 1,024 seeds and checks the degree-two result by two binary linear-algebra calculations. Lean proves the general separation criterion used in the calculation. The numerical result concerns this finite encoding and implies no asymptotic decoding bound or complexity-class separation.</p><ul class="downloads" aria-label="Public supplementary files"><li><a download href="proofs/pointwise-quadratic-recovery/Separation.lean">Separation.lean</a></li><li><a download href="proofs/pointwise-quadratic-recovery/verify.py">verify.py</a></li><li><a download href="proofs/pointwise-quadratic-recovery/expected.json">expected.json</a></li><li><a download href="proofs/pointwise-quadratic-recovery/proof.zip">Replay bundle (ZIP)</a></li></ul></section>
+      <div class="credits"><time datetime="2026-12-10T12:34:30+00:00">10 December 2026</time><span>7:34:30 AM EST</span></div>
+
+
+
+    </div>
+  </main>
+</body>
+</html>

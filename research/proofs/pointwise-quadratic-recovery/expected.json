@@ -1,0 +1,98 @@
+[
+  {
+    "degree": 1,
+    "span": 26,
+    "static_bits": 0,
+    "pointwise_complete_bits": 0,
+    "recognized_per_bit": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "plants_with_all_bits": 0,
+    "plants_by_number_recognized": [
+      1024,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "degree": 2,
+    "span": 326,
+    "static_bits": 0,
+    "pointwise_complete_bits": 10,
+    "recognized_per_bit": [
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024
+    ],
+    "plants_with_all_bits": 1024,
+    "plants_by_number_recognized": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1024
+    ]
+  },
+  {
+    "degree": 3,
+    "span": 848,
+    "static_bits": 10,
+    "pointwise_complete_bits": 10,
+    "recognized_per_bit": [
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024
+    ],
+    "plants_with_all_bits": 1024,
+    "plants_by_number_recognized": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1024
+    ]
+  }
+]

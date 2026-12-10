@@ -301,5 +301,20 @@
       "ParityOrbits.lean",
       "proof.zip"
     ]
+  },
+  {
+    "id": "pointwise-quadratic-recovery",
+    "title": "Pointwise quadratic certificates for seed recovery",
+    "published": "2026-12-10T12:34:30+00:00",
+    "pdf": "papers/pointwise-quadratic-recovery.pdf",
+    "pages": 3,
+    "result": "A finite computation over the 32-element field distinguishes two ways to recover a seed bit. In a specific encoding of 1,024 seeds, degree-two certificates exclude the wrong value in all 10,240 seed-coordinate cases. A single formula for any coordinate across all seeds requires degree three.",
+    "evidence": "The Python verifier exhausts all 1,024 seeds and checks the degree-two result by two binary linear-algebra calculations. Lean proves the general separation criterion used in the calculation. The numerical result concerns this finite encoding and implies no asymptotic decoding bound or complexity-class separation.",
+    "files": [
+      "Separation.lean",
+      "verify.py",
+      "expected.json",
+      "proof.zip"
+    ]
   }
 ]

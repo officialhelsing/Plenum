@@ -2,6 +2,46 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "pointwise-quadratic-recovery",
+      "title": "Pointwise quadratic certificates for seed recovery",
+      "area": "Research",
+      "kind": "Paper",
+      "url": "https://officialhelsing.github.io/Plenum/research/paper-pointwise-quadratic-recovery.html",
+      "summary": "A finite computation over the 32-element field distinguishes two ways to recover a seed bit. In a specific encoding of 1,024 seeds, degree-two certificates exclude the wrong value in all 10,240 seed-coordinate cases. A single formula for any coordinate across all seeds requires degree three.",
+      "artifacts": [
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/papers/pointwise-quadratic-recovery.pdf",
+          "role": "publication",
+          "bytes": 201416,
+          "sha256": "b56314f0a63050b129f01c6e79b37fb6654b5b767ef05f51cb1cc9e10453092c"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/pointwise-quadratic-recovery/Separation.lean",
+          "role": "supplementary-file",
+          "bytes": 617,
+          "sha256": "c169d1b583f8e6bc9998c5615e28ad6cae2f6487c5672cc8da7674053dcb0de3"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/pointwise-quadratic-recovery/verify.py",
+          "role": "supplementary-file",
+          "bytes": 3488,
+          "sha256": "bcb894dab15b18719bf1153705e6a1b986eeb62c1104280c1383d5db145c22a8"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/pointwise-quadratic-recovery/expected.json",
+          "role": "supplementary-file",
+          "bytes": 1461,
+          "sha256": "ee55e4aac66eb69e2b2de3a4123068af8b753c4442787f2778aab33a2852de30"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/pointwise-quadratic-recovery/proof.zip",
+          "role": "supplementary-file",
+          "bytes": 3083,
+          "sha256": "ee0d469fced5f761f71e87b3b7522c32564bfcf586112b532368a3da84d68ed2"
+        }
+      ]
+    },
+    {
       "id": "sparse-audit-conjecture",
       "title": "The Sparse Audit Conjecture",
       "area": "Research",
