@@ -13,9 +13,10 @@
   let leaving = false;
 
   function paintGlitch(ctx, image, step) {
-    // Scale the square portrait down, then let the browser magnify its pixels.
+    // Match the rendered portrait's crop throughout the reveal and dismissal.
     const size = resolutions[step];
-    const scale = size / Math.min(view.clientWidth, view.clientHeight);
+    const fit = getComputedStyle(image).objectFit === 'cover' ? Math.max : Math.min;
+    const scale = size / fit(view.clientWidth, view.clientHeight);
     pixels.width = Math.round(view.clientWidth * scale);
     pixels.height = Math.round(view.clientHeight * scale);
     const {width, height} = pixels;

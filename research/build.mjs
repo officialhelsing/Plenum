@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { researchCatalogue } from './publication-feed.mjs';
 import { ribbonArtwork } from './method.mjs';
+import { strategyPage } from './p-vs-np.mjs';
 import { masthead } from '../masthead.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -57,7 +58,7 @@ const paperId = rec => 'paper-' + rec.id;
 const permalink = rec => paperId(rec) + '.html';
 const displayTitle = rec => escape(rec.title).replaceAll('Erdős-Straus','<span class="equation-name">Erdős-Straus</span>');
 const latest = records[0];
-const journalStyles = { 'index.html': 'ribbon-light-1', 'papers.html': 'paper-search-2' };
+const journalStyles = { 'index.html': 'frontier-fill-1', 'papers.html': 'paper-search-2' };
 const frontierArtwork = '<img src="frontier-portrait.png" width="960" height="960" alt="A halftone portrait of Jesus surrounded by code and prismatic light">';
 function shell(route,title,description,main,publication=null) {
   const preview = ['plenum-preview-v1.jpg?v=inquiry', 'Fine black paths spreading from a common point on a white field.'];
@@ -116,7 +117,7 @@ function shell(route,title,description,main,publication=null) {
   <link rel="icon" href="plenum-mark.svg?v=knot-1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
   <link rel="stylesheet" href="journal.css?v=${journalStyles[route] ?? 'nav-1'}">
-  <link rel="stylesheet" href="../masthead.css?v=nav-4">
+  <link rel="stylesheet" href="../masthead.css?v=nav-4">${route === 'p-vs-np.html' || route === 'index.html' ? '\n  <link rel="stylesheet" href="p-vs-np.css">' : ''}
   <script defer src="../scroll.js"></script>
   <script defer src="journal.js?v=${route === 'papers.html' ? 'paper-order-2' : 'research-1'}"></script>
 </head>
@@ -166,6 +167,7 @@ function research() {
       </div>
       ${ribbonArtwork()}
     </section>
+    <a class="problem-link" href="p-vs-np.html"><span>P vs NP</span><span>Our approach to the Millennium Prize Problem</span><span aria-hidden="true">→</span></a>
     <section class="recent" aria-labelledby="recent-title">
       <div class="section-head"><h2 id="recent-title">Selected research</h2><a class="text-link" href="papers.html">All ${records.length} papers</a></div>
       <div class="recent-grid">${highlights}</div>
@@ -177,7 +179,7 @@ function research() {
     <a class="legacy-link" id="recent-papers" href="papers.html#recent-papers">Full publication catalogue</a>
   </main>
   <template id="frontier-art"><dialog class="frontier-view" aria-label="Frontier artwork" autofocus>${frontierArtwork}</dialog></template>
-  <script defer src="frontier.js?v=glitch-1"></script>`);
+  <script defer src="frontier.js?v=glitch-2"></script>`);
 }
 function fileLabel(name, paperId){
   if(paperId==='projective-simplex' && name==='proof.zip') return 'Complete supplement (ZIP)';
@@ -291,13 +293,15 @@ function artifact(relative, role) {
 const catalogue = researchCatalogue(records, cofactorSupplement, artifact);
 fs.writeFileSync(path.join(root, 'entries.json'), JSON.stringify(catalogue, null, 2) + '\n');
 const pages = {
+  'p-vs-np.html': shell('p-vs-np.html', 'P vs NP · Plenum Research', 'Why Plenum is studying the cost of recognizing small circuits, and what remains to prove P ≠ NP.', strategyPage()),
   'index.html': research(), 'papers.html': archive(), 'filters.html': moved('paper-minimal-prime-filters.html', 'Minimal prime filters at 76,441'),
   'research.html': moved('./', 'Plenum Research'), 'about.html': about(),
   'frontier.html': `<!doctype html><html lang="en"><head><meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1"><title>Frontier · Plenum Research</title>
   <script>location.replace('./#frontier');</script>
   <noscript><meta http-equiv="refresh" content="3;url=./"></noscript>
-  <style>body{margin:0;background:#000}img{display:block;width:100%;height:100dvh;object-fit:contain}</style>
+  <style>body{margin:0;background:#000}img{display:block;width:100%;height:100vh;height:100dvh;object-fit:contain}
+  @media (max-width:48rem),(hover:none) and (pointer:coarse){img{object-fit:cover}}</style>
   </head><body><a href="./" aria-label="Return to Plenum Research">${frontierArtwork}</a></body></html>\n`,
   'technology.html': moved('papers.html', 'Plenum Research papers')
 };
