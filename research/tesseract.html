@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <style>
+    :where(html) { color-scheme: dark; background: #000; }
+    :where(html[data-theme="light"]) { color-scheme: light; background: #fff; }
+  </style>
+  <script>
+    const root = document.documentElement;
+    root.classList.add('js');
+    try {
+      if (localStorage.getItem('plenum.theme') === 'light') {
+        root.dataset.theme = 'light';
+        document.querySelector('meta[name="color-scheme"]').content = 'light';
+        document.querySelector('meta[name="theme-color"]').content = '#ffffff';
+      }
+    } catch {}
+    const entry = performance.getEntriesByType('navigation')[0];
+    const internal = document.referrer && new URL(document.referrer).origin === location.origin;
+    if (entry?.type === 'reload' || (entry?.type !== 'back_forward' && !internal)) {
+      root.classList.add('page-arrival');
+      function revealImage(event) {
+        if (event.target instanceof HTMLImageElement) event.target.classList.add('image-ready');
+      }
+      document.addEventListener('load', revealImage, true);
+      document.addEventListener('error', revealImage, true);
+    }
+  </script>
+  <title>Tesseract · Plenum Research</title>
+  <meta name="description" content="Move a square perpendicular to its plane and its path fills a cube. Move that cube in a fourth perpendicular direction and its path fills a tesseract. Eight cubes form its boundary. The figure traces the 32 edges that join its 16 corners.">
+  <meta property="og:type" content="website">
+
+  <meta property="og:site_name" content="Plenum Research">
+  <meta property="og:title" content="Tesseract · Plenum Research">
+  <meta property="og:description" content="Move a square perpendicular to its plane and its path fills a cube. Move that cube in a fourth perpendicular direction and its path fills a tesseract. Eight cubes form its boundary. The figure traces the 32 edges that join its 16 corners.">
+  <meta property="og:url" content="https://officialhelsing.github.io/Plenum/research/tesseract.html">
+  <meta property="og:image" content="https://officialhelsing.github.io/Plenum/research/plenum-preview-v1.jpg?v=inquiry">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fine black paths spreading from a common point on a white field.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://officialhelsing.github.io/Plenum/research/plenum-preview-v1.jpg?v=inquiry">
+  <meta name="twitter:image:alt" content="Fine black paths spreading from a common point on a white field.">
+  <link rel="alternate" type="application/json" title="Research catalogue" href="entries.json">
+  <link rel="icon" href="plenum-icon.png?v=knot-1" type="image/png" sizes="180x180">
+  <link rel="icon" href="plenum-mark.svg?v=knot-1" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
+  <link rel="stylesheet" href="journal.css?v=nav-1">
+  <link rel="stylesheet" href="../masthead.css?v=nav-4">
+  <link rel="stylesheet" href="forms.css"><script type="module" src="form-view.js"></script>
+  <script defer src="../scroll.js"></script>
+  <script defer src="journal.js?v=research-1"></script>
+</head>
+<body data-route="tesseract.html" data-newest="2026-12-03T10:55:48+00:00">
+  <header class="mast">
+  <div class="identity"><a class="brand" href="../" aria-label="Plenum home"><svg class="brand-knot" aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round"><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(90 18 18)"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(180 18 18)"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(270 18 18)"/></svg><span class="brand-word">Plenum</span></a><a class="division-name" href="./" aria-label="Plenum Research home">Research</a></div>
+  <nav aria-label="Main navigation"><a href="about.html">About</a><a href="./">Research</a></nav>
+  <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="true" hidden>
+    <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path class="moon" d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z"/>
+      <g class="sun"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.2v2.1m0 15.4v2.1M2.2 12h2.1m15.4 0h2.1M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+    </svg>
+  </button>
+</header>
+  <main id="main" class="shell form-detail">
+    <figure class="math-form" data-form="tesseract" aria-label="Tesseract"><img class="form-still" src="forms/tesseract-dark.webp" width="1080" height="900" alt=""><canvas aria-hidden="true" hidden></canvas></figure>
+    <article>
+      <h1>Tesseract</h1>
+      <p>Move a square perpendicular to its plane and its path fills a cube. Move that cube in a fourth perpendicular direction and its path fills a tesseract. Eight cubes form its boundary. The figure traces the 32 edges that join its 16 corners.</p>
+      <a class="form-return" href="./?shape=tesseract"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>Back to Plenum Research</a>
+    </article>
+  </main>
+</body>
+</html>

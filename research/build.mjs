@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { researchCatalogue } from './publication-feed.mjs';
-import { ribbonArtwork } from './method.mjs';
+import { forms, artwork, detail } from './forms.mjs';
 import { strategyPage } from './p-vs-np.mjs';
 import { masthead } from '../masthead.mjs';
 
@@ -118,7 +118,7 @@ function shell(route,title,description,main,publication=null) {
   <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
   <link rel="stylesheet" href="journal.css?v=${journalStyles[route] ?? 'nav-1'}">
   <link rel="stylesheet" href="../masthead.css?v=nav-4">${route === 'p-vs-np.html' || route === 'index.html' ? '\n  <link rel="stylesheet" href="p-vs-np.css">' : ''}
-  <script defer src="../scroll.js"></script>
+${route === 'index.html' || forms.some(f=>route===f.id+'.html') ? '  <link rel="stylesheet" href="forms.css"><script type="module" src="form-view.js"></script>\n' : ''}  <script defer src="../scroll.js"></script>
   <script defer src="journal.js?v=${route === 'papers.html' ? 'paper-order-2' : 'research-1'}"></script>
 </head>
 <body data-route="${route}" data-newest="${escape(latest.published)}">
@@ -165,7 +165,7 @@ function research() {
         <h1 id="institution-title">An Autonomous <span class="company-term">Super Intelligence</span> Company (ASIC) for <em>deep research</em>.</h1>
         <div class="actions"><a class="button" href="papers.html">Explore the papers</a><span class="format">Powered by <a class="frontier-link" href="frontier.html"><strong class="frontier-wordmark">Frontier</strong></a></span></div>
       </div>
-      ${ribbonArtwork()}
+      ${artwork(forms[0], true)}
     </section>
     <a class="problem-link" href="p-vs-np.html"><span>P vs NP</span><span>Our approach to the Millennium Prize Problem</span><span aria-hidden="true">→</span></a>
     <section class="recent" aria-labelledby="recent-title">
@@ -293,6 +293,7 @@ function artifact(relative, role) {
 const catalogue = researchCatalogue(records, cofactorSupplement, artifact);
 fs.writeFileSync(path.join(root, 'entries.json'), JSON.stringify(catalogue, null, 2) + '\n');
 const pages = {
+  ...Object.fromEntries(forms.map(f=>[f.id+'.html',shell(f.id+'.html',f.name+' · Plenum Research',f.description,detail(f))])),
   'p-vs-np.html': shell('p-vs-np.html', 'P vs NP · Plenum Research', 'Why Plenum is studying the cost of recognizing small circuits, and what remains to prove P ≠ NP.', strategyPage()),
   'index.html': research(), 'papers.html': archive(), 'filters.html': moved('paper-minimal-prime-filters.html', 'Minimal prime filters at 76,441'),
   'research.html': moved('./', 'Plenum Research'), 'about.html': about(),
