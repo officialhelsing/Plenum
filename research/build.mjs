@@ -8,6 +8,11 @@ import { strategyPage } from './p-vs-np.mjs';
 import { masthead } from '../masthead.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
+// Refresh both parts of the transition together when either file changes.
+export const passageVersion = createHash('sha256')
+  .update(fs.readFileSync(path.join(root, '..', 'passage.css')))
+  .update(fs.readFileSync(path.join(root, '..', 'passage.js')))
+  .digest('hex').slice(0, 12);
 const siteURL = 'https://officialhelsing.github.io/Plenum/research/';
 const records = JSON.parse(fs.readFileSync(path.join(root, 'catalogue.json'), 'utf8'));
 const findings = JSON.parse(fs.readFileSync(path.join(root, 'findings.json'), 'utf8'));
@@ -119,8 +124,8 @@ function shell(route,title,description,main,publication=null) {
   <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
   <link rel="stylesheet" href="journal.css?v=${journalStyles[route] ?? 'nav-1'}">
   <link rel="stylesheet" href="../masthead.css?v=nav-4">
-  <link rel="stylesheet" href="../passage.css">
-  <script src="../passage.js" blocking="render" defer></script>${route === 'p-vs-np.html' || route === 'index.html' ? '\n  <link rel="stylesheet" href="p-vs-np.css?v=row-2">' : ''}
+  <link rel="stylesheet" href="../passage.css?v=${passageVersion}">
+  <script src="../passage.js?v=${passageVersion}" blocking="render" defer></script>${route === 'p-vs-np.html' || route === 'index.html' ? '\n  <link rel="stylesheet" href="p-vs-np.css?v=row-2">' : ''}
 ${route === 'index.html' || forms.some(f=>route===f.id+'.html') ? '  <link rel="stylesheet" href="forms.css"><script type="module" src="form-view.js"></script>\n' : ''}  <script defer src="../scroll.js"></script>
   <script defer src="journal.js?v=${route === 'papers.html' ? 'paper-order-2' : 'research-1'}"></script>
 </head>

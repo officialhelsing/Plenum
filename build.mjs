@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 // Research validates the papers and calculates the artifact hashes during this build.
-await import('./research/build.mjs');
+const { passageVersion } = await import('./research/build.mjs');
 const researchBase = 'https://officialhelsing.github.io/Plenum/research/';
 const feed = JSON.parse(fs.readFileSync(path.join(root, 'research', 'entries.json'), 'utf8'));
 function researchLink(relative) {
@@ -34,6 +34,7 @@ function fillSlot(html, name, content) {
 for (const file of ['index.html', 'about.html', 'clifford-torus.html', 'feuran.html']) {
   const fullPath = path.join(root, file);
   let html = fillSlot(fs.readFileSync(fullPath, 'utf8'), 'masthead', masthead(file));
+  html = html.replace(/"(passage\.(?:css|js))(?:\?v=[^"]*)?"/g, `"$1?v=${passageVersion}"`);
   if (file === 'clifford-torus.html') {
     html = fillSlot(html, 'orbit', orbitArtwork());
   }
