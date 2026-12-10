@@ -5,7 +5,6 @@ const still = figure.querySelector('img');
 const home = figure.matches('a');
 const motion = matchMedia('(prefers-reduced-motion:no-preference)');
 const period = 48000;
-const gl = canvas.getContext('webgl2', {alpha:false,antialias:true,powerPreference:'low-power'});
 const requested=forms.findIndex(f=>f.id===(home?new URLSearchParams(location.search).get('shape'):figure.dataset.form));
 let current=Math.max(0,requested);
 
@@ -365,6 +364,7 @@ void main() {
 
 
 async function renderer() {
+  const gl = canvas.getContext('webgl2', {alpha:false,antialias:true,powerPreference:'low-power'});
   if (!gl) return null;
   const program = gl.createProgram();
   for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
@@ -376,7 +376,7 @@ async function renderer() {
   }
   const parallel = gl.getExtension('KHR_parallel_shader_compile');
   gl.linkProgram(program);
-  // Let the browser paint the still and the transition while the GPU links.
+  // Keep the still visible while the GPU links.
   if (parallel) {
     while (!gl.isContextLost() && !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) {
       await new Promise(requestAnimationFrame);
@@ -628,7 +628,11 @@ async function prepareRenderer() {
   sync();
 }
 canvas.addEventListener('webglcontextrestored', prepareRenderer);
-prepareRenderer();
+// Paint the page and its working figure link before starting WebGL.
+requestAnimationFrame(() => {
+  if ('requestIdleCallback' in window) window.requestIdleCallback(prepareRenderer, {timeout: 350});
+  else setTimeout(prepareRenderer, 0);
+});
 if ('ResizeObserver' in window) new ResizeObserver(paint).observe(figure);
 else window.addEventListener('resize', paint);
 new MutationObserver(()=>{updateStill();paint();}).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});

@@ -13,22 +13,22 @@ html.at-top { touch-action: pan-x pan-down pinch-zoom; }
   from { opacity: 0; transform: scale(.975); }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  /* The two homepages reveal their sections independently. */
+  /* Only reveal Research on a direct visit. Internal links paint immediately. */
   .page-arrival body[data-route="index.html"] main { animation: none; }
-  body:has(.landing-intro, .institution) > .mast {
+  body:has(.landing-intro) > .mast, .page-arrival body:has(.institution) > .mast {
     animation: home-header 520ms ease-out backwards;
   }
-  .intro-copy h1, .institution-copy h1,
-  .intro-copy p, .institution-copy .actions,
-  .institution ~ section {
+  .intro-copy h1, :where(.page-arrival) .institution-copy h1,
+  .intro-copy p, :where(.page-arrival) .institution-copy .actions,
+  :where(.page-arrival) .institution ~ section {
     animation: home-copy 760ms cubic-bezier(.2,.7,.25,1) 60ms backwards;
   }
-  .intro-copy p, .institution-copy .actions { animation-delay: 150ms; }
-  .landing-intro .orbit, .institution .ribbon {
+  .intro-copy p, :where(.page-arrival) .institution-copy .actions { animation-delay: 150ms; }
+  .landing-intro .orbit, :where(.page-arrival) .institution .ribbon {
     animation: home-art 960ms cubic-bezier(.2,.7,.25,1) 115ms backwards;
   }
-  .institution ~ section { animation-delay: 230ms; }
-  .institution ~ .findings { animation-delay: 300ms; }
+  :where(.page-arrival) .institution ~ section { animation-delay: 230ms; }
+  :where(.page-arrival) .institution ~ .findings { animation-delay: 300ms; }
   .mast:focus-within, .landing-intro .orbit:focus,
   .institution-copy .actions:focus-within, .institution ~ section:focus-within {
     opacity: 1 !important;

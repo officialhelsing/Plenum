@@ -86,8 +86,8 @@
 
 @media screen and (prefers-reduced-motion:no-preference) {
  .problem-status span {animation:problem-pulse 3.6s ease-in-out infinite}
- .problem-intro {animation:home-copy .85s cubic-bezier(.2,.7,.25,1) backwards}
- .search-tree {animation:home-art 1.15s ease-out .08s backwards}
+ .page-arrival .problem-intro {animation:home-copy .85s cubic-bezier(.2,.7,.25,1) backwards}
+ .page-arrival .search-tree {animation:home-art 1.15s ease-out .08s backwards}
  html:has(.problem) {scroll-behavior:smooth}
 }
 @media(max-width:57rem){
