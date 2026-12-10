@@ -3,12 +3,13 @@
 const title = document.querySelector('.feuran-name');
 const layer = document.createElement('canvas');
 layer.setAttribute('aria-hidden', 'true');
-const ink = layer.getContext('2d');
+const ink = layer.getContext('2d', {willReadFrequently:true});
 const staticView = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
 const light = () => document.documentElement.dataset.theme === 'light';
 let points = [], bright = [], frame, last = 0, visible = true, unit, wave;
 
 function setType() {
+  if (!title.isConnected || document.documentElement.hasAttribute('data-flight')) return;
   const style = getComputedStyle(title);
   const box = title.getBoundingClientRect();
   const em = parseFloat(style.fontSize);
@@ -31,7 +32,7 @@ function setType() {
   }
   const mask = ink.getImageData(0,0,w,h).data;
   const hit = (x,y) => mask[4*(y*w+x)+3] > 150;
-  // Project the points onto the same 108° gradient as the text.
+  // Project the points onto the same 108Ã‚Â° gradient as the text.
   const tilt = Math.tan(Math.PI/10);
   const period = box.width * 1.5;
   const sweep = period + box.height * tilt;
@@ -144,6 +145,7 @@ function sync() {
 
 if (ink) {
   title.append(layer);
+  document.addEventListener('feuran-settled',setType);
   new ResizeObserver(setType).observe(title);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();}).observe(title);
   document.fonts.ready.then(setType);
