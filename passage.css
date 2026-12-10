@@ -1,31 +1,86 @@
-/* Keep document navigation native. Both snapshots stay underneath the dust. */
+/* The page itself is the transition. Keep the masthead outside the dissolve. */
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .mast { view-transition-name: navigation-bar; }
-  html[data-passage]::view-transition-group(navigation-bar) { z-index: 3; animation: none; }
-  html[data-passage]::view-transition { background: var(--paper); pointer-events: none; }
+  html[data-passage]::view-transition {
+    background: var(--paper);
+    pointer-events: none;
+  }
+  html[data-passage]::view-transition-group(navigation-bar) {
+    animation: none;
+    z-index: 2;
+  }
+  html[data-passage]::view-transition-image-pair(navigation-bar) { isolation: isolate; }
+  html[data-passage]::view-transition-old(navigation-bar) {
+    animation: mast-blend .56s ease-in-out both reverse;
+    mix-blend-mode: plus-lighter;
+  }
+  html[data-passage]::view-transition-new(navigation-bar) {
+    animation: mast-blend .56s ease-in-out both;
+    mix-blend-mode: plus-lighter;
+  }
+  @keyframes mast-blend { from { opacity: 0; } to { opacity: 1; } }
+
+  /* Complementary feathered masks let one area resolve while another
+     is still leaving. There is no fully blank frame between documents. */
   html[data-passage]::view-transition-group(root) { animation: none; }
-  html[data-passage]::view-transition-old(root) {
-    animation: depart var(--passage-time) ease-in both;
+  html[data-passage]::view-transition-old(root),
+  html[data-passage]::view-transition-new(root) {
     mix-blend-mode: normal;
+    mask-size: 100% 300%;
+    mask-repeat: no-repeat;
+    animation: passage var(--passage-time) cubic-bezier(.40,.14,.38,.96) both;
+  }
+  html[data-passage]::view-transition-old(root) {
+    mask-image: linear-gradient(to bottom, transparent 48.75%, #000 65%);
   }
   html[data-passage]::view-transition-new(root) {
-    animation: arrive var(--passage-time) ease-out both;
-    mix-blend-mode: normal;
+    mask-image: linear-gradient(to bottom, #000 35%, transparent 51.25%);
   }
-  html[data-passage]::view-transition-group(grains) { z-index: 2; animation: none; }
-  html[data-passage]::view-transition-new(grains) { animation: none; mix-blend-mode: normal; }
-  @keyframes depart { 0% {opacity: 1} 47%, 100% {opacity: 0} }
-  @keyframes arrive { 0%, 46% {opacity: 0} 94%, 100% {opacity: 1} }
-}
-.passage-dust {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100dvh;
-  pointer-events: none;
-  z-index: 12;
-  view-transition-name: grains;
+  html[data-passage="back"]::view-transition-old(root) {
+    mask-image: linear-gradient(to top, transparent 48.75%, #000 65%);
+    animation-name: passage-back;
+  }
+  html[data-passage="back"]::view-transition-new(root) {
+    mask-image: linear-gradient(to top, #000 35%, transparent 51.25%);
+    animation-name: passage-back;
+  }
+  @keyframes passage {
+    from { mask-position: 0 100%; }
+    to { mask-position: 0 0; }
+  }
+  @keyframes passage-back {
+    from { mask-position: 0 0; }
+    to { mask-position: 0 100%; }
+  }
+
+  /* Avoid stacking the first-visit entrance on a page-to-page transition. */
+  html[data-internal-visit] :is(.mast, .institution-copy h1, .institution-copy .actions,
+      .institution ~ section, .math-form, .problem-intro, .search-tree) {
+    animation: none;
+  }
+  .passage-title { position: relative; }
+  .passage-echo {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0;
+    text-wrap: inherit;
+    background: var(--paper);
+    text-shadow: -.038em 0 var(--cold), .038em 0 var(--warm);
+    --cold: #8fc8ea;
+    --warm: #f6b972;
+  }
+  :root[data-theme="light"] .passage-echo { --cold: #23638a; --warm: #a45316; }
+  @keyframes passage-echo {
+    0%, 100% { opacity: 0; transform: none; }
+    17% { opacity: .45; transform: translateX(.036em); }
+    25% { opacity: .76; transform: translateX(-.073em); }
+    42% { opacity: .24; transform: translateX(-.012em); }
+    61% { opacity: .44; transform: translateX(.021em); }
+    83% { opacity: .12; transform: translateX(.006em); }
+  }
 }
 @media print, (prefers-reduced-motion: reduce), (forced-colors: active) {
-  .passage-dust { display: none; }
+  .passage-echo { display: none; }
 }

@@ -32,25 +32,32 @@
   const duration = 650;
   const swapAt = 280;
   copy.style.setProperty('--line-duration', duration + 'ms');
-  const lastKey = 'plenum.lastHeading';
   let previous;
-  try { previous = sessionStorage.getItem(lastKey); } catch {}
-  let remaining = [];
+  let remaining;
   let visible = false;
   let timer;
 
+  function show([heading, text]) {
+    title.textContent = heading;
+    question.textContent = text;
+    previous = heading;
+  }
+
+  function open() {
+    // The markup supplies the opening pair. Shuffle only the other 19 at first.
+    show(lines[0]);
+    remaining = lines.slice(1);
+    schedule();
+  }
+
   function showNext() {
-    // Draw without replacement. A new round or reload can still contain the last line.
+    // Avoid an immediate repeat when a new round starts.
     if (!remaining.length) remaining = lines.slice();
     const skip = remaining.findIndex(([heading]) => heading === previous);
     const choices = remaining.length - (skip < 0 ? 0 : 1);
     let index = Math.floor(Math.random() * choices);
     if (skip >= 0 && index >= skip) index++;
-    const [heading, text] = remaining.splice(index, 1)[0];
-    title.textContent = heading;
-    question.textContent = text;
-    previous = heading;
-    try { sessionStorage.setItem(lastKey, heading); } catch {}
+    show(remaining.splice(index, 1)[0]);
   }
 
   function captureText() {
@@ -80,7 +87,11 @@
     }, swapAt);
   }
 
-  showNext();
+  open();
+  document.addEventListener('plenum-home', open);
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && copy.isConnected) open();
+  });
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     schedule();
