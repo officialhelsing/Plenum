@@ -132,7 +132,7 @@ ${route==='index.html' ? `    // Choose once before the browser can download a d
   <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
   <link rel="stylesheet" href="journal.css?v=${journalStyles[route] ?? 'nav-1'}-weave1">
   <link rel="stylesheet" href="../masthead.css?v=drift-1">${route === 'p-vs-np.html' || route === 'index.html' ? '\n  <link rel="stylesheet" href="p-vs-np.css?v=' + (route === 'p-vs-np.html' ? 'rwm-4-atlas' : 'tree-2-atlas') + '">' : ''}
-${route === 'index.html' || forms.some(f=>route===f.id+'.html') ? '  <link rel="stylesheet" href="forms.css?v=direct-1"><script type="module" src="form-view.js?v=gallery-2"></script>\n' : ''}  <link rel="stylesheet" href="../atlas.css">
+${route === 'index.html' || forms.some(f=>route===f.id+'.html') ? '  <link rel="stylesheet" href="forms.css?v=direct-1"><script type="module" src="form-view.js?v=gallery-2"></script>\n' : ''}  <link rel="stylesheet" href="../atlas.css?v=caret-1">
   <link rel="stylesheet" href="edition.css">
   <script defer src="../scroll.js"></script>
   <script defer src="journal.js?v=atlas-${route === 'papers.html' ? 'paper-order-2' : route === 'index.html' ? 'thumbs-1' : 'research-1'}"></script>
@@ -342,7 +342,7 @@ const pages = {
   <meta name="viewport" content="width=device-width, initial-scale=1"><title>Frontier · Plenum Research</title>
   <script>location.replace('./#frontier');</script>
   <noscript><meta http-equiv="refresh" content="3;url=./"></noscript>
-  <style>body{margin:0;background:#000}img{display:block;width:100%;height:100vh;height:100dvh;object-fit:contain}
+  <style>body{margin:0;background:#000;caret-color:transparent}img{display:block;width:100%;height:100vh;height:100dvh;object-fit:contain}
   @media (max-width:48rem),(hover:none) and (pointer:coarse){img{object-fit:cover}}</style>
   </head><body><a href="./" aria-label="Return to Plenum Research">${frontierArtwork}</a></body></html>\n`,
   'technology.html': moved('papers.html', 'Plenum Research papers')
