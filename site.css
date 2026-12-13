@@ -32,50 +32,36 @@ h1, h2 { font-weight: 500; letter-spacing: -.055em; line-height: 1.02; }
 main.landing { overflow: clip; }
 .intro-copy h1 {
   max-width: 13ch;
-  font: 500 clamp(3rem, 5.9vw, 6.35rem)/1.01 "Helvetica Neue", Arial, sans-serif;
-  letter-spacing: -.064em;
+  font: 500 clamp(3rem, 6.02vw, 5.26rem)/1.01 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.065em;
   white-space: pre-line;
   text-wrap: balance;
 }
 .intro-copy p {
-  max-width: 31ch;
+  max-width: 29ch;
+  letter-spacing: -.018em;
   margin-top: clamp(1.15rem, 2vw, 1.85rem);
   color: var(--muted);
   font-size: clamp(1.13rem, 1.7vw, 1.5rem);
   line-height: 1.42;
-  text-wrap: pretty;
+  text-wrap: balance;
+}
+.intro-copy h1 em {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 1.08em;
+  line-height: .98;
+  letter-spacing: -.046em;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .intro-copy :is(h1, p) { position: relative; }
-  .intro-copy.is-shifting :is(h1, p)::before,
-  .intro-copy.is-shifting :is(h1, p)::after {
-    content: attr(data-echo) / "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    user-select: none;
-    background: var(--paper);
-    text-shadow: -.028em 0 #00bcd4, .028em 0 #ec486b;
-    animation: line-tear var(--line-duration) steps(1, end) both;
+  .intro-copy.is-shifting { animation: turn-line var(--line-duration) both; }
+  @keyframes turn-line {
+    0%, 100% { opacity: 1; transform: none; }
+    30% { opacity: .12; text-shadow: -.025em 0 #92c8ed, .025em 0 #fac583; }
+    37% { opacity: 0; transform: translateY(-.45rem); }
+    39%, 41% { opacity: 0; transform: translateY(.6rem); }
+    77% { opacity: .95; text-shadow: none; }
   }
-  .intro-copy.is-shifting :is(h1, p)::before {
-    --shift: .14em;
-    clip-path: polygon(0 16%,100% 16%,100% 22%,0 22%,0 40%,100% 40%,100% 42%,0 42%,0 66%,100% 66%,100% 75%,0 75%);
-  }
-  .intro-copy.is-shifting :is(h1, p)::after {
-    --shift: -.105em;
-    clip-path: polygon(0 29%,100% 29%,100% 36%,0 36%,0 54%,100% 54%,100% 57%,0 57%,0 83%,100% 83%,100% 87%,0 87%);
-  }
-}
-@keyframes line-tear {
-  0%, 100% { opacity: 0; }
-  6% { opacity: .75; transform: translateX(calc(var(--shift) * .28)); }
-  20% { opacity: 1; transform: translateX(calc(var(--shift) * -.5)); }
-  36% { transform: translateX(var(--shift)); }
-  55% { transform: translateX(calc(var(--shift) * -.6)); }
-  71% { transform: translateX(calc(var(--shift) * .3)); opacity: .8; }
-  84% { transform: translateX(calc(var(--shift) * -.12)); opacity: .5; }
-  94% { opacity: 0; }
 }
 .orbit { position: relative; width: 100%; aspect-ratio: 6 / 5; justify-self: center; }
 .orbit-art { position: absolute; inset: 0; background: center / contain no-repeat url("plenum-fold-dark.webp"); }
@@ -110,7 +96,7 @@ main.landing { overflow: clip; }
     gap: clamp(1rem, 3vh, 2.4rem);
     padding-block: 1.75rem 2.5rem;
   }
-  .intro-copy h1 { max-width: 14ch; font-size: clamp(2.9rem, 9.5vw, 4.4rem); }
+  .intro-copy h1 { max-width: 14ch; font-size: clamp(2.3rem, 12.6vw, 4.4rem); }
   .orbit { width: min(100%, 28rem); }
 }
 @media print {

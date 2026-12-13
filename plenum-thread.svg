@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -18 36 36" fill="none">
+<defs><linearGradient id="edge" x1="0" x2=".95" y1=".05" y2=".6">
+<stop offset="0" stop-color="#c6e2f9" stop-opacity="0.45"/>
+<stop offset="0.16" stop-color="#fff7dd" stop-opacity="0.94"/>
+<stop offset="0.44" stop-color="#d8eafd" stop-opacity="0.68"/>
+<stop offset="0.7" stop-color="#92b4c9" stop-opacity="0.38"/>
+<stop offset="1" stop-color="#f9d4a0" stop-opacity="0.79"/>
+</linearGradient>
+<path id="arc" d="M3.47 -13.25 A8.9 8.9 0 1 1 -1.56 2.21" stroke="url(#edge)" stroke-linecap="round"/>
+<g id="bundle">
+<use href="#arc" transform="rotate(-14.000) scale(0.9890)" opacity="0.930" stroke-width="0.037"/>
+<use href="#arc" transform="rotate(-13.044) scale(0.9843)" opacity="0.923" stroke-width="0.037"/>
+<use href="#arc" transform="rotate(-12.089) scale(0.9797)" opacity="0.904" stroke-width="0.038"/>
+<use href="#arc" transform="rotate(-11.133) scale(0.9750)" opacity="0.873" stroke-width="0.038"/>
+<use href="#arc" transform="rotate(-10.178) scale(0.9703)" opacity="0.831" stroke-width="0.038"/>
+<use href="#arc" transform="rotate(-9.222) scale(0.9657)" opacity="0.782" stroke-width="0.039"/>
+<use href="#arc" transform="rotate(-8.267) scale(0.9610)" opacity="0.728" stroke-width="0.039"/>
+<use href="#arc" transform="rotate(-7.311) scale(0.9563)" opacity="0.670" stroke-width="0.039"/>
+<use href="#arc" transform="rotate(-6.356) scale(0.9517)" opacity="0.614" stroke-width="0.040"/>
+<use href="#arc" transform="rotate(-5.400) scale(0.9470)" opacity="0.559" stroke-width="0.040"/>
+<use href="#arc" transform="rotate(-4.444) scale(0.9423)" opacity="0.510" stroke-width="0.040"/>
+<use href="#arc" transform="rotate(-3.489) scale(0.9377)" opacity="0.468" stroke-width="0.041"/>
+<use href="#arc" transform="rotate(-2.533) scale(0.9330)" opacity="0.433" stroke-width="0.041"/>
+<use href="#arc" transform="rotate(-1.578) scale(0.9283)" opacity="0.407" stroke-width="0.041"/>
+<use href="#arc" transform="rotate(-0.622) scale(0.9237)" opacity="0.388" stroke-width="0.042"/>
+<use href="#arc" transform="rotate(0.333) scale(0.9190)" opacity="0.377" stroke-width="0.042"/>
+<use href="#arc" transform="rotate(1.289) scale(0.9143)" opacity="0.372" stroke-width="0.042"/>
+<use href="#arc" transform="rotate(2.244) scale(0.9097)" opacity="0.370" stroke-width="0.043"/>
+<use href="#arc" transform="rotate(3.200) scale(0.9050)" opacity="0.370" stroke-width="0.043"/>
+<use href="#arc" transform="rotate(4.156) scale(0.9003)" opacity="0.371" stroke-width="0.043"/>
+<use href="#arc" transform="rotate(5.111) scale(0.8957)" opacity="0.375" stroke-width="0.044"/>
+<use href="#arc" transform="rotate(6.067) scale(0.8910)" opacity="0.384" stroke-width="0.044"/>
+<use href="#arc" transform="rotate(7.022) scale(0.8863)" opacity="0.400" stroke-width="0.044"/>
+<use href="#arc" transform="rotate(7.978) scale(0.8817)" opacity="0.423" stroke-width="0.045"/>
+<use href="#arc" transform="rotate(8.933) scale(0.8770)" opacity="0.455" stroke-width="0.045"/>
+<use href="#arc" transform="rotate(9.889) scale(0.8723)" opacity="0.495" stroke-width="0.045"/>
+<use href="#arc" transform="rotate(10.844) scale(0.8677)" opacity="0.542" stroke-width="0.046"/>
+<use href="#arc" transform="rotate(11.800) scale(0.8630)" opacity="0.595" stroke-width="0.046"/>
+<use href="#arc" transform="rotate(12.756) scale(0.8583)" opacity="0.651" stroke-width="0.046"/>
+<use href="#arc" transform="rotate(13.711) scale(0.8537)" opacity="0.708" stroke-width="0.047"/>
+<use href="#arc" transform="rotate(14.667) scale(0.8490)" opacity="0.764" stroke-width="0.047"/>
+<use href="#arc" transform="rotate(15.622) scale(0.8443)" opacity="0.815" stroke-width="0.047"/>
+<use href="#arc" transform="rotate(16.578) scale(0.8397)" opacity="0.860" stroke-width="0.048"/>
+<use href="#arc" transform="rotate(17.533) scale(0.8350)" opacity="0.894" stroke-width="0.048"/>
+<use href="#arc" transform="rotate(18.489) scale(0.8303)" opacity="0.918" stroke-width="0.048"/>
+<use href="#arc" transform="rotate(19.444) scale(0.8257)" opacity="0.929" stroke-width="0.049"/>
+<use href="#arc" transform="rotate(20.400) scale(0.8210)" opacity="0.927" stroke-width="0.049"/>
+<use href="#arc" transform="rotate(21.356) scale(0.8163)" opacity="0.912" stroke-width="0.049"/>
+<use href="#arc" transform="rotate(22.311) scale(0.8117)" opacity="0.885" stroke-width="0.050"/>
+<use href="#arc" transform="rotate(23.267) scale(0.8070)" opacity="0.847" stroke-width="0.050"/>
+<use href="#arc" transform="rotate(24.222) scale(0.8023)" opacity="0.800" stroke-width="0.050"/>
+<use href="#arc" transform="rotate(25.178) scale(0.7977)" opacity="0.747" stroke-width="0.051"/>
+<use href="#arc" transform="rotate(26.133) scale(0.7930)" opacity="0.690" stroke-width="0.051"/>
+<use href="#arc" transform="rotate(27.089) scale(0.7883)" opacity="0.633" stroke-width="0.051"/>
+<use href="#arc" transform="rotate(28.044) scale(0.7837)" opacity="0.577" stroke-width="0.052"/>
+<use href="#arc" transform="rotate(29.000) scale(0.7790)" opacity="0.526" stroke-width="0.052"/>
+</g></defs>
+<use href="#bundle" transform="rotate(0)"/>
+<use href="#bundle" transform="rotate(90)"/>
+<use href="#bundle" transform="rotate(180)"/>
+<use href="#bundle" transform="rotate(270)"/>
+</svg>

@@ -29,8 +29,8 @@
     ['Left to\nitself', 'What does a machine return to when we stop asking?']
   ];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const duration = 650;
-  const swapAt = 280;
+  const duration = 1120;
+  const swapAt = 440;
   copy.style.setProperty('--line-duration', duration + 'ms');
   let previous;
   let remaining;
@@ -38,7 +38,10 @@
   let timer;
 
   function show([heading, text]) {
-    title.textContent = heading;
+    const [first, last] = heading.split('\n');
+    const emphasis = document.createElement('em');
+    emphasis.textContent = last;
+    title.replaceChildren(first, '\n', emphasis);
     question.textContent = text;
     previous = heading;
   }
@@ -60,30 +63,19 @@
     show(remaining.splice(index, 1)[0]);
   }
 
-  function captureText() {
-    title.dataset.echo = title.textContent;
-    question.dataset.echo = question.textContent;
-  }
-
   function schedule() {
     clearTimeout(timer);
     copy.classList.remove('is-shifting');
-    if (!reduced.matches && visible && !document.hidden) timer = setTimeout(advance, 8000);
+    if (!document.documentElement.hasAttribute("data-solo") && !reduced.matches && visible && !document.hidden) timer = setTimeout(advance, 8000);
   }
 
   function advance() {
     const selection = window.getSelection();
     if (selection?.containsNode(copy, true) && !selection.isCollapsed) return schedule();
-    captureText();
     copy.classList.add('is-shifting');
     timer = setTimeout(() => {
       showNext();
-      // Let a few strips of the previous line linger across the cut.
-      const echo = 85;
-      timer = setTimeout(() => {
-        captureText();
-        timer = setTimeout(schedule, duration - swapAt - echo);
-      }, echo);
+      timer = setTimeout(schedule, duration - swapAt);
     }, swapAt);
   }
 
@@ -97,6 +89,7 @@
     schedule();
   }).observe(copy);
   document.addEventListener('feuran-ready', schedule);
+  document.addEventListener('feuran-solo', schedule);
   document.addEventListener('visibilitychange', schedule);
   reduced.addEventListener('change', schedule);
 })();

@@ -1,5 +1,89 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8">
+<!-- motion:start -->
+<style media="(prefers-reduced-motion: no-preference) and (forced-colors: none)">@view-transition { navigation: auto; }</style>
+  <link rel="preload" as="image" href="./starlight.png" fetchpriority="low" media="(prefers-reduced-motion: no-preference) and (forced-colors: none)">
+  <script data-base="./">// The browser owns document navigation, history, focus and downloads.
+(() => {
+  const root = document.documentElement;
+  const quiet = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
+  const internal = document.referrer && new URL(document.referrer).origin === location.origin;
+  const entry = performance.getEntriesByType('navigation')[0];
+  const entering = entry?.type === 'back_forward' || (internal && entry?.type !== 'reload');
+  const plain = () => quiet.matches || location.hash === '#frontier' || root.hasAttribute('data-entrance');
+  let current;
+  function stop() {
+    current?.transition?.skipTransition?.();
+    current = undefined;
+    delete root.dataset.traverse;
+  }
+  function release(run) {
+    if (run !== current) return;
+    current = undefined;
+    delete root.dataset.traverse;
+    document.dispatchEvent(new Event('plenum-settled'));
+  }
+  function reveal(event) {
+    const vt = event.viewTransition;
+    vt?.ready.catch(() => {});
+    if (plain()) {
+      vt?.skipTransition();
+      return;
+    }
+    if (!vt && (!document.body || (!entering && !event.persisted))) return;
+    const activation = window.navigation?.activation;
+    const back = activation?.navigationType === 'traverse' &&
+      activation.from && activation.from.index > window.navigation.currentEntry.index;
+    const run = current = {transition:vt};
+    root.dataset.traverse = vt ? (back ? 'back' : 'next') : 'direct';
+    // Tie cleanup to the actual incoming animation. A fast follow-up link
+    // cancels the old run without a timeout or an extra navigation delay.
+    const watch = () => {
+      if (current !== run) return;
+      const content = document.querySelector('body > main');
+      const entry = content?.getAnimations().find(a => a.animationName === 'enter-page');
+      if (entry) entry.finished.then(() => release(run), () => release(run));
+      else release(run);
+    };
+    if (vt) vt.ready.then(watch, watch);
+    else requestAnimationFrame(watch);
+  }
+  addEventListener('onpagereveal' in window ? 'pagereveal' : 'pageshow', reveal);
+  addEventListener('pageswap', event => { event.viewTransition?.ready.catch(() => {}); stop(); });
+  addEventListener('pagehide', stop);
+  quiet.addEventListener('change', () => {
+    if (quiet.matches && current) {
+      current.transition?.skipTransition?.();
+      release(current);
+    }
+  });
+
+  // Fetch only linked site documents, never paper downloads or external links.
+  const warmed = new Set();
+  const site = new URL(document.currentScript.dataset.base, location.href);
+  function warm(event) {
+    if (navigator.connection?.saveData || warmed.size >= 7) return;
+    const anchor = event.target.closest?.('a[href]');
+    if (!anchor || anchor.download || anchor.target || event.ctrlKey || event.metaKey) return;
+    const url = new URL(anchor.href);
+    if (url.origin !== site.origin || !url.pathname.startsWith(site.pathname) ||
+        !/(?:\.html|\/)$/.test(url.pathname) || url.pathname === location.pathname ||
+        anchor.matches('.feuran,.feuran-return,.frontier-link')) return;
+    url.hash = '';
+    if (warmed.has(url.href)) return;
+    warmed.add(url.href);
+    const hint = document.createElement('link');
+    hint.rel = 'prefetch';
+    hint.as = 'document';
+    hint.href = url.href;
+    document.head.append(hint);
+  }
+  for (const type of ['pointerover','focusin','pointerdown']) {
+    document.addEventListener(type, warm, {passive:true});
+  }
+})();</script>
+<!-- motion:end -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plenum</title><meta name="description" content="Plenum is the parent organization of Plenum Research, an autonomous superintelligence company studying how machines choose what to investigate."><link rel="canonical" href="https://officialhelsing.github.io/Plenum/">
 <meta name="color-scheme" content="dark"><meta name="theme-color" content="#000000">
 <meta property="og:site_name" content="Plenum"><meta property="og:title" content="Plenum"><meta property="og:description" content="Plenum is the parent organization of Plenum Research, an autonomous superintelligence company studying how machines choose what to investigate."><meta property="og:url" content="https://officialhelsing.github.io/Plenum/"><meta property="og:type" content="website">
@@ -23,22 +107,29 @@
     }, 2800);
   })();
 </script>
-<link rel="stylesheet" href="site.css?v=lines-3">
-<link rel="stylesheet" href="masthead.css?v=nav-5">
+<link rel="stylesheet" href="site.css?v=lines-4">
+<link rel="stylesheet" href="masthead.css?v=read-1">
 <script defer src="scroll.js"></script>
 <script defer src="theme.js"></script>
-<script defer src="landing-lines.js?v=7"></script>
-<link rel="stylesheet" href="feuran.css?v=scene-6">
-<script type="module" src="feuran.js?v=scene-6"></script>
+<script defer src="landing-lines.js?v=9"></script>
+<link rel="stylesheet" href="feuran.css?v=motion-3">
+<script type="module" src="feuran.js?v=motion-3"></script>
 </head><body>
 <!-- masthead:start -->
 <header class="mast">
   <div class="identity"><a class="brand" href="./" aria-label="Plenum home"><svg class="brand-knot" aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round"><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(90 18 18)"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(180 18 18)"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(270 18 18)"/></svg><span class="brand-word">Plenum</span></a></div>
-  <nav aria-label="Main navigation"><a href="about.html" aria-current="location">About</a><a href="research/">Research</a></nav>
+  <nav aria-label="Main navigation"><a href="about.html">About</a><a href="research/">Research</a></nav>
   <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="true" hidden>
     <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
       <path class="moon" d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z"/>
       <g class="sun"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.2v2.1m0 15.4v2.1M2.2 12h2.1m15.4 0h2.1M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+    </svg>
+  </button>
+  <button class="wing-toggle" type="button" aria-label="Let FEURAN fly" title="Let FEURAN fly" aria-haspopup="dialog" disabled>
+    <svg aria-hidden="true" width="24" height="22" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="14" cy="5" rx="4" ry="1.65"/>
+      <path d="M13.9 19C13 11 8 12 1.8 7.2c.6 4 2.4 7 6.7 8.3M5 14c1.2 3.8 4 5.6 7 6.2"/>
+      <path d="M14.1 19C15 11 20 12 26.2 7.2c-.6 4-2.4 7-6.7 8.3M23 14c-1.2 3.8-4 5.6-7 6.2"/>
     </svg>
   </button>
 </header>

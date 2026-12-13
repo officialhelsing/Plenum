@@ -61,7 +61,22 @@ html.at-top { touch-action: pan-x pan-down pinch-zoom; }
 .mast .division-name { font-size: 1.2rem; font-style: italic; letter-spacing: -.036em; color: light-dark(#565955, #cacbc9); }
 .mast nav { grid-area: nav; justify-self: end; display: flex; flex-wrap: nowrap; justify-content: flex-end; gap: clamp(1.2rem, 2.2vw, 2.25rem); }
 .mast nav a { position: relative; font-size: .9375rem; white-space: nowrap; }
-.mast nav a:is([aria-current],:hover,:focus-visible) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em; }
+.mast nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 .59em;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.mast nav a:is([aria-current],:hover,:focus-visible)::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: no-preference) {
+  .mast nav a::after { transition: transform .45s cubic-bezier(.2,.72,.2,1); }
+  .mast button { transition: background-color .35s ease; }
+  .mast .theme-toggle svg { transition: transform .65s cubic-bezier(.2,.72,.2,1); }
+  .mast .theme-toggle:is(:hover,:focus-visible) svg { transform: rotate(24deg); }
+}
 .mast .theme-toggle {
   grid-area: theme;
   display: grid;
@@ -94,7 +109,7 @@ html.at-top { touch-action: pan-x pan-down pinch-zoom; }
   .mast .brand-word { font-size: 1.04rem; }
   .mast .brand img { width: 5.25rem; height: auto; max-width: none; }
   .mast .division-name { font-size: 1rem; white-space: nowrap; }
-  .mast nav { gap: clamp(.35rem, 1.75vw, .75rem); }
+  .mast nav { gap: clamp(.78rem, 3.7vw, 1.12rem); }
   .mast nav a { font-size: .875rem; }
 }
 /* Use the knot from the same lockup when the full division signature cannot fit. */
@@ -110,4 +125,84 @@ html.at-top { touch-action: pan-x pan-down pinch-zoom; }
   .mast { min-height: 0; }
   .mast .brand img { filter: none; }
   .mast nav, .mast .theme-toggle { display: none; }
+}
+
+/* Keep navigation in its normal, interactive layer. Capture only outgoing
+   content. The next page is live underneath, even during a quick second click. */
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  :root { view-transition-name: none; }
+  :root:not([data-traverse]) body > main { view-transition-name: reading; }
+  :root:not([data-traverse]) body > .feuran-field { view-transition-name: figure; }
+  :root::view-transition { pointer-events: none; }
+  :root::view-transition-group(*),
+  :root::view-transition-image-pair(*) { animation: none; }
+  :root::view-transition-old(*) {
+    mix-blend-mode: normal;
+    animation: leave-page 196ms cubic-bezier(.34,.06,.57,1) both;
+  }
+  :root[data-traverse] {
+    --step: 7px;
+    --passage: 754ms;
+    --ease: cubic-bezier(.25,.66,.25,1);
+  }
+  :root[data-traverse="back"] { --step: -7px; }
+  :root[data-traverse="direct"] { --passage: 566ms; }
+  /* Two depths of the same starlight. Keep the texture static on each
+     layer so the compositor only has to move and fade it. */
+  :root[data-traverse]::before, :root[data-traverse]::after {
+    content: "";
+    position: fixed;
+    inset: -7%;
+    pointer-events: none;
+    z-index: 10;
+    background: url("starlight.png") 33% 75% / 588px 588px repeat;
+    transform-origin: 39% 61%;
+    --peak: .52;
+    animation: starlight var(--passage) ease-in-out both,
+               parallax var(--passage) cubic-bezier(.22,.43,.43,1) both;
+  }
+  :root[data-traverse]::after {
+    background-position: 81% 14%;
+    background-size: 1010px 1010px;
+    transform-origin: 57% 44%;
+    --peak: .87;
+    animation-name: starlight, slipstream;
+  }
+  :root[data-traverse="back"]::before, :root[data-traverse="back"]::after {
+    animation-direction: normal, reverse;
+    animation-timing-function: ease-in-out, cubic-bezier(.57,0,.78,.57);
+  }
+  :root[data-traverse][data-theme="light"]::before, :root[data-traverse][data-theme="light"]::after {
+    --peak: .34;
+    filter: invert(1) hue-rotate(180deg);
+  }
+  :root[data-traverse][data-theme="light"]::after { --peak: .56; }
+  @keyframes starlight {
+    0%, 100% { opacity: 0; }
+    30% { opacity: var(--peak); }
+  }
+  @keyframes parallax {
+    from { transform: translate3d(-3px,4px,0) scale(.994) rotate(.18deg); }
+    to { transform: translate3d(5px,-6px,0) scale(1.018) rotate(-.25deg); }
+  }
+  @keyframes slipstream {
+    from { transform: translate3d(-12px,10px,0) scale(.977) rotate(-.48deg); }
+    to { transform: translate3d(18px,-14px,0) scale(1.057) rotate(.75deg); }
+  }
+  :root[data-traverse] body > :is(main, .feuran-field) {
+    animation: enter-page 580ms var(--ease) 196ms both;
+  }
+  :root[data-traverse="direct"] body > :is(main, .feuran-field) {
+    animation-delay: 0ms;
+  }
+  :root[data-traverse] :is(.mast, .institution-copy h1, .intro-copy h1, .intro-copy p) {
+    animation: none;
+  }
+  @keyframes leave-page {
+    to { opacity: 0; translate: 0 calc(var(--step) * -.44); }
+  }
+  @keyframes enter-page {
+    from { opacity: 0; translate: 0 var(--step); }
+    to { opacity: 1; translate: 0 0; }
+  }
 }

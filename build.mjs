@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { navigationHead } from './navigation-head.mjs';
 import { orbitArtwork } from './orbit-shape.mjs';
 import { masthead } from './masthead.mjs';
 import path from 'node:path';
@@ -34,6 +35,7 @@ function fillSlot(html, name, content) {
 for (const file of ['index.html', 'about.html', 'clifford-torus.html', 'feuran.html']) {
   const fullPath = path.join(root, file);
   let html = fillSlot(fs.readFileSync(fullPath, 'utf8'), 'masthead', masthead(file));
+  html = fillSlot(html, 'motion', navigationHead('./'));
   if (file === 'clifford-torus.html') {
     html = fillSlot(html, 'orbit', orbitArtwork());
   }

@@ -20,8 +20,7 @@
 
   // Ten binary choices give 1,024 leaves. The lit route is one root-to-leaf path.
   const canvas = document.querySelector('#search-tree');
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+  let ctx;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
   const tau = Math.PI * 2;
@@ -34,6 +33,7 @@
     })));
   let active = false, frame, last = 0, time = 0, path = 131;
   function draw(t) {
+    if (!ctx) return;
     const w = canvas.width, h = canvas.height;
     const unit = Math.min(w, h) / 610;
     const light = root.dataset.theme === 'light';
@@ -109,25 +109,38 @@
     }
     frame=requestAnimationFrame(tick);
   }
+  // The exact opening frame is already on screen. Let the navigation
+  // finish before allocating a drawing surface or tracing 2,047 nodes.
   function sync() {
     cancelAnimationFrame(frame);
+    if (document.hidden || root.hasAttribute('data-traverse') || !active) return;
+    ctx ||= canvas.getContext('2d');
+    if (!ctx) return;
+    const ratio = Math.min(2.5, devicePixelRatio || 1);
+    const w = Math.round(canvas.clientWidth * ratio), h = Math.round(canvas.clientHeight * ratio);
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
     draw(time);
-    if (active && !reduced.matches && !document.hidden) frame=requestAnimationFrame(tick);
+    canvas.classList.add('painted');
+    last = performance.now();
+    if (!reduced.matches) frame = requestAnimationFrame(tick);
   }
-  function resize(){
-    const ratio=Math.min(2.5,devicePixelRatio || 1);
-    canvas.width=Math.round(canvas.clientWidth*ratio);canvas.height=Math.round(canvas.clientHeight*ratio);
-    sync();
+  let pending;
+  function schedule() {
+    cancelAnimationFrame(pending);
+    pending = requestAnimationFrame(sync);
   }
   canvas.closest('button').addEventListener('click', () => {
     // An odd stride visits every leaf once before returning to the first.
     path = (path + 391) % leaves;
     draw(time);
   });
-  new ResizeObserver(resize).observe(canvas);
-  new IntersectionObserver(([entry])=>{active=entry.isIntersecting;sync()}).observe(canvas);
-  new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-theme']});
-  document.addEventListener('visibilitychange',sync);
-  reduced.addEventListener('change',sync);
-  resize();
+  new ResizeObserver(schedule).observe(canvas);
+  new IntersectionObserver(([entry])=>{active=entry.isIntersecting; schedule();}).observe(canvas);
+  new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-theme']});
+  document.addEventListener('plenum-settled',schedule);
+  document.addEventListener('visibilitychange',schedule);
+  reduced.addEventListener('change',schedule);
 })();

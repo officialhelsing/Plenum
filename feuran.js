@@ -1,3 +1,4 @@
+import { createSolo } from './feuran-solo.js?v=2';
 import { makeField } from './feuran-field.js';
 
 const vertex = `#version 300 es
@@ -8,7 +9,7 @@ uniform float time, scale, response, fold;
 uniform vec2 gaze;
 uniform vec4 camera;
 uniform float arrival, dispersal, flightTime, portrait;
-uniform vec3 turn;
+uniform vec3 turn, play;
 out vec3 color;
 mat2 rotate(float a) { float c=cos(a), s=sin(a); return mat2(c,s,-s,c); }
 
@@ -30,6 +31,10 @@ void main() {
   float feather = smoothstep(.06, .89, reach);
   q.y += feather * (.048*sin(time*.82 + 3.*reach) + .064*pulse);
   q.z += feather * .115*sin(time*.82 + 3.*reach + 1.5);
+  // A wingbeat lifts the tips first. The trailing filaments follow in depth.
+  q.y += feather * play.y;
+  q.z += feather * play.z;
+  q.xy = rotate(play.x) * q.xy;
   q.xz = rotate(gaze.x + .158*sin(.39*time)) * q.xz;
   q.yz = rotate(gaze.y + .079*sin(.53*time)) * q.yz;
   q.y += .017*sin(.83*time);
@@ -173,13 +178,13 @@ function begin(host) {
   gl.blendFunc(gl.ONE,gl.ONE);
   const location = name => gl.getUniformLocation(program, name);
   const time = location('time'), turn = location('turn'), gaze = location('gaze');
-  const fold = location('fold');
+  const fold = location('fold'), play = location('play');
   const camera = location('camera'), arrival = location('arrival');
   const skip = document.querySelector('.skip-entrance');
   let staging = root.dataset.entrance === 'pending';
   if (staging) root.dataset.entrance = 'playing';
   const end = 3.55;
-  const flightDuration = 2800;
+  const flightDuration = 3080;
   const ease = (a,b,v) => {
     const t = Math.max(0,Math.min(1,(v-a)/(b-a)));
     return t*t*(3-2*t);
@@ -269,6 +274,7 @@ function begin(host) {
   }
 
   function fly(push) {
+    solo.close();
     flight = {last: performance.now(), swapped: false, push, progress: 0};
     root.dataset.entered = '';
     root.dataset.flight = '';
@@ -327,7 +333,8 @@ function begin(host) {
     gl.uniform1f(arrival,staging ? t : -1);
     // Keep the same framebuffer, projection and point scale after arrival.
     // Only the particles move. The link remains the on-page hit target.
-    const target = host.getBoundingClientRect();
+    const target = solo.pose(host.getBoundingClientRect(), viewportWidth, viewportHeight);
+    gl.uniform3f(play, target.bank || 0, target.lift || 0, target.depth || 0);
     const cx = (2*target.left+target.width)/viewportWidth - 1;
     const cy = 1 - (2*target.top+target.height)/viewportHeight;
     const span = Math.sqrt(viewportWidth * viewportHeight);
@@ -382,6 +389,7 @@ function begin(host) {
     const dt = last ? Math.min((now-last)*.001,.045) : 0;
     last = now;
     t += dt;
+    solo.step(dt);
     if (staging && t >= end) finish();
     x += (dx-x)*(1-Math.exp(-dt*3.1));
     y += (dy-y)*(1-Math.exp(-dt*3.1));
@@ -397,7 +405,7 @@ function begin(host) {
     else { t = x = y = 0; pulse = -10; draw(); }
   }
   const observer = new IntersectionObserver(([entry])=> {
-    if (entry.target !== host || flight) return;
+    if (entry.target !== host || flight || solo.active) return;
     if (visible === entry.isIntersecting) return;
     visible = entry.isIntersecting;
     sync();
@@ -427,7 +435,15 @@ function begin(host) {
     if (reduced.matches) { pulse = pulse === -10 ? -.91 : -10; draw(); }
     else pulse = t;
   });
+  solo.connect(() => {
+    visible = true;
+    sync();
+  }, () => {
+    pulseSpeed = 1.17;
+    pulse = t;
+  });
   canvas.addEventListener('webglcontextlost',()=>{
+    solo.disconnect();
     finish();
     land();
     host.classList.remove('ready');
@@ -438,4 +454,16 @@ function begin(host) {
   resize();
   sync();
 }
-begin(document.querySelector('.feuran'));
+let started = false;
+function start() {
+  if (started) return;
+  started = true;
+  begin(document.querySelector('.feuran'));
+}
+// The header becomes interactive before the page finishes revealing its artwork.
+const solo = createSolo(start);
+if (root.hasAttribute('data-entrance')) start();
+else requestAnimationFrame(() => {
+  if (root.hasAttribute('data-traverse')) document.addEventListener('plenum-settled', start, {once:true});
+  else start();
+});

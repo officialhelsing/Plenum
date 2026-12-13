@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { navigationHead } from '../navigation-head.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -6,6 +7,7 @@ import { researchCatalogue } from './publication-feed.mjs';
 import { forms, artwork, detail } from './forms.mjs';
 import { strategyPage } from './p-vs-np.mjs';
 import { masthead } from '../masthead.mjs';
+import { renderFinding } from './finding-plates.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const siteURL = 'https://officialhelsing.github.io/Plenum/research/';
@@ -58,7 +60,7 @@ const paperId = rec => 'paper-' + rec.id;
 const permalink = rec => paperId(rec) + '.html';
 const displayTitle = rec => escape(rec.title).replaceAll('Erdős-Straus','<span class="equation-name">Erdős-Straus</span>');
 const latest = records[0];
-const journalStyles = { 'index.html': 'frontier-fill-1', 'papers.html': 'paper-search-2' };
+const journalStyles = { 'index.html': 'plates-1', 'papers.html': 'paper-search-2' };
 const frontierArtwork = '<img src="frontier-portrait.png" width="960" height="960" alt="A halftone portrait of Jesus surrounded by code and prismatic light">';
 function shell(route,title,description,main,publication=null) {
   const preview = ['plenum-preview-v1.jpg?v=inquiry', 'Fine black paths spreading from a common point on a white field.'];
@@ -66,6 +68,7 @@ function shell(route,title,description,main,publication=null) {
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  ${navigationHead('../')}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#000000">
@@ -116,9 +119,9 @@ function shell(route,title,description,main,publication=null) {
   <link rel="icon" href="plenum-icon.png?v=knot-1" type="image/png" sizes="180x180">
   <link rel="icon" href="plenum-mark.svg?v=knot-1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
-  <link rel="stylesheet" href="journal.css?v=${journalStyles[route] ?? 'nav-1'}">
-  <link rel="stylesheet" href="../masthead.css?v=nav-5">${route === 'p-vs-np.html' || route === 'index.html' ? '\n  <link rel="stylesheet" href="p-vs-np.css?v=row-3">' : ''}
-${route === 'index.html' || forms.some(f=>route===f.id+'.html') ? '  <link rel="stylesheet" href="forms.css?v=direct-1"><script type="module" src="form-view.js?v=direct-1"></script>\n' : ''}  <script defer src="../scroll.js"></script>
+  <link rel="stylesheet" href="journal.css?v=${journalStyles[route] ?? 'nav-1'}-studio">
+  <link rel="stylesheet" href="../masthead.css?v=read-1">${route === 'p-vs-np.html' || route === 'index.html' ? '\n  <link rel="stylesheet" href="p-vs-np.css?v=motion-1">' : ''}
+${route === 'index.html' || forms.some(f=>route===f.id+'.html') ? '  <link rel="stylesheet" href="forms.css?v=direct-1"><script type="module" src="form-view.js?v=motion-1"></script>\n' : ''}  <script defer src="../scroll.js"></script>
   <script defer src="journal.js?v=${route === 'papers.html' ? 'paper-order-2' : 'research-1'}"></script>
 </head>
 <body data-route="${route}" data-newest="${escape(latest.published)}">
@@ -144,11 +147,14 @@ function research() {
   const illustrated = findings.map(({paper, title, summary, alt}) => {
     const rec = records.find(record => record.id === paper);
     if (!rec || !title || !summary || !alt) throw new Error('Incomplete illustrated finding: ' + paper);
-    const image = 'findings/' + rec.id + '.webp';
-    checkPath(image, /^findings\/[a-z0-9-]+\.webp$/);
+    const plate = renderFinding(rec.id, escape(title));
+    const image = 'findings/' + rec.id + (plate ? '.svg' : '.webp');
+    if (!/^findings\/[a-z0-9-]+\.(?:svg|webp)$/.test(image)) throw Error('Invalid finding ID');
+    if (plate) fs.writeFileSync(path.join(root,image),plate);
+    checkPath(image, /^findings\/[a-z0-9-]+\.(?:svg|webp)$/);
     return `<article class="finding">
       <a class="finding-link" href="${permalink(rec)}" aria-labelledby="finding-${rec.id}" aria-describedby="diagram-${rec.id}">
-        <img id="diagram-${rec.id}" src="${image}?v=2" alt="${escape(alt)}" width="1040" height="600" loading="lazy" decoding="async">
+        <img id="diagram-${rec.id}" src="${image}?v=3" alt="${escape(alt)}" width="${plate?520:1040}" height="${plate?308:600}" loading="lazy" decoding="async">
         <h3 id="finding-${rec.id}">${escape(title)}<span aria-hidden="true">→</span></h3>
       </a>
       <p>${escape(summary)}</p>

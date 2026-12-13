@@ -163,5 +163,5 @@ export function strategyPage() {
       </div>
     </section>
   </main>
-  <script defer src="p-vs-np.js"></script>`;
+  <script defer src="p-vs-np.js?v=motion-1"></script>`;
 }

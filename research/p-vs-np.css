@@ -191,3 +191,6 @@
  .monographs {padding-top:1.8rem}
  .volume h3 {font-size:1.25rem;margin:1rem 0 .8rem}
 }
+
+.search-tree canvas:not(.painted) { background: center / 100% 100% no-repeat url("tree-dark.webp"); }
+[data-theme="light"] .search-tree canvas:not(.painted) { background-image: url("tree-light.webp"); }
