@@ -127,82 +127,35 @@ html.at-top { touch-action: pan-x pan-down pinch-zoom; }
   .mast nav, .mast .theme-toggle { display: none; }
 }
 
-/* Keep navigation in its normal, interactive layer. Capture only outgoing
-   content. The next page is live underneath, even during a quick second click. */
+/* Respond on press. Leave the timing of the actual navigation to the browser. */
+.mast a:is(:active,[data-pressed]), main :is(.button, .problem-link, .finding-link):is(:active,[data-pressed]) { opacity: .68; }
+
 @media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
-  :root { view-transition-name: none; }
-  :root:not([data-traverse]) body > main { view-transition-name: reading; }
-  :root:not([data-traverse]) body > .feuran-field { view-transition-name: figure; }
+  /* Only capture the outgoing viewport. The destination remains live and
+     clickable underneath it. Identical header pixels stay at full brightness. */
+  :root[data-traverse] { view-transition-name: none; }
   :root::view-transition { pointer-events: none; }
   :root::view-transition-group(*),
   :root::view-transition-image-pair(*) { animation: none; }
   :root::view-transition-old(*) {
     mix-blend-mode: normal;
-    animation: leave-page 196ms cubic-bezier(.34,.06,.57,1) both;
-  }
-  :root[data-traverse] {
-    --step: 7px;
-    --passage: 754ms;
-    --ease: cubic-bezier(.25,.66,.25,1);
-  }
-  :root[data-traverse="back"] { --step: -7px; }
-  :root[data-traverse="direct"] { --passage: 566ms; }
-  /* Two depths of the same starlight. Keep the texture static on each
-     layer so the compositor only has to move and fade it. */
-  :root[data-traverse]::before, :root[data-traverse]::after {
-    content: "";
-    position: fixed;
-    inset: -7%;
-    pointer-events: none;
-    z-index: 10;
-    background: url("starlight.png") 33% 75% / 588px 588px repeat;
-    transform-origin: 39% 61%;
-    --peak: .52;
-    animation: starlight var(--passage) ease-in-out both,
-               parallax var(--passage) cubic-bezier(.22,.43,.43,1) both;
-  }
-  :root[data-traverse]::after {
-    background-position: 81% 14%;
-    background-size: 1010px 1010px;
-    transform-origin: 57% 44%;
-    --peak: .87;
-    animation-name: starlight, slipstream;
-  }
-  :root[data-traverse="back"]::before, :root[data-traverse="back"]::after {
-    animation-direction: normal, reverse;
-    animation-timing-function: ease-in-out, cubic-bezier(.57,0,.78,.57);
-  }
-  :root[data-traverse][data-theme="light"]::before, :root[data-traverse][data-theme="light"]::after {
-    --peak: .34;
-    filter: invert(1) hue-rotate(180deg);
-  }
-  :root[data-traverse][data-theme="light"]::after { --peak: .56; }
-  @keyframes starlight {
-    0%, 100% { opacity: 0; }
-    30% { opacity: var(--peak); }
-  }
-  @keyframes parallax {
-    from { transform: translate3d(-3px,4px,0) scale(.994) rotate(.18deg); }
-    to { transform: translate3d(5px,-6px,0) scale(1.018) rotate(-.25deg); }
-  }
-  @keyframes slipstream {
-    from { transform: translate3d(-12px,10px,0) scale(.977) rotate(-.48deg); }
-    to { transform: translate3d(18px,-14px,0) scale(1.057) rotate(.75deg); }
+    animation: leave-page 152ms cubic-bezier(.38,.04,.48,.98) both;
   }
   :root[data-traverse] body > :is(main, .feuran-field) {
-    animation: enter-page 580ms var(--ease) 196ms both;
+    animation: enter-page 340ms cubic-bezier(.25,.1,.25,1) both;
   }
   :root[data-traverse="direct"] body > :is(main, .feuran-field) {
-    animation-delay: 0ms;
+    animation-duration: 225ms;
   }
   :root[data-traverse] :is(.mast, .institution-copy h1, .intro-copy h1, .intro-copy p) {
     animation: none;
   }
-  @keyframes leave-page {
-    to { opacity: 0; translate: 0 calc(var(--step) * -.44); }
-  }
+  :root[data-preparing] body > :is(main, .feuran-field) { animation-play-state: paused; }
+  :root[data-preparing]::view-transition-old(*) { animation-play-state: paused; }
+  @keyframes leave-page { from { opacity: .99; } to { opacity: 0; } }
   @keyframes enter-page {
-    from { opacity: 0; translate: 0 var(--step); }
-    to { opacity: 1; translate: 0 0; }
+    0% { opacity: .01; }
+    32% { opacity: .045; }
+    100% { opacity: 1; }
   }
 }

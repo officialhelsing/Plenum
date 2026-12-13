@@ -180,7 +180,7 @@ html[data-flight] { overflow: hidden; }
 /* The wing control lives next to the theme switch on the landing page only. */
 .wing-toggle { display: none; }
 body:has(main.landing) .mast {
-  grid-template: "identity nav theme wings" auto / minmax(0,1fr) auto 44px 44px;
+  grid-template: "identity nav wings theme" auto / minmax(0,1fr) auto 44px 44px;
 }
 body:has(main.landing) .wing-toggle {
   grid-area: wings;

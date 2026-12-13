@@ -5,10 +5,15 @@
   const toggle = document.querySelector('.theme-toggle');
   const root = document.documentElement;
   const themeKey = 'plenum.theme';
+  const previews = document.querySelectorAll('.finding source[data-plate]');
   const colorScheme = document.querySelector('meta[name="color-scheme"]');
   const themeColor = document.querySelector('meta[name="theme-color"]');
   function updateAppearance() {
     const dark = root.dataset.theme !== 'light';
+    for (const source of previews) {
+      const asset = source.dataset.plate + (dark ? '-dark.webp' : '-light.webp');
+      if (source.srcset !== asset) source.srcset = asset;
+    }
     toggle.setAttribute('aria-pressed', String(dark));
     toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
     colorScheme.content = dark ? 'dark' : 'light';

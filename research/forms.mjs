@@ -64,7 +64,7 @@ export const forms = [
 const arrow = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>';
 export function artwork(form, hero = false) {
   const label = 'Learn about ' + form.name;
-  const img = `<img class="form-still" src="forms/${form.id}-dark.webp" width="1080" height="900" alt=""><canvas aria-hidden="true" hidden></canvas>`;
+  const img = `<noscript><img class="form-still" src="forms/${form.id}-dark.webp" width="1080" height="900" alt=""></noscript><canvas aria-hidden="true" hidden></canvas>`;
   if (!hero) return `<figure class="math-form" data-form="${form.id}" aria-label="${form.name}">${img}</figure>`;
   return `<div class="form-study">
     <a class="math-form" data-form="${form.id}" href="${form.id}.html" aria-label="${label}">${img}</a>

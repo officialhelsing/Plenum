@@ -20,6 +20,7 @@
 
   // Ten binary choices give 1,024 leaves. The lit route is one root-to-leaf path.
   const canvas = document.querySelector('#search-tree');
+  const tree = canvas.closest('button');
   let ctx;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
@@ -114,7 +115,8 @@
   function sync() {
     cancelAnimationFrame(frame);
     if (document.hidden || root.hasAttribute('data-traverse') || !active) return;
-    ctx ||= canvas.getContext('2d');
+    if (tree.getAnimations().some(a => a.animationName === 'home-art')) return;
+    ctx ||= canvas.getContext('2d', {willReadFrequently:true});
     if (!ctx) return;
     const ratio = Math.min(2.5, devicePixelRatio || 1);
     const w = Math.round(canvas.clientWidth * ratio), h = Math.round(canvas.clientHeight * ratio);
@@ -132,7 +134,9 @@
     cancelAnimationFrame(pending);
     pending = requestAnimationFrame(sync);
   }
-  canvas.closest('button').addEventListener('click', () => {
+  tree.addEventListener('animationend',schedule);
+  tree.addEventListener('animationcancel',schedule);
+  tree.addEventListener('click', () => {
     // An odd stride visits every leaf once before returning to the first.
     path = (path + 391) % leaves;
     draw(time);

@@ -60,7 +60,7 @@ const paperId = rec => 'paper-' + rec.id;
 const permalink = rec => paperId(rec) + '.html';
 const displayTitle = rec => escape(rec.title).replaceAll('Erdős-Straus','<span class="equation-name">Erdős-Straus</span>');
 const latest = records[0];
-const journalStyles = { 'index.html': 'plates-1', 'papers.html': 'paper-search-2' };
+const journalStyles = { 'index.html': 'thumbs-2', 'papers.html': 'paper-search-2' };
 const frontierArtwork = '<img src="frontier-portrait.png" width="960" height="960" alt="A halftone portrait of Jesus surrounded by code and prismatic light">';
 function shell(route,title,description,main,publication=null) {
   const preview = ['plenum-preview-v1.jpg?v=inquiry', 'Fine black paths spreading from a common point on a white field.'];
@@ -87,7 +87,17 @@ function shell(route,title,description,main,publication=null) {
       }
     } catch {}
     const entry = performance.getEntriesByType('navigation')[0];
-    const internal = document.referrer && new URL(document.referrer).origin === location.origin;
+${route==='index.html' ? `    // Choose once before the browser can download a different fallback.
+    const ids = ${JSON.stringify(forms.map(f=>f.id))};
+    const target = new URLSearchParams(location.search).get('shape');
+    const first = ids.includes(target) ? target : ids[Math.floor(Math.random()*ids.length)];
+    root.dataset.initialForm = first;
+    const poster = document.createElement('link');
+    poster.rel = 'preload';
+    poster.as = 'image';
+    poster.href = 'forms/' + first + (root.dataset.theme === 'light' ? '-light.webp' : '-dark.webp');
+    document.head.append(poster);
+` : ''}    const internal = document.referrer && new URL(document.referrer).origin === location.origin;
     if (entry?.type === 'reload' || (entry?.type !== 'back_forward' && !internal)) {
       root.classList.add('page-arrival');
       function revealImage(event) {
@@ -119,10 +129,10 @@ function shell(route,title,description,main,publication=null) {
   <link rel="icon" href="plenum-icon.png?v=knot-1" type="image/png" sizes="180x180">
   <link rel="icon" href="plenum-mark.svg?v=knot-1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
-  <link rel="stylesheet" href="journal.css?v=${journalStyles[route] ?? 'nav-1'}-studio">
-  <link rel="stylesheet" href="../masthead.css?v=read-1">${route === 'p-vs-np.html' || route === 'index.html' ? '\n  <link rel="stylesheet" href="p-vs-np.css?v=motion-1">' : ''}
-${route === 'index.html' || forms.some(f=>route===f.id+'.html') ? '  <link rel="stylesheet" href="forms.css?v=direct-1"><script type="module" src="form-view.js?v=motion-1"></script>\n' : ''}  <script defer src="../scroll.js"></script>
-  <script defer src="journal.js?v=${route === 'papers.html' ? 'paper-order-2' : 'research-1'}"></script>
+  <link rel="stylesheet" href="journal.css?v=${journalStyles[route] ?? 'nav-1'}-studio2">
+  <link rel="stylesheet" href="../masthead.css?v=fade-1">${route === 'p-vs-np.html' || route === 'index.html' ? '\n  <link rel="stylesheet" href="p-vs-np.css?v=tree-2">' : ''}
+${route === 'index.html' || forms.some(f=>route===f.id+'.html') ? '  <link rel="stylesheet" href="forms.css?v=direct-1"><script type="module" src="form-view.js?v=focus-2"></script>\n' : ''}  <script defer src="../scroll.js"></script>
+  <script defer src="journal.js?v=${route === 'papers.html' ? 'paper-order-2' : route === 'index.html' ? 'thumbs-1' : 'research-1'}"></script>
 </head>
 <body data-route="${route}" data-newest="${escape(latest.published)}">
   ${masthead('research/' + route)}
@@ -152,9 +162,16 @@ function research() {
     if (!/^findings\/[a-z0-9-]+\.(?:svg|webp)$/.test(image)) throw Error('Invalid finding ID');
     if (plate) fs.writeFileSync(path.join(root,image),plate);
     checkPath(image, /^findings\/[a-z0-9-]+\.(?:svg|webp)$/);
+    // Never use a preview made from an earlier diagram. The original SVG is
+    // still the print and fallback source, even without the optional WebPs.
+    const digest = plate && createHash('sha256').update(plate).digest('hex').slice(0,12);
+    const preview = 'findings/' + rec.id + '-' + digest;
+    const cached = plate && ['dark', 'light'].every(theme =>
+      fs.existsSync(path.join(root, preview + '-' + theme + '.webp')));
+    const img = `<img id="diagram-${rec.id}" src="${image}?v=3" alt="${escape(alt)}" width="${plate?520:1040}" height="${plate?308:600}" loading="lazy" decoding="async">`;
     return `<article class="finding">
       <a class="finding-link" href="${permalink(rec)}" aria-labelledby="finding-${rec.id}" aria-describedby="diagram-${rec.id}">
-        <img id="diagram-${rec.id}" src="${image}?v=3" alt="${escape(alt)}" width="${plate?520:1040}" height="${plate?308:600}" loading="lazy" decoding="async">
+        ${cached ? `<picture><source type="image/webp" media="screen" data-plate="${preview}" srcset="${preview}-dark.webp">${img}</picture>` : img}
         <h3 id="finding-${rec.id}">${escape(title)}<span aria-hidden="true">→</span></h3>
       </a>
       <p>${escape(summary)}</p>
@@ -169,7 +186,7 @@ function research() {
     <section class="institution" aria-labelledby="institution-title">
       <div class="institution-copy">
         <h1 id="institution-title">An Autonomous <span class="company-term">Super Intelligence</span> Company (ASIC) for <em>deep research</em>.</h1>
-        <div class="actions"><a class="button" href="papers.html">Explore the papers</a><span class="format">Powered by <a class="frontier-link" href="frontier.html"><strong class="frontier-wordmark">Frontier</strong></a></span></div>
+        <div class="actions"><a class="button" href="papers.html">Explore the papers</a><span class="format">Powered by <a class="frontier-link" href="frontier.html" aria-label="Frontier"><strong class="frontier-wordmark" aria-hidden="true">${Array.from('Frontier', (letter, i) => `<span style="--i:${i}">${letter}</span>`).join('')}</strong></a></span></div>
       </div>
       ${artwork(forms[0], true)}
     </section>

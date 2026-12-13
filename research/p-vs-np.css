@@ -10,8 +10,8 @@
 .problem-status {display:flex;align-items:center;gap:.65rem;color:var(--secondary);font-size:.95rem;letter-spacing:-.01em}
 .problem-status span {display:inline-block; width:7px;height:7px;border-radius:50%;background:var(--ice);box-shadow:0 0 10px color-mix(in srgb,var(--ice) 35%,transparent)}
 @keyframes problem-pulse {
- 0%,100% {opacity:.68;box-shadow:0 0 5px 0 color-mix(in srgb,var(--ice) 28%,transparent)}
- 50% {opacity:1;box-shadow:0 0 13px 3px color-mix(in srgb,var(--ice) 57%,transparent)}
+ 0%,100% {opacity:.62;transform:scale(.92)}
+ 50% {opacity:1;transform:scale(1.08)}
 }
 .problem h1 {font:500 clamp(5.3rem,10.6vw,9.15rem)/1 var(--display);white-space:nowrap;letter-spacing:-.078em;margin:.16em 0 .205em -.055em}
 .problem h1 i {display:inline-block;font:italic .72em/1 Georgia,"Times New Roman",serif;letter-spacing:-.09em;vertical-align:.065em;margin:0 .015em 0 -.055em}
@@ -85,7 +85,8 @@
 .sources a:hover {text-decoration:underline;text-underline-offset:.17em}
 
 @media screen and (prefers-reduced-motion:no-preference) {
- .problem-status span {animation:problem-pulse 3.6s ease-in-out infinite}
+ .problem-status span {box-shadow:none;animation:problem-pulse 3.6s ease-in-out infinite}
+ .page-arrival main.problem {animation:none}
  .page-arrival .problem-intro {animation:home-copy .85s cubic-bezier(.2,.7,.25,1) backwards}
  .page-arrival .search-tree {animation:home-art 1.15s ease-out .08s backwards}
  html:has(.problem) {scroll-behavior:smooth}

@@ -1,11 +1,16 @@
 import { forms } from './forms.mjs';
 const figure = document.querySelector('.math-form');
 let canvas = figure.querySelector('canvas');
-const still = figure.querySelector('img');
+const still = document.createElement('img');
+still.className = 'form-still';
+still.alt = '';
+still.width = 1080;
+still.height = 900;
+canvas.before(still);
 const home = figure.matches('a');
 const motion = matchMedia('(prefers-reduced-motion:no-preference)');
 const period = 48000;
-const requested=forms.findIndex(f=>f.id===(home?new URLSearchParams(location.search).get('shape'):figure.dataset.form));
+const requested=forms.findIndex(f=>f.id===(home?document.documentElement.dataset.initialForm:figure.dataset.form));
 let current=Math.max(0,requested);
 
 const wireKinds=new Set([1,7,8,9]);
@@ -39,7 +44,7 @@ const weights=new Float32Array(3),angles=new Float32Array(3);
 const bodies=new Int32Array(2),times=new Float32Array(2);
 // Initial camera angles keep the folds and edge networks legible on first paint.
 const offsets=[3.28,0,0,2.87,.81,1.58,2.29,0,.08,4.73,2.86,5.43,1.45,2.52,.29];
-let order=home?shuffle(requested):[current], upcoming=[], pressed=false;
+let order=home?shuffle(requested):[current], upcoming=[], pressed=false, focused=false;
 let graph=1,progress=0;
 function select(index) {
   current=index;
@@ -84,12 +89,16 @@ function pose(t){
 }
 select(order[0]);
 if(home){
+  // Keep the destination stable between tabbing to the artwork and Enter.
+  figure.addEventListener('focus',()=>{focused=figure.matches(':focus-visible');});
+  figure.addEventListener('blur',()=>{focused=false;});
   figure.addEventListener('pointerdown',()=>{pressed=true;});
   const release=()=>{pressed=false;};
   for(const event of ['pointerup','pointercancel','blur'])window.addEventListener(event,release);
   figure.addEventListener('keydown',event=>{
     if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;
     event.preventDefault();
+    focused=true;
     order=shuffle((current+(event.key==='ArrowRight'?1:-1)+forms.length)%forms.length);
     upcoming=[];
     elapsed=0;
@@ -100,7 +109,7 @@ if(home){
 let draw = null, visible = false, elapsed = 0, previous = null, handle = 0;
 function paint() {
   pose(elapsed);
-  if (draw && visible && !document.hidden) draw();
+  if (draw && visible && !document.hidden && !document.documentElement.hasAttribute('data-traverse')) draw();
 }
 function frame(now) {
   if (previous === null) previous = now;
@@ -109,7 +118,7 @@ function frame(now) {
     const ease = 1 - Math.exp(-dt / 250);
     lean.x += (target.x - lean.x) * ease;
     lean.y += (target.y - lean.y) * ease;
-    if(!pressed){
+    if(!pressed&&!focused){
       elapsed+=dt;
       if(home&&elapsed>=step){
         elapsed-=step;
@@ -125,7 +134,7 @@ function frame(now) {
 // A context-free browser still gets the full shuffled collection.
 let stillTimer;
 function nextStill(){
-  if(pressed){stillTimer=setTimeout(nextStill,400);return;}
+  if(pressed||focused){stillTimer=setTimeout(nextStill,400);return;}
   order.shift();
   if(!order.length){order=upcoming;upcoming=[];}
   elapsed=0;

@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <style media="(prefers-reduced-motion: no-preference) and (forced-colors: none)">@view-transition { navigation: auto; }</style>
-  <link rel="preload" as="image" href="../starlight.png" fetchpriority="low" media="(prefers-reduced-motion: no-preference) and (forced-colors: none)">
   <script data-base="../">// The browser owns document navigation, history, focus and downloads.
 (() => {
   const root = document.documentElement;
@@ -16,11 +15,13 @@
   function stop() {
     current?.transition?.skipTransition?.();
     current = undefined;
+    delete root.dataset.preparing;
     delete root.dataset.traverse;
   }
   function release(run) {
     if (run !== current) return;
     current = undefined;
+    delete root.dataset.preparing;
     delete root.dataset.traverse;
     document.dispatchEvent(new Event('plenum-settled'));
   }
@@ -36,17 +37,30 @@
     const back = activation?.navigationType === 'traverse' &&
       activation.from && activation.from.index > window.navigation.currentEntry.index;
     const run = current = {transition:vt};
+    if (vt) root.dataset.preparing = '';
     root.dataset.traverse = vt ? (back ? 'back' : 'next') : 'direct';
-    // Tie cleanup to the actual incoming animation. A fast follow-up link
-    // cancels the old run without a timeout or an extra navigation delay.
-    const watch = () => {
+    const finish = () => release(run);
+    function watch() {
       if (current !== run) return;
-      const content = document.querySelector('body > main');
-      const entry = content?.getAnimations().find(a => a.animationName === 'enter-page');
-      if (entry) entry.finished.then(() => release(run), () => release(run));
-      else release(run);
-    };
-    if (vt) vt.ready.then(watch, watch);
+      const main = document.querySelector('body > main');
+      const fade = main?.getAnimations().find(a => a.animationName === 'enter-page');
+      if (!fade) return finish();
+      fade.finished.then(finish, finish);
+      if (!vt) return;
+      // Keep the old frame intact while Chrome rasterizes the new viewport.
+      // A missed frame during setup should not advance the dissolve.
+      const start = performance.now();
+      let last, count = 0;
+      requestAnimationFrame(function check(timestamp) {
+        if (current !== run) return;
+        const now = performance.now();
+        count = last && now - last <= 34 && now - timestamp <= 32 ? count + 1 : 0;
+        last = now;
+        if (count < 3 && now - start < 130) return requestAnimationFrame(check);
+        delete root.dataset.preparing;
+      });
+    }
+    if (vt) vt.ready.then(watch, finish);
     else requestAnimationFrame(watch);
   }
   addEventListener('onpagereveal' in window ? 'pagereveal' : 'pageshow', reveal);
@@ -62,6 +76,24 @@
   // Fetch only linked site documents, never paper downloads or external links.
   const warmed = new Set();
   const site = new URL(document.currentScript.dataset.base, location.href);
+  // Touch browsers can defer :active until the finger has lifted.
+  let pressed;
+  function clearPress() {
+    pressed?.removeAttribute('data-pressed');
+    pressed = undefined;
+  }
+  document.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    clearPress();
+    pressed = event.target.closest?.('.mast a, a.button, a.problem-link, a.finding-link');
+    pressed?.setAttribute('data-pressed','');
+  }, {passive:true});
+  document.addEventListener('pointercancel', clearPress, {passive:true});
+  document.addEventListener('pointerup', () => {
+    const previous = pressed;
+    if (previous) requestAnimationFrame(() => { if (pressed === previous) clearPress(); });
+  }, {passive:true});
+  addEventListener('pagehide', clearPress);
   function warm(event) {
     if (navigator.connection?.saveData || warmed.size >= 7) return;
     const anchor = event.target.closest?.('a[href]');
@@ -101,6 +133,16 @@
       }
     } catch {}
     const entry = performance.getEntriesByType('navigation')[0];
+    // Choose once before the browser can download a different fallback.
+    const ids = ["hopf","24-cell","veronese","klein-bottle","trefoil","complex-parabola","exponential","tesseract","16-cell","duoprism","mobius","whitney","lawson","fermat","complex-hyperbola"];
+    const target = new URLSearchParams(location.search).get('shape');
+    const first = ids.includes(target) ? target : ids[Math.floor(Math.random()*ids.length)];
+    root.dataset.initialForm = first;
+    const poster = document.createElement('link');
+    poster.rel = 'preload';
+    poster.as = 'image';
+    poster.href = 'forms/' + first + (root.dataset.theme === 'light' ? '-light.webp' : '-dark.webp');
+    document.head.append(poster);
     const internal = document.referrer && new URL(document.referrer).origin === location.origin;
     if (entry?.type === 'reload' || (entry?.type !== 'back_forward' && !internal)) {
       root.classList.add('page-arrival');
@@ -131,12 +173,12 @@
   <link rel="icon" href="plenum-icon.png?v=knot-1" type="image/png" sizes="180x180">
   <link rel="icon" href="plenum-mark.svg?v=knot-1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
-  <link rel="stylesheet" href="journal.css?v=plates-1-studio">
-  <link rel="stylesheet" href="../masthead.css?v=read-1">
-  <link rel="stylesheet" href="p-vs-np.css?v=motion-1">
-  <link rel="stylesheet" href="forms.css?v=direct-1"><script type="module" src="form-view.js?v=motion-1"></script>
+  <link rel="stylesheet" href="journal.css?v=thumbs-2-studio2">
+  <link rel="stylesheet" href="../masthead.css?v=fade-1">
+  <link rel="stylesheet" href="p-vs-np.css?v=tree-2">
+  <link rel="stylesheet" href="forms.css?v=direct-1"><script type="module" src="form-view.js?v=focus-2"></script>
   <script defer src="../scroll.js"></script>
-  <script defer src="journal.js?v=research-1"></script>
+  <script defer src="journal.js?v=thumbs-1"></script>
 </head>
 <body data-route="index.html" data-newest="2026-12-10T12:34:30+00:00">
   <header class="mast">
@@ -154,10 +196,10 @@
     <section class="institution" aria-labelledby="institution-title">
       <div class="institution-copy">
         <h1 id="institution-title">An Autonomous <span class="company-term">Super Intelligence</span> Company (ASIC) for <em>deep research</em>.</h1>
-        <div class="actions"><a class="button" href="papers.html">Explore the papers</a><span class="format">Powered by <a class="frontier-link" href="frontier.html"><strong class="frontier-wordmark">Frontier</strong></a></span></div>
+        <div class="actions"><a class="button" href="papers.html">Explore the papers</a><span class="format">Powered by <a class="frontier-link" href="frontier.html" aria-label="Frontier"><strong class="frontier-wordmark" aria-hidden="true"><span style="--i:0">F</span><span style="--i:1">r</span><span style="--i:2">o</span><span style="--i:3">n</span><span style="--i:4">t</span><span style="--i:5">i</span><span style="--i:6">e</span><span style="--i:7">r</span></strong></a></span></div>
       </div>
       <div class="form-study">
-    <a class="math-form" data-form="hopf" href="hopf.html" aria-label="Learn about Hopf fibration"><img class="form-still" src="forms/hopf-dark.webp" width="1080" height="900" alt=""><canvas aria-hidden="true" hidden></canvas></a>
+    <a class="math-form" data-form="hopf" href="hopf.html" aria-label="Learn about Hopf fibration"><noscript><img class="form-still" src="forms/hopf-dark.webp" width="1080" height="900" alt=""></noscript><canvas aria-hidden="true" hidden></canvas></a>
   </div>
     </section>
     <a class="problem-link" href="p-vs-np.html"><span>P vs NP</span><span>Our approach to the <span class="problem-long">Millennium Prize Problem</span><span class="problem-short">problem</span></span><span aria-hidden="true">→</span></a>
@@ -180,42 +222,42 @@
       <div class="section-head"><h2 id="findings-title">Findings in brief</h2></div>
       <div class="finding-grid"><article class="finding">
       <a class="finding-link" href="paper-pentagon-gluings.html" aria-labelledby="finding-pentagon-gluings" aria-describedby="diagram-pentagon-gluings">
-        <img id="diagram-pentagon-gluings" src="findings/pentagon-gluings.svg?v=3" alt="Two graphs join the matching vertices of nested pentagons. The inner cycle on the right visits 0, 1, 2, 4, 3. In each example, three differently colored edges meet at every vertex." width="520" height="308" loading="lazy" decoding="async">
+        <picture><source type="image/webp" media="screen" data-plate="findings/pentagon-gluings-3ca9776890de" srcset="findings/pentagon-gluings-3ca9776890de-dark.webp"><img id="diagram-pentagon-gluings" src="findings/pentagon-gluings.svg?v=3" alt="Two graphs join the matching vertices of nested pentagons. The inner cycle on the right visits 0, 1, 2, 4, 3. In each example, three differently colored edges meet at every vertex." width="520" height="308" loading="lazy" decoding="async"></picture>
         <h3 id="finding-pentagon-gluings">One swap, two fewer colorings<span aria-hidden="true">→</span></h3>
       </a>
       <p>Give the three edges at each vertex different colors. The aligned pentagons have five colorings up to renaming the colors. Swapping labels 3 and 4 on one pentagon leaves three.</p>
     </article>
 <article class="finding">
       <a class="finding-link" href="paper-residue-classes.html" aria-labelledby="finding-residue-classes" aria-describedby="diagram-residue-classes">
-        <img id="diagram-residue-classes" src="findings/residue-classes.svg?v=3" alt="Remainder 103 enters at cutoff 4. Remainders 95 and 71 enter at 12, 106 and 104 at 36, and 98 and 80 at 108. Each line continues through every larger cutoff shown." width="520" height="308" loading="lazy" decoding="async">
+        <picture><source type="image/webp" media="screen" data-plate="findings/residue-classes-9268ffd5dc8c" srcset="findings/residue-classes-9268ffd5dc8c-dark.webp"><img id="diagram-residue-classes" src="findings/residue-classes.svg?v=3" alt="Remainder 103 enters at cutoff 4. Remainders 95 and 71 enter at 12, 106 and 104 at 36, and 98 and 80 at 108. Each line continues through every larger cutoff shown." width="520" height="308" loading="lazy" decoding="async"></picture>
         <h3 id="finding-residue-classes">Two new remainders at a time<span aria-hidden="true">→</span></h3>
       </a>
       <p>For cofactor 107, a search limit of 4 admits one input remainder modulo 107. Each tripling adds two more, reaching seven at 108. The prime 401 first qualifies there.</p>
     </article>
 <article class="finding">
       <a class="finding-link" href="paper-five-point-deletion-counts.html" aria-labelledby="finding-five-point-deletion-counts" aria-describedby="diagram-five-point-deletion-counts">
-        <img id="diagram-five-point-deletion-counts" src="findings/five-point-deletion-counts.svg?v=3" alt="Two nine-position dials mark the sets {0, 1, 3, 5, 6} and {0, 2, 3, 4, 6}. The three highlighted spokes from zero on each dial lead to the sums lost when zero is removed." width="520" height="308" loading="lazy" decoding="async">
+        <picture><source type="image/webp" media="screen" data-plate="findings/five-point-deletion-counts-fa578cc6615e" srcset="findings/five-point-deletion-counts-fa578cc6615e-dark.webp"><img id="diagram-five-point-deletion-counts" src="findings/five-point-deletion-counts.svg?v=3" alt="Two nine-position dials mark the sets {0, 1, 3, 5, 6} and {0, 2, 3, 4, 6}. The three highlighted spokes from zero on each dial lead to the sums lost when zero is removed." width="520" height="308" loading="lazy" decoding="async"></picture>
         <h3 id="finding-five-point-deletion-counts">Three sums disappear either way<span aria-hidden="true">→</span></h3>
       </a>
       <p>Two five-point sets give the same tally of pair sums modulo nine. Removing zero erases 1, 3 and 5 from one tally and 2, 3 and 4 from the other.</p>
     </article>
 <article class="finding">
       <a class="finding-link" href="paper-exact-upper-band.html" aria-labelledby="finding-exact-upper-band" aria-describedby="diagram-exact-upper-band">
-        <img id="diagram-exact-upper-band" src="findings/exact-upper-band.svg?v=3" alt="Six stems on a common linear scale reach 7, 11, 15, 39, 167 and 239. The shaded upper band begins at 167 and contains the two tallest stems." width="520" height="308" loading="lazy" decoding="async">
+        <picture><source type="image/webp" media="screen" data-plate="findings/exact-upper-band-511d48d59c4e" srcset="findings/exact-upper-band-511d48d59c4e-dark.webp"><img id="diagram-exact-upper-band" src="findings/exact-upper-band.svg?v=3" alt="Six stems on a common linear scale reach 7, 11, 15, 39, 167 and 239. The shaded upper band begins at 167 and contains the two tallest stems." width="520" height="308" loading="lazy" decoding="async"></picture>
         <h3 id="finding-exact-upper-band">A gap between 39 and 167<span aria-hidden="true">→</span></h3>
       </a>
       <p>In the search for three unit fractions that add up to 4/73, six shifted cofactors qualify. Four cluster between 7 and 39. The other two reach 167 and 239.</p>
     </article>
 <article class="finding">
       <a class="finding-link" href="paper-mersenne-expansions.html" aria-labelledby="finding-mersenne-expansions" aria-describedby="diagram-mersenne-expansions">
-        <img id="diagram-mersenne-expansions" src="findings/mersenne-expansions.svg?v=3" alt="For 4/61 the paths for (1, 8) and (2, 2) meet at one denominator triple. For 4/89 the paths for (1, 1) and (4, 2) end at separate triples." width="520" height="308" loading="lazy" decoding="async">
+        <picture><source type="image/webp" media="screen" data-plate="findings/mersenne-expansions-938512988dc3" srcset="findings/mersenne-expansions-938512988dc3-dark.webp"><img id="diagram-mersenne-expansions" src="findings/mersenne-expansions.svg?v=3" alt="For 4/61 the paths for (1, 8) and (2, 2) meet at one denominator triple. For 4/89 the paths for (1, 1) and (4, 2) end at separate triples." width="520" height="308" loading="lazy" decoding="async"></picture>
         <h3 id="finding-mersenne-expansions">Two routes to the same fractions<span aria-hidden="true">→</span></h3>
       </a>
       <p>With the cofactor fixed at 31, both paths for 4/61 give 1/16 + 1/488 + 1/976. For 4/89, the same search produces two different triples of denominators.</p>
     </article>
 <article class="finding">
       <a class="finding-link" href="paper-largest-shifted-cofactors.html" aria-labelledby="finding-largest-shifted-cofactors" aria-describedby="diagram-largest-shifted-cofactors">
-        <img id="diagram-largest-shifted-cofactors" src="findings/largest-shifted-cofactors.svg?v=3" alt="Five rows show the qualifying indices for m from 1 to 30. Index 1 occurs throughout, indices 2 and 4 at even inputs, index 3 at multiples of three and index 5 at multiples of five. All five rows light up at 30." width="520" height="308" loading="lazy" decoding="async">
+        <picture><source type="image/webp" media="screen" data-plate="findings/largest-shifted-cofactors-344d292298d8" srcset="findings/largest-shifted-cofactors-344d292298d8-dark.webp"><img id="diagram-largest-shifted-cofactors" src="findings/largest-shifted-cofactors.svg?v=3" alt="Five rows show the qualifying indices for m from 1 to 30. Index 1 occurs throughout, indices 2 and 4 at even inputs, index 3 at multiples of three and index 5 at multiples of five. All five rows light up at 30." width="520" height="308" loading="lazy" decoding="async"></picture>
         <h3 id="finding-largest-shifted-cofactors">When all five cofactors appear<span aria-hidden="true">→</span></h3>
       </a>
       <p>Each mark is a cofactor at least a fifth of the way from the input 4m − 1 to its largest cofactor. All five rows line up exactly when m is a multiple of 30.</p>
