@@ -2,6 +2,346 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "sparse-audit-disproof",
+      "title": "A counterexample to the Sparse Audit Conjecture",
+      "area": "Research",
+      "kind": "Paper",
+      "url": "paper-sparse-audit-disproof.html",
+      "summary": "In a table of Q² bits, a reversible edit must flip any one of Q observed bits, keep the other observations fixed and preserve the probability law. With at most Q changes per edit, the minimum entropy is Q^(1 + o(1)) bits as Q grows through powers of two. This disproves the Sparse Audit Conjecture.",
+      "artifacts": [
+        {
+          "url": "papers/sparse-audit-disproof.pdf",
+          "role": "publication",
+          "bytes": 907647,
+          "sha256": "f3a1b2bda41e75880241d59578dc50ce9c1a082cca0565692a92ed8cfe41d221"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/NoPower.lean",
+          "role": "supplementary-file",
+          "bytes": 6771,
+          "sha256": "bd62c96eee728f43d4e846afa4d1577d24121621525161c4148778440dc24071"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/Exponent.lean",
+          "role": "supplementary-file",
+          "bytes": 4362,
+          "sha256": "6c5aa462142b4641c5e890f47dbbf3a71fda6cf33ce4a47c924fba3945766771"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/EntropyGoal.lean",
+          "role": "supplementary-file",
+          "bytes": 4132,
+          "sha256": "6142119240c078f65f89f37368137ee540e1f7f4d5dae0d61fc03842345b6a4f"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/AsPrinted.lean",
+          "role": "supplementary-file",
+          "bytes": 2461,
+          "sha256": "427ae08f8d8097405223132ec827678c611b84f668c200db378de7a3935bb502"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/Correspondence.lean",
+          "role": "supplementary-file",
+          "bytes": 2497,
+          "sha256": "7f42e45a0138663461e70ff25d6429552940dfe70c132cbed49d1bfa6886d658"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/Amplify.lean",
+          "role": "supplementary-file",
+          "bytes": 4592,
+          "sha256": "d7a7a1e7d984d3ccebce6b55130a13f52d534faff05efa73b4845538dd9ab0fe"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/Assign.lean",
+          "role": "supplementary-file",
+          "bytes": 3635,
+          "sha256": "0ce3754c75b189dc1ac6d034cbc4291adfcef4b3a5e25d0dc91d1f73040bb353"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/BlockHits.lean",
+          "role": "supplementary-file",
+          "bytes": 3946,
+          "sha256": "2301edfd9060af2d721df7cd27dcf8592d08af8909825633be42ead91d99c27c"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/BlockTails.lean",
+          "role": "supplementary-file",
+          "bytes": 3465,
+          "sha256": "5502df7c84d87dc9aa7eabcd7b82db1fad6b8c20827985aa1b17dff8528156f3"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/BudgetFull.lean",
+          "role": "supplementary-file",
+          "bytes": 3354,
+          "sha256": "93c92e42266933337d088ef33cf9d3bb13e08fdb40dbab800df09a66733710e9"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/BudgetNat.lean",
+          "role": "supplementary-file",
+          "bytes": 4208,
+          "sha256": "8bdf569d73a306a1f1a5e28cba92fd36c0e1b72ef738a131c9396a1ff529c3ba"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/ColumnCount.lean",
+          "role": "supplementary-file",
+          "bytes": 7051,
+          "sha256": "f143ce7e732183929dc7b780b7e1a7e29a2f585720db6ba3126e311219db7dd9"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/CommonSample.lean",
+          "role": "supplementary-file",
+          "bytes": 2463,
+          "sha256": "39f246fa1ba4214b942eca148b53c0564055c2cbfe19481f4db74c5a87d3b7ab"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/CopyMass.lean",
+          "role": "supplementary-file",
+          "bytes": 2300,
+          "sha256": "b22cb4e9c43d796edf9092223dfbe99b2d632ccf6c8e818afcd9c67b09d439f5"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/Cursor.lean",
+          "role": "supplementary-file",
+          "bytes": 4580,
+          "sha256": "00f01412c35c0d22134a06da111e978f835cf40734d8d956ec9ac00a635147cf"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/DictionaryEdits.lean",
+          "role": "supplementary-file",
+          "bytes": 3057,
+          "sha256": "801fc24fa642d3424c5ff768db0f5f7b0ca0077ea502950259d2d84cd6652eb9"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/DictionaryTail.lean",
+          "role": "supplementary-file",
+          "bytes": 3831,
+          "sha256": "a28da5cee13447a8e7c593887666b1ef73b27ef34596026cb1a18bdeee04d7b2"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/DirectHall.lean",
+          "role": "supplementary-file",
+          "bytes": 5270,
+          "sha256": "2863602f6bbc905ea037a456be6d742211c0f2c52a46bb9f2d641a978c075d44"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/ExactRepair.lean",
+          "role": "supplementary-file",
+          "bytes": 12626,
+          "sha256": "1587583dec3a0b4c2dc513d88f60fc8080298fb15de9fe55a4535e8c5845b28a"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/FiniteBridge.lean",
+          "role": "supplementary-file",
+          "bytes": 3904,
+          "sha256": "a688f7aa868b0fc67a6c743791a27587b315360e9de1d3cbf822104313f589a4"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/FiniteHallLocal.lean",
+          "role": "supplementary-file",
+          "bytes": 10604,
+          "sha256": "9bbeab2f5b6f8b2bf68d484ff694f7b40f363e53c0b74cdbd9c5aa32e4798057"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/HallRepair.lean",
+          "role": "supplementary-file",
+          "bytes": 3336,
+          "sha256": "d0235cf30a4a6b829f6d9e497e46affa61e2abb3b99b57fd029275acba2d9671"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/Isolation.lean",
+          "role": "supplementary-file",
+          "bytes": 5187,
+          "sha256": "42b1a960570fb510f6b3b7d3e790deb5e0a802eb646984caab6929017fdb7dfd"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/OwnedMasks.lean",
+          "role": "supplementary-file",
+          "bytes": 5306,
+          "sha256": "2d325a3aff77e25acd2b82814e12ad3f9fbf7be739540ea194cd49f84aa357fe"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/OwnerArrival.lean",
+          "role": "supplementary-file",
+          "bytes": 4233,
+          "sha256": "a4c8c89d8f6b7b3c77177f6d9ae1592f736b7f3cbd717da4505df91b15e07eba"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/OwnerChain.lean",
+          "role": "supplementary-file",
+          "bytes": 3529,
+          "sha256": "4697321fa6a0fb67250f480f308de22313e85f7399b4bdb0332dcd333f4d721e"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/OwnerColumns.lean",
+          "role": "supplementary-file",
+          "bytes": 5179,
+          "sha256": "1e0394302bc47a37ee8a4e7967bb4cd28631e91a2ecd68b071219ffe24b89a39"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/OwnerDelete.lean",
+          "role": "supplementary-file",
+          "bytes": 9447,
+          "sha256": "9c85c196a53de0b1f026ce375fae99d88882356b179de8c67ba00a973929abae"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/OwnerFlow.lean",
+          "role": "supplementary-file",
+          "bytes": 7605,
+          "sha256": "8a5e6e9f569250f2c9adadbe7c099d83b4d3b5f603e8f305bf07ce07ddd6ed35"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/OwnerForward.lean",
+          "role": "supplementary-file",
+          "bytes": 3661,
+          "sha256": "db7920f225834b4a3d2d3d5112f6881e7299b3d30ac90a4daa9a5967a62a5db8"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/OwnerGeometry.lean",
+          "role": "supplementary-file",
+          "bytes": 4950,
+          "sha256": "3016f54b18ed76ea77df4d9a703dba4c99313021146dc8091f0a32e3c8b1ef48"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/OwnerIncoming.lean",
+          "role": "supplementary-file",
+          "bytes": 6028,
+          "sha256": "6b35c33bc0966435248b1c2b678b66091a4954ce6b0b21d3f36c922b69295761"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/OwnerInsert.lean",
+          "role": "supplementary-file",
+          "bytes": 7144,
+          "sha256": "34c3406d2c34ce255c8e81d7331565b01713d43563fd71eb66c28a781a588424"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/OwnerQuota.lean",
+          "role": "supplementary-file",
+          "bytes": 1859,
+          "sha256": "ba87299a90bafab380cc8d171d1b3d077ce6f73ef3d1b13f6bc8f4729bd3871a"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/OwnerSupport.lean",
+          "role": "supplementary-file",
+          "bytes": 3227,
+          "sha256": "9d79071ee0c2cf621383f8c538cb8583c153cb06a896fd2da92e08d06a7fb9b6"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/OwnerSurvivors.lean",
+          "role": "supplementary-file",
+          "bytes": 5925,
+          "sha256": "8aaa54ad44e6083b65ba256b0ab0652f2ea6b56305afbb0c3be4ba78aa2f89f7"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/OwnerWeight.lean",
+          "role": "supplementary-file",
+          "bytes": 5520,
+          "sha256": "1cd9d09e3b6ef1cb57e13238855f81871be048ebc0418b85e38fe1e1e5a0a94e"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/PanelPolynomial.lean",
+          "role": "supplementary-file",
+          "bytes": 4655,
+          "sha256": "00b496dcc2cd77e04e85f41da6efc4d44f597a8c4d9495b7bac247564e164738"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/Peel.lean",
+          "role": "supplementary-file",
+          "bytes": 3702,
+          "sha256": "ed09f98ec845ec3e06fa769646d6a5475b88abad1ee38e331fd37f77653bc3c2"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/PhaseCost.lean",
+          "role": "supplementary-file",
+          "bytes": 4407,
+          "sha256": "4c5d11a3dd713b8893abaab9eed3c1a151cc2b571b20695c0601e6212e655fc8"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/Pivot.lean",
+          "role": "supplementary-file",
+          "bytes": 4470,
+          "sha256": "45ec496e9439a64847549f9bb52312869cd70d9b0a77bd11bec3b987834f7020"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/PowerBudget.lean",
+          "role": "supplementary-file",
+          "bytes": 2681,
+          "sha256": "d2018c59f2c7af7d95ac880f8e69183cf4a22ea59d2882dfd1064b92a473a368"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/Representatives.lean",
+          "role": "supplementary-file",
+          "bytes": 4023,
+          "sha256": "9eb65177ca2b5f90e517bf3d38586f231adab0a3d62cb188bbd1fff1643d38b6"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/Rescale.lean",
+          "role": "supplementary-file",
+          "bytes": 1831,
+          "sha256": "a06e5a9d7f20102b5c83f405d4e4382f21a5655859bcaf2dc25ec0991a837456"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/RoutedTags.lean",
+          "role": "supplementary-file",
+          "bytes": 4356,
+          "sha256": "1d2d4954510c4db54d8356a13957606ed10c9e2f72aeb06129839cb6f6c8d11d"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/Simultaneous.lean",
+          "role": "supplementary-file",
+          "bytes": 4830,
+          "sha256": "42750855ca730768935a35ef09080bac08f2550668049d957527f83de49c2a6c"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/TagCode.lean",
+          "role": "supplementary-file",
+          "bytes": 2765,
+          "sha256": "57c3f31ea939e5b4aa532a4e07a91223cd6a4e27663029f7f3ae2acdc4ca84a6"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/TwoDesigns.lean",
+          "role": "supplementary-file",
+          "bytes": 2857,
+          "sha256": "381268249ac686361e2ad076f81cf133bb8750ac2dc11d2310b7df54c6cad5c3"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/UniformEdges.lean",
+          "role": "supplementary-file",
+          "bytes": 5595,
+          "sha256": "a6c2a8d5de3c0b2f2a6f7bb5b24f4a07cc1a0ceecede0a63ebbf60ccf870c57d"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/UniformSize.lean",
+          "role": "supplementary-file",
+          "bytes": 3890,
+          "sha256": "d42f73a7be987b024e421513c7a80597c028a7bc48785ba6ea5008e71546d982"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/Visible.lean",
+          "role": "supplementary-file",
+          "bytes": 12933,
+          "sha256": "74a3f97a55776ad6b14fd6922b89e8be12a30ae74a9ea386dac2871b1ad52f23"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/WalkProduct.lean",
+          "role": "supplementary-file",
+          "bytes": 4949,
+          "sha256": "b63a6464e603768f188e8a7071cc8590e6c4559741022b8c1ad2555f94077860"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/WeightedCharge.lean",
+          "role": "supplementary-file",
+          "bytes": 2819,
+          "sha256": "793f5cc946c403580d6031e4e670c51d941dbeac0bee7480a54d334a02d55e3c"
+        },
+        {
+          "url": "proofs/sparse-audit-disproof/proof.zip",
+          "role": "supplementary-file",
+          "bytes": 131197,
+          "sha256": "3aa9fa9bd369279a8a1061d8e54273034120ec977a0caf2f10ae1afd22d961ad"
+        }
+      ]
+    },
+    {
       "id": "hitting-progressions",
       "title": "Hitting arithmetic progressions with prescribed differences",
       "area": "Research",
@@ -105,7 +445,7 @@
       "area": "Research",
       "kind": "Paper",
       "url": "paper-sparse-audit-conjecture.html",
-      "summary": "Flagship conjecture (open). A proof would give a power lower bound on the binary incidence rank of every projective plane of sufficiently large power-of-two order. How much entropy does a binary table need if any one observed bit can be flipped while protecting the other observations and preserving the law?",
+      "summary": "Disproved on 13 December 2026. The conjecture predicted that for some fixed δ > 0, every admissible table would need at least Q^(1 + δ) bits of entropy for all sufficiently large powers of two Q. The counterexample leaves the binary rank question for projective planes unresolved.",
       "artifacts": [
         {
           "url": "papers/sparse-audit-conjecture.pdf",

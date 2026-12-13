@@ -17,7 +17,7 @@ const findings = JSON.parse(fs.readFileSync(path.join(root, 'findings.json'), 'u
 const cofactorSupplement = JSON.parse(fs.readFileSync(path.join(root,'cofactor-supplement.json'),'utf8'));
 const ids = new Set();
 const pdfs = new Set();
-const publicFields = new Set(['id','title','published','pdf','pages','model','result','evidence','files','homeSummary','figure','anchorDigest','archivePdf','supplementFor']);
+const publicFields = new Set(['id','title','published','pdf','pages','model','result','evidence','files','homeSummary','figure','anchorDigest','archivePdf','supplementFor','disproves']);
 function escape(value) {
   return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 }
@@ -48,6 +48,18 @@ for (const rec of [...records,cofactorSupplement]) {
   rec.digest = createHash('sha256').update(fs.readFileSync(path.join(root, rec.pdf))).digest('hex');
 }
 if (!records.length) throw new Error('At least one paper is required.');
+const answers = new Map();
+for (const rec of records.filter(r => r.disproves)) {
+  const question = records.find(r => r.id === rec.disproves);
+  if (!question || question === rec || answers.has(question)) throw new Error('Invalid question link for ' + rec.id);
+  answers.set(question, rec);
+}
+function resultText(rec) {
+  const answer = answers.get(rec);
+  const related = answer || (rec.disproves && records.find(r => r.id === rec.disproves));
+  const label = answer ? 'Read the disproof' : 'Read the original conjecture';
+  return escape(rec.result) + (related ? ` <a href="${permalink(related)}">${label}</a>` : '');
+}
 const homeSelection = records.filter(rec => rec.homeSummary);
 records.sort((a, b) => Date.parse(b.published) - Date.parse(a.published) || a.id.localeCompare(b.id));
 
@@ -223,6 +235,14 @@ function fileLabel(name, paperId){
 }
 function downloads(rec) {
   const files=[...rec.files.filter(n=>n.endsWith('.lean')),...rec.files.filter(n=>!n.endsWith('.lean')&&!n.endsWith('.zip')),...rec.files.filter(n=>n.endsWith('.zip'))];
+  const lean = files.filter(name => name.endsWith('.lean'));
+  if (lean.length > 10 && files.includes('proof.zip')) {
+    return fileList(rec, files.filter(name => !name.endsWith('.lean'))) +
+      `<details><summary>Individual Lean files (${lean.length})</summary>${fileList(rec, lean)}</details>`;
+  }
+  return fileList(rec, files);
+}
+function fileList(rec, files) {
   return files.length?`<ul class="downloads" aria-label="Public supplementary files">${files.map(name=>`<li><a download href="proofs/${rec.id}/${encodeURIComponent(name)}">${escape(fileLabel(name, rec.id))}</a></li>`).join('')}</ul>`:'';
 }
 function proofAndReplay(rec) {
@@ -236,7 +256,7 @@ function record(rec,dayAnchor) {
     <div class="record-meta">${dayAnchor?`<span class="anchor" id="day-${localDay.format(d(rec))}"></span>`:''}${time(rec,true)}<span>${pageLabel(rec)}</span></div>
     <div class="record-main">
       <h2 id="${old}"><a href="${permalink(rec)}">${displayTitle(rec)}</a></h2>
-      <p class="result" id="${old}-summary">${escape(rec.result)}</p>
+      <p class="result" id="${old}-summary">${resultText(rec)}</p>
       <div class="record-actions">
         ${pdfLink(rec,'Read PDF','text-link')}
         <details id="evidence-${rec.id}">
@@ -312,7 +332,7 @@ function paper(rec) {
       </aside>
       <article class="reader">
       <div class="feature-meta">${rec===cofactorSupplement?'<span class="kicker">Supplement</span>':''}${time(rec)}<span class="page-count">${pageLabel(rec)}</span></div>
-      <h1>${displayTitle(rec)}</h1><p class="lead">${escape(rec.result)}</p>
+      <h1>${displayTitle(rec)}</h1><p class="lead">${resultText(rec)}</p>
       ${rec.evidence || rec.files.length?`<section class="paper-proof" id="proof"><h2>Proof &amp; replay</h2>
         ${proofAndReplay(rec)}</section>`:''}
       <div class="credits">${time(rec)}<span>${times.format(d(rec))}</span>${rec.model?`<span>${escape(rec.model)}</span>`:''}</div>
