@@ -1,3 +1,9 @@
+/* Caret browsing can magnify a blinking text cursor inside the scaled flight button. */
+.solo-view, .solo-poke, .wing-toggle, .skip-entrance, .feuran {
+  caret-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
 .feuran {
   display: block;
   position: relative;
