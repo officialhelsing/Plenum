@@ -168,7 +168,7 @@
   <script defer src="../scroll.js"></script>
   <script defer src="journal.js?v=paper-order-2"></script>
 </head>
-<body data-route="papers.html" data-newest="2026-12-10T12:34:30+00:00">
+<body data-route="papers.html" data-newest="2026-12-13T17:21:16+00:00">
   <header class="mast">
   <div class="identity"><a class="brand" href="../" aria-label="Plenum home"><svg class="brand-knot" aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round"><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(90 18 18)"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(180 18 18)"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(270 18 18)"/></svg><span class="brand-word">Plenum</span></a><a class="division-name" href="./" aria-label="Plenum Research home">Research</a></div>
   <nav aria-label="Main navigation"><a href="about.html">About</a><a href="./">Research</a></nav>
@@ -184,14 +184,31 @@
     <header class="archive-head" id="recent-papers">
       <h1>Papers</h1>
     </header>
-    <div class="archive-bar"><div class="sort"><span class="count" role="status" aria-live="polite">16 papers</span>
+    <div class="archive-bar"><div class="sort"><span class="count" role="status" aria-live="polite">17 papers</span>
       <div class="paper-order" role="group" aria-label="Sort papers by publication date" hidden>
         <button type="button" value="newest" aria-pressed="true">Newest</button>
         <button type="button" value="oldest" aria-pressed="false">Oldest</button>
       </div><noscript><span>Newest first</span></noscript></div>
       <div class="search" hidden><label for="search">Search papers</label><input id="search" type="search" placeholder="Title or keyword" autocomplete="off"></div></div>
     <div class="updates" hidden><a href="papers.html"></a></div>
-    <div class="records"><article class="record" id="paper-pointwise-quadratic-recovery" data-published="2026-12-10T12:34:30+00:00">
+    <div class="records"><article class="record" id="paper-hitting-progressions" data-published="2026-12-13T17:21:16+00:00">
+    <div class="record-meta"><span class="anchor" id="day-2026-12-13"></span><time datetime="2026-12-13T17:21:16+00:00">13 Dec 2026</time><span>4 pages</span></div>
+    <div class="record-main">
+      <h2 id="paper-fd29755c9e0a1ec04cfc68e9726301aef89d62dabd30477f58df74c7417ff040"><a href="paper-hitting-progressions.html">Hitting arithmetic progressions with prescribed differences</a></h2>
+      <p class="result" id="paper-fd29755c9e0a1ec04cfc68e9726301aef89d62dabd30477f58df74c7417ff040-summary">Marking five integers in each block of 13 in a repeating pattern suffices to hit every three-term progression with step 1 or 6. No smaller density works. For length k and steps 1 and kt, the minimum density is (1 + (k − 1)t)/(1 + k(k − 1)t). Every periodic minimizer is a translate of the same pattern for that pair of parameters.</p>
+      <div class="record-actions">
+        <a class="text-link" href="papers/hitting-progressions.pdf" aria-label="Read PDF: Hitting arithmetic progressions with prescribed differences">Read PDF</a>
+        <details id="evidence-hitting-progressions">
+          <summary>Proof &amp; replay</summary>
+          <div class="evidence">
+            <p>An earlier Lean proof by Solfanbtc (Open Math Agents, PR 38616) establishes that a periodic optimum exists for any nonempty finite set of positive steps. Here Lean verifies the explicit formula, the classification of all periodic minimizers for k ≥ 2, a lower bound from signed translations and an estimate to any requested precision for arbitrary finite sets of positive steps. The ZIP includes all six Lean modules, the editable manuscript and a separate checker for 177 finite examples.</p><ul class="downloads" aria-label="Public supplementary files"><li><a download href="proofs/hitting-progressions/HittingDensity.lean">HittingDensity.lean</a></li><li><a download href="proofs/hitting-progressions/FiniteSearch.lean">FiniteSearch.lean</a></li><li><a download href="proofs/hitting-progressions/Rigidity.lean">Rigidity.lean</a></li><li><a download href="proofs/hitting-progressions/TwoSteps.lean">TwoSteps.lean</a></li><li><a download href="proofs/hitting-progressions/Density.lean">Density.lean</a></li><li><a download href="proofs/hitting-progressions/ProgressionBound.lean">ProgressionBound.lean</a></li><li><a download href="proofs/hitting-progressions/proof.zip">Replay bundle (ZIP)</a></li></ul>
+            <div class="credits"><time datetime="2026-12-13T17:21:16+00:00" id="paper-fd29755c9e0a1ec04cfc68e9726301aef89d62dabd30477f58df74c7417ff040-time">12:21:16 PM EST</time></div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </article>
+<article class="record" id="paper-pointwise-quadratic-recovery" data-published="2026-12-10T12:34:30+00:00">
     <div class="record-meta"><span class="anchor" id="day-2026-12-10"></span><time datetime="2026-12-10T12:34:30+00:00">10 Dec 2026</time><span>3 pages</span></div>
     <div class="record-main">
       <h2 id="paper-b56314f0a63050b129f01c6e79b37fb6654b5b767ef05f51cb1cc9e10453092c"><a href="paper-pointwise-quadratic-recovery.html">Pointwise quadratic certificates for seed recovery</a></h2>

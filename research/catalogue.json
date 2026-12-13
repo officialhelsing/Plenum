@@ -316,5 +316,23 @@
       "expected.json",
       "proof.zip"
     ]
+  },
+  {
+    "id": "hitting-progressions",
+    "title": "Hitting arithmetic progressions with prescribed differences",
+    "published": "2026-12-13T17:21:16+00:00",
+    "pdf": "papers/hitting-progressions.pdf",
+    "pages": 4,
+    "result": "Marking five integers in each block of 13 in a repeating pattern suffices to hit every three-term progression with step 1 or 6. No smaller density works. For length k and steps 1 and kt, the minimum density is (1 + (k − 1)t)/(1 + k(k − 1)t). Every periodic minimizer is a translate of the same pattern for that pair of parameters.",
+    "evidence": "An earlier Lean proof by Solfanbtc (Open Math Agents, PR 38616) establishes that a periodic optimum exists for any nonempty finite set of positive steps. Here Lean verifies the explicit formula, the classification of all periodic minimizers for k ≥ 2, a lower bound from signed translations and an estimate to any requested precision for arbitrary finite sets of positive steps. The ZIP includes all six Lean modules, the editable manuscript and a separate checker for 177 finite examples.",
+    "files": [
+      "HittingDensity.lean",
+      "FiniteSearch.lean",
+      "Rigidity.lean",
+      "TwoSteps.lean",
+      "Density.lean",
+      "ProgressionBound.lean",
+      "proof.zip"
+    ]
   }
 ]

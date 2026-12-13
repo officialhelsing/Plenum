@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <style media="(prefers-reduced-motion: no-preference) and (forced-colors: none)">@view-transition { navigation: auto; }</style>
+  <script data-base="../">// The browser owns document navigation, history, focus and downloads.
+(() => {
+  const root = document.documentElement;
+  const quiet = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
+  const internal = document.referrer && new URL(document.referrer).origin === location.origin;
+  const entry = performance.getEntriesByType('navigation')[0];
+  const entering = entry?.type === 'back_forward' || (internal && entry?.type !== 'reload');
+  const plain = () => quiet.matches || location.hash === '#frontier' || root.hasAttribute('data-entrance');
+  let current;
+  function stop() {
+    current?.transition?.skipTransition?.();
+    current = undefined;
+    delete root.dataset.preparing;
+    delete root.dataset.traverse;
+  }
+  function release(run) {
+    if (run !== current) return;
+    current = undefined;
+    delete root.dataset.preparing;
+    delete root.dataset.traverse;
+    document.dispatchEvent(new Event('plenum-settled'));
+  }
+  function reveal(event) {
+    const vt = event.viewTransition;
+    vt?.ready.catch(() => {});
+    if (plain()) {
+      vt?.skipTransition();
+      return;
+    }
+    if (!vt && (!document.body || (!entering && !event.persisted))) return;
+    const activation = window.navigation?.activation;
+    const back = activation?.navigationType === 'traverse' &&
+      activation.from && activation.from.index > window.navigation.currentEntry.index;
+    const run = current = {transition:vt};
+    if (vt) root.dataset.preparing = '';
+    root.dataset.traverse = vt ? (back ? 'back' : 'next') : 'direct';
+    const finish = () => release(run);
+    function watch() {
+      if (current !== run) return;
+      const main = document.querySelector('body > main');
+      const fade = main?.getAnimations().find(a => a.animationName === 'enter-page');
+      if (!fade) return finish();
+      fade.finished.then(finish, finish);
+      if (!vt) return;
+      // Keep the old frame intact while Chrome rasterizes the new viewport.
+      // A missed frame during setup should not advance the dissolve.
+      const start = performance.now();
+      let last, count = 0;
+      requestAnimationFrame(function check(timestamp) {
+        if (current !== run) return;
+        const now = performance.now();
+        count = last && now - last <= 34 && now - timestamp <= 32 ? count + 1 : 0;
+        last = now;
+        if (count < 3 && now - start < 130) return requestAnimationFrame(check);
+        delete root.dataset.preparing;
+      });
+    }
+    if (vt) vt.ready.then(watch, finish);
+    else requestAnimationFrame(watch);
+  }
+  addEventListener('onpagereveal' in window ? 'pagereveal' : 'pageshow', reveal);
+  addEventListener('pageswap', event => { event.viewTransition?.ready.catch(() => {}); stop(); });
+  addEventListener('pagehide', stop);
+  quiet.addEventListener('change', () => {
+    if (quiet.matches && current) {
+      current.transition?.skipTransition?.();
+      release(current);
+    }
+  });
+
+  // Fetch only linked site documents, never paper downloads or external links.
+  const warmed = new Set();
+  const site = new URL(document.currentScript.dataset.base, location.href);
+  // Touch browsers can defer :active until the finger has lifted.
+  let pressed;
+  function clearPress() {
+    pressed?.removeAttribute('data-pressed');
+    pressed = undefined;
+  }
+  document.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    clearPress();
+    pressed = event.target.closest?.('.mast a, a.button, a.problem-link, a.finding-link');
+    pressed?.setAttribute('data-pressed','');
+  }, {passive:true});
+  document.addEventListener('pointercancel', clearPress, {passive:true});
+  document.addEventListener('pointerup', () => {
+    const previous = pressed;
+    if (previous) requestAnimationFrame(() => { if (pressed === previous) clearPress(); });
+  }, {passive:true});
+  addEventListener('pagehide', clearPress);
+  function warm(event) {
+    if (navigator.connection?.saveData || warmed.size >= 7) return;
+    const anchor = event.target.closest?.('a[href]');
+    if (!anchor || anchor.download || anchor.target || event.ctrlKey || event.metaKey) return;
+    const url = new URL(anchor.href);
+    if (url.origin !== site.origin || !url.pathname.startsWith(site.pathname) ||
+        !/(?:\.html|\/)$/.test(url.pathname) || url.pathname === location.pathname ||
+        anchor.matches('.feuran,.feuran-return,.frontier-link')) return;
+    url.hash = '';
+    if (warmed.has(url.href)) return;
+    warmed.add(url.href);
+    const hint = document.createElement('link');
+    hint.rel = 'prefetch';
+    hint.as = 'document';
+    hint.href = url.href;
+    document.head.append(hint);
+  }
+  for (const type of ['pointerover','focusin','pointerdown']) {
+    document.addEventListener(type, warm, {passive:true});
+  }
+})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <style>
+    :where(html) { color-scheme: dark; background: #000; }
+    :where(html[data-theme="light"]) { color-scheme: light; background: #fff; }
+  </style>
+  <script>
+    const root = document.documentElement;
+    root.classList.add('js');
+    try {
+      if (localStorage.getItem('plenum.theme') === 'light') {
+        root.dataset.theme = 'light';
+        document.querySelector('meta[name="color-scheme"]').content = 'light';
+        document.querySelector('meta[name="theme-color"]').content = '#ffffff';
+      }
+    } catch {}
+    const entry = performance.getEntriesByType('navigation')[0];
+    const internal = document.referrer && new URL(document.referrer).origin === location.origin;
+    if (entry?.type === 'reload' || (entry?.type !== 'back_forward' && !internal)) {
+      root.classList.add('page-arrival');
+      function revealImage(event) {
+        if (event.target instanceof HTMLImageElement) event.target.classList.add('image-ready');
+      }
+      document.addEventListener('load', revealImage, true);
+      document.addEventListener('error', revealImage, true);
+    }
+  </script>
+  <title>Hitting arithmetic progressions with prescribed differences</title>
+  <meta name="description" content="Marking five integers in each block of 13 in a repeating pattern suffices to hit every three-term progression with step 1 or 6. No smaller density works. For length k and steps 1 and kt, the minimum density is (1 + (k − 1)t)/(1 + k(k − 1)t). Every periodic minimizer is a translate of the same pattern for that pair of parameters.">
+  <meta property="og:type" content="article">
+  <meta name="citation_title" content="Hitting arithmetic progressions with prescribed differences">
+  <meta name="citation_publication_date" content="2026/12/13">
+  <meta name="citation_pdf_url" content="https://officialhelsing.github.io/Plenum/research/papers/hitting-progressions.pdf">
+  <meta property="og:site_name" content="Plenum Research">
+  <meta property="og:title" content="Hitting arithmetic progressions with prescribed differences">
+  <meta property="og:description" content="Marking five integers in each block of 13 in a repeating pattern suffices to hit every three-term progression with step 1 or 6. No smaller density works. For length k and steps 1 and kt, the minimum density is (1 + (k − 1)t)/(1 + k(k − 1)t). Every periodic minimizer is a translate of the same pattern for that pair of parameters.">
+  <meta property="og:url" content="https://officialhelsing.github.io/Plenum/research/paper-hitting-progressions.html">
+  <meta property="og:image" content="https://officialhelsing.github.io/Plenum/research/plenum-preview-v1.jpg?v=inquiry">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fine black paths spreading from a common point on a white field.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://officialhelsing.github.io/Plenum/research/plenum-preview-v1.jpg?v=inquiry">
+  <meta name="twitter:image:alt" content="Fine black paths spreading from a common point on a white field.">
+  <link rel="alternate" type="application/json" title="Research catalogue" href="entries.json">
+  <link rel="icon" href="plenum-icon.png?v=knot-1" type="image/png" sizes="180x180">
+  <link rel="icon" href="plenum-mark.svg?v=knot-1" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
+  <link rel="stylesheet" href="journal.css?v=nav-1-studio2">
+  <link rel="stylesheet" href="../masthead.css?v=fade-1">
+  <script defer src="../scroll.js"></script>
+  <script defer src="journal.js?v=research-1"></script>
+</head>
+<body data-route="paper-hitting-progressions.html" data-newest="2026-12-13T17:21:16+00:00">
+  <header class="mast">
+  <div class="identity"><a class="brand" href="../" aria-label="Plenum home"><svg class="brand-knot" aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round"><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(90 18 18)"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(180 18 18)"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(270 18 18)"/></svg><span class="brand-word">Plenum</span></a><a class="division-name" href="./" aria-label="Plenum Research home">Research</a></div>
+  <nav aria-label="Main navigation"><a href="about.html">About</a><a href="./">Research</a></nav>
+  <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="true" hidden>
+    <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path class="moon" d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z"/>
+      <g class="sun"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.2v2.1m0 15.4v2.1M2.2 12h2.1m15.4 0h2.1M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+    </svg>
+  </button>
+</header>
+
+  <main id="main" class="shell paper-page">
+    <div class="publication">
+      <a class="text-link" href="papers.html#paper-hitting-progressions">All papers</a>
+      <div class="feature-meta"><span class="kicker">Publication</span><time datetime="2026-12-13T17:21:16+00:00">13 December 2026</time></div>
+      <h1>Hitting arithmetic progressions with prescribed differences</h1><p class="lead">Marking five integers in each block of 13 in a repeating pattern suffices to hit every three-term progression with step 1 or 6. No smaller density works. For length k and steps 1 and kt, the minimum density is (1 + (k − 1)t)/(1 + k(k − 1)t). Every periodic minimizer is a translate of the same pattern for that pair of parameters.</p>
+      <div class="actions"><a class="button" href="papers/hitting-progressions.pdf" aria-label="Read PDF: Hitting arithmetic progressions with prescribed differences">Read PDF</a><span class="format">4 pages</span></div>
+      <section class="paper-proof" id="proof"><h2>Proof &amp; replay</h2>
+        <p>An earlier Lean proof by Solfanbtc (Open Math Agents, PR 38616) establishes that a periodic optimum exists for any nonempty finite set of positive steps. Here Lean verifies the explicit formula, the classification of all periodic minimizers for k ≥ 2, a lower bound from signed translations and an estimate to any requested precision for arbitrary finite sets of positive steps. The ZIP includes all six Lean modules, the editable manuscript and a separate checker for 177 finite examples.</p><ul class="downloads" aria-label="Public supplementary files"><li><a download href="proofs/hitting-progressions/HittingDensity.lean">HittingDensity.lean</a></li><li><a download href="proofs/hitting-progressions/FiniteSearch.lean">FiniteSearch.lean</a></li><li><a download href="proofs/hitting-progressions/Rigidity.lean">Rigidity.lean</a></li><li><a download href="proofs/hitting-progressions/TwoSteps.lean">TwoSteps.lean</a></li><li><a download href="proofs/hitting-progressions/Density.lean">Density.lean</a></li><li><a download href="proofs/hitting-progressions/ProgressionBound.lean">ProgressionBound.lean</a></li><li><a download href="proofs/hitting-progressions/proof.zip">Replay bundle (ZIP)</a></li></ul></section>
+      <div class="credits"><time datetime="2026-12-13T17:21:16+00:00">13 December 2026</time><span>12:21:16 PM EST</span></div>
+
+
+
+    </div>
+  </main>
+</body>
+</html>

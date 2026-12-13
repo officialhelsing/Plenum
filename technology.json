@@ -2,6 +2,64 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "hitting-progressions",
+      "title": "Hitting arithmetic progressions with prescribed differences",
+      "area": "Research",
+      "kind": "Paper",
+      "url": "https://officialhelsing.github.io/Plenum/research/paper-hitting-progressions.html",
+      "summary": "Marking five integers in each block of 13 in a repeating pattern suffices to hit every three-term progression with step 1 or 6. No smaller density works. For length k and steps 1 and kt, the minimum density is (1 + (k − 1)t)/(1 + k(k − 1)t). Every periodic minimizer is a translate of the same pattern for that pair of parameters.",
+      "artifacts": [
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/papers/hitting-progressions.pdf",
+          "role": "publication",
+          "bytes": 376868,
+          "sha256": "fd29755c9e0a1ec04cfc68e9726301aef89d62dabd30477f58df74c7417ff040"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/hitting-progressions/HittingDensity.lean",
+          "role": "supplementary-file",
+          "bytes": 13892,
+          "sha256": "b569c09131ce2237fc575a11404d2690ee7027897b0204be0bdd488bb1b084f7"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/hitting-progressions/FiniteSearch.lean",
+          "role": "supplementary-file",
+          "bytes": 3040,
+          "sha256": "e83f51da7efe0e72d7fd8640f9e4113669c6632d20397bb573370858164bc237"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/hitting-progressions/Rigidity.lean",
+          "role": "supplementary-file",
+          "bytes": 15510,
+          "sha256": "15d7d06599c97c6835e516ed39deb9dac4cf983537335181e2226fe96d63ec42"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/hitting-progressions/TwoSteps.lean",
+          "role": "supplementary-file",
+          "bytes": 4097,
+          "sha256": "c31fedba00085719385d348c863bad3ab088a1fe1e9151a81cd1874c2fcb8a2d"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/hitting-progressions/Density.lean",
+          "role": "supplementary-file",
+          "bytes": 6825,
+          "sha256": "bcadc58b1f984bb443d191280721c3c9642bf927959d32e0796000c3b93065e0"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/hitting-progressions/ProgressionBound.lean",
+          "role": "supplementary-file",
+          "bytes": 9284,
+          "sha256": "6d2908943f795626e3c32c0fe9e6a94c24a7e838324d4a0353a133013039ff23"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/hitting-progressions/proof.zip",
+          "role": "supplementary-file",
+          "bytes": 38620,
+          "sha256": "0a3a6656247a370a62225cd93b0f97c0bfa7a75828a82d4b3cc5bc6f4c4e5104"
+        }
+      ]
+    },
+    {
       "id": "pointwise-quadratic-recovery",
       "title": "Pointwise quadratic certificates for seed recovery",
       "area": "Research",
