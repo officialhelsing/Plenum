@@ -48,7 +48,7 @@ function monographSeries() {
               <h3>${title}</h3>
               <div class="volume-meta"><span>Vol. ${vol} &nbsp;·&nbsp; ${pages} pages</span><span class="read-volume">Read PDF <span aria-hidden="true">↗</span></span></div>
             </div>
-          </a>${vol === 'IV' ? '\n          <a class="volume-proof" href="monographs/robust-witness-magnification-iv.zip" download aria-label="Download proof files for Volume IV (ZIP)">Proof files (ZIP)</a>' : ''}
+          </a>
         </li>`).join('')}
       </ol>
     </section>`;
