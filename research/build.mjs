@@ -130,7 +130,7 @@ ${route==='index.html' ? `    // Choose once before the browser can download a d
   <link rel="icon" href="plenum-mark.svg?v=knot-1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
   <link rel="stylesheet" href="journal.css?v=${journalStyles[route] ?? 'nav-1'}-studio2">
-  <link rel="stylesheet" href="../masthead.css?v=fade-1">${route === 'p-vs-np.html' || route === 'index.html' ? '\n  <link rel="stylesheet" href="p-vs-np.css?v=tree-2">' : ''}
+  <link rel="stylesheet" href="../masthead.css?v=fade-1">${route === 'p-vs-np.html' || route === 'index.html' ? '\n  <link rel="stylesheet" href="p-vs-np.css?v=' + (route === 'p-vs-np.html' ? 'rwm-4' : 'tree-2') + '">' : ''}
 ${route === 'index.html' || forms.some(f=>route===f.id+'.html') ? '  <link rel="stylesheet" href="forms.css?v=direct-1"><script type="module" src="form-view.js?v=focus-2"></script>\n' : ''}  <script defer src="../scroll.js"></script>
   <script defer src="journal.js?v=${route === 'papers.html' ? 'paper-order-2' : route === 'index.html' ? 'thumbs-1' : 'research-1'}"></script>
 </head>

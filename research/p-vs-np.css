@@ -146,7 +146,7 @@
 .monographs {border-top:1px solid var(--hair);padding-block:clamp(3rem,5.3vw,5.5rem) clamp(4rem,7vw,7rem);scroll-margin:1rem}
 .monographs h2 {font-size:clamp(2.7rem,4.55vw,4.6rem);letter-spacing:-.064em;margin-left:-.05em;line-height:1.055;text-wrap:balance}
 .series-about {margin-top:1.2rem;max-width:58ch;color:var(--secondary);font-size:clamp(1.1rem,1.52vw,1.4rem);letter-spacing:-.022em;line-height:1.42;text-wrap:pretty}
-.volumes {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(2rem,5.6vw,6rem);list-style:none;padding:0;margin:clamp(2.6rem,4vw,4.8rem) 0 0}
+.volumes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.6rem,3vw,3.6rem);list-style:none;padding:0;margin:clamp(2.6rem,4vw,4.8rem) 0 0}
 .volume {display:flex;flex-direction:column;height:100%;text-decoration:none;color:var(--ink)}
 .book {--cloth:#12303b;--thread:#b9e5f5;aspect-ratio:.77;position:relative;isolation:isolate;color:#f7f5ef;container-type:inline-size;width:100%;max-width:21rem;align-self:center;overflow:hidden;border-radius:2px 4px 4px 2px;background:linear-gradient(118deg,#ffffff0e,transparent 55%,#0002),var(--cloth);box-shadow:inset 0 1px 1px #ffffff19,inset -1px 0 1px #ffffff14,0 10px 24px -12px #0006;transition:transform .5s cubic-bezier(.2,.75,.3,1)}
 .volumes li:nth-child(2) .book {--cloth:#26243c;--thread:#ded0ff}
@@ -156,6 +156,9 @@
 .imprint {top:6.7%;font-size:4.15cqw;letter-spacing:-.048em}
 .imprint i {font:italic 1.1em Georgia,serif;letter-spacing:-.04em}
 .numeral {left:auto;right:7%;top:5.2%;font:normal 9cqw/1 Georgia,serif;letter-spacing:-.065em}
+.volumes li:nth-child(4) .book {--cloth:#462330;--thread:#ffcfb8}
+.volumes li {position:relative}
+.volume-proof {display:inline-block;color:var(--ink);font-size:.9rem;text-underline-offset:.22em;margin-top:.6rem}
 .book svg {position:absolute;inset:13% 7% auto auto;width:84%;height:auto;color:var(--thread)}
 .series-name {bottom:6.5%;font:normal 8.4cqw/.99 Georgia,"Times New Roman",serif;letter-spacing:-.055em}
 .volume-text {display:flex;flex-direction:column;flex:1;width:100%;max-width:21rem;align-self:center}
@@ -176,15 +179,21 @@
  .volumes{grid-template-columns:1fr;gap:1.6rem;margin-top:2rem}
  .volume{display:grid;grid-template-columns:35% 1fr;gap:1.2rem;align-items:center}
  .volume-text{max-width:none}
+ .volumes li:last-child .volume{height:auto}
+ .volume-proof{margin-left:calc(35% + 1.2rem)}
  .volume h3{font-size:clamp(1.08rem,4.65vw,1.45rem);margin:0 0 .9rem}
  .volume-meta{gap:.4rem;font-size:.88rem}
 }
 @media (min-width:44.01rem) {
  .monographs {scroll-margin:0;padding-top:clamp(2.25rem,5svh,4rem)}
  .series-about {max-width:65ch}
- .volumes {margin-top:clamp(2rem,4.7svh,4rem);gap:clamp(1.6rem,4vw,4.75rem);grid-template-columns:repeat(3,minmax(0,clamp(16rem,32.5svh,21rem)));justify-content:space-between}
+ .volumes {margin-top:clamp(2rem,4.7svh,4rem);gap:clamp(1.6rem,3vw,3.6rem);grid-template-columns:repeat(2,minmax(0,clamp(16rem,32.5svh,21rem)));justify-content:space-between;padding-bottom:2rem}
+ .volume-proof {position:absolute;top:100%;left:0}
  .book,.volume-text {max-width:clamp(16rem,32.5svh,21rem);align-self:flex-start}
  .volume h3 {font-size:clamp(1.2rem,1.63vw,1.5rem)}
+}
+@media (min-width:67rem) {
+ .volumes {grid-template-columns:repeat(4,minmax(0,clamp(16rem,32.5svh,21rem)))}
 }
 @media (min-width:58rem) and (max-height:800px) {
  .series-about {font-size:1.12rem;margin-top:.85rem;max-width:73ch}

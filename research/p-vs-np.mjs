@@ -11,6 +11,7 @@ const monographs = [
   ['I', 'A Sufficient-Condition Approach to P versus NP', 31],
   ['II', 'Deductive Compression and Hardness Transfer', 30],
   ['III', 'Semantic Compression and Computational Necessity', 102],
+  ['IV', 'Simultaneous Splicing and Deterministic Recovery', 38],
 ];
 
 // Each plate is a family of ellipses projected onto the same square.
@@ -22,6 +23,7 @@ function engraving(index) {
       [52*Math.cos(t), 44*Math.sin(t), 61+18*Math.sin(2*t), 28, 0.5*t+0.45],
       [58*Math.sin(t), 32*Math.sin(2*t), 59+14*Math.cos(2*t), 25+6*Math.cos(t), 0.9*Math.cos(t)-0.34],
       [52*Math.cos(t), 54*Math.sin(t), 52+14*Math.cos(3*t), 34+11*Math.sin(3*t), 2.5*t+0.2],
+      [56*Math.cos(t), 48*Math.sin(t), 52+13*Math.cos(2*t), 25+10*Math.sin(3*t), 1.5*t+0.55],
     ][index];
     const f = n => Number(n.toFixed(2));
     return `<ellipse rx="${f(rx)}" ry="${f(ry)}" transform="translate(${f(x)} ${f(y)}) rotate(${f(angle*180/Math.PI)})"/>`;
@@ -46,7 +48,7 @@ function monographSeries() {
               <h3>${title}</h3>
               <div class="volume-meta"><span>Vol. ${vol} &nbsp;·&nbsp; ${pages} pages</span><span class="read-volume">Read PDF <span aria-hidden="true">↗</span></span></div>
             </div>
-          </a>
+          </a>${vol === 'IV' ? '\n          <a class="volume-proof" href="monographs/robust-witness-magnification-iv.zip" download aria-label="Download proof files for Volume IV (ZIP)">Proof files (ZIP)</a>' : ''}
         </li>`).join('')}
       </ol>
     </section>`;
@@ -144,8 +146,8 @@ export function strategyPage() {
         <p class="reading-question">Can we exchange pieces of two computations without the machine noticing?</p>
       </div>
       <div class="problem-text">
-        <p>We build tables with repeated bits at carefully chosen addresses. We then look for stretches of two accepting runs that agree at their boundaries. Can we swap those stretches independently and still make the machine accept?</p>
-        <p>If those swaps produce more tables than small circuits can generate, the machine must have made a mistake. Even then, the argument would also apply to machines that can guess a solution. We still need to isolate the extra work a deterministic machine does to find one.</p>
+        <p>Volume IV shows that a machine running too quickly on a particular family of tables would accept too many inputs. We can swap stretches of different accepting runs while keeping their boundaries fixed. The resulting tables outnumber those that small circuits can generate.</p>
+        <p>The same volume gives a deterministic algorithm that recovers a hidden polynomial from the full table. It beats the proposed time limit for this family. The next question is how to force a longer search when the machine can read every bit.</p>
       </div>
       <details class="problem-note problem-text">
         <summary>A second route through hidden witnesses</summary>
