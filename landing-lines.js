@@ -28,56 +28,49 @@
     ['A hidden\ncircle', 'What is a circle doing in the sum of inverse squares?'],
     ['Left to\nitself', 'What does a machine return to when we stop asking?']
   ];
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const duration = 1120;
   const swapAt = 440;
   copy.style.setProperty('--line-duration', duration + 'ms');
-  let previous;
-  let remaining;
-  let visible = false;
-  let timer;
-
-  function show([heading, text]) {
+  const quiet = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
+  let visible = false, timer;
+  let index = 0;
+  // Open on the same line each visit. Shuffle the rest without repetition.
+  const order = lines.map((_, i) => i);
+  for (let i = order.length-1; i > 1; i--) {
+    const j = 1 + Math.floor(Math.random() * i);
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  function show(at) {
+    index = (at + lines.length) % lines.length;
+    const [heading, text] = lines[order[index]];
     const [first, last] = heading.split('\n');
-    const emphasis = document.createElement('em');
-    emphasis.textContent = last;
-    title.replaceChildren(first, '\n', emphasis);
+    const ending = document.createElement(index === 0 ? 'em' : 'span');
+    ending.textContent = last;
+    title.replaceChildren(first, '\n', ending);
     question.textContent = text;
-    previous = heading;
   }
-
-  function open() {
-    // The markup supplies the opening pair. Shuffle only the other 19 at first.
-    show(lines[0]);
-    remaining = lines.slice(1);
-    schedule();
-  }
-
-  function showNext() {
-    // Avoid an immediate repeat when a new round starts.
-    if (!remaining.length) remaining = lines.slice();
-    const skip = remaining.findIndex(([heading]) => heading === previous);
-    const choices = remaining.length - (skip < 0 ? 0 : 1);
-    let index = Math.floor(Math.random() * choices);
-    if (skip >= 0 && index >= skip) index++;
-    show(remaining.splice(index, 1)[0]);
-  }
-
   function schedule() {
     clearTimeout(timer);
     copy.classList.remove('is-shifting');
-    if (!document.documentElement.hasAttribute("data-solo") && !reduced.matches && visible && !document.hidden) timer = setTimeout(advance, 8000);
+    if (!quiet.matches && copy.isConnected && visible && !document.hidden && !document.documentElement.hasAttribute('data-solo')) {
+      timer = setTimeout(advance,8000);
+    }
   }
-
   function advance() {
     const selection = window.getSelection();
     if (selection?.containsNode(copy, true) && !selection.isCollapsed) return schedule();
+    if (quiet.matches) return;
     copy.classList.add('is-shifting');
     timer = setTimeout(() => {
-      showNext();
-      timer = setTimeout(schedule, duration - swapAt);
+      show(index+1);
+      timer = setTimeout(schedule, duration-swapAt);
     }, swapAt);
   }
+  function open() {
+    show(0);
+    schedule();
+  }
+  quiet.addEventListener('change', schedule);
 
   open();
   document.addEventListener('plenum-home', open);
@@ -91,5 +84,4 @@
   document.addEventListener('feuran-ready', schedule);
   document.addEventListener('feuran-solo', schedule);
   document.addEventListener('visibilitychange', schedule);
-  reduced.addEventListener('change', schedule);
 })();

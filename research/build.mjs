@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { arrow, gallery } from './edition.mjs';
 import { navigationHead } from '../navigation-head.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -129,10 +130,12 @@ ${route==='index.html' ? `    // Choose once before the browser can download a d
   <link rel="icon" href="plenum-icon.png?v=knot-1" type="image/png" sizes="180x180">
   <link rel="icon" href="plenum-mark.svg?v=knot-1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
-  <link rel="stylesheet" href="journal.css?v=${journalStyles[route] ?? 'nav-1'}-studio2">
-  <link rel="stylesheet" href="../masthead.css?v=fade-1">${route === 'p-vs-np.html' || route === 'index.html' ? '\n  <link rel="stylesheet" href="p-vs-np.css?v=' + (route === 'p-vs-np.html' ? 'rwm-4' : 'tree-2') + '">' : ''}
-${route === 'index.html' || forms.some(f=>route===f.id+'.html') ? '  <link rel="stylesheet" href="forms.css?v=direct-1"><script type="module" src="form-view.js?v=focus-2"></script>\n' : ''}  <script defer src="../scroll.js"></script>
-  <script defer src="journal.js?v=${route === 'papers.html' ? 'paper-order-2' : route === 'index.html' ? 'thumbs-1' : 'research-1'}"></script>
+  <link rel="stylesheet" href="journal.css?v=${journalStyles[route] ?? 'nav-1'}-weave1">
+  <link rel="stylesheet" href="../masthead.css?v=drift-1">${route === 'p-vs-np.html' || route === 'index.html' ? '\n  <link rel="stylesheet" href="p-vs-np.css?v=' + (route === 'p-vs-np.html' ? 'rwm-4-atlas' : 'tree-2-atlas') + '">' : ''}
+${route === 'index.html' || forms.some(f=>route===f.id+'.html') ? '  <link rel="stylesheet" href="forms.css?v=direct-1"><script type="module" src="form-view.js?v=gallery-2"></script>\n' : ''}  <link rel="stylesheet" href="../atlas.css">
+  <link rel="stylesheet" href="edition.css">
+  <script defer src="../scroll.js"></script>
+  <script defer src="journal.js?v=atlas-${route === 'papers.html' ? 'paper-order-2' : route === 'index.html' ? 'thumbs-1' : 'research-1'}"></script>
 </head>
 <body data-route="${route}" data-newest="${escape(latest.published)}">
   ${masthead('research/' + route)}
@@ -185,12 +188,13 @@ function research() {
   <main id="main" class="shell">
     <section class="institution" aria-labelledby="institution-title">
       <div class="institution-copy">
-        <h1 id="institution-title">An Autonomous <span class="company-term">Super Intelligence</span> Company (ASIC) for <em>deep research</em>.</h1>
-        <div class="actions"><a class="button" href="papers.html">Explore the papers</a><span class="format">Powered by <a class="frontier-link" href="frontier.html" aria-label="Frontier"><strong class="frontier-wordmark" aria-hidden="true">${Array.from('Frontier', (letter, i) => `<span style="--i:${i}">${letter}</span>`).join('')}</strong></a></span></div>
+        <h1 id="institution-title">Mathematical<br>instinct</h1>
+        <p class="company-intro">A machine can check a proof. How does it choose which conjecture to pursue?</p>
+        <div class="actions"><a class="button" href="papers.html">Read the papers ${arrow}</a><span class="format">Powered by <a class="frontier-link" href="frontier.html" aria-label="Frontier"><strong class="frontier-wordmark" aria-hidden="true">${Array.from('Frontier', (letter, i) => `<span style="--i:${i}">${letter}</span>`).join('')}</strong></a></span></div>
       </div>
       ${artwork(forms[0], true)}
     </section>
-    <a class="problem-link" href="p-vs-np.html"><span>P vs NP</span><span>Our approach to the <span class="problem-long">Millennium Prize Problem</span><span class="problem-short">problem</span></span><span aria-hidden="true">→</span></a>
+    <a class="problem-link" href="p-vs-np.html"><span>P <i>vs</i> NP</span><span>Our approach to the <span class="problem-long">Millennium Prize Problem</span><span class="problem-short">problem</span></span><span aria-hidden="true">→</span></a>
     <section class="recent" aria-labelledby="recent-title">
       <div class="section-head"><h2 id="recent-title">Selected research</h2><a class="text-link" href="papers.html">All ${records.length} papers</a></div>
       <div class="recent-grid">${highlights}</div>
@@ -256,30 +260,37 @@ function archive() {
   return shell('papers.html','Papers · Plenum Research','The complete publication catalogue, with PDFs, proof sources, and replay files.',`
   <main class="shell archive" id="main">
     <header class="archive-head" id="recent-papers">
-      <h1>Papers</h1>
+      <div><h1>Papers</h1></div>
+      <div class="search" hidden><label for="search"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>Search papers</span></label><input id="search" type="search" placeholder="Search papers and proofs" autocomplete="off"></div>
     </header>
     <div class="archive-bar"><div class="sort"><span class="count" role="status" aria-live="polite">${records.length} papers</span>
       <div class="paper-order" role="group" aria-label="Sort papers by publication date" hidden>
         <button type="button" value="newest" aria-pressed="true">Newest</button>
         <button type="button" value="oldest" aria-pressed="false">Oldest</button>
       </div><noscript><span>Newest first</span></noscript></div>
-      <div class="search" hidden><label for="search">Search papers</label><input id="search" type="search" placeholder="Title or keyword" autocomplete="off"></div></div>
+      <div class="paper-density" role="group" aria-label="Paper list layout" hidden>
+        <button type="button" value="abstracts" aria-pressed="true">Summaries</button>
+        <button type="button" value="index" aria-pressed="false">Titles</button>
+      </div></div>
     <div class="updates" hidden><a href="papers.html"></a></div>
     <div class="records">${items}</div>
     <div class="empty" hidden><p>No papers match this search.</p><button type="button" class="text-link">Show all papers</button></div>
   </main>`);
 }
 function about() {
-  const mission = 'Plenum Research is an Autonomous Super Intelligence Company. Our mission is to build intelligence that can choose what to study and pursue it independently. Our long-term goal is to open new fields of science.';
+  const mission = 'Plenum Research is an Autonomous Super Intelligence Company (ASIC). Our mission is to build intelligence that can choose what to study and pursue it independently. Our long-term goal is to open new fields of science.';
   return shell('about.html','Company · Plenum Research',mission,`
   <main id="main" class="shell about">
     <div class="company-statement">
-      <h1>Our mission</h1>
+      <div><h1>Our mission</h1></div>
       <div class="company-copy">
         <p>${escape(mission)}</p>
+        <a href="papers.html" class="atlas-link">Explore the papers ${arrow}</a>
       </div>
+      <figure class="mission-weave" role="img" aria-label="A moving projection of a woven three-four torus knot"><canvas aria-hidden="true"></canvas></figure>
     </div>
-  </main>`);
+  </main>
+  <script type="module" src="weave.js"></script>`);
 }
 function moved(destination, label) {
   const canonical = new URL(destination, siteURL).href;
@@ -293,10 +304,15 @@ function paper(rec) {
   return shell(permalink(rec),rec.title,rec.result,`
   <main id="main" class="shell paper-page">
     <div class="publication">
-      <a class="text-link" href="papers.html${rec===cofactorSupplement?'':'#'+paperId(rec)}">All papers</a>
-      <div class="feature-meta"><span class="kicker">${rec===cofactorSupplement?'Supplement':'Publication'}</span>${time(rec)}</div>
+      <aside class="reading-rail" aria-label="Paper navigation">
+      <a class="text-link" href="papers.html${rec===cofactorSupplement?'':'#'+paperId(rec)}">${arrow} All papers</a>
+        <div class="actions">${pdfLink(rec,'Read PDF','button')}</div>
+        ${rec.evidence || rec.files.length?'<a class="jump-proof" href="#proof">Proof &amp; replay <span aria-hidden="true">↓</span></a>':''}
+        <details class="cite"><summary>Cite this paper</summary><p>${escape(rec.title)}. <i>Plenum Research</i>, ${time(rec)}. <span class="cite-address">${siteURL}${permalink(rec)}</span></p><button type="button" class="text-link copy-cite" aria-live="polite" hidden>Copy citation</button></details>
+      </aside>
+      <article class="reader">
+      <div class="feature-meta">${rec===cofactorSupplement?'<span class="kicker">Supplement</span>':''}${time(rec)}<span class="page-count">${pageLabel(rec)}</span></div>
       <h1>${displayTitle(rec)}</h1><p class="lead">${escape(rec.result)}</p>
-      <div class="actions">${pdfLink(rec,'Read PDF','button')}<span class="format">${pageLabel(rec)}</span></div>
       ${rec.evidence || rec.files.length?`<section class="paper-proof" id="proof"><h2>Proof &amp; replay</h2>
         ${proofAndReplay(rec)}</section>`:''}
       <div class="credits">${time(rec)}<span>${times.format(d(rec))}</span>${rec.model?`<span>${escape(rec.model)}</span>`:''}</div>
@@ -306,6 +322,7 @@ function paper(rec) {
       }).join('')}</ul>`:''}
       ${rec.id==='a-billion-tokens-later'?'<p>The claw and wire, the three-vertex path and the pentagon give 10, 15 and 12 labelled tests. The paper studies the necessity of all 37 and the optimal error for a fixed query budget. <a href="https://doi.org/10.1002/jgt.3190110104">Cameron, Chetwynd and Watkins, Decomposition of snarks (1987)</a>.</p>':''}
       ${rec.figure?figure(rec):''}
+      </article>
     </div>
   </main>`,rec);
 }
@@ -318,6 +335,7 @@ fs.writeFileSync(path.join(root, 'entries.json'), JSON.stringify(catalogue, null
 const pages = {
   ...Object.fromEntries(forms.map(f=>[f.id+'.html',shell(f.id+'.html',f.name+' · Plenum Research',f.description,detail(f))])),
   'p-vs-np.html': shell('p-vs-np.html', 'P vs NP · Plenum Research', 'Why Plenum is studying the cost of recognizing small circuits, and what remains to prove P ≠ NP.', strategyPage()),
+  'gallery.html': shell('gallery.html', 'Mathematical forms · Plenum Research', 'Explore mathematical forms and their geometry.', gallery(forms)),
   'index.html': research(), 'papers.html': archive(), 'filters.html': moved('paper-minimal-prime-filters.html', 'Minimal prime filters at 76,441'),
   'research.html': moved('./', 'Plenum Research'), 'about.html': about(),
   'frontier.html': `<!doctype html><html lang="en"><head><meta charset="utf-8">

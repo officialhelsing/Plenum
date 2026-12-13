@@ -5,7 +5,7 @@
   const toggle = document.querySelector('.theme-toggle');
   const root = document.documentElement;
   const themeKey = 'plenum.theme';
-  const previews = document.querySelectorAll('.finding source[data-plate]');
+  const previews = document.querySelectorAll('source[data-plate]');
   const colorScheme = document.querySelector('meta[name="color-scheme"]');
   const themeColor = document.querySelector('meta[name="theme-color"]');
   function updateAppearance() {
@@ -98,6 +98,20 @@
     link.href = since !== null ? 'papers.html' : 'papers.html?since=' + encodeURIComponent(previous);
     notice.hidden = false;
   }
+  const cite = document.querySelector('.copy-cite');
+  if (cite && navigator.clipboard?.writeText) {
+    cite.hidden = false;
+    cite.addEventListener('click', async () => {
+      const text = cite.previousElementSibling.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        cite.textContent = 'Copied';
+      } catch {
+        cite.textContent = 'Select the citation above to copy';
+      }
+      setTimeout(() => {cite.textContent = 'Copy citation';}, 2200);
+    });
+  }
   if (route !== 'papers.html') return;
   const input = document.querySelector('#search');
   const count = document.querySelector('.count');
@@ -110,6 +124,19 @@
     if (value) url.searchParams.set(name, value); else url.searchParams.delete(name);
     try { history.replaceState(null, '', url); } catch { /* Local-file browsers may restrict URL updates. */ }
   }
+  const density = document.querySelector('.paper-density');
+  function setDensity(mode) {
+    document.querySelector('.records').classList.toggle('titles', mode==='index');
+    for (const button of density.children) button.setAttribute('aria-pressed', String(button.value===mode));
+  }
+  for (const button of density.children) {
+    button.addEventListener('click', () => {
+      setDensity(button.value);
+      saveParam('layout',button.value==='index' ? 'index' : '');
+    });
+  }
+  setDensity(query.get('layout')==='index' ? 'index':'abstracts');
+  density.hidden=false;
   const order = document.querySelector('.paper-order');
   if (order) {
     const list = document.querySelector('.records');
@@ -154,6 +181,7 @@
   function openBookmark() {
     const target = document.getElementById(location.hash.slice(1));
     if (!target) return;
+    if (target.matches('.result,.result *')) setDensity('abstracts');
     const details = target.closest('details');
     if (details) { details.open = true; target.scrollIntoView({block:'start'}); }
   }

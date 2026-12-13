@@ -11,17 +11,21 @@
   const entering = entry?.type === 'back_forward' || (internal && entry?.type !== 'reload');
   const plain = () => quiet.matches || location.hash === '#frontier' || root.hasAttribute('data-entrance');
   let current;
+  let grains;
+  function unstage() {
+    delete root.dataset.preparing;
+    delete root.dataset.traverse;
+    root.style.removeProperty('--grains');
+  }
   function stop() {
     current?.transition?.skipTransition?.();
     current = undefined;
-    delete root.dataset.preparing;
-    delete root.dataset.traverse;
+    unstage();
   }
   function release(run) {
     if (run !== current) return;
     current = undefined;
-    delete root.dataset.preparing;
-    delete root.dataset.traverse;
+    unstage();
     document.dispatchEvent(new Event('plenum-settled'));
   }
   function reveal(event) {
@@ -36,6 +40,8 @@
     const back = activation?.navigationType === 'traverse' &&
       activation.from && activation.from.index > window.navigation.currentEntry.index;
     const run = current = {transition:vt};
+    primeDust();
+    useDust();
     if (vt) root.dataset.preparing = '';
     root.dataset.traverse = vt ? (back ? 'back' : 'next') : 'direct';
     const finish = () => release(run);
@@ -45,6 +51,7 @@
       const fade = main?.getAnimations().find(a => a.animationName === 'enter-page');
       if (!fade) return finish();
       fade.finished.then(finish, finish);
+      useDust();
       if (!vt) return;
       // Keep the old frame intact while Chrome rasterizes the new viewport.
       // A missed frame during setup should not advance the dissolve.
@@ -55,7 +62,8 @@
         const now = performance.now();
         count = last && now - last <= 34 && now - timestamp <= 32 ? count + 1 : 0;
         last = now;
-        if (count < 3 && now - start < 130) return requestAnimationFrame(check);
+        if (count < 3 && now - start < 120) return requestAnimationFrame(check);
+        useDust();
         delete root.dataset.preparing;
       });
     }
@@ -75,6 +83,29 @@
   // Fetch only linked site documents, never paper downloads or external links.
   const warmed = new Set();
   const site = new URL(document.currentScript.dataset.base, location.href);
+  // A cold image never holds a link open. If the field is still loading at
+  // reveal, the same dissolve runs alone for this visit.
+  function primeDust(initial) {
+    if (quiet.matches || navigator.connection?.saveData) return;
+    const theme = (initial === 'light' ? initial : root.dataset.theme) === 'light' ? 'day' : 'night';
+    const url = new URL('pollen-' + theme + '.webp', site).href;
+    if (grains?.src === url) return;
+    grains = new Image();
+    grains.decoding = 'async';
+    grains.src = url;
+    grains.decode?.().catch(() => {});
+  }
+  function useDust() {
+    if (!grains?.complete || !grains.naturalWidth) return;
+    root.style.setProperty('--grains', 'url("' + grains.src + '")');
+  }
+  // The theme is resolved by a synchronous script in the document head.
+  // Start the local texture while the rest of the page is parsing.
+  try { primeDust(localStorage.getItem('plenum.theme')); } catch { primeDust(); }
+  const appearance = new MutationObserver(primeDust);
+  appearance.observe(root, {attributes:true, attributeFilter:['data-theme']});
+  document.addEventListener('DOMContentLoaded',primeDust,{once:true});
+
   // Touch browsers can defer :active until the finger has lifted.
   let pressed;
   function clearPress() {
@@ -140,12 +171,13 @@
   })();
 </script>
 <link rel="stylesheet" href="site.css?v=lines-4">
-<link rel="stylesheet" href="masthead.css?v=fade-1">
+<link rel="stylesheet" href="masthead.css?v=drift-1">
 <script defer src="scroll.js"></script>
 <script defer src="theme.js"></script>
-<script defer src="landing-lines.js?v=9"></script>
+<script defer src="landing-lines.js?v=11"></script>
 <link rel="stylesheet" href="feuran.css?v=wings-1">
-<script type="module" src="feuran.js?v=motion-3"></script>
+<script type="module" src="feuran.js?v=compass-1"></script>
+<link rel="stylesheet" href="atlas.css?v=compass-1">
 </head><body>
 <!-- masthead:start -->
 <header class="mast">
@@ -169,11 +201,16 @@
 <button class="skip-entrance" type="button" aria-label="Skip FEURAN animation"><span>Skip</span></button>
 <main id="main" class="landing">
   <section class="wrap landing-intro" aria-labelledby="landing-title">
-    <div class="intro-copy">
-      <h1 id="landing-title">After the last<br>instruction</h1>
-      <p>When the machine asks why, whose voice do we hear?</p>
+    <div class="question-book">
+      <div class="intro-copy">
+        <h1 id="landing-title">After the last<br><em>instruction</em></h1>
+        <p>What will a machine study when the next question is its own?</p>
+      </div>
     </div>
-    <a class="feuran" href="feuran.html" aria-label="Meet FEURAN, Plenum’s research persona"><canvas aria-hidden="true" hidden></canvas></a>
+    <a class="feuran" href="feuran.html" aria-label="FEURAN, Plenum’s research persona">
+      <canvas aria-hidden="true" hidden></canvas>
+      <span class="feuran-compass" aria-hidden="true"><span class="feuran-dial"></span></span>
+    </a>
   </section>
 </main>
 </body></html>

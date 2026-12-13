@@ -7,17 +7,21 @@
   const entering = entry?.type === 'back_forward' || (internal && entry?.type !== 'reload');
   const plain = () => quiet.matches || location.hash === '#frontier' || root.hasAttribute('data-entrance');
   let current;
+  let grains;
+  function unstage() {
+    delete root.dataset.preparing;
+    delete root.dataset.traverse;
+    root.style.removeProperty('--grains');
+  }
   function stop() {
     current?.transition?.skipTransition?.();
     current = undefined;
-    delete root.dataset.preparing;
-    delete root.dataset.traverse;
+    unstage();
   }
   function release(run) {
     if (run !== current) return;
     current = undefined;
-    delete root.dataset.preparing;
-    delete root.dataset.traverse;
+    unstage();
     document.dispatchEvent(new Event('plenum-settled'));
   }
   function reveal(event) {
@@ -32,6 +36,8 @@
     const back = activation?.navigationType === 'traverse' &&
       activation.from && activation.from.index > window.navigation.currentEntry.index;
     const run = current = {transition:vt};
+    primeDust();
+    useDust();
     if (vt) root.dataset.preparing = '';
     root.dataset.traverse = vt ? (back ? 'back' : 'next') : 'direct';
     const finish = () => release(run);
@@ -41,6 +47,7 @@
       const fade = main?.getAnimations().find(a => a.animationName === 'enter-page');
       if (!fade) return finish();
       fade.finished.then(finish, finish);
+      useDust();
       if (!vt) return;
       // Keep the old frame intact while Chrome rasterizes the new viewport.
       // A missed frame during setup should not advance the dissolve.
@@ -51,7 +58,8 @@
         const now = performance.now();
         count = last && now - last <= 34 && now - timestamp <= 32 ? count + 1 : 0;
         last = now;
-        if (count < 3 && now - start < 130) return requestAnimationFrame(check);
+        if (count < 3 && now - start < 120) return requestAnimationFrame(check);
+        useDust();
         delete root.dataset.preparing;
       });
     }
@@ -71,6 +79,29 @@
   // Fetch only linked site documents, never paper downloads or external links.
   const warmed = new Set();
   const site = new URL(document.currentScript.dataset.base, location.href);
+  // A cold image never holds a link open. If the field is still loading at
+  // reveal, the same dissolve runs alone for this visit.
+  function primeDust(initial) {
+    if (quiet.matches || navigator.connection?.saveData) return;
+    const theme = (initial === 'light' ? initial : root.dataset.theme) === 'light' ? 'day' : 'night';
+    const url = new URL('pollen-' + theme + '.webp', site).href;
+    if (grains?.src === url) return;
+    grains = new Image();
+    grains.decoding = 'async';
+    grains.src = url;
+    grains.decode?.().catch(() => {});
+  }
+  function useDust() {
+    if (!grains?.complete || !grains.naturalWidth) return;
+    root.style.setProperty('--grains', 'url("' + grains.src + '")');
+  }
+  // The theme is resolved by a synchronous script in the document head.
+  // Start the local texture while the rest of the page is parsing.
+  try { primeDust(localStorage.getItem('plenum.theme')); } catch { primeDust(); }
+  const appearance = new MutationObserver(primeDust);
+  appearance.observe(root, {attributes:true, attributeFilter:['data-theme']});
+  document.addEventListener('DOMContentLoaded',primeDust,{once:true});
+
   // Touch browsers can defer :active until the finger has lifted.
   let pressed;
   function clearPress() {

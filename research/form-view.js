@@ -8,7 +8,22 @@ still.width = 1080;
 still.height = 900;
 canvas.before(still);
 const home = figure.matches('a');
-const motion = matchMedia('(prefers-reduced-motion:no-preference)');
+const motion = matchMedia('(prefers-reduced-motion:no-preference) and (forced-colors:none)');
+const play = document.querySelector('.form-play');
+let paused = false;
+function reflectMotion(){
+  if (!play) return;
+  play.hidden = !motion.matches;
+  play.title = paused ? 'Resume motion' : 'Pause motion';
+  play.classList.toggle('paused', paused);
+  play.setAttribute('aria-label', play.title);
+}
+reflectMotion();
+play?.addEventListener('click', () => {
+  paused = !paused;
+  reflectMotion();
+  sync();
+});
 const period = 48000;
 const requested=forms.findIndex(f=>f.id===(home?document.documentElement.dataset.initialForm:figure.dataset.form));
 let current=Math.max(0,requested);
@@ -89,6 +104,12 @@ function pose(t){
 }
 select(order[0]);
 if(home){
+  function stepForm(by) {
+    order=shuffle((current+by+forms.length)%forms.length);
+    upcoming=[];
+    elapsed=0;
+    sync();
+  }
   // Keep the destination stable between tabbing to the artwork and Enter.
   figure.addEventListener('focus',()=>{focused=figure.matches(':focus-visible');});
   figure.addEventListener('blur',()=>{focused=false;});
@@ -99,10 +120,7 @@ if(home){
     if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;
     event.preventDefault();
     focused=true;
-    order=shuffle((current+(event.key==='ArrowRight'?1:-1)+forms.length)%forms.length);
-    upcoming=[];
-    elapsed=0;
-    sync();
+    stepForm(event.key==='ArrowRight'?1:-1);
   });
 }
 
@@ -145,12 +163,13 @@ function sync() {
   previous = null;
   paint();
   clearTimeout(stillTimer);
-  if(!visible||!motion.matches||document.hidden||document.documentElement.hasAttribute('data-traverse'))return;
+  if(paused||!visible||!motion.matches||document.hidden||document.documentElement.hasAttribute('data-traverse'))return;
   if(draw)handle=requestAnimationFrame(frame);
   else if(home)stillTimer=setTimeout(nextStill,step);
 }
 
 function updateMotion() {
+  reflectMotion();
   if (!motion.matches) {
     order=home?shuffle(current):[current];upcoming=[];
     elapsed = 0;

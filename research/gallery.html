@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <style media="(prefers-reduced-motion: no-preference) and (forced-colors: none)">@view-transition { navigation: auto; }</style>
+  <script data-base="../">// The browser owns document navigation, history, focus and downloads.
+(() => {
+  const root = document.documentElement;
+  const quiet = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
+  const internal = document.referrer && new URL(document.referrer).origin === location.origin;
+  const entry = performance.getEntriesByType('navigation')[0];
+  const entering = entry?.type === 'back_forward' || (internal && entry?.type !== 'reload');
+  const plain = () => quiet.matches || location.hash === '#frontier' || root.hasAttribute('data-entrance');
+  let current;
+  let grains;
+  function unstage() {
+    delete root.dataset.preparing;
+    delete root.dataset.traverse;
+    root.style.removeProperty('--grains');
+  }
+  function stop() {
+    current?.transition?.skipTransition?.();
+    current = undefined;
+    unstage();
+  }
+  function release(run) {
+    if (run !== current) return;
+    current = undefined;
+    unstage();
+    document.dispatchEvent(new Event('plenum-settled'));
+  }
+  function reveal(event) {
+    const vt = event.viewTransition;
+    vt?.ready.catch(() => {});
+    if (plain()) {
+      vt?.skipTransition();
+      return;
+    }
+    if (!vt && (!document.body || (!entering && !event.persisted))) return;
+    const activation = window.navigation?.activation;
+    const back = activation?.navigationType === 'traverse' &&
+      activation.from && activation.from.index > window.navigation.currentEntry.index;
+    const run = current = {transition:vt};
+    primeDust();
+    useDust();
+    if (vt) root.dataset.preparing = '';
+    root.dataset.traverse = vt ? (back ? 'back' : 'next') : 'direct';
+    const finish = () => release(run);
+    function watch() {
+      if (current !== run) return;
+      const main = document.querySelector('body > main');
+      const fade = main?.getAnimations().find(a => a.animationName === 'enter-page');
+      if (!fade) return finish();
+      fade.finished.then(finish, finish);
+      useDust();
+      if (!vt) return;
+      // Keep the old frame intact while Chrome rasterizes the new viewport.
+      // A missed frame during setup should not advance the dissolve.
+      const start = performance.now();
+      let last, count = 0;
+      requestAnimationFrame(function check(timestamp) {
+        if (current !== run) return;
+        const now = performance.now();
+        count = last && now - last <= 34 && now - timestamp <= 32 ? count + 1 : 0;
+        last = now;
+        if (count < 3 && now - start < 120) return requestAnimationFrame(check);
+        useDust();
+        delete root.dataset.preparing;
+      });
+    }
+    if (vt) vt.ready.then(watch, finish);
+    else requestAnimationFrame(watch);
+  }
+  addEventListener('onpagereveal' in window ? 'pagereveal' : 'pageshow', reveal);
+  addEventListener('pageswap', event => { event.viewTransition?.ready.catch(() => {}); stop(); });
+  addEventListener('pagehide', stop);
+  quiet.addEventListener('change', () => {
+    if (quiet.matches && current) {
+      current.transition?.skipTransition?.();
+      release(current);
+    }
+  });
+
+  // Fetch only linked site documents, never paper downloads or external links.
+  const warmed = new Set();
+  const site = new URL(document.currentScript.dataset.base, location.href);
+  // A cold image never holds a link open. If the field is still loading at
+  // reveal, the same dissolve runs alone for this visit.
+  function primeDust(initial) {
+    if (quiet.matches || navigator.connection?.saveData) return;
+    const theme = (initial === 'light' ? initial : root.dataset.theme) === 'light' ? 'day' : 'night';
+    const url = new URL('pollen-' + theme + '.webp', site).href;
+    if (grains?.src === url) return;
+    grains = new Image();
+    grains.decoding = 'async';
+    grains.src = url;
+    grains.decode?.().catch(() => {});
+  }
+  function useDust() {
+    if (!grains?.complete || !grains.naturalWidth) return;
+    root.style.setProperty('--grains', 'url("' + grains.src + '")');
+  }
+  // The theme is resolved by a synchronous script in the document head.
+  // Start the local texture while the rest of the page is parsing.
+  try { primeDust(localStorage.getItem('plenum.theme')); } catch { primeDust(); }
+  const appearance = new MutationObserver(primeDust);
+  appearance.observe(root, {attributes:true, attributeFilter:['data-theme']});
+  document.addEventListener('DOMContentLoaded',primeDust,{once:true});
+
+  // Touch browsers can defer :active until the finger has lifted.
+  let pressed;
+  function clearPress() {
+    pressed?.removeAttribute('data-pressed');
+    pressed = undefined;
+  }
+  document.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    clearPress();
+    pressed = event.target.closest?.('.mast a, a.button, a.problem-link, a.finding-link');
+    pressed?.setAttribute('data-pressed','');
+  }, {passive:true});
+  document.addEventListener('pointercancel', clearPress, {passive:true});
+  document.addEventListener('pointerup', () => {
+    const previous = pressed;
+    if (previous) requestAnimationFrame(() => { if (pressed === previous) clearPress(); });
+  }, {passive:true});
+  addEventListener('pagehide', clearPress);
+  function warm(event) {
+    if (navigator.connection?.saveData || warmed.size >= 7) return;
+    const anchor = event.target.closest?.('a[href]');
+    if (!anchor || anchor.download || anchor.target || event.ctrlKey || event.metaKey) return;
+    const url = new URL(anchor.href);
+    if (url.origin !== site.origin || !url.pathname.startsWith(site.pathname) ||
+        !/(?:\.html|\/)$/.test(url.pathname) || url.pathname === location.pathname ||
+        anchor.matches('.feuran,.feuran-return,.frontier-link')) return;
+    url.hash = '';
+    if (warmed.has(url.href)) return;
+    warmed.add(url.href);
+    const hint = document.createElement('link');
+    hint.rel = 'prefetch';
+    hint.as = 'document';
+    hint.href = url.href;
+    document.head.append(hint);
+  }
+  for (const type of ['pointerover','focusin','pointerdown']) {
+    document.addEventListener(type, warm, {passive:true});
+  }
+})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <style>
+    :where(html) { color-scheme: dark; background: #000; }
+    :where(html[data-theme="light"]) { color-scheme: light; background: #fff; }
+  </style>
+  <script>
+    const root = document.documentElement;
+    root.classList.add('js');
+    try {
+      if (localStorage.getItem('plenum.theme') === 'light') {
+        root.dataset.theme = 'light';
+        document.querySelector('meta[name="color-scheme"]').content = 'light';
+        document.querySelector('meta[name="theme-color"]').content = '#ffffff';
+      }
+    } catch {}
+    const entry = performance.getEntriesByType('navigation')[0];
+    const internal = document.referrer && new URL(document.referrer).origin === location.origin;
+    if (entry?.type === 'reload' || (entry?.type !== 'back_forward' && !internal)) {
+      root.classList.add('page-arrival');
+      function revealImage(event) {
+        if (event.target instanceof HTMLImageElement) event.target.classList.add('image-ready');
+      }
+      document.addEventListener('load', revealImage, true);
+      document.addEventListener('error', revealImage, true);
+    }
+  </script>
+  <title>Mathematical forms · Plenum Research</title>
+  <meta name="description" content="Explore mathematical forms and their geometry.">
+  <meta property="og:type" content="website">
+
+  <meta property="og:site_name" content="Plenum Research">
+  <meta property="og:title" content="Mathematical forms · Plenum Research">
+  <meta property="og:description" content="Explore mathematical forms and their geometry.">
+  <meta property="og:url" content="https://officialhelsing.github.io/Plenum/research/gallery.html">
+  <meta property="og:image" content="https://officialhelsing.github.io/Plenum/research/plenum-preview-v1.jpg?v=inquiry">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fine black paths spreading from a common point on a white field.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://officialhelsing.github.io/Plenum/research/plenum-preview-v1.jpg?v=inquiry">
+  <meta name="twitter:image:alt" content="Fine black paths spreading from a common point on a white field.">
+  <link rel="alternate" type="application/json" title="Research catalogue" href="entries.json">
+  <link rel="icon" href="plenum-icon.png?v=knot-1" type="image/png" sizes="180x180">
+  <link rel="icon" href="plenum-mark.svg?v=knot-1" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
+  <link rel="stylesheet" href="journal.css?v=nav-1-weave1">
+  <link rel="stylesheet" href="../masthead.css?v=drift-1">
+  <link rel="stylesheet" href="../atlas.css">
+  <link rel="stylesheet" href="edition.css">
+  <script defer src="../scroll.js"></script>
+  <script defer src="journal.js?v=atlas-research-1"></script>
+</head>
+<body data-route="gallery.html" data-newest="2026-12-13T17:21:16+00:00">
+  <header class="mast">
+  <div class="identity"><a class="brand" href="../" aria-label="Plenum home"><svg class="brand-knot" aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round"><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(90 18 18)"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(180 18 18)"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(270 18 18)"/></svg><span class="brand-word">Plenum</span></a><a class="division-name" href="./" aria-label="Plenum Research home">Research</a></div>
+  <nav aria-label="Main navigation"><a href="about.html">About</a><a href="./">Research</a></nav>
+  <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="true" hidden>
+    <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path class="moon" d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z"/>
+      <g class="sun"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.2v2.1m0 15.4v2.1M2.2 12h2.1m15.4 0h2.1M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+    </svg>
+  </button>
+</header>
+  <main class="shell gallery" id="main">
+    <header class="archive-head">
+      <div><h1>Mathematical forms</h1></div>
+      <a class="atlas-link" href="./">Back to Research</a>
+    </header>
+    <div class="form-index">
+      <a class="study" href="hopf.html" id="hopf">
+        <picture><source type="image/webp" media="screen" data-plate="forms/hopf" srcset="forms/hopf-dark.webp">
+        <img src="forms/hopf-dark.webp" width="1080" height="900" alt="" loading="eager"></picture>
+        <span>Hopf fibration</span>
+      </a>
+<a class="study" href="24-cell.html" id="24-cell">
+        <picture><source type="image/webp" media="screen" data-plate="forms/24-cell" srcset="forms/24-cell-dark.webp">
+        <img src="forms/24-cell-dark.webp" width="1080" height="900" alt="" loading="eager"></picture>
+        <span>The 24-cell</span>
+      </a>
+<a class="study" href="veronese.html" id="veronese">
+        <picture><source type="image/webp" media="screen" data-plate="forms/veronese" srcset="forms/veronese-dark.webp">
+        <img src="forms/veronese-dark.webp" width="1080" height="900" alt="" loading="eager"></picture>
+        <span>Veronese surface</span>
+      </a>
+<a class="study" href="klein-bottle.html" id="klein-bottle">
+        <picture><source type="image/webp" media="screen" data-plate="forms/klein-bottle" srcset="forms/klein-bottle-dark.webp">
+        <img src="forms/klein-bottle-dark.webp" width="1080" height="900" alt="" loading="lazy"></picture>
+        <span>Klein bottle</span>
+      </a>
+<a class="study" href="trefoil.html" id="trefoil">
+        <picture><source type="image/webp" media="screen" data-plate="forms/trefoil" srcset="forms/trefoil-dark.webp">
+        <img src="forms/trefoil-dark.webp" width="1080" height="900" alt="" loading="lazy"></picture>
+        <span>Trefoil in the 3-sphere</span>
+      </a>
+<a class="study" href="complex-parabola.html" id="complex-parabola">
+        <picture><source type="image/webp" media="screen" data-plate="forms/complex-parabola" srcset="forms/complex-parabola-dark.webp">
+        <img src="forms/complex-parabola-dark.webp" width="1080" height="900" alt="" loading="lazy"></picture>
+        <span>Complex parabola</span>
+      </a>
+<a class="study" href="exponential.html" id="exponential">
+        <picture><source type="image/webp" media="screen" data-plate="forms/exponential" srcset="forms/exponential-dark.webp">
+        <img src="forms/exponential-dark.webp" width="1080" height="900" alt="" loading="lazy"></picture>
+        <span>Complex exponential</span>
+      </a>
+<a class="study" href="tesseract.html" id="tesseract">
+        <picture><source type="image/webp" media="screen" data-plate="forms/tesseract" srcset="forms/tesseract-dark.webp">
+        <img src="forms/tesseract-dark.webp" width="1080" height="900" alt="" loading="lazy"></picture>
+        <span>Tesseract</span>
+      </a>
+<a class="study" href="16-cell.html" id="16-cell">
+        <picture><source type="image/webp" media="screen" data-plate="forms/16-cell" srcset="forms/16-cell-dark.webp">
+        <img src="forms/16-cell-dark.webp" width="1080" height="900" alt="" loading="lazy"></picture>
+        <span>The 16-cell</span>
+      </a>
+<a class="study" href="duoprism.html" id="duoprism">
+        <picture><source type="image/webp" media="screen" data-plate="forms/duoprism" srcset="forms/duoprism-dark.webp">
+        <img src="forms/duoprism-dark.webp" width="1080" height="900" alt="" loading="lazy"></picture>
+        <span>5–6 duoprism</span>
+      </a>
+<a class="study" href="mobius.html" id="mobius">
+        <picture><source type="image/webp" media="screen" data-plate="forms/mobius" srcset="forms/mobius-dark.webp">
+        <img src="forms/mobius-dark.webp" width="1080" height="900" alt="" loading="lazy"></picture>
+        <span>Möbius band</span>
+      </a>
+<a class="study" href="whitney.html" id="whitney">
+        <picture><source type="image/webp" media="screen" data-plate="forms/whitney" srcset="forms/whitney-dark.webp">
+        <img src="forms/whitney-dark.webp" width="1080" height="900" alt="" loading="lazy"></picture>
+        <span>Whitney sphere</span>
+      </a>
+<a class="study" href="lawson.html" id="lawson">
+        <picture><source type="image/webp" media="screen" data-plate="forms/lawson" srcset="forms/lawson-dark.webp">
+        <img src="forms/lawson-dark.webp" width="1080" height="900" alt="" loading="lazy"></picture>
+        <span>Lawson surface</span>
+      </a>
+<a class="study" href="fermat.html" id="fermat">
+        <picture><source type="image/webp" media="screen" data-plate="forms/fermat" srcset="forms/fermat-dark.webp">
+        <img src="forms/fermat-dark.webp" width="1080" height="900" alt="" loading="lazy"></picture>
+        <span>Fermat quartic</span>
+      </a>
+<a class="study" href="complex-hyperbola.html" id="complex-hyperbola">
+        <picture><source type="image/webp" media="screen" data-plate="forms/complex-hyperbola" srcset="forms/complex-hyperbola-dark.webp">
+        <img src="forms/complex-hyperbola-dark.webp" width="1080" height="900" alt="" loading="lazy"></picture>
+        <span>Complex hyperbola</span>
+      </a>
+    </div>
+  </main>
+</body>
+</html>

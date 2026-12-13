@@ -1,0 +1,315 @@
+/* Shared type and geometry. Keep the field pure at the edges of opaque artwork. */
+@media screen {
+  :root, :root[data-theme] {
+    --serif: "Times New Roman", Times, serif;
+    --sans: "Helvetica Neue", Arial, sans-serif;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    --paper: light-dark(#fff, #000);
+    --ink: light-dark(#191b1d, #f5f4f1);
+    --secondary: light-dark(#36393e, #c3c4c5);
+    --muted: light-dark(#585a60, #a3a6aa);
+    --accent: light-dark(#895114, #efc792);
+    --rule: color-mix(in srgb, var(--accent) 23%, transparent);
+    --surface: light-dark(#f5f5f1, #131619);
+    --action: var(--ink);
+    --measure: min(89%, 89rem);
+    --mast-height: clamp(4.75rem, 7.4vw, 6rem);
+  }
+  body { font-family: var(--sans); }
+  .mast, .shell, .wrap { width: var(--measure); }
+  .mast {
+    color: var(--ink);
+    position: relative;
+    z-index: 2;
+  }
+  .mast .brand { gap: .64rem; }
+  .mast .brand-word { font-size: 1.53rem; letter-spacing: -.056em; }
+  .mast .division-name { font: italic 1.58rem/1 var(--serif); letter-spacing: -.04em; color: var(--secondary); }
+  .mast .brand-knot { width: 32px; height: 32px; }
+  .mast nav { gap: clamp(1.65rem, 3vw, 3rem); }
+  .mast nav a { font-size: 1rem; }
+  .mast nav a::after { background: var(--accent); }
+  .mast nav a:is(:hover,:focus-visible,[aria-current]) { color: var(--accent); }
+  .mast .theme-toggle { margin-right: -.65rem; justify-self: end; }
+  .mast .wing-toggle { color: var(--accent); }
+  .mast button:is(:hover,:focus-visible) { color: var(--accent); }
+  .atlas-link {
+    font: 500 1rem/1.4 var(--sans);
+    letter-spacing: -.018em;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    padding-block: .8rem;
+    border-bottom: 1px solid var(--accent);
+
+  }
+  .atlas-link:hover { color: var(--accent); }
+  .atlas-link .pointer { color: var(--accent); }
+  .landing-intro:has(.feuran) {
+    grid-template-columns: minmax(0,.96fr) minmax(0,1fr);
+    padding-block: 1.5rem 3rem;
+    gap: 2vw;
+  }
+  .question-book {
+
+    position: relative;
+    z-index: 1;
+  }
+  .intro-copy h1 {
+    font: 400 clamp(3.15rem, 7.72vw, 7.85rem)/.945 var(--serif);
+    letter-spacing: -.032em;
+    margin-inline-start: -.032em;
+    max-width: none;
+    white-space: pre;
+    text-wrap: nowrap;
+  }
+  .intro-copy h1 em, .intro-copy h1 span {
+
+    letter-spacing: -.032em;
+  }
+  .intro-copy h1 em { font: italic 1em/.945 var(--serif); color:var(--accent); }
+  .intro-copy p {
+    font: 400 clamp(1.08rem,1.68vw,1.65rem)/1.43 var(--sans);
+    letter-spacing: -.022em;
+    color: var(--secondary);
+    min-height: 2.86em;
+    max-width: 32ch;
+    margin-top: clamp(1rem,3.1vh,1.9rem);
+
+  }
+  .instrument {
+    display:inline-grid;
+    place-items:center;
+    flex:none;
+    width:44px;
+    height:44px;
+    background:none;
+    color:var(--muted);
+    border:0;
+    cursor:pointer;
+    padding:0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .rewind .pointer { transform:rotate(180deg); }
+  .instrument .pointer { width:19px; height:18px; }
+  .instrument .pause { width:13px; height:13px; }
+  .paused .pause path:first-child, :not(.paused) > .pause path:last-child { display:none; }
+  .instrument:is(:hover,:focus-visible) { color:var(--ink); }
+  .landing-intro .feuran {
+    width:min(115%,calc((100svh - var(--mast-height) - 5rem) * 1.1));
+    min-width:min(100%,24rem);
+    text-decoration:none;
+  }
+  .figure-link {
+    position:absolute;
+    inset:auto 0 -1.75rem;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:var(--muted);
+    min-height:44px;
+    font:400 .9rem/1.4 var(--sans);
+    letter-spacing:-.01em;
+  }
+  :root[data-theme=light] .feuran:not(.ready) .figure-link { color:#c7bcb4; }
+  .feuran:is(:hover,:focus-visible) .figure-link { color:var(--ink); }
+
+
+  [data-entrance] :is(.question-book, .figure-link) { opacity: var(--arrival-copy,0); visibility:hidden; }
+  [data-entrance=settling] :is(.question-book,.figure-link) { visibility: visible; }
+  [data-solo] .question-book { opacity: 0; transition: opacity .8s; }
+  [data-solo=return] .question-book { opacity: 1; transition: opacity var(--solo-fade,1s) ease var(--solo-delay,.65s); }
+  [data-solo] main.landing { overflow:visible; }
+  main.torus { min-height: calc(100svh - var(--mast-height)); overflow: visible; }
+  body:has(.torus) { overflow: clip; }
+  html:has(.torus) { overflow-x: clip; }
+  .torus .feuran .figure-link { inset-block-end: -2.25rem; }
+  .torus h1, .torus:has(.feuran) h1, .about .company-statement h1, .shell.form-detail h1 {
+    font: 400 clamp(3.2rem, 6vw, 6.65rem)/.98 var(--serif);
+    letter-spacing: -.037em;
+  }
+  .torus:has(.feuran) h1 { font-family: var(--sans); }
+  .torus p.introduction {
+    font: italic 400 clamp(1.5rem,2.35vw,2.6rem)/1.31 var(--serif);
+    letter-spacing: -.022em;
+    color: var(--ink);
+    max-width: 30ch;
+  }
+  .torus .full-name { color: var(--muted); }
+  .torus:has(.feuran) article > a, .torus article > a { color: var(--accent); }
+  .about.shell { padding-bottom: 0; }
+  .company-statement > div:first-child { align-self: end; }
+  .about .company-statement { min-height: calc(100svh - var(--mast-height)); }
+  .about .company-copy { font-size: clamp(1.1rem,1.65vw,1.5rem); }
+  .about .company-copy a { text-decoration-color: var(--accent); }
+  .about .atlas-link { margin-top: 1.6rem; }
+  .intro-copy.is-shifting { animation-duration: var(--line-duration); }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .instrument, .figure-link, .atlas-link .pointer { transition: color .18s, border-color .18s, translate .28s; }
+  .atlas-link:hover .pointer { translate: 4px; }
+  .feuran:hover .figure-link { translate: 0 -3px; }
+}
+@media screen and (max-width: 48rem) {
+  :root, :root[data-theme] { --measure: 89%; --mast-height: 4.4rem; }
+  .mast { margin-inline: auto; column-gap: .45rem; }
+  .mast .brand-knot { width: 24px; height: 24px; }
+  .mast .brand { gap: .35rem; }
+  .mast .brand-word { font-size: 1.08rem; }
+  .mast .division-name { font-size: 1.13rem; }
+  .mast .identity { gap:.36rem; }
+  .mast nav { gap: clamp(.9rem, 3.5vw, 1.4rem); }
+  .mast nav a { font-size: .875rem; }
+  .mast .theme-toggle { margin-right: -.72rem; }
+  body:has(main.landing) .mast { grid-template-columns: minmax(0,1fr) auto 38px 36px; }
+  body:has(main.landing) .mast .wing-toggle { justify-self: center; }
+  .landing-intro:has(.feuran) {
+    grid-template-columns: minmax(0,1fr);
+    align-content: center;
+    gap: clamp(1.6rem, 4svh, 3rem);
+    padding-block: clamp(2rem, 4.2svh, 3rem) 3rem;
+  }
+  .question-book { width: min(100%, 28rem); justify-self: center; }
+
+  .landing-intro .feuran { width: min(98%, 43svh, 25rem); min-width: 0; }
+  .torus h1, .torus:has(.feuran) h1, .about .company-statement h1, .shell.form-detail h1 { font-size: clamp(2.45rem,10vw,4.2rem); }
+  .torus p.introduction { font-size: 1.37rem; }
+  main.torus:has(.feuran) { gap: 3rem; padding-block: 1.8rem; }
+  .about .atlas-link { margin-top: .85rem; }
+}
+@media screen and (prefers-reduced-motion:reduce) {
+  [data-solo] .question-book { transition:none; }
+}
+@media print { .figure-link, .instrument { display:none; } }
+/* The company plate links the static print to its live projection. */
+@media screen {
+  .fold-preview {
+    grid-area: 1 / 2 / 3 / 3;
+    place-self: center;
+    width: min(100%,76svh);
+    color:var(--accent);
+    text-align:center;
+    text-decoration:none;
+    font:400 .95rem/1.4 var(--sans);
+    padding-bottom:.75rem;
+  }
+  .fold-preview::before {
+    content:"";
+    display:block;
+    width:100%;
+    aspect-ratio:6/5;
+    margin-bottom:.65rem;
+    background: center / contain no-repeat url(plenum-fold-dark.webp);
+  }
+  [data-theme=light] .fold-preview::before { background-image:url(plenum-fold-light.webp); }
+  .fold-preview:hover span { text-decoration:underline; text-underline-offset:.38rem; }
+  .missing { min-height:100svh; display:grid; align-content:center; justify-items:start; gap:.65rem; }
+  .missing h1 { font:400 clamp(2.8rem,7vw,7rem)/1 var(--serif); letter-spacing:-.04em; margin-bottom:1rem; }
+  .missing em { color:var(--accent); }
+
+  [data-theme=light] .missing { background:none; }
+}
+@media screen and (max-width:44rem) {
+  .fold-preview { grid-area:3 / 1; width:min(100%,45svh); margin-top:1.5rem; }
+  .missing { background:none; }
+}
+@media screen and (max-width:48rem) and (max-height:44rem) {
+  :root, :root[data-theme] { --mast-height:3.8rem; }
+  .landing-intro:has(.feuran) { padding-block:.85rem 2.4rem; gap:.95rem; }
+  .landing-intro .feuran { width:min(91%,41svh); }
+}
+@media screen and (orientation:landscape) and (max-height:32rem) and (min-width:37.5rem) {
+  :root, :root[data-theme] { --mast-height:3.7rem; }
+  .landing-intro:has(.feuran) {
+    grid-template-columns:1fr 1fr;
+    padding-block:.85rem 1.6rem;
+    gap:.8rem;
+  }
+  .landing-intro .feuran { width:min(100%,72svh); min-width:0; }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .fold-preview::before { transition:transform .6s cubic-bezier(.25,.6,.25,1); }
+  .fold-preview:hover::before { transform:scale(1.035); }
+}
+@media print { .fold-preview { display:none; } }
+
+@media screen and (hover:hover) and (pointer:fine) {
+  .feuran .figure-link, .fold-preview span { opacity:0; }
+  .feuran:is(:hover,:focus-visible) .figure-link, .fold-preview:is(:hover,:focus-visible) span { opacity:1; }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .feuran .figure-link, .fold-preview span { transition:opacity .32s,translate .32s; }
+  .rewind:hover .pointer { translate:-3px; }
+  .forward:hover .pointer { translate:3px; }
+  .instrument .pointer { transition:translate .22s; }
+}
+@media screen and (min-width:48.01rem) and (max-width:62rem) {
+  .intro-copy p { font-size:1.06rem; }
+}
+@media screen and (max-width:48rem) {
+  .intro-copy h1 { font-size:min(16.15vw,5.35rem); }
+  .intro-copy p { font-size:1.08rem; max-width:32ch; margin-top:1.25rem; }
+  .figure-link { font-size:.84rem; inset-block-end:-1.68rem; }
+  .landing-intro .feuran { width:min(102%,46svh,25rem); min-width:0; }
+}
+@media screen and (max-width:48rem) and (max-height:44rem) {
+  .question-book .intro-copy h1 { font-size:min(16vw,9svh); }
+  .question-book .intro-copy p { margin-top:.85rem; font-size:1rem; }
+  .landing-intro .feuran { width:min(99%,42svh); }
+}
+@media screen and (orientation:landscape) and (max-height:32rem) and (min-width:37.5rem) {
+  .question-book .intro-copy h1 { font-size:min(7.8vw,13svh); }
+  .question-book .intro-copy p { margin-top:.8rem; font-size:.97rem; }
+  .landing-intro .feuran { width:min(100%,72svh); min-width:0; }
+}
+/* The bearings and the fine scale turn independently. Neither intercepts a tap. */
+@media screen and (forced-colors:none) {
+  .feuran-compass {
+    --metal:linear-gradient(135deg,#7b9fca 17%,#ffe3b1 46%,#daa66c 72%,#c4dbff 100%);
+    position:absolute;
+    pointer-events:none;
+    inset:-22%;
+    opacity:.61;
+  }
+  .feuran-compass::before, .feuran-dial {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:var(--metal);
+    mask:url(orrery.svg) no-repeat center / contain;
+  }
+  .feuran-dial { mask-image:url(orrery-dial.svg); }
+  :root[data-theme=light] .feuran.ready .feuran-compass,
+  :root[data-theme=light][data-entrance] .feuran-compass {
+    --metal:linear-gradient(135deg,#536b80 17%,#866433 46%,#6b4627 72%,#43506b 100%);
+  }
+  [data-entrance] .feuran-compass { opacity:calc(var(--arrival-copy,0) * .61); }
+  .landing-intro .feuran { width:min(111%,calc((100svh - var(--mast-height) - 7rem) * 1.1)); }
+  .feuran .figure-link { inset-block-end:-4.05rem; }
+  .torus .feuran .figure-link { inset-block-end:-4.05rem; }
+}
+@media screen and (max-width:48rem) {
+  .landing-intro .feuran { width:min(100%,44svh,25rem); }
+  .feuran .figure-link, .torus .feuran .figure-link { inset-block-end:-3.55rem; }
+  .torus:has(.feuran) figure { margin-bottom:1.1rem; }
+}
+@media screen and (max-width:48rem) and (max-height:44rem) {
+  .landing-intro .feuran { width:min(96%,41svh); }
+  .feuran .figure-link, .torus .feuran .figure-link { inset-block-end:-2.75rem; }
+}
+@media screen and (orientation:landscape) and (max-height:32rem) and (min-width:37.5rem) {
+  .landing-intro .feuran { width:min(100%,66svh); }
+  .feuran .figure-link, .torus .feuran .figure-link { inset-block-end:-2.45rem; }
+}
+
+@media screen and (min-width:48.01rem) and (min-height:32.01rem) {
+  .torus figure:has(.feuran) { max-width:min(97%,calc((100svh - var(--mast-height) - 7.8rem)*.92)); }
+}
+
+/* Keep the compact profile in reach at small phone heights. */
+@media screen and (max-width:48rem) and (max-height:45rem) {
+  main.torus:has(.feuran) { padding-block:.6rem 1rem; gap:1.8rem; }
+  .torus:has(.feuran) p.introduction { font-size:1.16rem; line-height:1.27; }
+}

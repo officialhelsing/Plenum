@@ -12,17 +12,21 @@
   const entering = entry?.type === 'back_forward' || (internal && entry?.type !== 'reload');
   const plain = () => quiet.matches || location.hash === '#frontier' || root.hasAttribute('data-entrance');
   let current;
+  let grains;
+  function unstage() {
+    delete root.dataset.preparing;
+    delete root.dataset.traverse;
+    root.style.removeProperty('--grains');
+  }
   function stop() {
     current?.transition?.skipTransition?.();
     current = undefined;
-    delete root.dataset.preparing;
-    delete root.dataset.traverse;
+    unstage();
   }
   function release(run) {
     if (run !== current) return;
     current = undefined;
-    delete root.dataset.preparing;
-    delete root.dataset.traverse;
+    unstage();
     document.dispatchEvent(new Event('plenum-settled'));
   }
   function reveal(event) {
@@ -37,6 +41,8 @@
     const back = activation?.navigationType === 'traverse' &&
       activation.from && activation.from.index > window.navigation.currentEntry.index;
     const run = current = {transition:vt};
+    primeDust();
+    useDust();
     if (vt) root.dataset.preparing = '';
     root.dataset.traverse = vt ? (back ? 'back' : 'next') : 'direct';
     const finish = () => release(run);
@@ -46,6 +52,7 @@
       const fade = main?.getAnimations().find(a => a.animationName === 'enter-page');
       if (!fade) return finish();
       fade.finished.then(finish, finish);
+      useDust();
       if (!vt) return;
       // Keep the old frame intact while Chrome rasterizes the new viewport.
       // A missed frame during setup should not advance the dissolve.
@@ -56,7 +63,8 @@
         const now = performance.now();
         count = last && now - last <= 34 && now - timestamp <= 32 ? count + 1 : 0;
         last = now;
-        if (count < 3 && now - start < 130) return requestAnimationFrame(check);
+        if (count < 3 && now - start < 120) return requestAnimationFrame(check);
+        useDust();
         delete root.dataset.preparing;
       });
     }
@@ -76,6 +84,29 @@
   // Fetch only linked site documents, never paper downloads or external links.
   const warmed = new Set();
   const site = new URL(document.currentScript.dataset.base, location.href);
+  // A cold image never holds a link open. If the field is still loading at
+  // reveal, the same dissolve runs alone for this visit.
+  function primeDust(initial) {
+    if (quiet.matches || navigator.connection?.saveData) return;
+    const theme = (initial === 'light' ? initial : root.dataset.theme) === 'light' ? 'day' : 'night';
+    const url = new URL('pollen-' + theme + '.webp', site).href;
+    if (grains?.src === url) return;
+    grains = new Image();
+    grains.decoding = 'async';
+    grains.src = url;
+    grains.decode?.().catch(() => {});
+  }
+  function useDust() {
+    if (!grains?.complete || !grains.naturalWidth) return;
+    root.style.setProperty('--grains', 'url("' + grains.src + '")');
+  }
+  // The theme is resolved by a synchronous script in the document head.
+  // Start the local texture while the rest of the page is parsing.
+  try { primeDust(localStorage.getItem('plenum.theme')); } catch { primeDust(); }
+  const appearance = new MutationObserver(primeDust);
+  appearance.observe(root, {attributes:true, attributeFilter:['data-theme']});
+  document.addEventListener('DOMContentLoaded',primeDust,{once:true});
+
   // Touch browsers can defer :active until the finger has lifted.
   let pressed;
   function clearPress() {
@@ -165,10 +196,12 @@
   <link rel="icon" href="plenum-icon.png?v=knot-1" type="image/png" sizes="180x180">
   <link rel="icon" href="plenum-mark.svg?v=knot-1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
-  <link rel="stylesheet" href="journal.css?v=nav-1-studio2">
-  <link rel="stylesheet" href="../masthead.css?v=fade-1">
+  <link rel="stylesheet" href="journal.css?v=nav-1-weave1">
+  <link rel="stylesheet" href="../masthead.css?v=drift-1">
+  <link rel="stylesheet" href="../atlas.css">
+  <link rel="stylesheet" href="edition.css">
   <script defer src="../scroll.js"></script>
-  <script defer src="journal.js?v=research-1"></script>
+  <script defer src="journal.js?v=atlas-research-1"></script>
 </head>
 <body data-route="paper-projective-simplex.html" data-newest="2026-12-13T17:21:16+00:00">
   <header class="mast">
@@ -184,16 +217,22 @@
 
   <main id="main" class="shell paper-page">
     <div class="publication">
-      <a class="text-link" href="papers.html#paper-projective-simplex">All papers</a>
-      <div class="feature-meta"><span class="kicker">Publication</span><time datetime="2026-12-02T11:03:22Z">2 December 2026</time></div>
+      <aside class="reading-rail" aria-label="Paper navigation">
+      <a class="text-link" href="papers.html#paper-projective-simplex"><svg class="pointer" width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M1 10h21m-7-7 7 7-7 7"/></svg> All papers</a>
+        <div class="actions"><a class="button" href="papers/projective-simplex.pdf" aria-label="Read PDF: Optimal functional batch codes from the doubled projective simplex">Read PDF</a></div>
+        <a class="jump-proof" href="#proof">Proof &amp; replay <span aria-hidden="true">↓</span></a>
+        <details class="cite"><summary>Cite this paper</summary><p>Optimal functional batch codes from the doubled projective simplex. <i>Plenum Research</i>, <time datetime="2026-12-02T11:03:22Z">2 December 2026</time>. <span class="cite-address">https://officialhelsing.github.io/Plenum/research/paper-projective-simplex.html</span></p><button type="button" class="text-link copy-cite" aria-live="polite" hidden>Copy citation</button></details>
+      </aside>
+      <article class="reader">
+      <div class="feature-meta"><time datetime="2026-12-02T11:03:22Z">2 December 2026</time><span class="page-count">5 pages</span></div>
       <h1>Optimal functional batch codes from the doubled projective simplex</h1><p class="lead">Let N be the number of one-dimensional subspaces of a positive-dimensional vector space over a finite field. Two copies of each projective direction serve every list of N + 1 requests, including repetitions. Each request uses at most two columns, and no shorter code can serve every list. This answers Open Problem 3.13 of Kılıç, Ravagnani and Salizzoni.</p>
-      <div class="actions"><a class="button" href="papers/projective-simplex.pdf" aria-label="Read PDF: Optimal functional batch codes from the doubled projective simplex">Read PDF</a><span class="format">5 pages</span></div>
       <section class="paper-proof" id="proof"><h2>Proof &amp; replay</h2>
         <p>The Lean proof covers the doubled construction and the minimum length over all competing codes, including those with unrestricted recovery sets. On 3 December 2026, an independent internal AI referee compared the theorem with the published question and rebuilt all 12 Lean modules from the PDF attachments. This preprint has not undergone external peer review.</p><ul class="downloads" aria-label="Public supplementary files"><li><a download href="proofs/projective-simplex/Simplex.lean">Simplex.lean</a></li><li><a download href="proofs/projective-simplex/journal.html">Editable manuscript (HTML)</a></li><li><a download href="proofs/projective-simplex/ProjectiveSimplex-Lean.zip">Full Lean project and replay instructions (ZIP)</a></li><li><a download href="proofs/projective-simplex/proof.zip">Complete supplement (ZIP)</a></li></ul></section>
       <div class="credits"><time datetime="2026-12-02T11:03:22Z">2 December 2026</time><span>6:03:22 AM EST</span></div>
 
 
 
+      </article>
     </div>
   </main>
 </body>

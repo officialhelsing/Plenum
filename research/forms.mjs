@@ -1,3 +1,4 @@
+import { formNavigation } from './edition.mjs';
 export const forms = [
   {
     id: 'hopf', name: 'Hopf fibration',
@@ -77,6 +78,7 @@ export function detail(form) {
     <article>
       <h1>${form.name}</h1>
       <p>${form.description}</p>
+      ${formNavigation(form, forms)}
       <a class="form-return" href="./?shape=${form.id}">${arrow}Back to Plenum Research</a>
     </article>
   </main>`;

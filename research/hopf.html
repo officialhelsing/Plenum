@@ -12,17 +12,21 @@
   const entering = entry?.type === 'back_forward' || (internal && entry?.type !== 'reload');
   const plain = () => quiet.matches || location.hash === '#frontier' || root.hasAttribute('data-entrance');
   let current;
+  let grains;
+  function unstage() {
+    delete root.dataset.preparing;
+    delete root.dataset.traverse;
+    root.style.removeProperty('--grains');
+  }
   function stop() {
     current?.transition?.skipTransition?.();
     current = undefined;
-    delete root.dataset.preparing;
-    delete root.dataset.traverse;
+    unstage();
   }
   function release(run) {
     if (run !== current) return;
     current = undefined;
-    delete root.dataset.preparing;
-    delete root.dataset.traverse;
+    unstage();
     document.dispatchEvent(new Event('plenum-settled'));
   }
   function reveal(event) {
@@ -37,6 +41,8 @@
     const back = activation?.navigationType === 'traverse' &&
       activation.from && activation.from.index > window.navigation.currentEntry.index;
     const run = current = {transition:vt};
+    primeDust();
+    useDust();
     if (vt) root.dataset.preparing = '';
     root.dataset.traverse = vt ? (back ? 'back' : 'next') : 'direct';
     const finish = () => release(run);
@@ -46,6 +52,7 @@
       const fade = main?.getAnimations().find(a => a.animationName === 'enter-page');
       if (!fade) return finish();
       fade.finished.then(finish, finish);
+      useDust();
       if (!vt) return;
       // Keep the old frame intact while Chrome rasterizes the new viewport.
       // A missed frame during setup should not advance the dissolve.
@@ -56,7 +63,8 @@
         const now = performance.now();
         count = last && now - last <= 34 && now - timestamp <= 32 ? count + 1 : 0;
         last = now;
-        if (count < 3 && now - start < 130) return requestAnimationFrame(check);
+        if (count < 3 && now - start < 120) return requestAnimationFrame(check);
+        useDust();
         delete root.dataset.preparing;
       });
     }
@@ -76,6 +84,29 @@
   // Fetch only linked site documents, never paper downloads or external links.
   const warmed = new Set();
   const site = new URL(document.currentScript.dataset.base, location.href);
+  // A cold image never holds a link open. If the field is still loading at
+  // reveal, the same dissolve runs alone for this visit.
+  function primeDust(initial) {
+    if (quiet.matches || navigator.connection?.saveData) return;
+    const theme = (initial === 'light' ? initial : root.dataset.theme) === 'light' ? 'day' : 'night';
+    const url = new URL('pollen-' + theme + '.webp', site).href;
+    if (grains?.src === url) return;
+    grains = new Image();
+    grains.decoding = 'async';
+    grains.src = url;
+    grains.decode?.().catch(() => {});
+  }
+  function useDust() {
+    if (!grains?.complete || !grains.naturalWidth) return;
+    root.style.setProperty('--grains', 'url("' + grains.src + '")');
+  }
+  // The theme is resolved by a synchronous script in the document head.
+  // Start the local texture while the rest of the page is parsing.
+  try { primeDust(localStorage.getItem('plenum.theme')); } catch { primeDust(); }
+  const appearance = new MutationObserver(primeDust);
+  appearance.observe(root, {attributes:true, attributeFilter:['data-theme']});
+  document.addEventListener('DOMContentLoaded',primeDust,{once:true});
+
   // Touch browsers can defer :active until the finger has lifted.
   let pressed;
   function clearPress() {
@@ -163,11 +194,13 @@
   <link rel="icon" href="plenum-icon.png?v=knot-1" type="image/png" sizes="180x180">
   <link rel="icon" href="plenum-mark.svg?v=knot-1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
-  <link rel="stylesheet" href="journal.css?v=nav-1-studio2">
-  <link rel="stylesheet" href="../masthead.css?v=fade-1">
-  <link rel="stylesheet" href="forms.css?v=direct-1"><script type="module" src="form-view.js?v=focus-2"></script>
+  <link rel="stylesheet" href="journal.css?v=nav-1-weave1">
+  <link rel="stylesheet" href="../masthead.css?v=drift-1">
+  <link rel="stylesheet" href="forms.css?v=direct-1"><script type="module" src="form-view.js?v=gallery-2"></script>
+  <link rel="stylesheet" href="../atlas.css">
+  <link rel="stylesheet" href="edition.css">
   <script defer src="../scroll.js"></script>
-  <script defer src="journal.js?v=research-1"></script>
+  <script defer src="journal.js?v=atlas-research-1"></script>
 </head>
 <body data-route="hopf.html" data-newest="2026-12-13T17:21:16+00:00">
   <header class="mast">
@@ -185,6 +218,12 @@
     <article>
       <h1>Hopf fibration</h1>
       <p>Start with all the points one unit from the origin in four dimensions. Together they form the 3-sphere. The Hopf fibration divides it into circles, one through each point. Every pair of circles links exactly once. Each thread you see here traces one of those circles.</p>
+      <nav class="form-steps" aria-label="Browse forms">
+    <a class="instrument rewind" href="complex-hyperbola.html" aria-label="Previous form, Complex hyperbola" title="Complex hyperbola"><svg class="pointer" width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M1 10h21m-7-7 7 7-7 7"/></svg></a>
+    <button type="button" class="instrument form-play" aria-label="Pause motion" hidden><svg class="pause" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2h2v12H4zM10 2h2v12h-2z"/><path d="M4 2l10 6L4 14z"/></svg></button>
+    <a class="instrument forward" href="24-cell.html" aria-label="Next form, The 24-cell" title="The 24-cell"><svg class="pointer" width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M1 10h21m-7-7 7 7-7 7"/></svg></a>
+    <a class="atlas-link" href="gallery.html#hopf">All forms</a>
+  </nav>
       <a class="form-return" href="./?shape=hopf"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>Back to Plenum Research</a>
     </article>
   </main>

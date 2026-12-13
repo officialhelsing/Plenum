@@ -54,6 +54,7 @@ function monographSeries() {
     </section>`;
 }
 
+import { readingNav } from './edition.mjs';
 export function strategyPage() {
   return `
   <main class="shell problem" id="main">
@@ -66,10 +67,11 @@ export function strategyPage() {
       </div>
       <button class="search-tree" type="button" aria-label="Highlight another of the 1,024 paths through the search tree">
         <canvas id="search-tree" aria-hidden="true"></canvas>
-        <span class="path-hint" aria-hidden="true">Trace another path ↗</span>
+        <span class="path-hint" aria-hidden="true">Trace another path</span>
       </button>
     </section>
 
+    ${readingNav()}
     <section class="problem-section gap-section" id="gap" aria-labelledby="gap-title">
       <h2 id="gap-title">The gap</h2>
       <div class="problem-text">

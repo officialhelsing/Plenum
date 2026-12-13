@@ -199,6 +199,7 @@ function begin(host) {
   const flightTime = location('flightTime'), portrait = location('portrait');
   const motionOff = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
   let flight, alternate;
+  let compass = host.querySelector('.feuran-compass');
   const onHome = () => host.matches('a');
   const pageURL = home => new URL(home ? './' : 'feuran.html', window.location.href);
   const metadata = 'title, link[rel="canonical"], meta[name="description"], meta[property^="og:"]';
@@ -248,6 +249,7 @@ function begin(host) {
     if (next.current) nav.setAttribute('aria-current', next.current);
     else nav.removeAttribute('aria-current');
     host = next.main.querySelector('.feuran');
+    compass = host.querySelector('.feuran-compass');
     host.classList.add('ready');
     window.scrollTo(0,0);
     if (flight.push) history.pushState(null, '', pageURL(onHome()));
@@ -320,6 +322,33 @@ function begin(host) {
     });
     window.addEventListener('pagehide',finish);
   }
+  // Use the particle clock, including its pauses. The compass travels with
+  // the same projected centre even while the figure flies across the page.
+  function orientCompass(box, target, wave, attention, dust) {
+    if (!compass || !box.width) return;
+    const dial = compass.firstElementChild;
+    if (motionOff.matches) {
+      compass.style.transform = compass.style.opacity = dial.style.transform = '';
+      return;
+    }
+    const beat = sin(.82*t + 2.35);
+    const rise = -.5 * target.height * .8987 * .017 * sin(.83*t);
+    const left = target.left - box.left + (target.width - box.width)/2;
+    const top = target.top - box.top + (target.height - box.height)/2 + rise;
+    // A click sends a glint to the rim just as the wing ripple reaches it.
+    const glint = pulse < 0 ? 0 : Math.exp(-17 * (wave - .97)**2);
+    const unfolding = staging ? 1 - attention : 0;
+    const turn = .099*sin(.48*t) + .043*beat + .48*x*attention - (target.bank || 0)
+      - .32*unfolding + (flight?.swapped ? -.26 : .26)*dust;
+    const size = target.width/box.width * (1 + .011*beat + .019*glint - .095*unfolding + .055*dust);
+    const tiltX = y*attention + .079*sin(.53*t);
+    const tiltY = .72*x*attention + .158*sin(.39*t);
+    compass.style.transform = `translate3d(${left}px,${top}px,0) rotateX(${tiltX}rad) rotateY(${tiltY}rad) rotate(${turn}rad) scale(${size})`;
+    // Let the minute marks slip under the four bearings as they turn.
+    dial.style.transform = `rotate(${-.036*t - 1.52*turn + .046*glint}rad)`;
+    compass.style.opacity = (.61 + .33*glint) * (1 - ease(.2,.87,dust)) *
+      (staging ? ease(1.87,end,t) : 1);
+  }
   function draw() {
     gl.clear(gl.COLOR_BUFFER_BIT);
     let opening = 0;
@@ -333,7 +362,8 @@ function begin(host) {
     gl.uniform1f(arrival,staging ? t : -1);
     // Keep the same framebuffer, projection and point scale after arrival.
     // Only the particles move. The link remains the on-page hit target.
-    const target = solo.pose(host.getBoundingClientRect(), viewportWidth, viewportHeight);
+    const box = host.getBoundingClientRect();
+    const target = solo.pose(box, viewportWidth, viewportHeight);
     gl.uniform3f(play, target.bank || 0, target.lift || 0, target.depth || 0);
     const cx = (2*target.left+target.width)/viewportWidth - 1;
     const cy = 1 - (2*target.top+target.height)/viewportHeight;
@@ -353,6 +383,7 @@ function begin(host) {
     const wave = (t-pulse)*pulseSpeed-.16;
     gl.uniform1f(response, pulse === -10 || wave > 2.45 ? -10 : wave);
     const attention = staging ? ease(1.86,end,t) : 1;
+    orientCompass(box, target, wave, attention, soften);
     gl.uniform2f(gaze,x*attention,y*attention);
     gl.uniform3f(turn,.29*sin(.48*t),.36*sin(.31*t),.48*sin(.23*t));
     gl.drawArrays(gl.POINTS,0,count);
@@ -446,6 +477,8 @@ function begin(host) {
     solo.disconnect();
     finish();
     land();
+    compass?.removeAttribute('style');
+    compass?.firstElementChild.removeAttribute('style');
     host.classList.remove('ready');
     canvas.hidden = true;
     poster(host);
