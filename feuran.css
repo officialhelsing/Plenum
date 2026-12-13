@@ -181,7 +181,7 @@ html[data-flight] { overflow: hidden; }
   pointer-events: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .feuran-name canvas { animation: appear .65s ease-out both; }
+  .feuran-name canvas { animation: none; }
 }
 /* The wing control lives next to the theme switch on the landing page only. */
 .wing-toggle { display: none; }
@@ -278,4 +278,13 @@ html[data-solo] { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-solo] :is(.mast, .intro-copy), .wing-toggle svg { transition: none; }
+}
+
+@media screen and (forced-colors:none) {
+  .torus:has(.feuran) h1.feuran-name { letter-spacing:.005em; }
+  .feuran-name[data-dust] { background:none; color:transparent; animation:none; }
+  .feuran-name[data-dust] canvas { display:block; }
+}
+@media screen and (max-width:48rem) and (min-height:42rem) {
+  .torus:has(.feuran) h1.feuran-name { font-size:clamp(2.55rem,12.6vw,4.3rem); }
 }

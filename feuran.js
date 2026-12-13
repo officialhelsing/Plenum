@@ -256,7 +256,7 @@ function begin(host) {
     // Choose the final headline before revealing the new layout. A different
     // number of lines changes the position of the figure on small screens.
     if (onHome()) document.dispatchEvent(new Event('plenum-home'));
-    else import('./feuran-glints.js?v=5').catch(() => {});
+    else import('./feuran-dust.js?v=1').catch(() => {});
     flight.swapped = true;
   }
 
