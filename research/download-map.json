@@ -1,0 +1,115 @@
+{
+  "original_commit": "b6689aa691440e26f61cfd9b83504e1846176747",
+  "downloads": {
+    "research/papers/a-billion-tokens-later-323fdb2db8.pdf": {
+      "original_sha256": "323fdb2db848c943cbd49484183418a1429d2a7ad40810d9930cfb6e4e39bc86",
+      "current_path": "research/papers/a-billion-tokens-later-reader-edition.pdf",
+      "current_sha256": "33ca7ff19de77c288f2434ec5eaa60510c8d05ad834dbac6acae4dcc9ceea10d"
+    },
+    "research/papers/an-exact-upper-band-for-shifted-cofactors-61c71a6000.pdf": {
+      "original_sha256": "61c71a60006776222a362a4a2c1dd4760121bc0762ca37efc6f91015ad9031e3",
+      "current_path": "research/papers/exact-upper-band-reader-edition.pdf",
+      "current_sha256": "8ccf5f614d46d74fd876d3fd4f2e6de05d1c47fc4c6269c8ff5eefbfce211c84"
+    },
+    "research/papers/largest-shifted-cofactors-bd181dd76f.pdf": {
+      "original_sha256": "bd181dd76fafb77befcfb1a9526feeb331888526c3ea72ca471cb90308947a5c",
+      "current_path": "research/papers/largest-shifted-cofactors-reader-edition.pdf",
+      "current_sha256": "567c421b7eaa72db1046e2ea262853b4a369e92340071af5ff14b353523fa8ea"
+    },
+    "research/papers/least-moduli-for-fixed-shifted-cofactors-270620b392.pdf": {
+      "original_sha256": "270620b3923e0ddf322d9b3d60840b04ac184532179937b5c373a57fcf62e389",
+      "current_path": "research/papers/least-moduli-reader-edition.pdf",
+      "current_sha256": "2451f976547511e6a6f0225486857722b23fbeb6caf027b14e0f232a4cc2376d"
+    },
+    "research/papers/mersenne-cofactors-778e39c58b.pdf": {
+      "original_sha256": "778e39c58bd4e6ff9fff100ee2c16dcc3a1062d4d3095aeb02a2eb9cccce2e81",
+      "current_path": "research/papers/mersenne-moduli-reader-edition.pdf",
+      "current_sha256": "f8182ce634f5d3c0b9b5137bdf12ff8cbda77bf3fd4a73bd12ebb348354f6a30"
+    },
+    "research/papers/mersenne-shifted-cofactors-71f68bd244.pdf": {
+      "original_sha256": "71f68bd244439a595a60c87de7a85eb21184553e38171e14d21e22252a21083e",
+      "current_path": "research/papers/mersenne-expansions-reader-edition.pdf",
+      "current_sha256": "721a2fa87e2af5b4b68f71acd2293f32af7bb10a0ee7070375bfe56a6aeb3f76"
+    },
+    "research/papers/minimal-prime-filters-at-76441-1abe250d04.pdf": {
+      "original_sha256": "1abe250d044421333e57b7be7d257e2f4d3bcce60b0d17bc083bbef9852cb6b8",
+      "current_path": "research/papers/minimal-prime-filters-reader-edition.pdf",
+      "current_sha256": "450dccefa172a9bb43373bd02b7ea04e241babb8c67b69cbbca83adb2dafcf4a"
+    },
+    "research/papers/pentagon-gluings-modulo-three-9e83a1c978.pdf": {
+      "original_sha256": "9e83a1c97828778f04091f0eec20e096020ea392cdd24dc02c78f52ac2996ed5",
+      "current_path": "research/papers/pentagon-gluings-reader-edition.pdf",
+      "current_sha256": "33f811cea90355ed1f3e471419ef132a5f64ea4ab0e35e3a52aa74477bb03127"
+    },
+    "research/papers/prime-cofactors-at-76441-journal-r2-461c291390.pdf": {
+      "original_sha256": "461c29139015af8fe7dfcdb4cce4f8111b05146f4ae80d884da3dc6c0306c4e9",
+      "current_path": "research/papers/prime-shifted-cofactors-reader-edition.pdf",
+      "current_sha256": "767e6b3337f57540cd50e73e438c11486a56ba01c26a951dc5750b937fc02c44"
+    },
+    "research/papers/root-orbit-precision-print-edition-cec5394c13.pdf": {
+      "original_sha256": "cec5394c13b9d8a345d263aa39af8cecacccf43c8b925a37b29f6506233e0b0c",
+      "current_path": "research/papers/root-orbit-precision-reader-edition.pdf",
+      "current_sha256": "76beaa3b250cfe54947c42c9caad561ab35f35dd5deb28eacd5763d6f1e72aed"
+    },
+    "research/papers/shifted-cofactor-cutoff-laws-journal-2afef76801.pdf": {
+      "original_sha256": "2afef76801309016266e60701e7a0b3a90648bf31945132b7ef04889d660d863",
+      "current_path": "research/papers/residue-classes-reader-edition.pdf",
+      "current_sha256": "5d05973618b5afb61bec1d1b7d8fd86911a1269818ec7392886fc72572372bf8"
+    },
+    "research/proofs/a-billion-tokens-later/Proof-Is-in-the-Replay-replication.zip": {
+      "original_sha256": "5b8b4a5b07c441d823cbd1816e6c1edeccc45eb1e66fbba9fbc65d10a74001e3",
+      "current_path": "research/proofs/a-billion-tokens-later/reader-edition.zip",
+      "current_sha256": "a055dbbb2968c1042450b61ece02dc948d511757b5ac34d59c0ae368cccff94d"
+    },
+    "research/proofs/exact-upper-band/proof.zip": {
+      "original_sha256": "0388d158d1d11678b0ea42d5987452b53c121ea945a5056aa7c0f800772b5972",
+      "current_path": "research/proofs/exact-upper-band/reader-edition.zip",
+      "current_sha256": "053d5eb9938333d0187634b317d473072ee0075a45a5e34678bd9a9202620b6b"
+    },
+    "research/proofs/largest-shifted-cofactors/proof.zip": {
+      "original_sha256": "fb53c8644d61bb0fff043973a504976e3162ad80f047fbea17c23ea2265d8d95",
+      "current_path": "research/proofs/largest-shifted-cofactors/reader-edition.zip",
+      "current_sha256": "8cccf8a96ab7e0cfcce36a1634cfb4cdc98a6694f90c0dd06a813e4e36e37075"
+    },
+    "research/proofs/least-moduli/proof.zip": {
+      "original_sha256": "6d50318ac7ef67af002e2671a988244d1e3ecf86ee62f6bdfdf537edf6b39a2d",
+      "current_path": "research/proofs/least-moduli/reader-edition.zip",
+      "current_sha256": "85c7c395a31ed0425be154223b55fb0e49d20ca5f74bce18dff1e49c618f6ea4"
+    },
+    "research/proofs/mersenne-expansions/proof.zip": {
+      "original_sha256": "887094eb41bba7af5efd68f134fbc94115d3b8b4a71e8c2368c1b810d32b03d9",
+      "current_path": "research/proofs/mersenne-expansions/reader-edition.zip",
+      "current_sha256": "e31cc1bd651e2268598da780b705b007b490cb4a6109221b337cd943aa035609"
+    },
+    "research/proofs/mersenne-moduli/proof.zip": {
+      "original_sha256": "e3f1a6640d61501dd1ea13ce7cd842ecc2ed86727e9d5015202bed35c7f02f70",
+      "current_path": "research/proofs/mersenne-moduli/reader-edition.zip",
+      "current_sha256": "4199b713e9646762313e17d5ffe2fd6d93dea792ae32dff3e292d73b3122770e"
+    },
+    "research/proofs/minimal-prime-filters/proof.zip": {
+      "original_sha256": "0be8ae99821f8fd725f3652da1222abd7a98b36ac9d61484bbb41810d380ca75",
+      "current_path": "research/proofs/minimal-prime-filters/reader-edition.zip",
+      "current_sha256": "23754c03de001558a33b2ed9efdeacd8b2a2ef9f1c687e24ef988145543c9666"
+    },
+    "research/proofs/pentagon-gluings/proof.zip": {
+      "original_sha256": "8ed00d2842687995f66029cc904cd796e75718d4b101de02443d510ff5d4c075",
+      "current_path": "research/proofs/pentagon-gluings/reader-edition.zip",
+      "current_sha256": "81bd4395148c777f589bfa70c237befa38f1fc7e33f84c1502dc53223a490551"
+    },
+    "research/proofs/prime-shifted-cofactors/proof.zip": {
+      "original_sha256": "7acfb0c6f3d83e7c1d29c5de8a5a85f379afbc92e1bb19d233c050f786cbe874",
+      "current_path": "research/proofs/prime-shifted-cofactors/reader-edition.zip",
+      "current_sha256": "d6abffdb42f37da0af3419621de61c7656337f10be7b0574679e2b41ace16f00"
+    },
+    "research/proofs/projective-simplex/Shift.lean": {
+      "original_sha256": "44e62683631e7137fbbc47e7904995a2ec3f47d6642b40d6a4fb3fe9e22a7621",
+      "current_path": "research/paper-projective-simplex.html",
+      "current_sha256": "99ab775550c161a1a224464105fe66930c5d4000c58fc21afd05def4172e930c"
+    },
+    "research/proofs/residue-classes/proof.zip": {
+      "original_sha256": "aff202561e8d1685df9f886cd9352b14fa333b8366f38d6501f551c0ef4bfd05",
+      "current_path": "research/proofs/residue-classes/reader-edition.zip",
+      "current_sha256": "3c6530382ae42dec6e5df42e6c890eed62e2338cba6645f57f3b7a7c33da3c8c"
+    }
+  }
+}

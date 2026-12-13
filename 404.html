@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Plenum Research</title><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body><p><a id="destination" href="/Plenum/research/papers.html">Find a Plenum Research paper</a></p>
+<script>
+const downloads = {
+  "/Plenum/research/papers/a-billion-tokens-later-323fdb2db8.pdf": "/Plenum/research/papers/a-billion-tokens-later-reader-edition.pdf",
+  "/Plenum/research/papers/an-exact-upper-band-for-shifted-cofactors-61c71a6000.pdf": "/Plenum/research/papers/exact-upper-band-reader-edition.pdf",
+  "/Plenum/research/papers/largest-shifted-cofactors-bd181dd76f.pdf": "/Plenum/research/papers/largest-shifted-cofactors-reader-edition.pdf",
+  "/Plenum/research/papers/least-moduli-for-fixed-shifted-cofactors-270620b392.pdf": "/Plenum/research/papers/least-moduli-reader-edition.pdf",
+  "/Plenum/research/papers/mersenne-cofactors-778e39c58b.pdf": "/Plenum/research/papers/mersenne-moduli-reader-edition.pdf",
+  "/Plenum/research/papers/mersenne-shifted-cofactors-71f68bd244.pdf": "/Plenum/research/papers/mersenne-expansions-reader-edition.pdf",
+  "/Plenum/research/papers/minimal-prime-filters-at-76441-1abe250d04.pdf": "/Plenum/research/papers/minimal-prime-filters-reader-edition.pdf",
+  "/Plenum/research/papers/pentagon-gluings-modulo-three-9e83a1c978.pdf": "/Plenum/research/papers/pentagon-gluings-reader-edition.pdf",
+  "/Plenum/research/papers/prime-cofactors-at-76441-journal-r2-461c291390.pdf": "/Plenum/research/papers/prime-shifted-cofactors-reader-edition.pdf",
+  "/Plenum/research/papers/root-orbit-precision-print-edition-cec5394c13.pdf": "/Plenum/research/papers/root-orbit-precision-reader-edition.pdf",
+  "/Plenum/research/papers/shifted-cofactor-cutoff-laws-journal-2afef76801.pdf": "/Plenum/research/papers/residue-classes-reader-edition.pdf",
+  "/Plenum/research/proofs/a-billion-tokens-later/Proof-Is-in-the-Replay-replication.zip": "/Plenum/research/proofs/a-billion-tokens-later/reader-edition.zip",
+  "/Plenum/research/proofs/exact-upper-band/proof.zip": "/Plenum/research/proofs/exact-upper-band/reader-edition.zip",
+  "/Plenum/research/proofs/largest-shifted-cofactors/proof.zip": "/Plenum/research/proofs/largest-shifted-cofactors/reader-edition.zip",
+  "/Plenum/research/proofs/least-moduli/proof.zip": "/Plenum/research/proofs/least-moduli/reader-edition.zip",
+  "/Plenum/research/proofs/mersenne-expansions/proof.zip": "/Plenum/research/proofs/mersenne-expansions/reader-edition.zip",
+  "/Plenum/research/proofs/mersenne-moduli/proof.zip": "/Plenum/research/proofs/mersenne-moduli/reader-edition.zip",
+  "/Plenum/research/proofs/minimal-prime-filters/proof.zip": "/Plenum/research/proofs/minimal-prime-filters/reader-edition.zip",
+  "/Plenum/research/proofs/pentagon-gluings/proof.zip": "/Plenum/research/proofs/pentagon-gluings/reader-edition.zip",
+  "/Plenum/research/proofs/prime-shifted-cofactors/proof.zip": "/Plenum/research/proofs/prime-shifted-cofactors/reader-edition.zip",
+  "/Plenum/research/proofs/projective-simplex/Shift.lean": "/Plenum/research/paper-projective-simplex.html",
+  "/Plenum/research/proofs/residue-classes/proof.zip": "/Plenum/research/proofs/residue-classes/reader-edition.zip"
+};
+const path = location.pathname;
+if (Object.hasOwn(downloads,path)) {
+  const target = downloads[path];
+  const a = document.getElementById("destination");
+  a.href = target;
+  a.textContent = "Open the current publication";
+  location.replace(target);
+}
+</script></body></html>

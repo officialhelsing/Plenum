@@ -126,8 +126,8 @@
         {
           "url": "papers/projective-simplex.pdf",
           "role": "publication",
-          "bytes": 418727,
-          "sha256": "6608058b67febeefa370a93e7695e5aa0243185e3820c0bd2f7aa277eb0274ea"
+          "bytes": 455148,
+          "sha256": "afd1351ab415a8df3dae1117678db3f449504f7b92d68191c8bb572da9c86053"
         },
         {
           "url": "proofs/projective-simplex/Simplex.lean",
@@ -138,8 +138,8 @@
         {
           "url": "proofs/projective-simplex/ProjectiveSimplex-Lean.zip",
           "role": "supplementary-file",
-          "bytes": 30825,
-          "sha256": "42a9bd811b5f2938f51bea68321a2c6d3d5681b408abbb92c2de427b10814eca"
+          "bytes": 30555,
+          "sha256": "6ef477707fa60bbb859771d6967d4b4395342b6539053ce4b0a7080fdde477ee"
         },
         {
           "url": "proofs/projective-simplex/journal.html",
@@ -150,8 +150,8 @@
         {
           "url": "proofs/projective-simplex/proof.zip",
           "role": "supplementary-file",
-          "bytes": 37628,
-          "sha256": "d1180fe17e67963446ee75bb8a445675ac736c1db8155ddd34a1051bdbe2822b"
+          "bytes": 37356,
+          "sha256": "b9fa77801f8002df3b728de62bfc813aaa0f656b510048db02df5e917bb2944e"
         }
       ]
     },
@@ -212,8 +212,8 @@
         {
           "url": "papers/minimal-prime-filters-reader-edition.pdf",
           "role": "publication",
-          "bytes": 555285,
-          "sha256": "cb4eed5ed9a9b3969940a5e34dc5093ae38a016988c2fe84ed476410dd22c76c"
+          "bytes": 555519,
+          "sha256": "450dccefa172a9bb43373bd02b7ea04e241babb8c67b69cbbca83adb2dafcf4a"
         },
         {
           "url": "proofs/minimal-prime-filters/Classification.lean",
@@ -252,8 +252,8 @@
         {
           "url": "papers/exact-upper-band-reader-edition.pdf",
           "role": "publication",
-          "bytes": 645791,
-          "sha256": "2c72dc193660265ef8d2488caf88feb284ac6d3d3d4c15fd49ad2edb1fd7d531"
+          "bytes": 649780,
+          "sha256": "8ccf5f614d46d74fd876d3fd4f2e6de05d1c47fc4c6269c8ff5eefbfce211c84"
         },
         {
           "url": "proofs/exact-upper-band/Ranked.lean",
@@ -264,8 +264,8 @@
         {
           "url": "proofs/exact-upper-band/reader-edition.zip",
           "role": "supplementary-file",
-          "bytes": 58032,
-          "sha256": "26f2d459307356deb4cf9770e439d2b2c6dc6289ef28724fa4480692babffd74"
+          "bytes": 58013,
+          "sha256": "053d5eb9938333d0187634b317d473072ee0075a45a5e34678bd9a9202620b6b"
         }
       ]
     },
@@ -280,8 +280,8 @@
         {
           "url": "papers/residue-classes-reader-edition.pdf",
           "role": "publication",
-          "bytes": 481107,
-          "sha256": "d8f4b7038b80f108fc8a7521bd0e75005770363a92ca0824cef9ccc75299efef"
+          "bytes": 481458,
+          "sha256": "5d05973618b5afb61bec1d1b7d8fd86911a1269818ec7392886fc72572372bf8"
         },
         {
           "url": "proofs/residue-classes/CofactorSpectrum.lean",
@@ -308,8 +308,8 @@
         {
           "url": "papers/pentagon-gluings-reader-edition.pdf",
           "role": "publication",
-          "bytes": 382418,
-          "sha256": "af571c22e11f9e3ce511ba53be27384906c21d529cd6f725349ab5c9a5a4c75c"
+          "bytes": 382395,
+          "sha256": "33f811cea90355ed1f3e471419ef132a5f64ea4ab0e35e3a52aa74477bb03127"
         },
         {
           "url": "proofs/pentagon-gluings/PentagonSmith.lean",
@@ -336,8 +336,8 @@
         {
           "url": "papers/mersenne-moduli-reader-edition.pdf",
           "role": "publication",
-          "bytes": 556056,
-          "sha256": "5267b39f187f99966e60c1e7e9d50d705378ef2440faea07b2408674d362f499"
+          "bytes": 556222,
+          "sha256": "f8182ce634f5d3c0b9b5137bdf12ff8cbda77bf3fd4a73bd12ebb348354f6a30"
         },
         {
           "url": "proofs/mersenne-moduli/Mersenne.lean",
@@ -364,8 +364,8 @@
         {
           "url": "papers/mersenne-expansions-reader-edition.pdf",
           "role": "publication",
-          "bytes": 586598,
-          "sha256": "7f043a6058edfc4a886dbecd32e8c078fbc2061e02ee4a6116ddfa7277e7b156"
+          "bytes": 654018,
+          "sha256": "721a2fa87e2af5b4b68f71acd2293f32af7bb10a0ee7070375bfe56a6aeb3f76"
         },
         {
           "url": "proofs/mersenne-expansions/Fibers.lean",
@@ -376,8 +376,8 @@
         {
           "url": "proofs/mersenne-expansions/reader-edition.zip",
           "role": "supplementary-file",
-          "bytes": 51304,
-          "sha256": "8300278e8686edc5ab758798e83afc20d49b706e65ab2bf5146858b1c58adad7"
+          "bytes": 51305,
+          "sha256": "e31cc1bd651e2268598da780b705b007b490cb4a6109221b337cd943aa035609"
         }
       ]
     },
@@ -392,8 +392,8 @@
         {
           "url": "papers/largest-shifted-cofactors-reader-edition.pdf",
           "role": "publication",
-          "bytes": 584386,
-          "sha256": "b15bca07418a04e272fe5f04e695246086205c586ff3f567bafc092a63a2a809"
+          "bytes": 638513,
+          "sha256": "567c421b7eaa72db1046e2ea262853b4a369e92340071af5ff14b353523fa8ea"
         },
         {
           "url": "proofs/largest-shifted-cofactors/UpperBand.lean",
@@ -405,7 +405,7 @@
           "url": "proofs/largest-shifted-cofactors/reader-edition.zip",
           "role": "supplementary-file",
           "bytes": 45537,
-          "sha256": "2a2e3a8a067cf82ca9cdd830836ffcf6d4d23fcfe9d3ca7c7c9eac27c8212d2a"
+          "sha256": "8cccf8a96ab7e0cfcce36a1634cfb4cdc98a6694f90c0dd06a813e4e36e37075"
         }
       ]
     },
@@ -420,8 +420,8 @@
         {
           "url": "papers/least-moduli-reader-edition.pdf",
           "role": "publication",
-          "bytes": 464294,
-          "sha256": "1f1d434bda24b8387f6a5de586e25241a8b42d4cc313c1af3f59992c66ffb765"
+          "bytes": 467411,
+          "sha256": "2451f976547511e6a6f0225486857722b23fbeb6caf027b14e0f232a4cc2376d"
         },
         {
           "url": "proofs/least-moduli/LeastModulus.lean",
@@ -432,8 +432,8 @@
         {
           "url": "proofs/least-moduli/reader-edition.zip",
           "role": "supplementary-file",
-          "bytes": 17887,
-          "sha256": "f419838975b7612ec77ab00ec234539f49fa0c8b3fc3fd606b873e51220e430b"
+          "bytes": 17871,
+          "sha256": "85c7c395a31ed0425be154223b55fb0e49d20ca5f74bce18dff1e49c618f6ea4"
         }
       ]
     },
@@ -448,8 +448,8 @@
         {
           "url": "papers/a-billion-tokens-later-reader-edition.pdf",
           "role": "publication",
-          "bytes": 4617488,
-          "sha256": "69b71edfa7e745a3ac42079cb0b07caf08984ff2a4af7c7adb4a20801bad6aba"
+          "bytes": 5269405,
+          "sha256": "33ca7ff19de77c288f2434ec5eaa60510c8d05ad834dbac6acae4dcc9ceea10d"
         },
         {
           "url": "proofs/a-billion-tokens-later/Classification.lean",
@@ -496,20 +496,20 @@
         {
           "url": "proofs/a-billion-tokens-later/case-data.json",
           "role": "supplementary-file",
-          "bytes": 3413,
-          "sha256": "19fd16185c775e7f8ffc0f0cda8471393727e2c1bbe868980b7f841769113841"
+          "bytes": 7051,
+          "sha256": "cf5ecc0dc6243943fec21741e339e23f128a3a43acfbe77774f055cb1ea4101e"
         },
         {
           "url": "proofs/a-billion-tokens-later/five-terminal-gluing-tests.pdf",
           "role": "supplementary-file",
-          "bytes": 1044512,
-          "sha256": "7dc047c24e935b733c0f375525a23192c57960e13c96cd2c884d371404c5c164"
+          "bytes": 1067017,
+          "sha256": "f269e7a5530fb3920f7e937947019d754612f102b03af6dc51231e99dbb15c85"
         },
         {
           "url": "proofs/a-billion-tokens-later/reader-edition.zip",
           "role": "supplementary-file",
-          "bytes": 604616,
-          "sha256": "55956f952da95aa59392f4df7812dfd62164ba90b39c2cbca8866b742b705729"
+          "bytes": 627143,
+          "sha256": "a055dbbb2968c1042450b61ece02dc948d511757b5ac34d59c0ae368cccff94d"
         }
       ]
     },
@@ -524,8 +524,8 @@
         {
           "url": "papers/root-orbit-precision-reader-edition.pdf",
           "role": "publication",
-          "bytes": 3627808,
-          "sha256": "9c38c654196b5c769c0c4524ba99a5c9ce8c87fc2a3fedaf17383686931d383d"
+          "bytes": 3627708,
+          "sha256": "76beaa3b250cfe54947c42c9caad561ab35f35dd5deb28eacd5763d6f1e72aed"
         },
         {
           "url": "proofs/root-orbit-precision/branch-precision-replay.zip",
@@ -546,8 +546,8 @@
         {
           "url": "papers/prime-shifted-cofactors-reader-edition.pdf",
           "role": "publication",
-          "bytes": 655780,
-          "sha256": "f5dfe09533fc91c9d34a72a6c8cc024ba2f4ce903568aa52b50c60a450f49a4c"
+          "bytes": 655875,
+          "sha256": "767e6b3337f57540cd50e73e438c11486a56ba01c26a951dc5750b937fc02c44"
         },
         {
           "url": "proofs/prime-shifted-cofactors/Classification.lean",
@@ -558,8 +558,8 @@
         {
           "url": "proofs/prime-shifted-cofactors/reader-edition.zip",
           "role": "supplementary-file",
-          "bytes": 87252,
-          "sha256": "4588a693e6ab51a4918ebbbc2a7874e2707900cfebfdc23d6dde9f8c4ca6d01d"
+          "bytes": 87245,
+          "sha256": "d6abffdb42f37da0af3419621de61c7656337f10be7b0574679e2b41ace16f00"
         }
       ]
     },
@@ -569,13 +569,13 @@
       "area": "Research",
       "kind": "Supplement",
       "url": "paper-fixed-cofactor-study.html",
-      "summary": "One exponent calculation gives the least modulus for a prime-power cofactor parameter. For Mersenne cofactors, two diagonals count witnesses and identify when they give the same unit fractions. This edition joins four earlier notes.",
+      "summary": "One exponent calculation gives the least modulus for a prime-power cofactor parameter. For Mersenne cofactors, two diagonals count witnesses and identify when they give the same unit fractions. The study brings together four earlier notes.",
       "artifacts": [
         {
           "url": "papers/fixed-cofactor-study.pdf",
           "role": "publication",
-          "bytes": 313408,
-          "sha256": "51f13b45b333dc1864387c3a58a4aadc746f17ecedc8993301e5ca02dd44a416"
+          "bytes": 312170,
+          "sha256": "2b24543e0dad258bf0a971c8297192cec3f3204f57f1fbfa8559a4bd56e55f1e"
         },
         {
           "url": "proofs/fixed-cofactor-study/replay.py",

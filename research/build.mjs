@@ -35,7 +35,7 @@ for (const rec of [...records,cofactorSupplement]) {
   if (!rec.title?.trim() || !rec.result?.trim() || !Number.isInteger(rec.pages) || rec.pages < 1 ||
       !/T.*(?:Z|[+-]\d{2}:\d{2})$/.test(rec.published) || !Number.isFinite(Date.parse(rec.published))) throw new Error('Incomplete publication: ' + rec.id);
   if (!Array.isArray(rec.files) || (rec.files.length && !rec.evidence?.trim())) throw new Error('Incomplete evidence: ' + rec.id);
-  if (rec.model != null && rec.model !== 'GPT-6.2 Astra Extra High') throw new Error('Unapproved public model label: ' + rec.id);
+  if (rec.model != null && rec.model !== 'GPT-6.2 · Extra High') throw new Error('Unapproved public model label: ' + rec.id);
   if (/\bLean\b/i.test(rec.evidence || '') && !rec.files.some(name => name.endsWith('.lean'))) throw new Error('Missing direct Lean source: ' + rec.id);
   if (rec.anchorDigest && !/^[0-9a-f]{64}$/.test(rec.anchorDigest)) throw new Error('Invalid bookmark digest: ' + rec.id);
   for (const name of rec.files) {

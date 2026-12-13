@@ -3,23 +3,23 @@
     "Cofactors": [
       {
         "utc": "2026-11-28T10:54:17.965Z",
-        "model": "gpt-6.2-astra"
+        "model": "gpt-6.2"
       },
       {
         "utc": "2026-11-28T11:06:55.325Z",
-        "model": "gpt-6.2-astra"
+        "model": "gpt-6.2"
       }
     ],
     "Root orbits": [
       {
         "utc": "2026-11-28T10:56:44.498Z",
-        "model": "gpt-6.2-astra"
+        "model": "gpt-6.2"
       }
     ],
     "Five terminals": [
       {
         "utc": "2026-11-28T11:29:54.848Z",
-        "model": "gpt-6.2-astra"
+        "model": "gpt-6.2"
       }
     ]
   },
@@ -27,168 +27,289 @@
   "claims": [
     {
       "review": "passed",
-      "adoption": "unassessed"
+      "adoption": "unassessed",
+      "research_used": 0,
+      "assignment_changed": 0,
+      "obligation_closed": 0
     },
     {
       "review": "passed",
-      "adoption": "adopted"
+      "adoption": "adopted",
+      "research_used": 1,
+      "assignment_changed": 0,
+      "obligation_closed": 1
     },
     {
       "review": "passed",
-      "adoption": "adopted"
+      "adoption": "adopted",
+      "research_used": 1,
+      "assignment_changed": 1,
+      "obligation_closed": 1
     },
     {
       "review": "passed",
-      "adoption": "adopted"
+      "adoption": "adopted",
+      "research_used": 1,
+      "assignment_changed": 1,
+      "obligation_closed": 1
     },
     {
       "review": "unassessed",
-      "adoption": "adopted"
+      "adoption": "adopted",
+      "research_used": 1,
+      "assignment_changed": 1,
+      "obligation_closed": 1
     },
     {
       "review": "passed",
-      "adoption": "adopted"
+      "adoption": "adopted",
+      "research_used": 1,
+      "assignment_changed": 1,
+      "obligation_closed": 1
     },
     {
       "review": "passed",
-      "adoption": "adopted"
+      "adoption": "adopted",
+      "research_used": 1,
+      "assignment_changed": 0,
+      "obligation_closed": 1
     },
     {
       "review": "unassessed",
-      "adoption": "adopted"
+      "adoption": "adopted",
+      "research_used": 1,
+      "assignment_changed": 1,
+      "obligation_closed": 1
     },
     {
       "review": "passed",
-      "adoption": "adopted"
+      "adoption": "adopted",
+      "research_used": 1,
+      "assignment_changed": 0,
+      "obligation_closed": 1
     },
     {
       "review": "unassessed",
-      "adoption": "adopted"
+      "adoption": "adopted",
+      "research_used": 1,
+      "assignment_changed": 0,
+      "obligation_closed": 0
     },
     {
       "review": "passed",
-      "adoption": "adopted"
+      "adoption": "adopted",
+      "research_used": 1,
+      "assignment_changed": 1,
+      "obligation_closed": 1
     },
     {
       "review": "passed",
-      "adoption": "adopted"
+      "adoption": "adopted",
+      "research_used": 2,
+      "assignment_changed": 0,
+      "obligation_closed": 1
     },
     {
       "review": "passed",
-      "adoption": "adopted"
+      "adoption": "adopted",
+      "research_used": 1,
+      "assignment_changed": 0,
+      "obligation_closed": 1
     },
     {
       "review": "passed",
-      "adoption": "adopted"
+      "adoption": "adopted",
+      "research_used": 1,
+      "assignment_changed": 0,
+      "obligation_closed": 0
     },
     {
       "review": "passed",
-      "adoption": "adopted"
+      "adoption": "adopted",
+      "research_used": 1,
+      "assignment_changed": 1,
+      "obligation_closed": 1
     },
     {
       "review": "passed",
-      "adoption": "adopted"
+      "adoption": "adopted",
+      "research_used": 1,
+      "assignment_changed": 1,
+      "obligation_closed": 1
     },
     {
       "review": "passed",
-      "adoption": "adopted"
+      "adoption": "adopted",
+      "research_used": 1,
+      "assignment_changed": 0,
+      "obligation_closed": 0
     },
     {
       "review": "passed",
-      "adoption": "adopted"
+      "adoption": "adopted",
+      "research_used": 1,
+      "assignment_changed": 1,
+      "obligation_closed": 1
     },
     {
       "review": "passed",
-      "adoption": "adopted"
+      "adoption": "adopted",
+      "research_used": 1,
+      "assignment_changed": 1,
+      "obligation_closed": 1
     },
     {
       "review": "passed",
-      "adoption": "adopted"
+      "adoption": "adopted",
+      "research_used": 1,
+      "assignment_changed": 1,
+      "obligation_closed": 1
     },
     {
       "review": "passed",
-      "adoption": "adopted"
+      "adoption": "adopted",
+      "research_used": 1,
+      "assignment_changed": 1,
+      "obligation_closed": 1
     },
     {
       "review": "passed",
-      "adoption": "adopted"
+      "adoption": "adopted",
+      "research_used": 1,
+      "assignment_changed": 0,
+      "obligation_closed": 1
     },
     {
       "review": "passed",
-      "adoption": "adopted"
+      "adoption": "adopted",
+      "research_used": 1,
+      "assignment_changed": 1,
+      "obligation_closed": 1
     },
     {
       "review": "unassessed",
-      "adoption": "unassessed"
+      "adoption": "unassessed",
+      "research_used": 0,
+      "assignment_changed": 0,
+      "obligation_closed": 0
     },
     {
       "review": "passed",
-      "adoption": "unassessed"
+      "adoption": "unassessed",
+      "research_used": 0,
+      "assignment_changed": 0,
+      "obligation_closed": 0
     },
     {
       "review": "passed",
-      "adoption": "unassessed"
+      "adoption": "unassessed",
+      "research_used": 0,
+      "assignment_changed": 1,
+      "obligation_closed": 1
     },
     {
       "review": "passed",
-      "adoption": "unassessed"
+      "adoption": "unassessed",
+      "research_used": 0,
+      "assignment_changed": 0,
+      "obligation_closed": 0
     },
     {
       "review": "passed",
-      "adoption": "adopted"
+      "adoption": "adopted",
+      "research_used": 1,
+      "assignment_changed": 1,
+      "obligation_closed": 0
     },
     {
       "review": "passed",
-      "adoption": "pending"
+      "adoption": "pending",
+      "research_used": 0,
+      "assignment_changed": 0,
+      "obligation_closed": 0
     },
     {
       "review": "unassessed",
-      "adoption": "pending"
+      "adoption": "pending",
+      "research_used": 0,
+      "assignment_changed": 0,
+      "obligation_closed": 0
     },
     {
       "review": "passed",
-      "adoption": "adopted"
+      "adoption": "adopted",
+      "research_used": 1,
+      "assignment_changed": 1,
+      "obligation_closed": 1
     },
     {
       "review": "unassessed",
-      "adoption": "adopted"
+      "adoption": "adopted",
+      "research_used": 0,
+      "assignment_changed": 1,
+      "obligation_closed": 0
     },
     {
       "review": "passed",
-      "adoption": "pending"
+      "adoption": "pending",
+      "research_used": 0,
+      "assignment_changed": 0,
+      "obligation_closed": 1
     },
     {
       "review": "passed",
-      "adoption": "adopted"
+      "adoption": "adopted",
+      "research_used": 1,
+      "assignment_changed": 1,
+      "obligation_closed": 0
     },
     {
       "review": "unassessed",
-      "adoption": "already_underway"
+      "adoption": "already_underway",
+      "research_used": 0,
+      "assignment_changed": 0,
+      "obligation_closed": 0
     },
     {
       "review": "unassessed",
-      "adoption": "pending"
+      "adoption": "pending",
+      "research_used": 0,
+      "assignment_changed": 0,
+      "obligation_closed": 0
     },
     {
       "review": "passed",
-      "adoption": "unassessed"
+      "adoption": "unassessed",
+      "research_used": 0,
+      "assignment_changed": 0,
+      "obligation_closed": 0
     },
     {
       "review": "passed",
-      "adoption": "pending"
+      "adoption": "pending",
+      "research_used": 0,
+      "assignment_changed": 0,
+      "obligation_closed": 1
     },
     {
       "review": "passed",
-      "adoption": "adopted"
+      "adoption": "adopted",
+      "research_used": 1,
+      "assignment_changed": 0,
+      "obligation_closed": 0
     },
     {
       "review": "passed",
-      "adoption": "adopted"
+      "adoption": "adopted",
+      "research_used": 1,
+      "assignment_changed": 0,
+      "obligation_closed": 0
     }
   ],
   "impact_event_counts": {
     "obligation_closed": 23,
     "research_used": 28,
     "assignment_changed": 18
-  }
+  },
+  "counting_rule": "Each row represents one distinct claim. The three impact fields count events. Count each row with a positive value once for the corresponding Table 3 category."
 }
