@@ -400,5 +400,32 @@
       "WeightedCharge.lean",
       "proof.zip"
     ]
+  },
+  {
+    "id": "two-forbidden-words",
+    "title": "The last possible discrepancy for two forbidden words",
+    "published": "2026-12-15T01:12:58+00:00",
+    "pdf": "papers/two-forbidden-words.pdf",
+    "pages": 15,
+    "result": "Flagship conjecture (open). Fix two distinct binary words of length m ≥ 4. Does the number of binary strings of length 4m − 5 that avoid both words determine the counts at every length? Every earlier observation can fail. We prove that the full list through 4m − 4 suffices and give sharp bounds for several families.",
+    "evidence": "Plenum Research poses two open questions in this AI-assisted preprint. An independent internal AI referee rebuilt all 15 Lean modules and reproduced the exact census for widths 4 through 15. Lean verifies the adjacent bounds, restricted classifications and a permanent reversal of order. Section 13 identifies the written arguments. The archive includes the proofs, both checking programs and the editable article.",
+    "files": [
+      "UpperDelay.lean",
+      "Balanced.lean",
+      "ContrastCutoff.lean",
+      "Delay.lean",
+      "LongDelay.lean",
+      "OpenPair.lean",
+      "Overlap.lean",
+      "OverlapContrast.lean",
+      "OverlapDensity.lean",
+      "ScalarHit.lean",
+      "ScalarReversal.lean",
+      "ShortSharp.lean",
+      "SplitLimit.lean",
+      "SplitSharp.lean",
+      "TwoSamples.lean",
+      "proof.zip"
+    ]
   }
 ]

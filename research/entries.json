@@ -2,6 +2,118 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "two-forbidden-words",
+      "title": "The last possible discrepancy for two forbidden words",
+      "area": "Research",
+      "kind": "Paper",
+      "url": "paper-two-forbidden-words.html",
+      "summary": "Flagship conjecture (open). Fix two distinct binary words of length m ≥ 4. Does the number of binary strings of length 4m − 5 that avoid both words determine the counts at every length? Every earlier observation can fail. We prove that the full list through 4m − 4 suffices and give sharp bounds for several families.",
+      "artifacts": [
+        {
+          "url": "papers/two-forbidden-words.pdf",
+          "role": "publication",
+          "bytes": 621252,
+          "sha256": "af7032996ac88078ac6e1547fca15f62e82f47c0a1d3d628cd352b6b6572edf8"
+        },
+        {
+          "url": "proofs/two-forbidden-words/UpperDelay.lean",
+          "role": "supplementary-file",
+          "bytes": 8159,
+          "sha256": "8f03d717cb03c3f50d14ac61f6d0a864eb78659d96b6a7947d6f81dfd78f0a10"
+        },
+        {
+          "url": "proofs/two-forbidden-words/Balanced.lean",
+          "role": "supplementary-file",
+          "bytes": 1888,
+          "sha256": "80a8d4b5e1ae4b14e077edf41acda50f191ab5613b75ec539ae1fccad00e835f"
+        },
+        {
+          "url": "proofs/two-forbidden-words/ContrastCutoff.lean",
+          "role": "supplementary-file",
+          "bytes": 4483,
+          "sha256": "153335298f0997c803d590a42d1b175f4c24db0f25af6647329b9a838dd30f8c"
+        },
+        {
+          "url": "proofs/two-forbidden-words/Delay.lean",
+          "role": "supplementary-file",
+          "bytes": 10317,
+          "sha256": "838a587502fe20f9a825ac311f9a4231697fc0a0060a967ec3cd82281b628d32"
+        },
+        {
+          "url": "proofs/two-forbidden-words/LongDelay.lean",
+          "role": "supplementary-file",
+          "bytes": 9073,
+          "sha256": "572647edd16508acb72ebdffb64939b5be6ebcbea1db630a3e8dbdb1571b7e90"
+        },
+        {
+          "url": "proofs/two-forbidden-words/OpenPair.lean",
+          "role": "supplementary-file",
+          "bytes": 5604,
+          "sha256": "ee85a9328b44283eee14fc6064c421b570876ccd55bdca94f15822a8a495bffb"
+        },
+        {
+          "url": "proofs/two-forbidden-words/Overlap.lean",
+          "role": "supplementary-file",
+          "bytes": 8053,
+          "sha256": "47b730fee8b1ac1f596c53fa08714b92f2d2f30e49b5ae7a3a9e668800169a0a"
+        },
+        {
+          "url": "proofs/two-forbidden-words/OverlapContrast.lean",
+          "role": "supplementary-file",
+          "bytes": 4572,
+          "sha256": "2ce26b2f63dfad6bfc6414d7173f6c0f4daa0f2ca24d14e71134d6c4ef366713"
+        },
+        {
+          "url": "proofs/two-forbidden-words/OverlapDensity.lean",
+          "role": "supplementary-file",
+          "bytes": 6176,
+          "sha256": "9dbd21390b6075b8f5fb41194d469d733c73ce082d6ae53a3bd5aafbfc1d0e37"
+        },
+        {
+          "url": "proofs/two-forbidden-words/ScalarHit.lean",
+          "role": "supplementary-file",
+          "bytes": 9015,
+          "sha256": "e9cd9a584b3e8090c39fc63bf38bd5974fe75d5589b10680518c514bf0b90111"
+        },
+        {
+          "url": "proofs/two-forbidden-words/ScalarReversal.lean",
+          "role": "supplementary-file",
+          "bytes": 11144,
+          "sha256": "0dd3b71f92afa225f647ff8f4d5fcab2ea5245b9a714dd4285664a559e1c626b"
+        },
+        {
+          "url": "proofs/two-forbidden-words/ShortSharp.lean",
+          "role": "supplementary-file",
+          "bytes": 8155,
+          "sha256": "2b21fcef16fea92e3859ffc920b96bb4e976503799161f76c3128e7a584cb480"
+        },
+        {
+          "url": "proofs/two-forbidden-words/SplitLimit.lean",
+          "role": "supplementary-file",
+          "bytes": 6864,
+          "sha256": "896254989bd67acaf8818f99ce522a54bab343e86bfd331165e8395a0fcbd302"
+        },
+        {
+          "url": "proofs/two-forbidden-words/SplitSharp.lean",
+          "role": "supplementary-file",
+          "bytes": 8214,
+          "sha256": "a72a4244f95cae7a10cdf556165dbd4aee91ea5d7e60dcdfc62762e8a82c744c"
+        },
+        {
+          "url": "proofs/two-forbidden-words/TwoSamples.lean",
+          "role": "supplementary-file",
+          "bytes": 5829,
+          "sha256": "a67ca590cfb3fe1b3babc011e4080f40fa0b09dcde64595c429f2a030ed16973"
+        },
+        {
+          "url": "proofs/two-forbidden-words/proof.zip",
+          "role": "supplementary-file",
+          "bytes": 59071,
+          "sha256": "f3587e76cb636b41ab1919f2005c008c8edd7a5802fa89af8baf23d72860a0dc"
+        }
+      ]
+    },
+    {
       "id": "sparse-audit-disproof",
       "title": "A counterexample to the Sparse Audit Conjecture",
       "area": "Research",
