@@ -3,110 +3,45 @@
 <head>
   <meta charset="utf-8">
   <style media="(prefers-reduced-motion: no-preference) and (forced-colors: none)">@view-transition { navigation: auto; }</style>
-  <script data-base="../">// The browser owns document navigation, history, focus and downloads.
+  <script data-base="../">// Leave all clicks, focus, downloads, scroll restoration and history to the browser.
 (() => {
   const root = document.documentElement;
   const quiet = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
-  const internal = document.referrer && new URL(document.referrer).origin === location.origin;
-  const entry = performance.getEntriesByType('navigation')[0];
-  const entering = entry?.type === 'back_forward' || (internal && entry?.type !== 'reload');
-  const plain = () => quiet.matches || location.hash === '#frontier' || root.hasAttribute('data-entrance');
-  let current;
-  let grains;
-  function unstage() {
-    delete root.dataset.preparing;
+  let active;
+  function settled(transition) {
+    if (!transition || active !== transition) return;
+    active = undefined;
     delete root.dataset.traverse;
-    root.style.removeProperty('--grains');
-  }
-  function stop() {
-    current?.transition?.skipTransition?.();
-    current = undefined;
-    unstage();
-  }
-  function release(run) {
-    if (run !== current) return;
-    current = undefined;
-    unstage();
     document.dispatchEvent(new Event('plenum-settled'));
   }
-  function reveal(event) {
-    const vt = event.viewTransition;
-    vt?.ready.catch(() => {});
-    if (plain()) {
-      vt?.skipTransition();
+  // The destination paints at full opacity. Only the outgoing snapshot fades.
+  // Defer starting the live 3D artwork until the browser releases the snapshot.
+  addEventListener('pagereveal', event => {
+    const transition = event.viewTransition;
+    if (!transition) return;
+    transition.ready.catch(() => {});
+    if (quiet.matches || location.hash === '#frontier' || root.hasAttribute('data-entrance')) {
+      transition.skipTransition();
       return;
     }
-    if (!vt && (!document.body || (!entering && !event.persisted))) return;
-    const activation = window.navigation?.activation;
-    const back = activation?.navigationType === 'traverse' &&
-      activation.from && activation.from.index > window.navigation.currentEntry.index;
-    const run = current = {transition:vt};
-    primeDust();
-    useDust();
-    if (vt) root.dataset.preparing = '';
-    root.dataset.traverse = vt ? (back ? 'back' : 'next') : 'direct';
-    const finish = () => release(run);
-    function watch() {
-      if (current !== run) return;
-      const main = document.querySelector('body > main');
-      const fade = main?.getAnimations().find(a => a.animationName === 'enter-page');
-      if (!fade) return finish();
-      fade.finished.then(finish, finish);
-      useDust();
-      if (!vt) return;
-      // Keep the old frame intact while Chrome rasterizes the new viewport.
-      // A missed frame during setup should not advance the dissolve.
-      const start = performance.now();
-      let last, count = 0;
-      requestAnimationFrame(function check(timestamp) {
-        if (current !== run) return;
-        const now = performance.now();
-        count = last && now - last <= 34 && now - timestamp <= 32 ? count + 1 : 0;
-        last = now;
-        if (count < 3 && now - start < 120) return requestAnimationFrame(check);
-        useDust();
-        delete root.dataset.preparing;
-      });
-    }
-    if (vt) vt.ready.then(watch, finish);
-    else requestAnimationFrame(watch);
-  }
-  addEventListener('onpagereveal' in window ? 'pagereveal' : 'pageshow', reveal);
-  addEventListener('pageswap', event => { event.viewTransition?.ready.catch(() => {}); stop(); });
-  addEventListener('pagehide', stop);
-  quiet.addEventListener('change', () => {
-    if (quiet.matches && current) {
-      current.transition?.skipTransition?.();
-      release(current);
-    }
+    root.classList.remove('page-arrival');
+    active = transition;
+    root.dataset.traverse = '';
+    const finish = () => settled(transition);
+    transition.finished.then(finish, finish);
   });
+  addEventListener('pageswap', event => {
+    event.viewTransition?.ready.catch(() => {});
+    active?.skipTransition();
+  });
+  addEventListener('pagehide', () => {
+    active = undefined;
+    delete root.dataset.traverse;
+  });
+  quiet.addEventListener('change', () => { if (quiet.matches) active?.skipTransition(); });
 
-  // Fetch only linked site documents, never paper downloads or external links.
   const warmed = new Set();
   const site = new URL(document.currentScript.dataset.base, location.href);
-  // A cold image never holds a link open. If the field is still loading at
-  // reveal, the same dissolve runs alone for this visit.
-  function primeDust(initial) {
-    if (quiet.matches || navigator.connection?.saveData) return;
-    const theme = (initial === 'light' ? initial : root.dataset.theme) === 'light' ? 'day' : 'night';
-    const url = new URL('pollen-' + theme + '.webp', site).href;
-    if (grains?.src === url) return;
-    grains = new Image();
-    grains.decoding = 'async';
-    grains.src = url;
-    grains.decode?.().catch(() => {});
-  }
-  function useDust() {
-    if (!grains?.complete || !grains.naturalWidth) return;
-    root.style.setProperty('--grains', 'url("' + grains.src + '")');
-  }
-  // The theme is resolved by a synchronous script in the document head.
-  // Start the local texture while the rest of the page is parsing.
-  try { primeDust(localStorage.getItem('plenum.theme')); } catch { primeDust(); }
-  const appearance = new MutationObserver(primeDust);
-  appearance.observe(root, {attributes:true, attributeFilter:['data-theme']});
-  document.addEventListener('DOMContentLoaded',primeDust,{once:true});
-
   // Touch browsers can defer :active until the finger has lifted.
   let pressed;
   function clearPress() {
@@ -205,7 +140,7 @@
   <link rel="icon" href="plenum-mark.svg?v=knot-1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
   <link rel="stylesheet" href="journal.css?v=thumbs-2-weave1">
-  <link rel="stylesheet" href="../masthead.css?v=drift-1">
+  <link rel="stylesheet" href="../masthead.css?v=clear-2">
   <link rel="stylesheet" href="p-vs-np.css?v=tree-2-atlas">
   <link rel="stylesheet" href="forms.css?v=direct-1"><script type="module" src="form-view.js?v=gallery-2"></script>
   <link rel="stylesheet" href="../atlas.css?v=caret-1">

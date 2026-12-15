@@ -130,70 +130,17 @@ html.at-top { touch-action: pan-x pan-down pinch-zoom; }
 /* Respond on press. Leave the timing of the actual navigation to the browser. */
 .mast a:is(:active,[data-pressed]), main :is(.button, .problem-link, .finding-link):is(:active,[data-pressed]) { opacity: .68; }
 
-/* A single grain field, in two planes. Only transform and opacity change during
-   the dissolve. The outgoing viewport remains intact until both planes are ready. */
+/* One compositor animation. Keep the new page visible and interactive underneath. */
 @media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
-  :root[data-traverse] {
-    view-transition-name:none;
-    --drift: -1;
-    --pass: 740ms;
-  }
-  :root[data-traverse="back"] { --drift:1; }
-  :root[data-traverse="direct"] { --pass:540ms; }
   :root::view-transition { pointer-events:none; }
-  :root::view-transition-group(*), :root::view-transition-image-pair(*) { animation:none; }
-  :root::view-transition-old(*) {
+  :root::view-transition-group(root), :root::view-transition-image-pair(root),
+  :root::view-transition-new(root) { animation:none; }
+  :root::view-transition-new(root), :root::view-transition-old(root) {
     mix-blend-mode:normal;
-    animation:leave-page 252ms cubic-bezier(.35,.05,.34,1) both;
   }
-  :root[data-traverse] body > :is(main,.feuran-field) {
-    animation:enter-page var(--pass) both;
+  :root::view-transition-old(root) {
+    z-index:1;
+    animation:plenum-out 230ms cubic-bezier(.26,.08,.23,1) both;
   }
-  :root[data-traverse] :is(.mast,.institution-copy h1,.intro-copy h1,.intro-copy p) {
-    animation:none;
-  }
-  :root[data-traverse] body::before, :root[data-traverse] body::after {
-    content:"";
-    position:fixed;
-    inset:-6% -7%;
-    pointer-events:none;
-    z-index:5;
-    opacity:0;
-    background:var(--grains,none) center / cover no-repeat;
-    animation:far-drift var(--pass) both, far-path var(--pass) cubic-bezier(.14,.3,.37,1) both;
-  }
-  :root[data-traverse] body::after {
-    background-position:66% 38%;
-    animation-name:near-drift, near-path;
-  }
-  :root[data-preparing] body::before, :root[data-preparing] body::after,
-  :root[data-preparing] body > :is(main,.feuran-field),
-  :root[data-preparing]::view-transition-old(*) { animation-play-state:paused; }
-  @keyframes leave-page {
-    from { opacity:.999; }
-    to { opacity:0; }
-  }
-  @keyframes enter-page {
-    0% { opacity:.01; animation-timing-function:cubic-bezier(.62,0,.76,.5); }
-    25% { opacity:.022; animation-timing-function:cubic-bezier(.27,.18,.23,1); }
-    88%,100% { opacity:1; }
-  }
-  @keyframes far-drift {
-    0% { opacity:.001; animation-timing-function:cubic-bezier(.24,.5,.4,1); }
-    31% { opacity:.78; animation-timing-function:cubic-bezier(.35,0,.23,1); }
-    100% { opacity:0; }
-  }
-  @keyframes near-drift {
-    0% { opacity:.001; animation-timing-function:cubic-bezier(.25,.44,.42,1); }
-    36% { opacity:.53; animation-timing-function:cubic-bezier(.3,0,.35,1); }
-    100% { opacity:0; }
-  }
-  @keyframes far-path {
-    from { transform:translate3d(calc(-1.8% * var(--drift)),1.2%,0) scale(1.01); }
-    to { transform:translate3d(calc(2.2% * var(--drift)),-1.5%,0) scale(1.055); }
-  }
-  @keyframes near-path {
-    from { transform:translate3d(calc(-4.7% * var(--drift)),3.7%,0) rotate(179deg) scale(1.28); }
-    to { transform:translate3d(calc(4.8% * var(--drift)),-4.4%,0) rotate(181deg) scale(1.46); }
-  }
+  @keyframes plenum-out { from { opacity:1; } to { opacity:0; } }
 }

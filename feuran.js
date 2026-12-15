@@ -150,7 +150,7 @@ function poster(host) {
   });
 }
 
-function begin(host) {
+function begin(host, points) {
   const canvas = host.querySelector('canvas');
   const gl = canvas.getContext('webgl2', {alpha:false, antialias:false, powerPreference:'low-power'});
   if (!gl) return poster(host);
@@ -165,7 +165,7 @@ function begin(host) {
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return poster(host);
   gl.useProgram(program);
-  const field = makeField();
+  const field = points ?? makeField();
   const count = field.length / 8;
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, field, gl.STATIC_DRAW);
@@ -488,15 +488,38 @@ function begin(host) {
   sync();
 }
 let started = false;
+let fieldWorker, points;
 function start() {
   if (started) return;
   started = true;
-  begin(document.querySelector('.feuran'));
+  fieldWorker?.terminate();
+  begin(document.querySelector('.feuran'), points);
+  points = undefined;
 }
-// The header becomes interactive before the page finishes revealing its artwork.
+// The wing control can still start immediately, even during a return visit.
 const solo = createSolo(start);
 if (root.hasAttribute('data-entrance')) start();
-else requestAnimationFrame(() => {
-  if (root.hasAttribute('data-traverse')) document.addEventListener('plenum-settled', start, {once:true});
-  else start();
-});
+else {
+  function resume() {
+    if (started || document.hidden || fieldWorker || root.hasAttribute('data-traverse')) return;
+    requestAnimationFrame(() => { if (!document.hidden) start(); });
+  }
+  function prepared(event) {
+    fieldWorker?.terminate();
+    fieldWorker = undefined;
+    points = event?.data;
+    resume();
+  }
+  // Sample the same particles away from the UI thread while the poster is visible.
+  if (root.hasAttribute('data-entered') && window.Worker) {
+    try {
+      fieldWorker = new Worker(new URL('./feuran-sample.js', import.meta.url), {type:'module'});
+      fieldWorker.onmessage = prepared;
+      fieldWorker.onerror = () => prepared();
+    } catch { fieldWorker = undefined; }
+  }
+  document.addEventListener('plenum-settled',resume);
+  document.addEventListener('visibilitychange',resume);
+  window.addEventListener('pageshow',resume);
+  requestAnimationFrame(resume);
+}
