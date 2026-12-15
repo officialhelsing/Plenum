@@ -167,5 +167,5 @@ export function strategyPage() {
       </div>
     </section>
   </main>
-  <script defer src="p-vs-np.js?v=tree-2"></script>`;
+  <script defer src="p-vs-np.js?v=sections-1"></script>`;
 }

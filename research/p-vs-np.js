@@ -1,4 +1,69 @@
 (() => {
+  const menu = document.querySelector('.contents details');
+  const summary = menu.querySelector('summary');
+  const name = summary.querySelector('.chapter-name');
+  const links = Array.from(menu.querySelectorAll('a'));
+  const chapters = links.map(a => document.getElementById(a.hash.slice(1)));
+  const compact = matchMedia('(max-width:39rem)');
+  const adapt = () => { menu.open = !compact.matches; };
+  adapt();
+  compact.addEventListener('change', adapt);
+
+  function dismiss(event) {
+    if (compact.matches && menu.open && !menu.contains(event.target)) menu.open = false;
+  }
+  document.addEventListener('click', dismiss);
+  document.addEventListener('focusin', dismiss);
+  menu.addEventListener('click', event => {
+    if (compact.matches && event.target.closest('a')) menu.open = false;
+  });
+  menu.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && compact.matches && menu.open) {
+      menu.open = false;
+      summary.focus({preventScroll:true});
+    }
+  });
+
+  let current = -1;
+  let pending = false;
+  function markSection() {
+    pending = false;
+    if (compact.matches && menu.open) return;
+    const line = Math.max(90, innerHeight * .27);
+    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    let next;
+    if (atEnd) {
+      // Several final sections can share the same scroll position on tall screens.
+      const target = links.findIndex(link => link.hash === location.hash);
+      next = target >= 0 && chapters[target].getBoundingClientRect().top >= menu.offsetHeight - 1
+        ? target : links.length - 1;
+    } else {
+      next = chapters.findLastIndex(el => el.getBoundingClientRect().top <= line);
+    }
+    if (current === next) return;
+    if (current >= 0) links[current].removeAttribute('aria-current');
+    if (next >= 0) links[next].setAttribute('aria-current','location');
+    name.textContent = next >= 0 ? links[next].textContent : '';
+    current = next;
+  }
+  function updateSection() {
+    if (!pending) requestAnimationFrame(markSection);
+    pending = true;
+  }
+  menu.addEventListener('toggle', () => {
+    if (compact.matches && menu.open && menu.getBoundingClientRect().bottom > innerHeight) {
+      menu.scrollIntoView({block:'nearest',behavior:'instant'});
+    }
+    updateSection();
+  });
+  window.addEventListener('scroll', updateSection, {passive:true});
+  window.addEventListener('resize', updateSection);
+  window.addEventListener('pageshow', updateSection);
+  window.addEventListener('hashchange', updateSection);
+  updateSection();
+})();
+
+(() => {
   const slider = document.querySelector('#threshold');
   const chart = document.querySelector('.gap-chart');
   function compare() {

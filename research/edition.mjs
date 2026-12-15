@@ -32,6 +32,11 @@ export function gallery(forms) {
 
 export function readingNav() {
   const sections = [['gap','The gap'], ['monographs','The Meta'], ['strategy','Our strategy'], ['argument','The argument'], ['next','The next test'], ['sources','Foundations']];
-  return `<nav class="contents" aria-label="On this page">${sections.map(([id,title]) =>
-    `<a href="#${id}">${title}</a>`).join('')}</nav>`;
+  return `<nav class="contents" aria-label="On this page">
+      <details open>
+        <summary>Contents<span class="chapter-name"></span></summary>
+        <div class="chapter-links">${sections.map(([id,title]) =>
+          `<a href="#${id}">${title}</a>`).join('')}</div>
+      </details>
+    </nav>`;
 }
