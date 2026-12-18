@@ -116,7 +116,6 @@ body.frontier-lab .frontier-hero[data-athr="playing"] .lockup{opacity:0;visibili
 .lockup .frontier-dual-link{display:grid;justify-items:center;text-align:center;line-height:1.2;color:inherit}
 .frontier-dual-link .frontier-identity{grid-area:1/1;display:grid;gap:12px;justify-items:center}
 .frontier-dual-link .frontier-chain{opacity:0}
-.frontier-tagline{font:400 clamp(.65rem,1.6vw,.92rem)/1.25 "Helvetica Neue",Arial,sans-serif;letter-spacing:.18em;white-space:nowrap}
 @media(prefers-reduced-motion:no-preference){
  .frontier-hero[data-athr="done"] .frontier-model{animation:frontier-model-cycle 8s linear infinite}
  .frontier-hero[data-athr="done"] .frontier-chain{animation:frontier-model-cycle 8s linear -4s infinite}
@@ -151,3 +150,6 @@ body.frontier-lab .overview-perpetual-rain{
   mask-composite:intersect;
  }
 }
+
+/* Both taglines use the original SVG text face and equal optical bounds. */
+.lockup>.frontier-dual-link .frontier-identity .frontier-tagline{width:var(--frontier-width)}
