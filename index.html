@@ -97,11 +97,7 @@
       root.dataset.entered = '';
       return;
     }
-    if (matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)').matches) return;
-    root.dataset.entrance = 'pending';
-    setTimeout(() => {
-      if (root.dataset.entrance === 'pending') delete root.dataset.entrance;
-    }, 2800);
+
   })();
 </script>
 <link rel="preload" href="feuran.webp" as="image">
@@ -113,10 +109,11 @@
 <script type="module" src="feuran.js?v=angel-home-2"></script>
 <link rel="stylesheet" href="atlas.css?v=caret-1">
 <link rel="stylesheet" href="home-angel.css?v=inline-layout-1">
+<link rel="stylesheet" href="fleet-intro.css?v=terminal-3"><script defer src="fleet-intro.js?v=terminal-3"></script>
 </head><body>
 <!-- masthead:start -->
 <header class="mast">
-  <div class="identity"><a class="brand" href="./" aria-label="Plenum home"><svg class="brand-knot" aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round"><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(90 18 18)"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(180 18 18)"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(270 18 18)"/></svg><span class="brand-word">Plenum</span></a></div>
+  <div class="identity"><a class="brand" href="./" aria-label="Plenum home"><span class="brand-word">Plenum</span></a></div>
   <nav aria-label="Main navigation"><a href="research/">Research</a></nav>
   <button class="wing-toggle" type="button" data-home-theme aria-label="Light mode" aria-pressed="false" title="Switch to light mode" disabled>
     <svg aria-hidden="true" width="24" height="22" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
