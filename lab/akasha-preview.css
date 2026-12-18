@@ -27,3 +27,7 @@
 #akasha-public [data-agent-list] h4 a{text-decoration:none}
 #akasha-public [data-agent-list] h4 a:hover{text-decoration:underline}
 @media(max-width:42rem){#akasha-public [data-agent-list] li{padding:.72rem .8rem}}
+
+/* The ALCHMY catalogue masthead shares its desktop and phone content rails. */
+body.akasha-lab-page > .mast{width:min(calc(100% - 48px),96rem);margin-inline:auto}
+@media(max-width:42rem){body.akasha-lab-page > .mast{width:calc(100% - 32px)}}
