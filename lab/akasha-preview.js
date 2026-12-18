@@ -5,8 +5,57 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let w=1,h=1,dpr=1, frame=0,ticket=0, stopped=reduce.matches,visible=true,seed=0x2408baf9,pts=[], pointer=null,last=0;
 const colors=['40,213,240','23,144,160','65,194,224','57,112,165'];
 function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
-function init(){frame=0;pointer=null;delete wrap.dataset.stress;seed=0x2408baf9;pts=Array.from({length:w<600?117:230},(_,i)=>{const x=rand()*w,y=rand()*h, a=rand()*Math.PI*2, s=.3+rand()*1.05;return {x,y,a,vx:s*Math.cos(a),vy:s*Math.sin(a),r:.65+rand()*2.3,c:i%4,trail:[],f:rand()}})}
-function resize(){const b=canvas.getBoundingClientRect();if(!b.width||!b.height)return;w=b.width;h=b.height;dpr=Math.min(2,devicePixelRatio||1);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);init();draw(false);}
+function init(){frame=0;pointer=null;delete wrap.dataset.stress;pts=Array.from({length:w<600?117:230},(_,i)=>{const x=rand()*w,y=rand()*h, a=rand()*Math.PI*2, s=.3+rand()*1.05;return {x,y,a,vx:s*Math.cos(a),vy:s*Math.sin(a),r:.65+rand()*2.3,c:i%4,trail:[],f:rand()}})}
+const storageKey='plenum.akasha.field.v1';
+let storage=true, fieldId='', lastSave=0;
+const finite=x=>typeof x==='number'&&Number.isFinite(x);
+const pair=(p,max)=>Array.isArray(p)&&p.length===2&&p.every(x=>finite(x)&&Math.abs(x)<=max);
+function loadField(){
+ try{
+  const raw=sessionStorage.getItem(storageKey);
+  if(!raw||raw.length>190000)return null;
+  const v=JSON.parse(raw);
+  if(!v||!/^[a-f0-9-]{36}$/.test(v.fieldId)||!Number.isSafeInteger(v.frame)||v.frame<0||v.frame>1e12||
+     !Number.isInteger(v.seed)||v.seed<0||v.seed>0xffffffff||![v.w,v.h].every(x=>finite(x)&&x>=1&&x<=16384)||
+     (v.pointer!==null&&!pair(v.pointer,16384))||!Array.isArray(v.pts)||v.pts.length<1||v.pts.length>440)return null;
+  const keys=['x','y','a','vx','vy','r','f'];
+  if(!v.pts.every(p=>p&&keys.every(k=>finite(p[k])&&Math.abs(p[k])<=16384)&&p.r>=0&&p.r<10&&Number.isInteger(p.c)&&p.c>=0&&p.c<colors.length&&
+     Array.isArray(p.trail)&&p.trail.length<=12&&p.trail.every(t=>pair(t,16384))))return null;
+  return v;
+ }catch{return null;}
+}
+function mark(){canvas.dataset.fieldId=fieldId;canvas.dataset.fieldTick=String(frame);}
+const quant=x=>Math.round(x*1000)/1000;
+function saveField(){
+ mark();
+ if(!storage||!pts.length)return;
+ try{sessionStorage.setItem(storageKey,JSON.stringify({fieldId,frame,seed,w,h,pointer:pointer?[pointer.x,pointer.y]:null,pts:pts.map(p=>({x:quant(p.x),y:quant(p.y),a:quant(p.a),vx:quant(p.vx),vy:quant(p.vy),r:quant(p.r),c:p.c,f:quant(p.f),trail:p.trail.slice(0,8).map(t=>t.map(quant))}))}));}
+ catch{storage=false;}
+}
+function fit(scaleX,scaleY){
+ for(const p of pts){p.x*=scaleX;p.y*=scaleY;p.vx*=scaleX;p.vy*=scaleY;p.trail=p.trail.map(t=>[t[0]*scaleX,t[1]*scaleY]);}
+ if(pointer)pointer={x:pointer.x*scaleX,y:pointer.y*scaleY};
+}
+function resize(){
+ const b=canvas.getBoundingClientRect();if(!b.width||!b.height)return;
+ const first=!pts.length,v=first?loadField():null;
+ const oldW=w,oldH=h;
+ w=b.width;h=b.height;dpr=Math.min(2,devicePixelRatio||1);
+ canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+ if(v){
+  fieldId=v.fieldId;seed=v.seed;frame=v.frame;pts=v.pts;pointer=v.pointer?{x:v.pointer[0],y:v.pointer[1]}:null;
+  fit(w/v.w,h/v.h);
+  canvas.dataset.fieldRestored='true';
+  frame++;if(!stopped){evolve();draw(true);}else draw(false);
+  saveField();return;
+ }
+ if(first){
+  fieldId=crypto.randomUUID();
+  seed=crypto.getRandomValues(new Uint32Array(1))[0];
+  init();frame=1;canvas.dataset.fieldRestored='false';
+ }else fit(w/oldW,h/oldH);
+ draw(false);saveField();
+}
 function dot(x,y,R,c,a){ctx.fillStyle='rgba('+c+','+a+')';ctx.beginPath();ctx.arc(x,y,R,0,Math.PI*2);ctx.fill()}
 function drawLattice(){
  const sz=w<640?44:52;
@@ -69,13 +118,14 @@ function evolve(){const phase=frame%280;if(phase===64){
   const chosen=[...groups.values()].reduce((a,b)=>b[0]>a[0]?b:a,[0,0,0]);
   if(chosen[0]){pointer={x:chosen[1]/chosen[0],y:chosen[2]/chosen[0]};emit(pointer);wrap.dataset.stress='active'}
  }else if(phase===202){if(pointer)expel(pointer);pointer=null;delete wrap.dataset.stress}}
-function tick(t){ticket=0;if(stopped||!visible||document.hidden)return;if(t-last>=28){last=t;frame++;evolve();draw(true)}schedule()}
+function tick(t){ticket=0;if(stopped||!visible||document.hidden)return;if(t-last>=28){last=t;frame++;evolve();draw(true);if(t-lastSave>=1800){lastSave=t;saveField();}}schedule()}
 function schedule(){if(!ticket&&!stopped&&visible&&!document.hidden)ticket=requestAnimationFrame(tick)}
 function motion(v){stopped=v;if(v&&ticket){cancelAnimationFrame(ticket);ticket=0}schedule()}
 
 
 reduce.addEventListener('change',e=>motion(e.matches));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveField();else schedule();});
+window.addEventListener('pagehide',saveField);
 new ResizeObserver(resize).observe(canvas);
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule()},{rootMargin:'160px'}).observe(canvas);
 resize();motion(stopped);
