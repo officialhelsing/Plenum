@@ -125,3 +125,31 @@ html.at-top { touch-action: pan-x pan-down pinch-zoom; }
   }
   @keyframes plenum-out { from { opacity:1; } to { opacity:0; } }
 }
+
+/* Fleet-wide navigation and theme control. */
+.mast .fleet-navigation{align-items:center;gap:clamp(.35rem,1.6vw,1.35rem)}
+.mast .fleet-navigation a::after{display:none}
+.mast .fleet-navigation a:hover{opacity:.72}
+.mast .fleet-angel,.feuran-flight-action{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;color:inherit;background:transparent;cursor:pointer}
+.feuran-flight-action{position:absolute;z-index:3;inset-block-end:1rem;inset-inline-start:50%;transform:translateX(-50%)}
+html:root[data-theme="light"]{--paper:#eae9e1;background-color:var(--paper)}
+:root[data-theme="light"] .fleet-intro{background:#eae9e1}
+@media(max-width:40rem){
+ .mast .fleet-navigation{gap:.42rem}
+ .mast .fleet-navigation a{font-size:clamp(.66rem,2.8vw,.86rem)}
+ .mast .fleet-angel{width:36px}
+}
+
+/* Do not reserve the obsolete third column for a second theme control. */
+body > .mast:has(> .fleet-navigation){grid-template:"identity nav" auto / minmax(0,1fr) auto}
+.mast > .fleet-navigation{display:flex;justify-self:end}
+:root[data-theme="light"] .mast .brand-word{color:#111}
+@media(max-width:23rem){
+ .mast .identity{gap:.25rem}
+ .mast .division-name{font-size:.83rem}
+ .mast .fleet-navigation{gap:.26rem}
+ .mast .fleet-angel{width:32px}
+}
+
+html body:has(main.landing) > header.mast:has(> .fleet-navigation){grid-template:"identity nav" auto / minmax(0,1fr) auto}
+html body:has(main.landing) > .mast > .fleet-navigation{margin-right:0}

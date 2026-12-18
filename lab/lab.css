@@ -11,3 +11,7 @@ main video{width:min(100%,880px,80vh,max(120px,calc((100dvh - 210px)*1.6)));heig
 @media(prefers-reduced-motion:no-preference){.brand-knot{transition:transform 650ms cubic-bezier(.22,1,.36,1)}.lab-mark-identity:is(:hover,:focus-within) .brand-knot{transform:rotate(45deg)}}
 @media(prefers-reduced-motion:reduce){main video{display:none}}
 @media(max-width:48rem){.lab-mark{height:4.4rem}.lab-mark-brand{gap:.35rem}.lab-mark-identity{gap:.36rem}.brand-knot{width:24px;height:24px}.lab-mark-base{font-size:1.08rem}.lab-mark-division{font-size:1.13rem}}
+
+:root[data-theme="light"] body{background:#eae9e1;color:#232622}
+:root[data-theme="light"] body>main video{filter:invert(1);mix-blend-mode:multiply}
+:root[data-theme="light"] body>main .lockup text{fill:#232622}

@@ -41,3 +41,6 @@ for (const file of ['index.html', 'clifford-torus.html', 'feuran.html']) {
   }
   fs.writeFileSync(fullPath, html);
 }
+
+const labFile = path.join(root, "lab/index.html");
+fs.writeFileSync(labFile,fillSlot(fs.readFileSync(labFile,"utf8"),"masthead",masthead("lab/index.html")));
