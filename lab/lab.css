@@ -165,3 +165,16 @@ body.frontier-lab .overview-perpetual-rain{
  49%{filter:drop-shadow(1px 0 #9372ed);transform:translateX(-1px)}
  99.15%{filter:drop-shadow(-2px 0 #44c8dd) drop-shadow(2px 0 #af77e8);transform:translateX(-2px) skewX(2deg)}
 }
+
+/* Keep the subtitles untouched; only the bitmap wordmarks carry color. */
+.frontier-dual-link{--frontier-tone-a:#36ccf0;--frontier-tone-b:#ecebfa;--frontier-tone-c:#ad75f1}
+html[data-theme="light"] .frontier-dual-link{--frontier-tone-a:#006383;--frontier-tone-b:#30345e;--frontier-tone-c:#7743a6}
+.frontier-tone-a{stop-color:var(--frontier-tone-a)}
+.frontier-tone-b{stop-color:var(--frontier-tone-b)}
+.frontier-tone-c{stop-color:var(--frontier-tone-c)}
+@keyframes frontier-pixel-split{
+ 0%,46%,49.8%,97.6%,100%{filter:none;transform:none}
+ 47.1%{filter:drop-shadow(-3px 0 #24b7dd) drop-shadow(4px 0 #a366f0);transform:translateX(4px) skewX(-4deg)}
+ 48.6%{filter:drop-shadow(3px 0 #8972da);transform:translateX(-3px) skewX(3deg)}
+ 98.8%{filter:drop-shadow(-4px 0 #35c1dc) drop-shadow(4px 0 #a965f0);transform:translateX(-4px) skewX(4deg)}
+}
