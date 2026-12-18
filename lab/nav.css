@@ -1,0 +1,9 @@
+
+/* Match both Lab mastheads without changing the shared site masthead. */
+html body.frontier-lab>.mast,html body.akasha-lab-page>.mast{--lab-nav-size:1.25rem}
+html body:is(.frontier-lab,.akasha-lab-page)>.mast :is(.brand-word,.division-name,nav a){
+ font-size:var(--lab-nav-size);
+}
+@media(max-width:40rem){
+ html body.frontier-lab>.mast,html body.akasha-lab-page>.mast{--lab-nav-size:1.04rem}
+}
