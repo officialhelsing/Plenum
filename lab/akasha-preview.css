@@ -44,7 +44,7 @@ body.akasha-lab-page > .mast{width:min(calc(100% - 48px),96rem);margin-inline:au
 #public-map-status{padding:.7rem .85rem;margin:0;overflow-wrap:anywhere;border-top:1px solid var(--line);font:.77rem/1.45 var(--mono)}
 .public-map-guide{fill:none;stroke:#2b2a3c;stroke-width:1}
 .public-map-hit{fill:transparent}
-.public-map-point{fill:#77c4d1;opacity:.85}
+.public-map-point{opacity:1}
 .public-map-node.selected .public-map-point,.public-map-node:focus .public-map-point{stroke:#e4c9ff;stroke-width:4;opacity:1}
 #catalogue .public-map-locate{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:5px;padding:.1rem .34rem}
 
