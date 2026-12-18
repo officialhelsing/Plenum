@@ -129,7 +129,6 @@ body.frontier-lab .frontier-hero[data-athr="playing"] .lockup{opacity:0;visibili
 }
 @media(prefers-reduced-motion:reduce){
  .frontier-dual-link .frontier-chain{grid-area:2/1;opacity:1;margin-top:1rem}
- .lockup>.frontier-dual-link .frontier-chain svg{width:75%}
 }
 
 /* Fade the particle tails into the page rather than cutting them at a box edge. */
@@ -154,27 +153,19 @@ body.frontier-lab .overview-perpetual-rain{
 /* Both taglines use the original SVG text face and equal optical bounds. */
 .lockup>.frontier-dual-link .frontier-identity .frontier-tagline{width:var(--frontier-width)}
 
-/* Brief chromatic pixel displacement on the wordmarks, not the subtitles. */
+/* Monochrome wordmarks with the same subtitle weight and width. */
+.frontier-dual-link{--frontier-wordmark:#fff;--frontier-subtitle:#bcbcbc}
+html[data-theme="light"] .frontier-dual-link{--frontier-wordmark:#181818;--frontier-subtitle:#595959}
+:root body>main .lockup .frontier-dual-link .frontier-tagline text{fill:var(--frontier-subtitle)}
+
+/* Brief monochrome pixel displacement, with no colored flashes. */
 @media(prefers-reduced-motion:no-preference){
  .frontier-hero[data-athr="done"] .frontier-model > svg:first-child{animation:frontier-pixel-split 8s linear infinite}
  .frontier-hero[data-athr="done"] .frontier-chain > svg:first-child{animation:frontier-pixel-split 8s linear -4s infinite}
 }
 @keyframes frontier-pixel-split{
- 0%,46.8%,49.8%,98.1%,100%{filter:none;transform:none}
- 47.9%{filter:drop-shadow(-2px 0 #34b8d6) drop-shadow(2px 0 #9c6be7);transform:translateX(2px) skewX(-2deg)}
- 49%{filter:drop-shadow(1px 0 #9372ed);transform:translateX(-1px)}
- 99.15%{filter:drop-shadow(-2px 0 #44c8dd) drop-shadow(2px 0 #af77e8);transform:translateX(-2px) skewX(2deg)}
-}
-
-/* Keep the subtitles untouched; only the bitmap wordmarks carry color. */
-.frontier-dual-link{--frontier-tone-a:#36ccf0;--frontier-tone-b:#ecebfa;--frontier-tone-c:#ad75f1}
-html[data-theme="light"] .frontier-dual-link{--frontier-tone-a:#006383;--frontier-tone-b:#30345e;--frontier-tone-c:#7743a6}
-.frontier-tone-a{stop-color:var(--frontier-tone-a)}
-.frontier-tone-b{stop-color:var(--frontier-tone-b)}
-.frontier-tone-c{stop-color:var(--frontier-tone-c)}
-@keyframes frontier-pixel-split{
- 0%,46%,49.8%,97.6%,100%{filter:none;transform:none}
- 47.1%{filter:drop-shadow(-3px 0 #24b7dd) drop-shadow(4px 0 #a366f0);transform:translateX(4px) skewX(-4deg)}
- 48.6%{filter:drop-shadow(3px 0 #8972da);transform:translateX(-3px) skewX(3deg)}
- 98.8%{filter:drop-shadow(-4px 0 #35c1dc) drop-shadow(4px 0 #a965f0);transform:translateX(-4px) skewX(4deg)}
+ 0%,46%,49.8%,97.6%,100%{transform:none}
+ 47.1%{transform:translateX(4px) skewX(-4deg)}
+ 48.6%{transform:translateX(-3px) skewX(3deg)}
+ 98.8%{transform:translateX(-4px) skewX(4deg)}
 }
