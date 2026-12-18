@@ -352,8 +352,6 @@ const pages = {
   'research.html': moved('./', 'Plenum Research'), 'about.html': moved('./', 'Plenum Research'),
   'frontier.html': `<!doctype html><html lang="en"><head><meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1"><title>Frontier · Plenum Research</title>
-  <script>location.replace('./#frontier');</script>
-  <noscript><meta http-equiv="refresh" content="3;url=./"></noscript>
   <style>body{margin:0;background:#000;caret-color:transparent}img{display:block;width:100%;height:100vh;height:100dvh;object-fit:contain}
   @media (max-width:48rem),(hover:none) and (pointer:coarse){img{object-fit:cover}}</style>
   </head><body><a href="../lab/" aria-label="Return to Plenum Lab">${frontierArtwork}</a></body></html>\n`,
