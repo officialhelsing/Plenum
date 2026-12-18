@@ -7,6 +7,8 @@ const destinations = [
 
 export function masthead(page) {
   const research = page.startsWith('research/');
+  const pVersusNP = page === 'research/p-vs-np.html';
+  const textOnly = page === 'research/index.html' || pVersusNP;
   const directory = path.dirname(page);
   const href = target => path.relative(directory, target).replace(/(^|\/)index\.html$/, '$1') || './';
   const links = destinations.map(destination => {
@@ -15,7 +17,10 @@ export function masthead(page) {
     if (target === page) current = ' aria-current="page"';
     return `<a href="${href(target)}"${current}>${destination.label}</a>`;
   });
-  const division = research ? `<a class="division-name" href="${href('research/index.html')}" aria-label="Plenum Research home">Research</a>` : '';
+  const divisionTitle = pVersusNP ? 'P versus NP' : 'Research';
+  const divisionTarget = pVersusNP ? 'research/p-vs-np.html' : 'research/index.html';
+  const divisionLabel = pVersusNP ? 'Plenum P versus NP' : 'Plenum Research home';
+  const division = research ? `<a class="division-name" href="${href(divisionTarget)}" aria-label="${divisionLabel}">${divisionTitle}</a>` : '';
   const knot = `<svg class="brand-knot" aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round"><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(90 18 18)"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(180 18 18)"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(270 18 18)"/></svg>`;
   const wings = !research && (page === 'index.html' || page === 'feuran.html') ? `
   <button class="wing-toggle" type="button"${page === 'index.html'
@@ -28,7 +33,7 @@ export function masthead(page) {
     </svg>
   </button>` : '';
   return `<header class="mast">
-  <div class="identity"><a class="brand" href="${href('index.html')}" aria-label="Plenum home">${knot}<span class="brand-word">Plenum</span></a>${division}</div>
+  <div class="identity"><a class="brand" href="${href('index.html')}" aria-label="Plenum home">${textOnly ? '' : knot}<span class="brand-word">Plenum</span></a>${division}</div>
   <nav aria-label="Main navigation">${links.join('')}</nav>${wings}
 </header>`;
 }
