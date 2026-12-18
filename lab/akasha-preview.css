@@ -1,7 +1,7 @@
-#akasha-public{width:min(80%,96rem);margin:1.5rem auto 2rem;min-width:0}
+#akasha-public{width:100%;margin:1.5rem auto 2rem;min-width:0}
 #akasha-public .akasha-frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#040505}
 #akasha-public canvas{display:block;width:100%;height:clamp(200px,36vw,440px)}
-#akasha-public .akasha-status{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1rem 0}
+#akasha-public .akasha-status{display:grid;grid-template-columns:minmax(0,1fr);gap:.7rem;margin:1rem 0}
 #akasha-public .akasha-card{border:1px solid var(--line);border-radius:10px;padding:1rem;min-width:0}
 #akasha-public h2,#akasha-public h3{margin:0 0 .4rem}
 #akasha-public p,#akasha-public output{color:var(--muted);margin:.4rem 0}
@@ -14,4 +14,16 @@
 #akasha-public button{flex:none}
 #akasha-public output{display:block;font:.78rem var(--mono)}
 #akasha-public details{margin:.7rem 0}
-@media(max-width:700px){#akasha-public{width:auto;margin-inline:1rem}#akasha-public .akasha-status{grid-template-columns:1fr}}
+
+#akasha-public [data-agent-list]{display:flex;gap:1rem;overflow-x:auto;padding:.25rem .2rem .65rem;scroll-snap-type:x proximity}
+#akasha-public [data-agent-list] li{flex:0 0 clamp(14rem,27%,19rem);position:relative;border:1px solid var(--line);border-color:#272727;background:#080808;border-radius:10px;padding:.88rem 1rem;scroll-snap-align:start;overflow-wrap:anywhere}
+#akasha-public [data-agent-list] li:not(:last-child)::after{content:'';position:absolute;left:100%;top:50%;width:1rem;border-top:1px solid var(--line)}
+#akasha-public [data-agent-list] button{border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit;font:.75rem var(--mono);padding:.25rem .4rem}
+#akasha-public [data-agent-match] code{user-select:all}
+#akasha-public .akasha-problem-id{font-size:.72rem;color:var(--muted);overflow-wrap:anywhere}
+
+[data-theme="light"] #akasha-public [data-agent-list] li{background:#f3f2eb;border-color:#d4d8d0}
+#akasha-public [data-agent-list] h4{margin:0;line-height:1.25;font-size:1rem}
+#akasha-public [data-agent-list] h4 a{text-decoration:none}
+#akasha-public [data-agent-list] h4 a:hover{text-decoration:underline}
+@media(max-width:42rem){#akasha-public [data-agent-list] li{padding:.72rem .8rem}}

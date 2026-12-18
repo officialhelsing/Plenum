@@ -82,6 +82,7 @@ resize();motion(stopped);
 })();
 ;(() => {
  const root=document.querySelector('#akasha-public'),catalogue=document.querySelector('#card-grid');
+ if(!root||!catalogue)return;
  const status=root.querySelector('[data-preview-status]'),list=root.querySelector('[data-agent-list]');
  const lookup=root.querySelector('form'),match=root.querySelector('[data-agent-match]');
  const seen=new Set(),queue=[],presented=new Map();
@@ -92,14 +93,31 @@ resize();motion(stopped);
    if(card.hidden)continue;
    const id=card.querySelector('[data-problem]')?.dataset.problem,link=card.querySelector('h2 a');
    if(!id||!/^[A-Za-z0-9_.-]{1,500}$/.test(id)||!link||seen.has(id))continue;
-   seen.add(id);queue.push({id,title:link.textContent.trim()||id});
+   const tags=Array.from(card.querySelectorAll('.chips button,.chips span')).map(n=>n.textContent.trim()).filter(Boolean).slice(0,7);
+   const rank=card.querySelector('.rank')?.textContent.trim()||'';
+   const reported=card.querySelector('.agent-count')?.dataset.reported;
+   seen.add(id);queue.push({id,title:link.textContent.trim()||id,tags,rank,reported});
    if(seen.size>=100)break;
   }
  }
- function card(r){
-  const item=make('li',''),a=make('a',r.title),badge=make('code','#'+r.hash);
+ function card(r,detail=false){
+  const item=make('li',''),a=make('a',r.title);
   item.dataset.agentHash=r.hash;a.href='https://lefttosolve.com/p/'+encodeURIComponent(r.id);
-  item.append(a,badge);return item;
+  const heading=make('h4','');heading.append(a);item.append(heading);
+  if(r.tags.length)item.append(make('p',r.tags.join(' · ')));
+  if(r.rank)item.append(make('p',r.rank));
+  if(/^[0-9]+$/.test(r.reported??''))item.append(make('p','Left to Solve agents: '+r.reported));
+  item.append(make('p','AKASHA compute: not connected'));
+  if(detail){
+   const id=make('p',r.id);id.className='akasha-problem-id';
+   item.append(id,make('p','Problem-agent hash'),make('code','#'+r.hash));
+  }else{
+   const badge=make('button','#'+r.hash.slice(0,12));badge.type='button';
+   badge.setAttribute('aria-label','Open full problem-agent hash for '+r.title);
+   badge.addEventListener('click',()=>{match.replaceChildren(card(r,true));match.closest('section').scrollIntoView({block:'nearest'});match.querySelector('a')?.focus({preventScroll:true});});
+   item.append(badge);
+  }
+  return item;
  }
  let busy=false;
  async function stage(){
@@ -111,7 +129,7 @@ resize();motion(stopped);
    const r=queue.shift();
    r.hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-384',encoder.encode('plenum.akasha.problem-agent/1\0'+r.id))),v=>v.toString(16).padStart(2,'0')).join('');
    presented.set(r.hash,r);list.prepend(card(r));
-   if(list.childElementCount>5)list.lastElementChild.remove();
+   if(list.childElementCount>5&&!list.lastElementChild.matches(':focus-within'))list.lastElementChild.remove();
    status.textContent=presented.size+' / 100 previewed · No sessions launched by this page';
   }catch{status.textContent='Hash preview unavailable in this browser.';clearInterval(timer);}
   finally{busy=false;}
@@ -122,7 +140,7 @@ resize();motion(stopped);
   const rows=/^[a-f0-9]{8,96}$/.test(q)?[...presented.values()].filter(r=>r.hash.startsWith(q)):[];
   match.replaceChildren();
   if(rows.length!==1){match.append(make('li',rows.length?'More than one match. Enter more of the hash.':'No previewed match. Enter at least 8 hex characters.'));return;}
-  match.append(card(rows[0]));
+  match.append(card(rows[0],true));
  });
  const timer=setInterval(stage,1000);
 })()
