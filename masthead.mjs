@@ -28,11 +28,5 @@ export function masthead(page) {
   return `<header class="mast">
   <div class="identity"><a class="brand" href="${href('index.html')}" aria-label="Plenum home">${knot}<span class="brand-word">Plenum</span></a>${division}</div>
   <nav aria-label="Main navigation">${links.join('')}</nav>${wings}
-  <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="true" hidden>
-    <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path class="moon" d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z"/>
-      <g class="sun"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.2v2.1m0 15.4v2.1M2.2 12h2.1m15.4 0h2.1M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
-    </svg>
-  </button>
 </header>`;
 }
