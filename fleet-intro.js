@@ -1,9 +1,9 @@
 (() => {
-  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const motion=matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
   if(motion.matches)return;
   const base=document.querySelector('.mast .brand-word,.lab-mark-base');
   const suffix=document.querySelector('.mast .division-name,.lab-mark-division');
-  if(!base)return;
+  if(!base||(!suffix&&document.documentElement.hasAttribute('data-entered')))return;
   const fields=[base,suffix].filter(Boolean).map(e=>({name:e.textContent.trim(),style:getComputedStyle(e)}));
   function part(field,value){
     const e=document.createElement('span');
@@ -15,14 +15,12 @@
   view.className='fleet-intro';view.setAttribute('aria-hidden','true');
   title.className='fleet-intro-title';measure.className='fleet-intro-measure';typed.className='fleet-intro-typed';
   for(const f of fields)measure.append(part(f,f.name));
-  const knot=document.createElement('span');knot.className='fleet-intro-mark';
-  knot.innerHTML='<svg class="fleet-intro-knot" aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round"><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(90 18 18)"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(180 18 18)"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(270 18 18)"/></svg>';
-  title.append(measure,typed);view.append(knot,title);
+  title.append(measure,typed);view.append(title);
   document.body.append(view);document.body.dataset.fleetOpening='1';
   const caret=document.createElement('i');caret.className='fleet-intro-caret';
   const text=fields.map(f=>f.name).join(' ');
   const start=performance.now(), eraseAt=550+135*text.length+550;
-  let fadingMark=false, revealing=false, frame=0, last=-1, timeout;
+  let revealing=false, frame=0, last=-1, timeout;
   function finish(){
     clearTimeout(frame);clearTimeout(timeout);
     delete document.body.dataset.fleetOpening;view.remove();
@@ -45,9 +43,7 @@
       typed.append(caret);
       last=n;
     }
-    const erasedAt=eraseAt+94*text.length;
-    if(t>=erasedAt&&!fadingMark){fadingMark=true;caret.remove();view.classList.add('fleet-intro-mark-exit');}
-    const fade=erasedAt+420;
+    const fade=eraseAt+94*text.length+170;
     if(t>=fade&&!revealing){
       revealing=true;caret.remove();view.classList.add('fleet-intro-exit');
       document.body.dataset.fleetOpening='reveal';
@@ -58,5 +54,5 @@
   window.addEventListener('keydown',skip);
   motion.addEventListener('change',finish,{once:true});
   frame=setTimeout(()=>draw(performance.now()),32);
-  timeout=setTimeout(finish,eraseAt+94*text.length+1600);
+  timeout=setTimeout(finish,eraseAt+94*text.length+1350);
 })();
