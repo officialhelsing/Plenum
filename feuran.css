@@ -288,3 +288,8 @@ html[data-solo] { overflow: hidden; }
 @media screen and (max-width:48rem) and (min-height:42rem) {
   .torus:has(.feuran) h1.feuran-name { font-size:clamp(2.55rem,12.6vw,4.3rem); }
 }
+
+/* Let the heading set the lockup width; fit the expansion to that same rail. */
+.feuran-lockup{width:max-content;max-width:100%}
+.feuran-lockup .feuran-expansion{display:block;width:0;min-width:100%;height:auto;overflow:visible}
+.feuran-lockup .feuran-expansion text{fill:currentColor;font:400 15px/1 "Helvetica Neue",Arial,sans-serif}
