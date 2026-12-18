@@ -7,7 +7,7 @@ const destinations = [
 export function masthead(page) {
   const research = page.startsWith('research/');
   const pVersusNP = page === 'research/p-vs-np.html';
-  const textOnly = page === 'research/index.html' || pVersusNP;
+  const textOnly = page === 'index.html' || page === 'research/index.html' || pVersusNP;
   const directory = path.dirname(page);
   const href = target => path.relative(directory, target).replace(/(^|\/)index\.html$/, '$1') || './';
   const links = destinations.map(destination => {
