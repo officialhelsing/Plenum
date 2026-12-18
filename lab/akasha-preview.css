@@ -1,0 +1,17 @@
+#akasha-public{width:min(80%,96rem);margin:1.5rem auto 2rem;min-width:0}
+#akasha-public .akasha-frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#040505}
+#akasha-public canvas{display:block;width:100%;height:clamp(200px,36vw,440px)}
+#akasha-public .akasha-status{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1rem 0}
+#akasha-public .akasha-card{border:1px solid var(--line);border-radius:10px;padding:1rem;min-width:0}
+#akasha-public h2,#akasha-public h3{margin:0 0 .4rem}
+#akasha-public p,#akasha-public output{color:var(--muted);margin:.4rem 0}
+#akasha-public ol{list-style:none;padding:0;margin:.4rem 0}
+#akasha-public li{border-top:1px solid var(--line);padding:.45rem 0;min-width:0}
+#akasha-public li a{text-decoration:underline}
+#akasha-public li code{display:block;overflow-wrap:anywhere;font:.7rem var(--mono);color:var(--muted)}
+#akasha-public form div{display:flex;gap:.5rem}
+#akasha-public input{width:100%;min-width:0}
+#akasha-public button{flex:none}
+#akasha-public output{display:block;font:.78rem var(--mono)}
+#akasha-public details{margin:.7rem 0}
+@media(max-width:700px){#akasha-public{width:auto;margin-inline:1rem}#akasha-public .akasha-status{grid-template-columns:1fr}}
