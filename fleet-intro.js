@@ -15,12 +15,14 @@
   view.className='fleet-intro';view.setAttribute('aria-hidden','true');
   title.className='fleet-intro-title';measure.className='fleet-intro-measure';typed.className='fleet-intro-typed';
   for(const f of fields)measure.append(part(f,f.name));
-  title.append(measure,typed);view.append(title);
+  const knot=document.createElement('span');knot.className='fleet-intro-mark';
+  knot.innerHTML='<svg class="fleet-intro-knot" aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round"><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(90 18 18)"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(180 18 18)"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(270 18 18)"/></svg>';
+  title.append(measure,typed);view.append(knot,title);
   document.body.append(view);document.body.dataset.fleetOpening='1';
   const caret=document.createElement('i');caret.className='fleet-intro-caret';
   const text=fields.map(f=>f.name).join(' ');
   const start=performance.now(), eraseAt=550+135*text.length+550;
-  let revealing=false, frame=0, last=-1, timeout;
+  let fadingMark=false, revealing=false, frame=0, last=-1, timeout;
   function finish(){
     clearTimeout(frame);clearTimeout(timeout);
     delete document.body.dataset.fleetOpening;view.remove();
@@ -43,7 +45,9 @@
       typed.append(caret);
       last=n;
     }
-    const fade=eraseAt+94*text.length+170;
+    const erasedAt=eraseAt+94*text.length;
+    if(t>=erasedAt&&!fadingMark){fadingMark=true;caret.remove();view.classList.add('fleet-intro-mark-exit');}
+    const fade=erasedAt+420;
     if(t>=fade&&!revealing){
       revealing=true;caret.remove();view.classList.add('fleet-intro-exit');
       document.body.dataset.fleetOpening='reveal';
@@ -54,5 +58,5 @@
   window.addEventListener('keydown',skip);
   motion.addEventListener('change',finish,{once:true});
   frame=setTimeout(()=>draw(performance.now()),32);
-  timeout=setTimeout(finish,eraseAt+94*text.length+1350);
+  timeout=setTimeout(finish,eraseAt+94*text.length+1600);
 })();
