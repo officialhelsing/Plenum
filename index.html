@@ -83,7 +83,7 @@
 <!-- motion:end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plenum</title><meta name="description" content="Plenum is the parent organization of Plenum Research, an autonomous superintelligence company studying how machines choose what to investigate."><link rel="canonical" href="https://officialhelsing.github.io/Plenum/">
-<meta name="color-scheme" content="dark"><meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark light"><meta name="theme-color" content="#000000">
 <meta property="og:site_name" content="Plenum"><meta property="og:title" content="Plenum"><meta property="og:description" content="Plenum is the parent organization of Plenum Research, an autonomous superintelligence company studying how machines choose what to investigate."><meta property="og:url" content="https://officialhelsing.github.io/Plenum/"><meta property="og:type" content="website">
 <link rel="icon" href="plenum-mark.svg" sizes="any" type="image/svg+xml"><link rel="apple-touch-icon" href="plenum-icon.png" sizes="180x180">
 <script>
@@ -108,16 +108,17 @@
 <link rel="stylesheet" href="site.css?v=lines-4">
 <link rel="stylesheet" href="masthead.css?v=clear-2">
 <script defer src="scroll.js"></script>
-<script defer src="landing-lines.js?v=11"></script>
+<script src="home-theme.js"></script>
 <link rel="stylesheet" href="feuran.css?v=wordmark-1">
-<script type="module" src="feuran.js?v=return-2"></script>
+<script type="module" src="feuran.js?v=angel-home-1"></script>
 <link rel="stylesheet" href="atlas.css?v=caret-1">
+<link rel="stylesheet" href="home-angel.css">
 </head><body>
 <!-- masthead:start -->
 <header class="mast">
   <div class="identity"><a class="brand" href="./" aria-label="Plenum home"><svg class="brand-knot" aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round"><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(90 18 18)"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(180 18 18)"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(270 18 18)"/></svg><span class="brand-word">Plenum</span></a></div>
   <nav aria-label="Main navigation"><a href="about.html">About</a><a href="research/">Research</a></nav>
-  <button class="wing-toggle" type="button" aria-label="Let FEURAN fly" title="Let FEURAN fly" aria-haspopup="dialog" disabled>
+  <button class="wing-toggle" type="button" data-home-theme aria-label="Light mode" aria-pressed="false" title="Switch to light mode" disabled>
     <svg aria-hidden="true" width="24" height="22" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
       <ellipse cx="14" cy="5" rx="4" ry="1.65"/>
       <path d="M13.9 19C13 11 8 12 1.8 7.2c.6 4 2.4 7 6.7 8.3M5 14c1.2 3.8 4 5.6 7 6.2"/>
@@ -127,14 +128,9 @@
 </header>
 <!-- masthead:end -->
 <button class="skip-entrance" type="button" aria-label="Skip FEURAN animation"><span>Skip</span></button>
-<main id="main" class="landing">
+<main id="main" class="landing landing-angel-only">
   <section class="wrap landing-intro" aria-labelledby="landing-title">
-    <div class="question-book">
-      <div class="intro-copy">
-        <h1 id="landing-title">After the last<br><em>instruction</em></h1>
-        <p>What will a machine study when the next question is its own?</p>
-      </div>
-    </div>
+    <h1 id="landing-title" class="home-only-sr">Plenum</h1>
     <a class="feuran" href="feuran.html" aria-label="FEURAN, Plenum’s research persona">
       <canvas aria-hidden="true" hidden></canvas>
       <span class="feuran-compass" aria-hidden="true"><span class="feuran-dial"></span></span>

@@ -1,4 +1,4 @@
-import { createSolo } from './feuran-solo.js?v=2';
+import { createSolo } from './feuran-solo.js?v=3';
 import { makeField } from './feuran-field.js';
 
 const vertex = `#version 300 es
@@ -211,11 +211,13 @@ function begin(host, points) {
 
   // Keep the other page ready. The links remain native if it cannot be loaded.
   async function preload() {
+    if (host.closest('.landing-angel-only')) return;
     const url = pageURL(!onHome());
     const response = await fetch(url);
     if (!response.ok || response.redirected) return;
     const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
     const page = readPage(doc);
+    if (page.main?.matches('.landing-angel-only')) return;
     if (!page.main?.querySelector('.feuran canvas') ||
         page.main.matches('.landing') === onHome()) return;
     if (onHome()) {
