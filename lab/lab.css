@@ -153,3 +153,15 @@ body.frontier-lab .overview-perpetual-rain{
 
 /* Both taglines use the original SVG text face and equal optical bounds. */
 .lockup>.frontier-dual-link .frontier-identity .frontier-tagline{width:var(--frontier-width)}
+
+/* Brief chromatic pixel displacement on the wordmarks, not the subtitles. */
+@media(prefers-reduced-motion:no-preference){
+ .frontier-hero[data-athr="done"] .frontier-model > svg:first-child{animation:frontier-pixel-split 8s linear infinite}
+ .frontier-hero[data-athr="done"] .frontier-chain > svg:first-child{animation:frontier-pixel-split 8s linear -4s infinite}
+}
+@keyframes frontier-pixel-split{
+ 0%,46.8%,49.8%,98.1%,100%{filter:none;transform:none}
+ 47.9%{filter:drop-shadow(-2px 0 #34b8d6) drop-shadow(2px 0 #9c6be7);transform:translateX(2px) skewX(-2deg)}
+ 49%{filter:drop-shadow(1px 0 #9372ed);transform:translateX(-1px)}
+ 99.15%{filter:drop-shadow(-2px 0 #44c8dd) drop-shadow(2px 0 #af77e8);transform:translateX(-2px) skewX(2deg)}
+}
