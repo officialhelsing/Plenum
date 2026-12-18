@@ -100,3 +100,14 @@ body.frontier-lab > main{position:absolute;inset:0;min-height:0;padding:0;overfl
 :root[data-theme="light"] .frontier-film video{filter:invert(1);mix-blend-mode:multiply}
 @media(max-width:48rem){body.frontier-lab>.mast{height:4.4rem}}
 @media(prefers-reduced-motion:reduce){.frontier-film{display:none}.frontier-hero{top:calc(50dvh - var(--frontier-lift) - var(--frontier-width)*.1)}}
+
+/* One centered stage: the squared circle hands off to ALCHMY instead of stacking. */
+body.frontier-lab .frontier-hero{
+ top:50%;left:50%;transform:translate(-50%,-50%);display:block;
+}
+body.frontier-lab .frontier-film{
+ position:absolute;top:50%;left:0;width:100%;transform:translateY(-50%);
+ opacity:0;visibility:hidden;pointer-events:none;
+}
+body.frontier-lab .frontier-hero[data-athr="playing"] .frontier-film{opacity:1;visibility:visible}
+body.frontier-lab .frontier-hero[data-athr="playing"] .lockup{opacity:0;visibility:hidden;pointer-events:none}

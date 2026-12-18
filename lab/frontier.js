@@ -97,18 +97,31 @@
   addEventListener('resize',()=>{if(view.open&&!leaving&&level===resolutions.length)paintGlitch(ctx,image,level);});
 })();
 
-// Start ATHR on the intro handoff, not while the wordmark is still typing.
+// Play ATHR once, then reveal the wordmark in the same centered stage.
 (() => {
-  const video=document.querySelector('.frontier-film video');
-  if(!video)return;
-  const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  const sync=()=>{
-    if(document.hidden||motion.matches||document.body.dataset.fleetOpening==='1'){video.pause();return;}
-    if(!video.getAttribute('src'))video.src=video.dataset.src;
-    video.play().catch(()=>{});
-  };
-  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['data-fleet-opening']});
-  document.addEventListener('visibilitychange',sync);
-  motion.addEventListener('change',sync);
-  sync();
+ const hero=document.querySelector('.frontier-hero'),video=hero?.querySelector('.frontier-film video');
+ if(!hero||!video)return;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let finished=false,timer=0;
+ const stopTimer=()=>{clearTimeout(timer);timer=0;};
+ const finish=()=>{if(finished)return;finished=true;stopTimer();video.pause();hero.dataset.athr='done';};
+ const guard=()=>{stopTimer();if(!finished&&!document.hidden)timer=setTimeout(finish,3000);};
+ function sync(){
+  if(finished)return;
+  if(reduced.matches){finish();return;}
+  if(document.hidden||document.body.dataset.fleetOpening==='1'){stopTimer();video.pause();return;}
+  if(!video.getAttribute('src'))video.src=video.dataset.src;
+  guard();
+  video.play().catch(()=>{
+   if(!document.hidden&&document.body.dataset.fleetOpening!=='1')finish();
+  });
+ }
+ video.addEventListener('playing',()=>{if(!finished){hero.dataset.athr='playing';guard();}});
+ video.addEventListener('timeupdate',guard);
+ video.addEventListener('ended',finish,{once:true});
+ video.addEventListener('error',finish,{once:true});
+ new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['data-fleet-opening']});
+ document.addEventListener('visibilitychange',sync);
+ reduced.addEventListener('change',sync);
+ sync();
 })();
