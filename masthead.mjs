@@ -16,9 +16,9 @@ export function masthead(page) {
     if (target === page) current = ' aria-current="page"';
     return `<a href="${href(target)}"${current}>${destination.label}</a>`;
   });
-  const divisionTitle = pVersusNP ? 'P VS NP' : 'Research';
+  const divisionTitle = pVersusNP ? 'P vs NP' : 'Research';
   const divisionTarget = pVersusNP ? 'research/p-vs-np.html' : 'research/index.html';
-  const divisionLabel = pVersusNP ? 'Plenum P VS NP' : 'Plenum Research home';
+  const divisionLabel = pVersusNP ? 'Plenum P vs NP' : 'Plenum Research home';
   const division = research ? `<a class="division-name" href="${href(divisionTarget)}" aria-label="${divisionLabel}">${divisionTitle}</a>` : '';
   const knot = `<svg class="brand-knot" aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round"><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(90 18 18)"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(180 18 18)"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(270 18 18)"/></svg>`;
   const wings = !research && (page === 'index.html' || page === 'feuran.html') ? `
