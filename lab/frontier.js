@@ -96,3 +96,19 @@
   view.addEventListener('close',()=>{cancelAnimationFrame(frame);link.focus({preventScroll:true});});
   addEventListener('resize',()=>{if(view.open&&!leaving&&level===resolutions.length)paintGlitch(ctx,image,level);});
 })();
+
+// Start ATHR on the intro handoff, not while the wordmark is still typing.
+(() => {
+  const video=document.querySelector('.frontier-film video');
+  if(!video)return;
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const sync=()=>{
+    if(document.hidden||motion.matches||document.body.dataset.fleetOpening==='1'){video.pause();return;}
+    if(!video.getAttribute('src'))video.src=video.dataset.src;
+    video.play().catch(()=>{});
+  };
+  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['data-fleet-opening']});
+  document.addEventListener('visibilitychange',sync);
+  motion.addEventListener('change',sync);
+  sync();
+})();
