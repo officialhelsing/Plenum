@@ -32,7 +32,7 @@ function fillSlot(html, name, content) {
   return html.slice(0, from + start.length) + '\n' + content + '\n' + html.slice(to);
 }
 
-for (const file of ['index.html', 'about.html', 'clifford-torus.html', 'feuran.html']) {
+for (const file of ['index.html', 'clifford-torus.html', 'feuran.html']) {
   const fullPath = path.join(root, file);
   let html = fillSlot(fs.readFileSync(fullPath, 'utf8'), 'masthead', masthead(file));
   html = fillSlot(html, 'motion', navigationHead('./'));
