@@ -1,4 +1,4 @@
-.fleet-intro{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:19px;background:#000;color:#f5f4f1;transition:opacity 900ms ease;pointer-events:none}
+.fleet-intro{position:fixed;inset:0;z-index:100;display:grid;place-content:center;grid-template-columns:auto auto;align-items:center;gap:.65rem;background:#000;color:#f5f4f1;transition:opacity 900ms ease;pointer-events:none}
 .fleet-intro-title{position:relative;min-height:28px}
 .fleet-intro-measure,.fleet-intro-typed{display:flex;align-items:baseline;gap:.5rem;white-space:pre}
 .fleet-intro-measure{visibility:hidden}
@@ -10,3 +10,8 @@ body[data-fleet-opening="1"] > :is(header,main,.lab-mark){opacity:0;transform:tr
 @keyframes fleet-caret{0%,56%{opacity:1}57%,100%{opacity:.18}}
 @media(prefers-reduced-motion:reduce){.fleet-intro{display:none}body[data-fleet-opening="1"] > :is(header,main,.lab-mark){opacity:1;transform:none}}
 .mast .brand:not(:has(.brand-knot)) .brand-word{display:inline}
+.fleet-intro-mark{display:flex;opacity:0;animation:fleet-mark-in 540ms ease-out forwards}
+.fleet-intro-knot{display:block;width:28px;height:28px}
+.fleet-intro-mark-exit .fleet-intro-mark{animation:fleet-mark-out 420ms ease-in forwards}
+@keyframes fleet-mark-in{from{opacity:0}to{opacity:1}}
+@keyframes fleet-mark-out{from{opacity:1}to{opacity:0}}
