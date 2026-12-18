@@ -18,7 +18,9 @@ export function masthead(page) {
   const division = research ? `<a class="division-name" href="${href('research/index.html')}" aria-label="Plenum Research home">Research</a>` : '';
   const knot = `<svg class="brand-knot" aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round"><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(90 18 18)"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(180 18 18)"/><path d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21" transform="rotate(270 18 18)"/></svg>`;
   const wings = !research && (page === 'index.html' || page === 'feuran.html') ? `
-  <button class="wing-toggle" type="button" aria-label="Let FEURAN fly" title="Let FEURAN fly" aria-haspopup="dialog" disabled>
+  <button class="wing-toggle" type="button"${page === 'index.html'
+    ? ' data-home-theme aria-label="Light mode" aria-pressed="false" title="Switch to light mode" disabled'
+    : ' aria-label="Let FEURAN fly" title="Let FEURAN fly" aria-haspopup="dialog" disabled'}>
     <svg aria-hidden="true" width="24" height="22" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
       <ellipse cx="14" cy="5" rx="4" ry="1.65"/>
       <path d="M13.9 19C13 11 8 12 1.8 7.2c.6 4 2.4 7 6.7 8.3M5 14c1.2 3.8 4 5.6 7 6.2"/>

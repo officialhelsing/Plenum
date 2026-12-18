@@ -2,7 +2,7 @@
 // temporarily gives the moving figure exclusive keyboard and touch input.
 export function createSolo(prepare) {
   const root = document.documentElement;
-  const wings = document.querySelector('.wing-toggle');
+  const wings = document.querySelector('.wing-toggle:not([data-home-theme])');
   const quiet = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
   const dialog = document.createElement('dialog');
   const poke = document.createElement('button');
@@ -35,8 +35,8 @@ export function createSolo(prepare) {
     root.dataset.solo = 'return';
     ripple();
   }
-  wings.disabled = false;
-  wings.addEventListener('click', () => {
+  if (wings) wings.disabled = false;
+  wings?.addEventListener('click', () => {
     if (dialog.open || root.hasAttribute('data-flight') ||
         !document.querySelector('main.landing')) return;
     prepare();
