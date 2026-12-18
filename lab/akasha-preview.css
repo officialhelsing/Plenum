@@ -31,3 +31,7 @@
 /* The ALCHMY catalogue masthead shares its desktop and phone content rails. */
 body.akasha-lab-page > .mast{width:min(calc(100% - 48px),96rem);margin-inline:auto}
 @media(max-width:42rem){body.akasha-lab-page > .mast{width:calc(100% - 32px)}}
+
+#akasha-public .akasha-intro{margin-bottom:.85rem}
+#akasha-public .akasha-intro p{max-width:88ch;margin:0;line-height:1.6}
+#akasha-public .akasha-intro strong{color:var(--ink)}
