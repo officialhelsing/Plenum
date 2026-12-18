@@ -132,8 +132,8 @@ html.at-top { touch-action: pan-x pan-down pinch-zoom; }
 .mast .fleet-navigation a:hover{opacity:.72}
 .mast .fleet-angel,.feuran-flight-action{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;color:inherit;background:transparent;cursor:pointer}
 .feuran-flight-action{position:absolute;z-index:3;inset-block-end:1rem;inset-inline-start:50%;transform:translateX(-50%)}
-html:root[data-theme="light"]{--paper:#eae9e1;background-color:var(--paper)}
-:root[data-theme="light"] .fleet-intro{background:#eae9e1}
+html:root[data-theme="light"]{--paper:#fff;background-color:var(--paper)}
+:root[data-theme="light"] .fleet-intro{background:#fff}
 @media(max-width:40rem){
  .mast .fleet-navigation{gap:.42rem}
  .mast .fleet-navigation a{font-size:clamp(.66rem,2.8vw,.86rem)}

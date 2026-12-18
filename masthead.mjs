@@ -4,7 +4,7 @@ const angel="<svg aria-hidden=\"true\" width=\"24\" height=\"22\" viewBox=\"0 0 
 export function masthead(page) {
   const directory=path.dirname(page);
   const href=target=>path.relative(directory,target).replace(/(^|\/)index\.html$/,'$1')||'./';
-  const pnp=page==='research/p-vs-np.html',lab=page==='lab/index.html',research=page.startsWith('research/');
+  const pnp=page==='research/p-vs-np.html',lab=page.startsWith('lab/'),research=page.startsWith('research/');
   const suffix=pnp?'P vs NP':lab?'Lab':research?'Research':'';
   const section=pnp?routes[1][1]:lab?routes[2][1]:routes[0][1];
   const brand='<a class="brand" href="'+href('index.html')+'" aria-label="Plenum home"><span class="brand-word">Plenum</span></a>';
