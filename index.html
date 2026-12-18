@@ -98,12 +98,10 @@
       return;
     }
     if (matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)').matches) return;
-    root.dataset.entrance = 'pending';
-    setTimeout(() => {
-      if (root.dataset.entrance === 'pending') delete root.dataset.entrance;
-    }, 2800);
+    root.dataset.entered = '';
   })();
 </script>
+<link rel="stylesheet" href="fleet-intro.css"><script defer src="fleet-intro.js"></script>
 <link rel="preload" href="feuran.webp" as="image">
 <link rel="stylesheet" href="site.css?v=lines-4">
 <link rel="stylesheet" href="masthead.css?v=clear-2">
