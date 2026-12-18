@@ -33,7 +33,7 @@ body.akasha-lab-page > .mast{width:min(calc(100% - 48px),96rem);margin-inline:au
 @media(max-width:42rem){body.akasha-lab-page > .mast{width:calc(100% - 32px)}}
 
 #akasha-public .akasha-intro{margin-bottom:.85rem}
-#akasha-public .akasha-intro p{max-width:88ch;margin:0;line-height:1.6}
+#akasha-public .akasha-intro p{margin:0;line-height:1.6}
 #akasha-public .akasha-intro strong{color:var(--ink)}
 
 #akasha-public .plenum-pool-title{font:500 1.25rem/1.2 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.036em}
