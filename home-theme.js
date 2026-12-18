@@ -1,14 +1,14 @@
 (() => {
   const root = document.documentElement;
   const key = 'plenum-home-theme';
-  let light = false;
-  try { light = localStorage.getItem(key) === 'light'; } catch {}
+  let light = true;
+  try { light = localStorage.getItem(key) !== 'dark'; } catch {}
   const apply = (home = true) => {
     const lit = light && home;
     if (lit) root.dataset.theme = 'light';
     else delete root.dataset.theme;
     root.style.colorScheme = lit ? 'light' : 'dark';
-    document.querySelector('meta[name="theme-color"]').content = lit ? '#ffffff' : '#000000';
+    const meta=document.querySelector('meta[name="theme-color"]'); if(meta)meta.content=lit?'#eae9e1':'#000000';
   };
   apply();
   document.addEventListener('plenum-feuran', () => apply(false));
