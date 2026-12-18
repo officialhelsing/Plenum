@@ -12,3 +12,5 @@ body[data-fleet-opening="1"] > :is(header,main,.lab-mark){opacity:0;transform:tr
 .mast .brand:not(:has(.brand-knot)) .brand-word{display:inline}
 
 .mast nav a::after{display:none}
+.institution .actions:has(.format a[href="../lab/"]){column-gap:.8rem;row-gap:.5rem}
+.institution .actions .format:has(a[href="../lab/"]){white-space:nowrap}
