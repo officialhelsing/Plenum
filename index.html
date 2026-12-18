@@ -97,7 +97,11 @@
       root.dataset.entered = '';
       return;
     }
-
+    if (matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)').matches) return;
+    root.dataset.entrance = 'pending';
+    setTimeout(() => {
+      if (root.dataset.entrance === 'pending') delete root.dataset.entrance;
+    }, 2800);
   })();
 </script>
 <link rel="preload" href="feuran.webp" as="image">
@@ -109,7 +113,7 @@
 <script type="module" src="feuran.js?v=angel-home-2"></script>
 <link rel="stylesheet" href="atlas.css?v=caret-1">
 <link rel="stylesheet" href="home-angel.css?v=inline-layout-1">
-<link rel="stylesheet" href="fleet-intro.css?v=terminal-3"><script defer src="fleet-intro.js?v=terminal-3"></script>
+<link rel="stylesheet" href="fleet-intro.css?v=terminal-3">
 </head><body>
 <!-- masthead:start -->
 <header class="mast">
