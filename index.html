@@ -108,11 +108,11 @@
 <link rel="stylesheet" href="site.css?v=lines-4">
 <link rel="stylesheet" href="masthead.css?v=clear-2">
 <script defer src="scroll.js"></script>
-<script src="home-theme.js"></script>
+<script src="home-theme.js?v=angel-home-2"></script>
 <link rel="stylesheet" href="feuran.css?v=wordmark-1">
-<script type="module" src="feuran.js?v=angel-home-1"></script>
+<script type="module" src="feuran.js?v=angel-home-2"></script>
 <link rel="stylesheet" href="atlas.css?v=caret-1">
-<link rel="stylesheet" href="home-angel.css">
+<link rel="stylesheet" href="home-angel.css?v=inline-layout-1">
 </head><body>
 <!-- masthead:start -->
 <header class="mast">
@@ -129,9 +129,9 @@
 <!-- masthead:end -->
 <button class="skip-entrance" type="button" aria-label="Skip FEURAN animation"><span>Skip</span></button>
 <main id="main" class="landing landing-angel-only">
-  <section class="wrap landing-intro" aria-labelledby="landing-title">
-    <h1 id="landing-title" class="home-only-sr">Plenum</h1>
-    <a class="feuran" href="feuran.html" aria-label="FEURAN, Plenum’s research persona">
+  <section class="wrap landing-intro" aria-labelledby="landing-title" style="grid-template-columns:minmax(0,1fr);grid-template-rows:auto;place-items:center;padding-block:1rem;gap:0">
+    <h1 id="landing-title" hidden>Plenum</h1>
+    <a class="feuran" href="feuran.html" style="width:min(100%,calc((100svh - var(--mast-height) - 2rem)*1.08),57rem);min-width:0" aria-label="FEURAN, Plenum’s research persona">
       <canvas aria-hidden="true" hidden></canvas>
       <span class="feuran-compass" aria-hidden="true"><span class="feuran-dial"></span></span>
     </a>
