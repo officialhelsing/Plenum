@@ -47,3 +47,5 @@ body.akasha-lab-page > .mast{width:min(calc(100% - 48px),96rem);margin-inline:au
 .public-map-point{fill:#77c4d1;opacity:.85}
 .public-map-node.selected .public-map-point,.public-map-node:focus .public-map-point{stroke:#e4c9ff;stroke-width:4;opacity:1}
 #catalogue .public-map-locate{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:5px;padding:.1rem .34rem}
+
+#akasha-public .akasha-intro p{text-align:justify;text-align-last:start;hyphens:auto;overflow-wrap:anywhere}
