@@ -38,3 +38,12 @@ body.akasha-lab-page > .mast{width:min(calc(100% - 48px),96rem);margin-inline:au
 
 #akasha-public .plenum-pool-title{font:500 1.25rem/1.2 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.036em}
 #akasha-public .plenum-pool-title span{font-size:1.2rem;font-weight:400;font-style:italic;color:light-dark(#565955,#cacbc9)}
+
+#akasha-public .akasha-explorer-title{margin-top:1rem}
+#public-agent-map{display:block;width:100%;height:clamp(200px,36vw,440px);background:#050508}
+#public-map-status{padding:.7rem .85rem;margin:0;overflow-wrap:anywhere;border-top:1px solid var(--line);font:.77rem/1.45 var(--mono)}
+.public-map-guide{fill:none;stroke:#2b2a3c;stroke-width:1}
+.public-map-hit{fill:transparent}
+.public-map-point{fill:#77c4d1;opacity:.85}
+.public-map-node.selected .public-map-point,.public-map-node:focus .public-map-point{stroke:#e4c9ff;stroke-width:4;opacity:1}
+#catalogue .public-map-locate{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:5px;padding:.1rem .34rem}
