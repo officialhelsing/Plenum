@@ -2,7 +2,7 @@
 .fleet-intro-title{position:relative;min-height:28px}
 .fleet-intro-measure,.fleet-intro-typed{display:flex;align-items:baseline;gap:.5rem;white-space:pre}
 .fleet-intro-measure{visibility:hidden}
-.fleet-intro-typed{position:absolute;inset:0 auto auto 0}
+.fleet-intro-typed{position:absolute;inset:0 auto auto 0;height:100%}
 .fleet-intro-caret{width:.63em;height:.16em;background:currentColor;margin-left:-.35rem;margin-bottom:.14em;align-self:flex-end;animation:fleet-caret 900ms steps(1,end) infinite}
 .fleet-intro-exit{opacity:0}
 body[data-fleet-opening] > :is(header,main,.lab-mark){transition:opacity 900ms ease,transform 900ms cubic-bezier(.22,1,.36,1)}
