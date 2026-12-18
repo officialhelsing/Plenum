@@ -211,7 +211,6 @@ function begin(host, points) {
 
   // Keep the other page ready. The links remain native if it cannot be loaded.
   async function preload() {
-    if (host.closest('.landing-angel-only')) return;
     const url = pageURL(!onHome());
     const response = await fetch(url);
     if (!response.ok || response.redirected) return;
@@ -258,7 +257,10 @@ function begin(host, points) {
     // Choose the final headline before revealing the new layout. A different
     // number of lines changes the position of the figure on small screens.
     if (onHome()) document.dispatchEvent(new Event('plenum-home'));
-    else import('./feuran-dust.js?v=1').catch(() => {});
+    else {
+      document.dispatchEvent(new Event('plenum-feuran'));
+      import('./feuran-dust.js?v=1').catch(() => {});
+    }
     flight.swapped = true;
   }
 

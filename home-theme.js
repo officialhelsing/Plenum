@@ -3,13 +3,16 @@
   const key = 'plenum-home-theme';
   let light = false;
   try { light = localStorage.getItem(key) === 'light'; } catch {}
-  const apply = () => {
-    if (light) root.dataset.theme = 'light';
+  const apply = (home = true) => {
+    const lit = light && home;
+    if (lit) root.dataset.theme = 'light';
     else delete root.dataset.theme;
-    root.style.colorScheme = light ? 'light' : 'dark';
-    document.querySelector('meta[name="theme-color"]').content = light ? '#ffffff' : '#000000';
+    root.style.colorScheme = lit ? 'light' : 'dark';
+    document.querySelector('meta[name="theme-color"]').content = lit ? '#ffffff' : '#000000';
   };
   apply();
+  document.addEventListener('plenum-feuran', () => apply(false));
+  document.addEventListener('plenum-home', () => apply());
   document.addEventListener('DOMContentLoaded', () => {
     const button = document.querySelector('[data-home-theme]');
     if (!button) return;
