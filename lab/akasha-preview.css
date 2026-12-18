@@ -35,3 +35,6 @@ body.akasha-lab-page > .mast{width:min(calc(100% - 48px),96rem);margin-inline:au
 #akasha-public .akasha-intro{margin-bottom:.85rem}
 #akasha-public .akasha-intro p{max-width:88ch;margin:0;line-height:1.6}
 #akasha-public .akasha-intro strong{color:var(--ink)}
+
+#akasha-public .plenum-pool-title{font:500 1.25rem/1.2 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.036em}
+#akasha-public .plenum-pool-title span{font-size:1.2rem;font-weight:400;font-style:italic;color:light-dark(#565955,#cacbc9)}
