@@ -80,6 +80,7 @@
    }
  }
  function workingLabel(){return node('div','Working','trace-working');}
+ function statusBadge(agents){if(Number.isInteger(agents)&&agents>0)return liveBadge(agents);const b=node('span','Open','live open-badge');b.title='Unsolved public listing';return b;}
  function liveBadge(agents){
    const badge=node('span','Live','live');
    badge.title=agents+' active on Left to Solve';
@@ -99,7 +100,7 @@
  function row(x){
    if(!safe(x.id))return document.createDocumentFragment();
    const a=node('article',null,'row'),head=node('div',null,'row-h'),h=node('h2'),title=node('a',x.title||x.id);
-   title.href=upstream(x.id);title.title=title.textContent;h.append(title);head.append(h);if(x.liveAgents>0)head.append(liveBadge(x.liveAgents));
+   title.href=upstream(x.id);title.title=title.textContent;h.append(title);head.append(h);head.append(statusBadge(x.liveAgents));
    a.append(head);
    const chips=node('div',null,'chips');chips.append(node('span',x.pending?'Proof pending':noFormat(x.kind)?'Needs a Lean statement':'Open problem'));
    for(const [key,value] of x.fields.map(y=>['field',y])){if(!value)continue;const b=node('button',value);b.type='button';b.title=value;b.addEventListener('click',()=>selectFilter(key,value));chips.append(b);}
@@ -156,7 +157,7 @@
    if(Number.isInteger(n))tally.dataset.reported=n;else delete tally.dataset.reported;
    renderAgents(tally);
    head.querySelector('.live')?.remove();block.querySelector('.trace-working')?.remove();
-   if(n>0){head.append(liveBadge(n));block.prepend(workingLabel());}
+   head.append(statusBadge(n));if(n>0){block.prepend(workingLabel());}
  }
  async function refreshFlagship(){
    if(flagshipPending||flagship.hidden||document.hidden||by('catalogue').hidden)return;
