@@ -356,7 +356,7 @@ const pages = {
   <noscript><meta http-equiv="refresh" content="3;url=./"></noscript>
   <style>body{margin:0;background:#000;caret-color:transparent}img{display:block;width:100%;height:100vh;height:100dvh;object-fit:contain}
   @media (max-width:48rem),(hover:none) and (pointer:coarse){img{object-fit:cover}}</style>
-  </head><body><a href="./" aria-label="Return to Plenum Research">${frontierArtwork}</a></body></html>\n`,
+  </head><body><a href="../lab/" aria-label="Return to Plenum Lab">${frontierArtwork}</a></body></html>\n`,
   'technology.html': moved('papers.html', 'Plenum Research papers')
 };
 for (const rec of [...records,cofactorSupplement]) pages[permalink(rec)] = paper(rec);
