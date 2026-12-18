@@ -87,18 +87,10 @@ function shell(route,title,description,main,publication=null) {
   <meta name="theme-color" content="#000000">
   <style>
     :where(html) { color-scheme: dark; background: #000; }
-    :where(html[data-theme="light"]) { color-scheme: light; background: #fff; }
   </style>
   <script>
     const root = document.documentElement;
     root.classList.add('js');
-    try {
-      if (localStorage.getItem('plenum.theme') === 'light') {
-        root.dataset.theme = 'light';
-        document.querySelector('meta[name="color-scheme"]').content = 'light';
-        document.querySelector('meta[name="theme-color"]').content = '#ffffff';
-      }
-    } catch {}
     const entry = performance.getEntriesByType('navigation')[0];
 ${route==='index.html' ? `    // Choose once before the browser can download a different fallback.
     const ids = ${JSON.stringify(forms.map(f=>f.id))};
@@ -108,7 +100,7 @@ ${route==='index.html' ? `    // Choose once before the browser can download a d
     const poster = document.createElement('link');
     poster.rel = 'preload';
     poster.as = 'image';
-    poster.href = 'forms/' + first + (root.dataset.theme === 'light' ? '-light.webp' : '-dark.webp');
+    poster.href = 'forms/' + first + '-dark.webp';
     document.head.append(poster);
 ` : ''}    const internal = document.referrer && new URL(document.referrer).origin === location.origin;
     if (entry?.type === 'reload' || (entry?.type !== 'back_forward' && !internal)) {

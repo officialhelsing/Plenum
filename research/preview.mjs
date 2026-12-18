@@ -7,7 +7,7 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const parent = path.dirname(root);
 const base = '/Plenum/';
 const company = new Set(['index.html', 'about.html', 'technology.html', 'technology.json', 'site.css', 'masthead.css',
-  'theme.js', 'starfield.js', 'orbit.js', 'orbit-shape.mjs', 'plenum-fold-dark.webp', 'plenum-fold-light.webp',
+  'starfield.js', 'orbit.js', 'orbit-shape.mjs', 'plenum-fold-dark.webp', 'plenum-fold-light.webp',
   'plenum-lockup.svg', 'plenum-mark.svg', 'plenum-icon.png']);
 const records = JSON.parse(fs.readFileSync(path.join(root,'catalogue.json'),'utf8'));
 const paths = new Set(['index.html','entries.json','technology.html','filters.html','about.html','research.html','papers.html','journal.css','journal.js','starfield.js','plenum-mark.svg','plenum-lockup.svg','plenum-preview-v1.jpg','plenum-icon.png','catalogue.json']);

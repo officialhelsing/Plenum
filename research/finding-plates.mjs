@@ -27,7 +27,7 @@ function plate(title,body) {
 <title>${title}</title>
 <style>
 :root { --paper:#090c10;--ink:#f2f4f5;--muted:#adbdcb;--rule:#343e48;--ice:#96d2ff;--gold:#ffcb83;--iris:#c7adff; }
-@media (prefers-color-scheme:light), print {
+@media print {
   :root { --paper:#f5f7fa;--ink:#121e2c;--muted:#415568;--rule:#c7d2dc;--ice:#126796;--gold:#9b4c07;--iris:#7051a1; }
 }
 text{font-family:"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
