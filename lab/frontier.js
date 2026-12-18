@@ -102,17 +102,20 @@
  const hero=document.querySelector('.frontier-hero'),video=hero?.querySelector('.frontier-film video');
  if(!hero||!video)return;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let finished=false,timer=0;
+ let finished=false,timer=0,attempt=0;
  const stopTimer=()=>{clearTimeout(timer);timer=0;};
  const finish=()=>{if(finished)return;finished=true;stopTimer();video.pause();hero.dataset.athr='done';};
  const guard=()=>{stopTimer();if(!finished&&!document.hidden)timer=setTimeout(finish,3000);};
  function sync(){
   if(finished)return;
   if(reduced.matches){finish();return;}
-  if(document.hidden||document.body.dataset.fleetOpening==='1'){stopTimer();video.pause();return;}
+  if(document.hidden||document.body.dataset.fleetOpening==='1'){++attempt;stopTimer();video.pause();return;}
   if(!video.getAttribute('src'))video.src=video.dataset.src;
   guard();
-  video.play().catch(()=>{
+  const thisAttempt=++attempt;
+  video.play().catch(error=>{
+   // A previous play promise can reject after the opening releases the video.
+   if(thisAttempt!==attempt||error?.name==='AbortError')return;
    if(!document.hidden&&document.body.dataset.fleetOpening!=='1')finish();
   });
  }
