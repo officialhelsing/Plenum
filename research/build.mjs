@@ -349,7 +349,7 @@ const pages = {
   'p-vs-np.html': shell('p-vs-np.html', 'P vs NP · Plenum Research', 'Why Plenum is studying the cost of recognizing small circuits, and what remains to prove P ≠ NP.', strategyPage()),
   'gallery.html': shell('gallery.html', 'Mathematical forms · Plenum Research', 'Explore mathematical forms and their geometry.', gallery(forms)),
   'index.html': research(), 'papers.html': archive(), 'filters.html': moved('paper-minimal-prime-filters.html', 'Minimal prime filters at 76,441'),
-  'research.html': moved('./', 'Plenum Research'), 'about.html': about(),
+  'research.html': moved('./', 'Plenum Research'), 'about.html': moved('./', 'Plenum Research'),
   'frontier.html': `<!doctype html><html lang="en"><head><meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1"><title>Frontier · Plenum Research</title>
   <script>location.replace('./#frontier');</script>

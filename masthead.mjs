@@ -1,7 +1,6 @@
 import { posix as path } from 'node:path';
 
 const destinations = [
-  { label: 'About', page: 'about.html', researchPage: 'research/about.html' },
   { label: 'Research', page: 'research/index.html' }
 ];
 
