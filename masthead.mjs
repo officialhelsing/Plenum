@@ -7,6 +7,7 @@ const destinations = [
 
 export function masthead(page) {
   const research = page.startsWith('research/');
+  const textOnly = page === 'index.html' || page === 'research/index.html';
   const directory = path.dirname(page);
   const href = target => path.relative(directory, target).replace(/(^|\/)index\.html$/, '$1') || './';
   const links = destinations.map(destination => {
@@ -28,7 +29,7 @@ export function masthead(page) {
     </svg>
   </button>` : '';
   return `<header class="mast">
-  <div class="identity"><a class="brand" href="${href('index.html')}" aria-label="Plenum home">${knot}<span class="brand-word">Plenum</span></a>${division}</div>
+  <div class="identity"><a class="brand" href="${href('index.html')}" aria-label="Plenum home">${textOnly ? '' : knot}<span class="brand-word">Plenum</span></a>${division}</div>
   <nav aria-label="Main navigation">${links.join('')}</nav>${wings}
 </header>`;
 }

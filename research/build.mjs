@@ -139,7 +139,7 @@ ${route==='index.html' ? `    // Choose once before the browser can download a d
 ${route === 'index.html' || forms.some(f=>route===f.id+'.html') ? '  <link rel="stylesheet" href="forms.css?v=direct-1"><script type="module" src="form-view.js?v=gallery-2"></script>\n' : ''}  <link rel="stylesheet" href="../atlas.css?v=caret-1">
   <link rel="stylesheet" href="edition.css${route === 'p-vs-np.html' ? '?v=sections-1' : ''}">
   <script defer src="../scroll.js"></script>
-  <script defer src="journal.js?v=atlas-${route === 'papers.html' ? 'paper-order-2' : route === 'index.html' ? 'thumbs-1' : 'research-1'}"></script>
+  ${route === 'index.html' ? '<link rel="stylesheet" href="../fleet-intro.css?v=terminal-1"><script defer src="../fleet-intro.js?v=terminal-1"></script>\n  ' : ''}<script defer src="journal.js?v=atlas-${route === 'papers.html' ? 'paper-order-2' : route === 'index.html' ? 'thumbs-1' : 'research-1'}"></script>
 </head>
 <body data-route="${route}" data-newest="${escape(latest.published)}">
   ${masthead('research/' + route)}
