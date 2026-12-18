@@ -21,7 +21,7 @@
       .map(e=>({id:e.id,time:e.created_at,label:(e.refuted?'Refuted step · ':e.solved?'Solution recorded for step · ':'Proof branch · ')+e.id.slice(p.id.length+1)}));
      return {id:p.id,liveAgents:Number.isInteger(p.liveAgents)?Math.max(0,p.liveAgents):null,items};
    }
-   let {offset=0,...q}=args;
+   let {offset=0,liveOnly=false,...q}=args;
    let total=offset,items=[],activeDone=false;
    for(let n=0;n<6&&items.length<100;n++){
      const data=await source('/api/problems',{...q,offset,limit:100},signal);
@@ -31,8 +31,8 @@
      for(const x of batch){
        offset++;
        const liveAgents=Number.isInteger(x?.liveAgents)?Math.max(0,x.liveAgents):0;
-       if(q.sort==='active'&&liveAgents===0){activeDone=true;break;}
-       if(!x||typeof x.id!=='string'||!ID.test(x.id)||!OPEN.has(x.kind)||x.solved===true||(x.id==='ComplexityTheory.P_ne_NP'&&q.sort==='active'))continue;
+       if(liveOnly&&liveAgents===0){activeDone=true;break;}
+       if(!x||typeof x.id!=='string'||!ID.test(x.id)||!OPEN.has(x.kind)||x.solved===true||x.id==='ComplexityTheory.P_ne_NP')continue;
        items.push({id:x.id,title:typeof x.title==='string'?x.title.slice(0,250):x.id,fields:Array.isArray(x.fields)?x.fields.filter(f=>typeof f==='string').slice(0,6):[],kind:x.kind,pending:x.pending===true,level:Number.isFinite(x.level)?x.level:null,liveAgents});
        if(items.length===100)break;
      }
@@ -116,7 +116,7 @@
    try{
      let offset=0;
      for(let page=0;page<6;page++){
-       const result=await api('/api/search',{...selected,sort:'active',offset},c.signal);
+       const result=await api('/api/search',{...selected,sort:'active',offset,liveOnly:true},c.signal);
        if(mine!==seq)return;
        for(const x of result.items)if(x.liveAgents>0)items.set(x.id,x);
        if(result.next==null||result.items.some(x=>!(x.liveAgents>0)))break;
@@ -172,13 +172,13 @@
  }
  function replacePage(){
    clearTimeout(delay);controller?.abort();controller=new AbortController();seq++;count=0;next=0;clearRows();liveSignature=null;more.hidden=true;
-   const params=new URLSearchParams(settings());if(!live.checked)params.set('view','all');history.replaceState(history.state,'',location.pathname+(params.size?'?'+params:'')+location.hash);
+   const params=new URLSearchParams(settings());if(live.checked)params.set('view','live');history.replaceState(history.state,'',location.pathname+(params.size?'?'+params:'')+location.hash);
    for(const b of document.querySelectorAll('[data-kind]'))b.setAttribute('aria-pressed',String(b.dataset.kind===by('kind').value&&(b.dataset.kind!==''||!live.checked)));
-   by('flagship').hidden=!live.checked||['q','field','kind'].some(k=>form.elements.namedItem(k).value.trim());
-   if(live.checked){status.textContent='Checking live activity.';livePage();refreshFlagship();}else page();
+   by('flagship').hidden=['q','field','kind'].some(k=>form.elements.namedItem(k).value.trim());
+   if(live.checked){status.textContent='Checking live activity.';livePage();}else page();refreshFlagship();
  }
  const params=new URLSearchParams(location.search);for(const k of keys)if(params.has(k))form.elements.namedItem(k).value=params.get(k);
- live.checked=params.get('view')!=='all'&&!by('query').value;
+ live.checked=params.get('view')==='live'&&!by('query').value;
  live.addEventListener('change',()=>{if(live.checked)by('sort').value='hardest';replacePage();});
  form.addEventListener('submit',e=>{e.preventDefault();if(by('query').value.trim())live.checked=false;replacePage();});
  for(const input of [by('query'),by('field')])input.addEventListener('input',()=>{clearTimeout(delay);if(input===by('query')&&input.value.trim())live.checked=false;delay=setTimeout(replacePage,250);});
