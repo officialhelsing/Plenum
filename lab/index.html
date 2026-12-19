@@ -33,7 +33,7 @@ body.frontier-lab .lockup > a.frontier-dual-link:is(:link,:visited,:hover,:focus
 .lab-faq{position:absolute;inset-inline:0;bottom:calc(100% + clamp(12px,3dvh,28px));z-index:2;color:#eee9e1}
 .frontier-hero:not([data-athr="done"]) .lab-faq,.lab-faq[hidden]{display:none}
 html[data-theme="light"] .lab-faq{color:#28241f}
-.lab-faq-stream{position:relative;height:var(--faq-room,0px);overflow:hidden;pointer-events:none;mask-image:linear-gradient(to bottom,transparent,#000 12px,#000)}
+.lab-faq-stream{position:relative;height:var(--faq-room,0px);overflow:hidden;pointer-events:none;--faq-fade:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.24) 7px,rgba(0,0,0,.76) 20px,#000 34px);-webkit-mask-image:var(--faq-fade);mask-image:var(--faq-fade)}
 .lab-faq-trail{position:absolute;inset:auto 0 8px;display:grid;gap:13px;overflow-wrap:anywhere;font:400 clamp(12px,3vw,14px)/1.45 system-ui,sans-serif}
 .lab-faq-turn{display:grid;gap:5px;margin:0;transition:opacity .45s}
 .lab-faq-turn p{margin:0}.lab-faq-q{opacity:.68;font-size:.87em}
