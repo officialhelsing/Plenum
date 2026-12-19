@@ -23,10 +23,12 @@ body.frontier-lab .overview-perpetual-rain{opacity:0;visibility:hidden}
 body.frontier-lab .frontier-hero[data-athr="done"] .overview-perpetual-rain{opacity:1;visibility:visible}
 
 /* Original pixel geometry with the approved solid branding colors. */
-.frontier-dual-link .frontier-model{--frontier-wordmark:#e8cda0}
-.frontier-dual-link .frontier-chain{--frontier-wordmark:#a8deed}
-html[data-theme="light"] .frontier-dual-link .frontier-model{--frontier-wordmark:#664320}
-html[data-theme="light"] .frontier-dual-link .frontier-chain{--frontier-wordmark:#174d61}
+body.frontier-lab{--lab-alchmy:#e8cda0;--lab-akashk:#a8deed}
+html[data-theme="light"] body.frontier-lab{--lab-alchmy:#664320;--lab-akashk:#174d61}
+.frontier-dual-link .frontier-model{--frontier-wordmark:var(--lab-alchmy)}
+.frontier-dual-link .frontier-chain{--frontier-wordmark:var(--lab-akashk)}
+.lab-faq [data-product="alchmy"]{color:var(--lab-alchmy)}
+.lab-faq [data-product="akashk"]{color:var(--lab-akashk)}
 body.frontier-lab .lockup > a.frontier-dual-link,
 body.frontier-lab .lockup > a.frontier-dual-link:is(:link,:visited,:hover,:focus,:active){text-decoration:none!important}
 </style><noscript><style>body.frontier-lab .frontier-hero:not([data-athr="done"]) .lockup{opacity:1;visibility:visible;pointer-events:auto}</style></noscript><style id="lab-faq-style">
@@ -190,10 +192,26 @@ function ask(question){return (answers.find(([pattern])=>pattern.test(question))
 const promptDefault='Ask me about ALCHMY or AKASHK';
 let demoStarted=false, demoStopped=false, tick=0;
 function stopDemo(){demoStopped=true;clearTimeout(tick);field.placeholder=promptDefault;}
+function productFor(q){
+  const model=/\b(?:alchmy|alchemy|qwen|model)\b/i.test(q);
+  const chain=/\b(?:akashk|akashic|akasha|ledger|pool|meta.language|handoff)\b/i.test(q);
+  return model&&chain?'both':model?'alchmy':chain?'akashk':'';
+}
+function putText(el,text,product){
+  if(product!=='both'){el.textContent=text;return;}
+  const chunks=text.split(/(\b(?:alchmy|alchemy|akashk|akashic|akasha)\b)/ig);
+  for(let i=0;i<chunks.length;i++){
+    if(i%2===0){el.append(document.createTextNode(chunks[i]));continue;}
+    const word=document.createElement('span');
+    word.dataset.product=productFor(chunks[i]);word.textContent=chunks[i];el.append(word);
+  }
+}
 function showReply(q,announce){
   const reply=ask(q), turn=document.createElement('div');turn.className='lab-faq-turn';
-  const prompt=document.createElement('p');prompt.className='lab-faq-q';prompt.textContent=q;
-  const answer=document.createElement('p');answer.textContent=reply;turn.append(prompt,answer);trail.append(turn);
+  const product=productFor(q);
+  if(product&&product!=='both')turn.dataset.product=product;
+  const prompt=document.createElement('p');prompt.className='lab-faq-q';putText(prompt,q,product);
+  const answer=document.createElement('p');putText(answer,reply,product);turn.append(prompt,answer);trail.append(turn);
   while(trail.childElementCount>(reduce.matches?1:4))trail.firstElementChild.remove();
   if(announce)status.textContent=reply;
   if(!reduce.matches){
