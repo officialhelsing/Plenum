@@ -163,3 +163,9 @@ html body:has(main.landing) > .mast > .fleet-navigation{margin-right:0}
 :root[data-theme="light"] .mast .brand:has(> .brand-word)::before{background-color:#704287}
 @media(max-width:48rem){.mast .brand:has(> .brand-word)::before{width:1rem;height:1rem}}
 @media(forced-colors:active){.mast .brand:has(> .brand-word)::before{background-color:LinkText;forced-color-adjust:none}}
+/* One optical gap on both sides; offset the small inset inside the SVG. */
+.mast .identity:has(> .brand > .brand-word){
+ --plenum-lockup-gap:.5rem;column-gap:var(--plenum-lockup-gap);
+}
+.mast .identity > .brand:has(> .brand-word){column-gap:calc(var(--plenum-lockup-gap,.5rem) - .095rem)}
+@media(max-width:48rem){.mast .identity:has(> .brand > .brand-word){--plenum-lockup-gap:.35rem}}
