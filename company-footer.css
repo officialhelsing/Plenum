@@ -1,7 +1,7 @@
 .company-footer{display:flex;justify-content:space-between;align-items:center;gap:.86rem;width:min(78rem,calc(100% - 2*clamp(1.15rem,5.45vw,5.5rem)));margin:0 auto;padding:.38rem 0 max(.62rem,env(safe-area-inset-bottom));font:400 .86rem/1.4 "Helvetica Neue",Arial,sans-serif}
 .company-footer a{color:inherit;text-underline-offset:.22em;display:inline-flex;align-items:center;min-height:44px}
 .company-footer-parent{gap:.38rem;font-weight:650;text-decoration:none}
-.company-footer-mark{width:1em;height:1em;flex:none;display:block}
+.company-footer-mark{width:1em;height:1em;flex:none;display:block;color:light-dark(#704287,#e7b8f2)}
 .company-footer a:last-child{opacity:.78}
 .company-footer a:is(:focus-visible,:hover){opacity:1;text-decoration:underline}
 body.plenum-home>.company-footer,body.frontier-lab>.company-footer{position:fixed;inset-inline-start:max(clamp(1.15rem,5.45vw,5.5rem),env(safe-area-inset-left));inset-inline-end:max(clamp(1.15rem,5.45vw,5.5rem),env(safe-area-inset-right));inset-block-end:0;z-index:4;width:auto;margin:0;padding-bottom:max(.25rem,env(safe-area-inset-bottom));pointer-events:none}
