@@ -106,7 +106,7 @@
 </script>
 <link rel="preload" href="feuran.webp" as="image">
 <link rel="stylesheet" href="site.css?v=lines-4">
-<link rel="stylesheet" href="masthead.css?v=angel-theme-1-cap">
+<link rel="stylesheet" href="masthead.css?v=plum-theme-2">
 <script defer src="scroll.js"></script>
 <script src="home-theme.js?v=solid-1"></script>
 <link rel="stylesheet" href="feuran.css?v=wordmark-1">
@@ -114,64 +114,14 @@
 <link rel="stylesheet" href="atlas.css?v=caret-1">
 <link rel="stylesheet" href="home-angel.css?v=inline-layout-1">
 <link rel="stylesheet" href="fleet-intro.css?v=terminal-3">
-<style id="plenum-home-menu-style">
-/* Home-only menu and cap height for the larger atlas wordmark. */
-@media screen{
- body>header.mast .brand:has(>.brand-word)::before{font-size:1.53rem}
- body>header.mast:has(.home-menu[open]){z-index:8}
-}
-@media screen and (max-width:48rem){
- body>header.mast .brand:has(>.brand-word)::before{font-size:1.08rem}
-}
-.home-menu{position:relative}
-.home-menu>summary{
- display:flex;align-items:center;gap:.75rem;min-height:44px;box-sizing:border-box;padding:.5rem .85rem;
- border:1px solid light-dark(#cccac7,#373735);border-radius:999px;cursor:pointer;list-style:none;font:inherit;font-size:.84rem;white-space:nowrap
-}
-.home-menu>summary::-webkit-details-marker{display:none}
-.home-menu>summary:hover,.home-menu[open]>summary{background:light-dark(#f1efec,#171717)}
-.home-menu>summary:focus-visible,.home-menu-panel a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-.home-menu-indicator{position:relative;width:.64rem;height:.64rem;display:grid;place-items:center}
-.home-menu-indicator::before,.home-menu-indicator::after{content:"";width:.64rem;height:1px;background:currentColor;grid-area:1/1}
-.home-menu-indicator::after{transform:rotate(90deg)}
-.home-menu[open] .home-menu-indicator::after{display:none}
-.home-menu-panel{
- position:absolute;z-index:9;inset-block-start:calc(100% + .5rem);inset-inline-end:0;
- width:min(17rem,calc(100vw - 6rem));padding:.4rem;
- border:1px solid light-dark(#d5d1cc,#363435);border-radius:1rem;
- background:light-dark(#fff,#111);color:light-dark(#191a18,#f3f3ef);
- box-shadow:0 .9rem 3rem #0004
-}
-.mast .home-menu-panel a{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:0 .7rem;min-height:44px;border-radius:.62rem;font-size:.91rem}
-.mast .home-menu-panel a:hover{opacity:1;background:light-dark(#f1efec,#1c1c1c)}
-.mast .home-menu-panel a span{opacity:.65}
-@media(max-width:24rem){.home-menu>summary{gap:.5rem;padding-inline:.72rem}}
-@media(forced-colors:active){.home-menu>summary,.home-menu-panel{border-color:ButtonText}.home-menu-panel{background:Canvas;color:CanvasText}.home-menu-indicator::before,.home-menu-indicator::after{background:ButtonText;forced-color-adjust:none}}
-</style>
 </head><body>
 <!-- masthead:start -->
-<header class="mast"><div class="identity"><a class="brand" href="./" aria-label="Plenum home"><span class="brand-word">Plenum</span></a></div><nav class="fleet-navigation" aria-label="Main navigation"><details class="home-menu" id="home-menu"><summary><span>Menu</span><span class="home-menu-indicator" aria-hidden="true"></span></summary><div class="home-menu-panel"><a href="lab/">Lab<span aria-hidden="true">↗</span></a><a href="research/">Research<span aria-hidden="true">↗</span></a><a href="lab/kash.html">KASH Wallet<span aria-hidden="true">↗</span></a></div></details><button class="fleet-angel" type="button" data-home-theme aria-label="Light mode" aria-pressed="false" title="Switch to light mode" disabled><svg aria-hidden="true" width="24" height="22" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<header class="mast"><div class="identity"><a class="brand" href="./" aria-label="Plenum home"><span class="brand-word">Plenum</span></a></div><nav class="fleet-navigation" aria-label="Main navigation"><a href="lab/">Lab</a><a href="research/">Research</a><button class="fleet-angel" type="button" data-home-theme aria-label="Light mode" aria-pressed="false" title="Switch to light mode" disabled><svg aria-hidden="true" width="24" height="22" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
       <ellipse cx="14" cy="5" rx="4" ry="1.65"/>
       <path d="M13.9 19C13 11 8 12 1.8 7.2c.6 4 2.4 7 6.7 8.3M5 14c1.2 3.8 4 5.6 7 6.2"/>
       <path d="M14.1 19C15 11 20 12 26.2 7.2c-.6 4-2.4 7-6.7 8.3M23 14c-1.2 3.8-4 5.6-7 6.2"/>
     </svg></button></nav></header>
 <!-- masthead:end -->
-<script>
-(() => {
-  const menu = document.querySelector('#home-menu');
-  if (!menu) return;
-  const trigger = menu.querySelector('summary');
-  document.addEventListener('click', event => {
-    if (menu.open && (!menu.contains(event.target) || event.target.closest?.('.home-menu-panel a'))) menu.open = false;
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || !menu.open) return;
-    event.preventDefault();
-    menu.open = false;
-    trigger.focus();
-  });
-})();
-</script>
 <button class="skip-entrance" type="button" aria-label="Skip FEURAN animation"><span>Skip</span></button>
 <main id="main" class="landing landing-angel-only">
   <section class="wrap landing-intro" aria-labelledby="landing-title" style="grid-template-columns:minmax(0,1fr);grid-template-rows:auto;place-items:center;padding-block:1rem;gap:0">
