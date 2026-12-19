@@ -1,0 +1,15 @@
+
+  body > :is(.mast,.top):has(.company-nav[open]) { position: relative; z-index: 8; }
+  .company-nav { position: relative; }
+  .company-nav summary { display: flex; align-items: center; gap: .35rem; min-height: 44px; cursor: pointer; list-style: none; font-size: .875rem; }
+  .company-nav summary::-webkit-details-marker { display: none; }
+  .company-nav summary::after { content: ""; width: .32rem; height: .32rem; border: solid currentColor; border-width: 0 1px 1px 0; transform: translateY(-.09rem) rotate(45deg); }
+  .company-nav[open] summary::after { transform: translateY(.09rem) rotate(225deg); }
+  .company-nav ul { position: absolute; inset-block-start: 100%; inset-inline-end: 0; min-width: 9.5rem; max-width: calc(100vw - 2rem); list-style: none; margin: 0; padding: .3rem; background: light-dark(#fff,#171719); border: 1px solid light-dark(#dadadd,#3d3d42); border-radius: .6rem; box-shadow: 0 .4rem 1.15rem #0003; }
+  .company-nav li a { display: flex; padding-inline: .65rem; border-radius: .35rem; text-decoration: none; }
+  .company-nav a[aria-current="page"] { font-weight: 700; }
+  .company-nav :is(summary,a):focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+
+  .company-nav a { color: inherit; font: inherit; }
+  .company-nav-floating { position: fixed; inset-block-start: max(.5rem,env(safe-area-inset-top)); inset-inline-end: max(.65rem,env(safe-area-inset-right)); z-index: 20; color-scheme: light; color: #32302b; font: 500 .875rem/1.4 system-ui,sans-serif; }
+  @media print { .company-nav-floating { display: none; } }
