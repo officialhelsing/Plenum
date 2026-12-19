@@ -30,8 +30,11 @@ html[data-theme="light"] .frontier-dual-link .frontier-chain{--frontier-wordmark
 body.frontier-lab .lockup > a.frontier-dual-link,
 body.frontier-lab .lockup > a.frontier-dual-link:is(:link,:visited,:hover,:focus,:active){text-decoration:none!important}
 </style><noscript><style>body.frontier-lab .frontier-hero:not([data-athr="done"]) .lockup{opacity:1;visibility:visible;pointer-events:auto}</style></noscript><style id="lab-faq-style">
-.lab-faq{position:absolute;inset-inline:0;bottom:calc(100% + clamp(12px,3dvh,28px));z-index:2;color:#eee9e1}
+.lab-faq{position:absolute;inset-inline:0;bottom:calc(100% + var(--faq-gap,clamp(12px,3dvh,28px)));z-index:2;color:#eee9e1}
 .frontier-hero:not([data-athr="done"]) .lab-faq,.lab-faq[hidden]{display:none}
+@media(min-height:380px){
+ body.frontier-lab .frontier-hero[data-athr="done"]{--faq-gap:clamp(12px,3dvh,28px);top:calc(50% + 22.5px + var(--faq-gap));transform:translateX(-50%)}
+}
 html[data-theme="light"] .lab-faq{color:#28241f}
 .lab-faq-stream{position:relative;height:var(--faq-room,0px);overflow:hidden;pointer-events:none;--faq-fade:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.24) 7px,rgba(0,0,0,.76) 20px,#000 34px);-webkit-mask-image:var(--faq-fade);mask-image:var(--faq-fade)}
 .lab-faq-trail{position:absolute;inset:auto 0 8px;display:grid;gap:13px;overflow-wrap:anywhere;font:400 clamp(12px,3vw,14px)/1.45 system-ui,sans-serif}
