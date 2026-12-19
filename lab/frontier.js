@@ -102,19 +102,29 @@
  const hero=document.querySelector('.frontier-hero'),video=hero?.querySelector('.frontier-film video');
  if(!hero||!video)return;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let finished=false,timer=0,attempt=0;
+ let finished=false,crossfading=false,timer=0,fadeTimer=0,attempt=0;
+ video.muted=true;video.defaultMuted=true;
  const stopTimer=()=>{clearTimeout(timer);timer=0;};
- const finish=()=>{if(finished)return;finished=true;stopTimer();video.pause();hero.dataset.athr='done';};
- const guard=()=>{stopTimer();if(!finished&&!document.hidden)timer=setTimeout(finish,3000);};
+ const finish=()=>{if(finished)return;finished=true;stopTimer();clearTimeout(fadeTimer);video.pause();hero.dataset.athr='done';};
+ const crossfade=()=>{
+  if(finished||crossfading)return;
+  if(reduced.matches){finish();return;}
+  crossfading=true;stopTimer();video.pause();
+  if(hero.dataset.athr==='playing')hero.dataset.athr='crossfade';
+  else hero.dataset.athr='crossfade-fallback';
+  fadeTimer=setTimeout(finish,940);
+ };
+ const guard=()=>{stopTimer();if(!finished&&!crossfading&&!document.hidden)timer=setTimeout(crossfade,hero.dataset.athr==='playing'?5000:8500);};
  // The pinned film completes the geometry at 5.2s and begins removing
  // guides at 5.4s. Freeze that complete drawing and fade its whole layer.
  const dissolveTogether=mediaTime=>{
-  if(finished||document.hidden||document.body.dataset.fleetOpening==='1'||video.paused||video.seeking)return;
-  if(Number.isFinite(video.duration)&&Math.abs(video.duration-16.125)<=.025&&mediaTime>=5.34)finish();
+  if(finished||crossfading||document.hidden||document.body.dataset.fleetOpening==='1'||video.paused||video.seeking)return;
+  if(Number.isFinite(video.duration)&&Math.abs(video.duration-16.125)<=.025&&mediaTime>=5.34)crossfade();
  };
  function sync(){
   if(finished)return;
   if(reduced.matches){finish();return;}
+  if(crossfading)return;
   if(document.hidden||document.body.dataset.fleetOpening==='1'){++attempt;stopTimer();video.pause();return;}
   if(!video.getAttribute('src'))video.src=video.dataset.src;
   guard();
@@ -122,7 +132,7 @@
   video.play().catch(error=>{
    // A previous play promise can reject after the opening releases the video.
    if(thisAttempt!==attempt||error?.name==='AbortError')return;
-   if(!document.hidden&&document.body.dataset.fleetOpening!=='1')finish();
+   if(!document.hidden&&document.body.dataset.fleetOpening!=='1')crossfade();
   });
  }
  video.addEventListener('playing',()=>{if(!finished){hero.dataset.athr='playing';guard();}});
@@ -130,12 +140,12 @@
  if(typeof video.requestVideoFrameCallback==='function'){
   const frame=(_,metadata)=>{
    dissolveTogether(metadata.mediaTime);
-   if(!finished)video.requestVideoFrameCallback(frame);
+   if(!finished&&!crossfading)video.requestVideoFrameCallback(frame);
   };
   video.requestVideoFrameCallback(frame);
  }
- video.addEventListener('ended',finish,{once:true});
- video.addEventListener('error',finish,{once:true});
+ video.addEventListener('ended',crossfade,{once:true});
+ video.addEventListener('error',crossfade,{once:true});
  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['data-fleet-opening']});
  document.addEventListener('visibilitychange',sync);
  reduced.addEventListener('change',sync);
