@@ -66,6 +66,13 @@ html[data-theme="light"] .frontier-hero{--lab-kash:#583780;--wheel-edge:rgba(29,
 .lab-wheel .lab-wheel-item .frontier-identity{grid-area:auto;display:grid;gap:12px;margin:0;justify-items:center;opacity:1;animation:none}
 body.frontier-lab .lockup .lab-wheel .frontier-identity > svg{display:block;width:calc(var(--frontier-width) - 20px);height:auto;max-width:none;animation:none}
 body.frontier-lab .lockup .lab-wheel .frontier-identity > svg:first-child{height:calc((var(--frontier-width) - 20px) / 5)}
+</style><style id="lab-wheel-rotor">
+.lab-wheel{position:relative;overflow:hidden;scroll-snap-type:none;touch-action:pinch-zoom;cursor:grab;user-select:none}
+.lab-wheel:active{cursor:grabbing}
+.lab-wheel-strip{position:absolute;inset:0 0 auto;will-change:transform}
+.lab-wheel-shell{transition:box-shadow .22s ease}
+.lab-wheel-shell[data-spinning="true"]{box-shadow:inset 0 0 0 1px var(--wheel-edge),inset 0 0 16px var(--wheel-edge)}
+@media(prefers-reduced-motion:reduce){.lab-wheel-shell{transition:none}}
 </style></head><body class="frontier-lab"><!-- masthead:start -->
 <header class="mast"><div class="identity"><a class="brand" href="../" aria-label="Plenum home"><span class="brand-word">Plenum</span></a><a class="division-name" href="./">Lab</a></div><nav class="fleet-navigation" aria-label="Main navigation"><a href="./" aria-current="page">Lab</a><a href="../research/">Research</a><button class="fleet-angel" type="button" data-home-theme aria-label="Light mode" aria-pressed="false" title="Switch to light mode" disabled><svg aria-hidden="true" width="24" height="22" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
       <ellipse cx="14" cy="5" rx="4" ry="1.65"/>
@@ -118,6 +125,18 @@ body.frontier-lab .lockup .lab-wheel .frontier-identity > svg:first-child{height
  const fraction=x=>x-Math.floor(x);
  const hash=i=>fraction(Math.sin(i*91.733+4.321)*13758.924);
  let raf=0,elapsed=0,last=0,width=0,height=0,columns=[],started=false;
+ let boost=0, tracks=[], rate=1;
+ function setRainRate(next){
+  if(Math.abs(next-rate)<.035&&next!==1)return;
+  if(next===rate)return;
+  for(const animation of tracks){if(typeof animation.updatePlaybackRate==='function')animation.updatePlaybackRate(next);else animation.playbackRate=next;}
+  rate=next;
+ }
+ hero.addEventListener('lab-wheel-motion',e=>{
+  if(motion.matches||document.hidden)return;
+  const magnitude=Math.max(0,Math.min(1,Number(e.detail)||0));
+  boost=Math.max(boost,magnitude*2.2);
+ });
  function size(){
   const dpr=Math.min(2,devicePixelRatio||1);
   width=Math.max(1,innerWidth);height=Math.max(1,innerHeight);
@@ -159,7 +178,12 @@ body.frontier-lab .lockup .lab-wheel .frontier-identity > svg:first-child{height
   raf=0;
   if(document.hidden||motion.matches)return;
   if(!last||now-last>=32){
-   if(last)elapsed+=Math.min(.08,(now-last)/1000);
+   if(last){
+    const dt=Math.min(.08,(now-last)/1000);
+    boost*=Math.exp(-dt/0.72);if(boost<.015)boost=0;
+    setRainRate(1+boost);
+    elapsed+=dt*(1+boost);
+   }
    last=now;draw();
   }
   raf=requestAnimationFrame(tick);
@@ -168,6 +192,8 @@ body.frontier-lab .lockup .lab-wheel .frontier-identity > svg:first-child{height
   if(hero.dataset.athr!=='done')return;
   if(!started){started=true;size();main.classList.add('crosswind-ready');}
   cancelAnimationFrame(raf);raf=0;last=0;
+  tracks=[...hero.querySelectorAll('.overview-perpetual-track')].flatMap(el=>el.getAnimations?.()||[]);
+  if(document.hidden||motion.matches){boost=0;setRainRate(1);}
   if(!document.hidden){draw();if(!motion.matches)raf=requestAnimationFrame(tick);}
  }
  new MutationObserver(sync).observe(hero,{attributes:true,attributeFilter:['data-athr']});
@@ -243,94 +269,107 @@ window.addEventListener('resize',sync);reduce.addEventListener('change',sync);do
 (()=>{'use strict';
 const hero=document.querySelector('.frontier-hero'),wheel=hero?.querySelector('.lab-wheel');
 if(!wheel)return;
-const seeds=[...wheel.querySelectorAll('.lab-wheel-item')],still=matchMedia('(prefers-reduced-motion: reduce)');
-const span=seeds.length, pool=9, mid=Math.floor(pool/2)*span, total=pool*span;
+const shell=wheel.parentElement, seeds=[...wheel.querySelectorAll('.lab-wheel-item')], count=seeds.length;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const mod=(n,m)=>((n%m)+m)%m;
-const center=index=>mid+mod(index,span);
-const fragment=document.createDocumentFragment();
-for(let i=0;i<pool;i++)for(const seed of seeds)fragment.append(seed.cloneNode(true));
-wheel.replaceChildren(fragment);
-const slots=[...wheel.querySelectorAll('.lab-wheel-item')];
-let current=mid, target=mid, manual=false, auto=null, settle=0, wheelAt=-Infinity, row=0, ready=false, focused=null;
-function pulse(){if(typeof navigator.vibrate==='function')navigator.vibrate(8);}
-function centeredTop(index){return index*row-(wheel.clientHeight-row)/2;}
-function position(){
- if(!row)return current;
- return Math.max(0,Math.min(total-1,Math.round((wheel.scrollTop+(wheel.clientHeight-row)/2)/row)));
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+const strip=document.createElement('div');strip.className='lab-wheel-strip';
+for(let i=0;i<3;i++)for(const seed of seeds)strip.append(seed.cloneNode(true));
+wheel.replaceChildren(strip);
+const items=[...strip.querySelectorAll('.lab-wheel-item')];
+let phase=0,goal=0,active=null,activeName='',row=0,raf=0,last=0,auto=0,settle=0,glint=0;
+let ready=false,manual=false,gesture=null,dragClickUntil=0;
+function feedback(amount){
+ shell.dataset.spinning='true';
+ clearTimeout(glint);glint=setTimeout(()=>{delete shell.dataset.spinning;},260);
+ if(amount>0&&!reduced.matches)hero.dispatchEvent(new CustomEvent('lab-wheel-motion',{detail:Math.min(1,amount)}));
 }
-function select(index,haptic=false){
- const previous=slots[current], active=slots[index], changed=mod(current,span)!==mod(index,span);
- if(previous!==active){previous.tabIndex=-1;previous.removeAttribute('aria-current');if(previous!==document.activeElement)previous.setAttribute('aria-hidden','true');}
- current=index;active.tabIndex=0;active.removeAttribute('aria-hidden');active.setAttribute('aria-current','true');wheel.dataset.active=active.dataset.product;
- if(changed&&haptic)pulse();
+function normalize(){
+ const adjust=Math.floor(phase/count)*count;
+ if(adjust){phase-=adjust;goal-=adjust;}
 }
-function go(index,{instant=false,haptic=false,focus=false}={}){
- if(!row)return;
- target=index;select(index,haptic);
- wheel.scrollTo({top:centeredTop(index),behavior:instant||still.matches?'instant':'smooth'});
- if(focus)slots[index].focus({preventScroll:true});
+function paint(user=false){
+ normalize();
+ const index=count+Math.round(phase), card=items[index], name=card.dataset.product;
+ strip.style.transform='translate3d(0,'+((wheel.clientHeight-row)/2-(count+phase)*row)+'px,0)';
+ if(card!==active){
+  if(active){active.tabIndex=-1;active.removeAttribute('aria-current');if(active!==document.activeElement)active.setAttribute('aria-hidden','true');}
+  card.tabIndex=0;card.removeAttribute('aria-hidden');card.setAttribute('aria-current','true');wheel.dataset.active=name;
+  const changed=name!==activeName;active=card;activeName=name;
+  if(changed&&user&&typeof navigator.vibrate==='function')navigator.vibrate(8);
+ }
 }
-function normalize(index){
- if(index>=span&&index<total-span)return index;
- const equivalent=center(index);
- go(equivalent,{instant:true,focus:slots[index]===document.activeElement});
- return equivalent;
+function requestFrame(){if(!raf){last=0;raf=requestAnimationFrame(frame);}}
+function frame(now){
+ raf=0;
+ const dt=last?clamp(now-last,1,40):16;last=now;
+ const prev=phase, diff=goal-phase;
+ if(Math.abs(diff)<.006||reduced.matches){phase=goal;paint(manual);return;}
+ phase+=diff*(1-Math.exp(-dt*.017));
+ if(manual&&Math.abs(phase-prev)>.016)feedback(clamp(Math.abs(phase-prev)*3,.08,.75));
+ paint(manual);raf=requestAnimationFrame(frame);
 }
-function step(delta,focus=false){
- const from=normalize(target);
- go(from+delta,{haptic:manual,focus});
+function startAuto(){
+ if(!ready||manual||auto||document.hidden||reduced.matches)return;
+ auto=setInterval(()=>{goal=Math.round(goal)+1;requestFrame();},4400);
 }
-function stop(){manual=true;clearInterval(auto);auto=null;}
-function start(){
- if(!ready||manual||auto!==null||still.matches||document.hidden||hero.dataset.athr!=='done')return;
- auto=setInterval(()=>step(1),4400);
-}
-function playback(){
- if(document.hidden||still.matches){clearInterval(auto);auto=null;return;}
- start();
-}
+function stopAuto(){manual=true;clearInterval(auto);auto=0;}
+function settleSoon(){clearTimeout(settle);settle=setTimeout(()=>{goal=Math.round(goal);requestFrame();},115);}
+for(const item of items){item.tabIndex=-1;item.removeAttribute('aria-current');item.setAttribute('aria-hidden','true');}
 function layout(){
  if(hero.dataset.athr!=='done')return;
- const measured=slots[0].getBoundingClientRect().height;
- if(!measured)return;
+ row=items[0].getBoundingClientRect().height;
+ if(!row)return;
  if(!ready){ready=true;wheel.dataset.wheelReady='true';}
- if(row!==measured){row=measured;go(current,{instant:true});}
- start();
+ paint(false);startAuto();
 }
-for(const slot of slots){slot.tabIndex=-1;slot.removeAttribute('aria-current');slot.setAttribute('aria-hidden','true');}
-select(mid);
-wheel.addEventListener('pointerdown',()=>{stop();if(row){clearTimeout(settle);target=position();}},{passive:true});
-wheel.addEventListener('focusin',e=>{stop();if(focused&&focused!==slots[current]&&focused!==e.target)focused.setAttribute('aria-hidden','true');focused=slots.includes(e.target)?e.target:null;});
-wheel.addEventListener('focusout',()=>{if(focused&&focused!==slots[current])focused.setAttribute('aria-hidden','true');focused=null;});
 wheel.addEventListener('wheel',e=>{
- if(!e.deltaY||e.ctrlKey||!ready)return;
- e.preventDefault();stop();
- const now=performance.now();if(now-wheelAt<240)return;
- wheelAt=now;step(Math.sign(e.deltaY));
+ if(!ready||e.ctrlKey||!e.deltaY)return;
+ e.preventDefault();stopAuto();
+ const pixels=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?row:1);
+ if(reduced.matches){goal=Math.round(goal)+Math.sign(pixels);}else{goal+=clamp(pixels/row,-2.5,2.5);settleSoon();}
+ feedback(clamp(Math.abs(pixels)/row,.10,1));requestFrame();
 },{passive:false});
+wheel.addEventListener('pointerdown',e=>{
+ if(!ready||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;
+ stopAuto();clearTimeout(settle);goal=phase;
+ gesture={id:e.pointerId,y:e.clientY,origin:e.clientY,last:performance.now(),v:0,moved:false};
+},{passive:true});
+wheel.addEventListener('pointermove',e=>{
+ if(!gesture||e.pointerId!==gesture.id)return;
+ const now=performance.now(),dy=gesture.y-e.clientY;
+ if(!gesture.moved&&Math.abs(e.clientY-gesture.origin)<5)return;
+ if(!gesture.moved){gesture.moved=true;try{wheel.setPointerCapture(e.pointerId);}catch{}}
+ const dt=clamp(now-gesture.last,8,80),delta=dy/Math.max(1,row);
+ gesture.v=.38*gesture.v+.62*(delta/dt);gesture.y=e.clientY;gesture.last=now;
+ if(reduced.matches){goal+=delta;phase=Math.round(goal);}else{goal=phase+=delta;}
+ feedback(clamp(Math.abs(delta)*2.5,.08,1));paint(true);
+},{passive:true});
+function release(e){
+ if(!gesture||e.pointerId!==gesture.id)return;
+ if(gesture.moved){
+  const coast=!reduced.matches&&e.type!=='pointercancel'&&performance.now()-gesture.last<100?clamp(gesture.v*150,-3.8,3.8):0;
+  goal=Math.round(goal+coast);dragClickUntil=performance.now()+300;requestFrame();
+ }
+ gesture=null;
+}
+wheel.addEventListener('pointerup',release);wheel.addEventListener('pointercancel',release);wheel.addEventListener('lostpointercapture',release);
+wheel.addEventListener('focusin',stopAuto);
+wheel.addEventListener('focusout',e=>{const item=e.target.closest?.('.lab-wheel-item');if(item&&item!==active)item.setAttribute('aria-hidden','true');});
 wheel.addEventListener('keydown',e=>{
  if(!ready||!['ArrowUp','ArrowDown'].includes(e.key))return;
- e.preventDefault();stop();
- step(e.key==='ArrowDown'?1:-1,e.target!==wheel);
+ e.preventDefault();stopAuto();
+ if(e.target!==wheel)wheel.focus({preventScroll:true});
+ goal=Math.round(goal)+(e.key==='ArrowDown'?1:-1);feedback(.35);requestFrame();
 });
-wheel.addEventListener('scroll',()=>{
- if(!ready)return;
- clearTimeout(settle);
- settle=setTimeout(()=>{
-  if(!row)return;
-  const index=position();select(index,manual);target=normalize(index);
- },120);
-},{passive:true});
 wheel.addEventListener('click',e=>{
- const card=e.target.closest('.lab-wheel-item');
- if(!card)return;
- const index=slots.indexOf(card);
- if(index!==current){e.preventDefault();stop();go(index,{haptic:true});return;}
- if(card.dataset.product==='kash')stop();
+ const item=e.target.closest('.lab-wheel-item');if(!item)return;
+ if(performance.now()<dragClickUntil){e.preventDefault();return;}
+ if(item!==active){e.preventDefault();stopAuto();goal=items.indexOf(item)-count;feedback(.30);requestFrame();}
 });
+function playback(){if(document.hidden||reduced.matches){clearInterval(auto);auto=0;}else startAuto();}
 new ResizeObserver(layout).observe(wheel);
 new MutationObserver(layout).observe(hero,{attributes:true,attributeFilter:['data-athr']});
-still.addEventListener('change',playback);document.addEventListener('visibilitychange',playback);
-layout();
+reduced.addEventListener('change',playback);document.addEventListener('visibilitychange',playback);layout();
 })();
 </script></body></html>
