@@ -33,7 +33,7 @@ body.frontier-lab .lockup > a.frontier-dual-link:is(:link,:visited,:hover,:focus
 .lab-faq{position:absolute;inset-inline:0;bottom:calc(100% + clamp(12px,3dvh,28px));z-index:2;color:#eee9e1}
 .frontier-hero:not([data-athr="done"]) .lab-faq,.lab-faq[hidden]{display:none}
 html[data-theme="light"] .lab-faq{color:#28241f}
-.lab-faq-stream{position:relative;height:var(--faq-room,0px);overflow:hidden;pointer-events:none;mask-image:linear-gradient(to bottom,transparent,#000 23px,#000)}
+.lab-faq-stream{position:relative;height:var(--faq-room,0px);overflow:hidden;pointer-events:none;mask-image:linear-gradient(to bottom,transparent,#000 12px,#000)}
 .lab-faq-trail{position:absolute;inset:auto 0 8px;display:grid;gap:13px;overflow-wrap:anywhere;font:400 clamp(12px,3vw,14px)/1.45 system-ui,sans-serif}
 .lab-faq-turn{display:grid;gap:5px;margin:0;transition:opacity .45s}
 .lab-faq-turn p{margin:0}.lab-faq-q{opacity:.68;font-size:.87em}
@@ -170,7 +170,7 @@ const answers=[
 ];
 const fallback='This is a local FAQ preview. Try asking about ALCHMY, AKASHK, FEURAN, or the squared circle.';
 function layout(){
-  const available=Math.floor(hero.getBoundingClientRect().top-mast.getBoundingClientRect().bottom-18);
+  const available=Math.floor(hero.getBoundingClientRect().top-mast.getBoundingClientRect().bottom-8);
   wrap.hidden=hero.dataset.athr!=='done'||available<74;
   if(wrap.hidden)return;
   const gap=parseFloat(getComputedStyle(wrap).bottom)||12;
