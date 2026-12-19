@@ -135,7 +135,7 @@ ${route==='index.html' ? `    // Choose once before the browser can download a d
   <link rel="icon" href="plenum-mark.svg?v=knot-1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
   <link rel="stylesheet" href="journal.css?v=${journalStyles[route] ?? 'nav-1'}-weave1">
-  <link rel="stylesheet" href="../masthead.css?v=solid-1">${route === 'p-vs-np.html' || route === 'index.html' ? '\n  <link rel="stylesheet" href="p-vs-np.css?v=' + (route === 'p-vs-np.html' ? 'sections-1' : 'tree-2-atlas') + '">' : ''}
+  <link rel="stylesheet" href="../masthead.css?v=plum-1">${route === 'p-vs-np.html' || route === 'index.html' ? '\n  <link rel="stylesheet" href="p-vs-np.css?v=' + (route === 'p-vs-np.html' ? 'sections-1' : 'tree-2-atlas') + '">' : ''}
 ${route === 'index.html' || forms.some(f=>route===f.id+'.html') ? '  <link rel="stylesheet" href="forms.css?v=direct-1"><script type="module" src="form-view.js?v=gallery-2"></script>\n' : ''}  <link rel="stylesheet" href="../atlas.css?v=caret-1">
   <link rel="stylesheet" href="edition.css${route === 'p-vs-np.html' ? '?v=sections-1' : ''}">
   <script defer src="../scroll.js"></script>
