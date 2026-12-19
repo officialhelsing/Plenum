@@ -6,6 +6,18 @@ body.frontier-lab #lab-crosswind-toggle{position:absolute;right:max(16px,env(saf
 body.frontier-lab #lab-crosswind-toggle:hover,body.frontier-lab #lab-crosswind-toggle:focus-visible{border-color:currentColor}
 html[data-theme="light"] body.frontier-lab #lab-crosswind-toggle{color:#555}
 @media(prefers-reduced-motion:reduce){body.frontier-lab #lab-crosswind{transition:none}}
+
+/* Let the last frame dissolve as the wordmark resolves in the same position. */
+@media(prefers-reduced-motion:no-preference){
+ body.frontier-lab .frontier-hero[data-athr="done"] .lockup{animation:lab-wordmark-arrive 900ms cubic-bezier(.2,.65,.27,1) both}
+ body.frontier-lab .frontier-hero[data-athr="done"] .frontier-film{transition:opacity 420ms ease-out,visibility 0s linear 420ms}
+}
+@keyframes lab-wordmark-arrive{
+ 0%{opacity:0;filter:blur(5px);transform:scale(.985)}
+ 22%{opacity:.16}
+ 72%{opacity:.88;filter:blur(.65px)}
+ 100%{opacity:1;filter:none;transform:none}
+}
 </style></head><body class="frontier-lab"><!-- masthead:start -->
 <header class="mast"><div class="identity"><a class="brand" href="../" aria-label="Plenum home"><span class="brand-word">Plenum</span></a><a class="division-name" href="./">Lab</a></div><nav class="fleet-navigation" aria-label="Main navigation"><a href="../research/">Research</a><a href="./" aria-current="page">Lab</a><button class="fleet-angel" type="button" data-home-theme aria-label="Light mode" aria-pressed="false" title="Switch to light mode" disabled><svg aria-hidden="true" width="24" height="22" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
       <ellipse cx="14" cy="5" rx="4" ry="1.65"/>
