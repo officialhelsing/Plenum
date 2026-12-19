@@ -115,6 +115,12 @@
 <link rel="stylesheet" href="home-angel.css?v=inline-layout-1">
 <link rel="stylesheet" href="fleet-intro.css?v=terminal-3">
 <link rel="stylesheet" href="company-footer.css?v=2">
+<style>
+  html[data-entrance] body.plenum-home > .company-footer { opacity: 0; visibility: hidden; }
+  @media (prefers-reduced-motion: no-preference) {
+    body.plenum-home > .company-footer { transition: opacity 280ms ease; }
+  }
+</style>
 </head><body class="plenum-home">
 <!-- masthead:start -->
 <header class="mast"><div class="identity"><a class="brand" href="./" aria-label="Plenum home"><span class="brand-word">Plenum</span></a></div><nav class="fleet-navigation" aria-label="Main navigation"><a href="lab/">Lab</a><a href="research/">Research</a><button class="fleet-angel" type="button" data-home-theme aria-label="Light mode" aria-pressed="false" title="Switch to light mode" disabled><svg aria-hidden="true" width="24" height="22" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
