@@ -82,40 +82,28 @@
 })();</script>
 <!-- motion:end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plenum</title><meta name="description" content="Plenum is the parent organization of Plenum Research, an autonomous superintelligence company studying how machines choose what to investigate."><link rel="canonical" href="https://officialhelsing.github.io/Plenum/">
+<title>Plenum</title><meta name="description" content="Plenum publishes research and builds tools for making machine reasoning easier to inspect, verify, and hand off."><link rel="canonical" href="https://officialhelsing.github.io/Plenum/">
 <meta name="color-scheme" content="dark light"><meta name="theme-color" content="#000000">
-<meta property="og:site_name" content="Plenum"><meta property="og:title" content="Plenum"><meta property="og:description" content="Plenum is the parent organization of Plenum Research, an autonomous superintelligence company studying how machines choose what to investigate."><meta property="og:url" content="https://officialhelsing.github.io/Plenum/"><meta property="og:type" content="website">
+<meta property="og:site_name" content="Plenum"><meta property="og:title" content="Plenum"><meta property="og:description" content="Plenum publishes research and builds tools for making machine reasoning easier to inspect, verify, and hand off."><meta property="og:url" content="https://officialhelsing.github.io/Plenum/"><meta property="og:type" content="website">
 <link rel="icon" href="plenum-mark.svg" sizes="any" type="image/svg+xml"><link rel="apple-touch-icon" href="plenum-icon.png" sizes="180x180">
-<script>
-  (() => {
-    const root = document.documentElement;
-    const kind = performance.getEntriesByType('navigation')[0]?.type;
-    const returnLink = location.hash === '#home';
-    const internal = document.referrer && new URL(document.referrer).origin === location.origin;
-    if (returnLink) history.replaceState(history.state, '', location.pathname + location.search);
-    if (returnLink || kind === 'back_forward' || (internal && kind !== 'reload')) {
-      root.dataset.entered = '';
-      return;
-    }
-    if (matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)').matches) return;
-    root.dataset.entrance = 'pending';
-    setTimeout(() => {
-      if (root.dataset.entrance === 'pending') delete root.dataset.entrance;
-    }, 2800);
-  })();
-</script>
-<link rel="preload" href="feuran.webp" as="image">
 <link rel="stylesheet" href="site.css?v=lines-4">
 <link rel="stylesheet" href="masthead.css?v=plenum-field-3">
 <script defer src="scroll.js"></script>
 <script src="home-theme.js?v=solid-1"></script>
-<link rel="stylesheet" href="feuran.css?v=wordmark-4">
-<script type="module" src="feuran.js?v=angel-home-3"></script>
 <link rel="stylesheet" href="atlas.css?v=caret-1">
-<link rel="stylesheet" href="home-angel.css?v=inline-layout-1">
-<link rel="stylesheet" href="fleet-intro.css?v=terminal-3">
 
-<link rel="stylesheet" href="./company-nav.css?v=1"><script defer src="./company-nav.js?v=1"></script></head><body class="plenum-home">
+<link rel="stylesheet" href="./company-nav.css?v=1"><script defer src="./company-nav.js?v=1"></script><style>
+.plenum-overview{box-sizing:border-box;width:min(calc(100% - clamp(2.5rem,8vw,8.5rem)),78rem);margin-inline:auto;padding-block:clamp(2.75rem,11vh,8.5rem) 3rem}
+.overview-lead{max-width:44rem}
+.overview-lead h1{margin:0;font:500 clamp(3.75rem,12vw,9rem)/.92 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.085em}
+.overview-lead p{margin:1.4rem 0 0;max-width:36ch;font:400 clamp(1.15rem,2.2vw,1.55rem)/1.48 "Helvetica Neue",Arial,sans-serif;color:light-dark(#48494d,#bcbec5)}
+.overview-pathways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.8rem,3vw,2.5rem);margin-top:clamp(2rem,7vh,5rem)}
+.overview-pathways a{display:grid;align-content:start;gap:.38rem;padding:.9rem 0 0;border-top:1px solid light-dark(#d6d7da,#393b41);color:inherit;text-decoration:none}
+.overview-pathways a:hover strong,.overview-pathways a:focus-visible strong{text-decoration:underline;text-underline-offset:.2em}
+.overview-pathways strong{font:600 1rem/1.4 "Helvetica Neue",Arial,sans-serif}
+.overview-pathways span{font:400 .9rem/1.45 "Helvetica Neue",Arial,sans-serif;color:light-dark(#48494d,#bcbec5)}
+@media(max-width:39rem){.overview-pathways{grid-template-columns:1fr;gap:1rem}}
+</style></head><body class="plenum-home">
 <!-- masthead:start -->
 <header class="mast"><div class="identity"><a class="brand" href="./" aria-label="Plenum home"><span class="brand-word">Plenum</span></a></div><nav class="fleet-navigation" aria-label="Main navigation"><details class="company-nav"><summary>Menu</summary><ul><li><a href="./research/">Research</a></li><li><a href="./" aria-current="page">Plenum</a></li><li><a href="./plum/">Plum</a></li><li><a href="./lab/">Lab</a></li></ul></details><button class="fleet-angel" type="button" data-home-theme aria-label="Light mode" aria-pressed="false" title="Switch to light mode" disabled><svg aria-hidden="true" width="24" height="22" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
       <ellipse cx="14" cy="5" rx="4" ry="1.65"/>
@@ -123,15 +111,16 @@
       <path d="M14.1 19C15 11 20 12 26.2 7.2c-.6 4-2.4 7-6.7 8.3M23 14c-1.2 3.8-4 5.6-7 6.2"/>
     </svg></button></nav></header>
 <!-- masthead:end -->
-<button class="skip-entrance" type="button" aria-label="Skip FEURAN animation"><span>Skip</span></button>
-<main id="main" class="landing landing-angel-only">
-  <section class="wrap landing-intro" aria-labelledby="landing-title" style="grid-template-columns:minmax(0,1fr);grid-template-rows:auto;place-items:center;padding-block:1rem;gap:0">
-    <h1 id="landing-title" hidden>Plenum</h1>
-    <a class="feuran" href="feuran.html" data-feuran-destination style="width:min(100%,calc((100svh - var(--mast-height) - 2rem)*1.08),57rem);min-width:0" aria-label="FEURAN, Plenum’s verification engine">
-      <canvas aria-hidden="true" hidden></canvas>
-      <span class="feuran-compass" aria-hidden="true"><span class="feuran-dial"></span></span>
-    </a>
+<main id="main" class="plenum-overview">
+  <section class="overview-lead" aria-labelledby="landing-title">
+    <h1 id="landing-title">Plenum</h1>
+    <p>Plenum publishes research and builds tools for making machine reasoning easier to inspect, verify, and hand off.</p>
   </section>
+  <nav class="overview-pathways" aria-label="Explore Plenum">
+    <a href="./research/"><strong>Research</strong><span>Read the papers, methods, and open questions.</span></a>
+    <a href="./lab/"><strong>Lab</strong><span>Explore the tools and prototypes.</span></a>
+    <a href="./feuran.html"><strong>FEURAN</strong><span>Meet the engine that checks claims against evidence.</span></a>
+  </nav>
 </main>
 
 
