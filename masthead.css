@@ -154,11 +154,11 @@ body > .mast:has(> .fleet-navigation){grid-template:"identity nav" auto / minmax
 html body:has(main.landing) > header.mast:has(> .fleet-navigation){grid-template:"identity nav" auto / minmax(0,1fr) auto}
 html body:has(main.landing) > .mast > .fleet-navigation{margin-right:0}
 
-/* Plenum plum: keep the name as the link label, with a decorative shared mark. */
+/* Plenum identity uses the angel formerly drawn in the theme toggle. */
 .mast .brand:has(> .brand-word)::before{
  content:"";display:block;flex:0 0 auto;width:1.2rem;height:1.2rem;
- background-color:#c7a2dc;-webkit-mask:url("./plenum-plum.svg") center/contain no-repeat;
- mask:url("./plenum-plum.svg") center/contain no-repeat;
+ background-color:#c7a2dc;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20aria-hidden%3D%22true%22%20width%3D%2224%22%20height%3D%2222%22%20viewBox%3D%220%200%2028%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.55%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cellipse%20cx%3D%2214%22%20cy%3D%225%22%20rx%3D%224%22%20ry%3D%221.65%22%2F%3E%3Cpath%20d%3D%22M13.9%2019C13%2011%208%2012%201.8%207.2c.6%204%202.4%207%206.7%208.3M5%2014c1.2%203.8%204%205.6%207%206.2%22%2F%3E%3Cpath%20d%3D%22M14.1%2019C15%2011%2020%2012%2026.2%207.2c-.6%204-2.4%207-6.7%208.3M23%2014c-1.2%203.8-4%205.6-7%206.2%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20aria-hidden%3D%22true%22%20width%3D%2224%22%20height%3D%2222%22%20viewBox%3D%220%200%2028%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.55%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cellipse%20cx%3D%2214%22%20cy%3D%225%22%20rx%3D%224%22%20ry%3D%221.65%22%2F%3E%3Cpath%20d%3D%22M13.9%2019C13%2011%208%2012%201.8%207.2c.6%204%202.4%207%206.7%208.3M5%2014c1.2%203.8%204%205.6%207%206.2%22%2F%3E%3Cpath%20d%3D%22M14.1%2019C15%2011%2020%2012%2026.2%207.2c-.6%204-2.4%207-6.7%208.3M23%2014c-1.2%203.8-4%205.6-7%206.2%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;
 }
 :root[data-theme="light"] .mast .brand:has(> .brand-word)::before{background-color:#704287}
 @media(max-width:48rem){.mast .brand:has(> .brand-word)::before{width:1rem;height:1rem}}
@@ -169,3 +169,16 @@ html body:has(main.landing) > .mast > .fleet-navigation{margin-right:0}
 }
 .mast .identity > .brand:has(> .brand-word){column-gap:calc(var(--plenum-lockup-gap,.5rem) - .095rem)}
 @media(max-width:48rem){.mast .identity:has(> .brand > .brand-word){--plenum-lockup-gap:.35rem}}
+
+/* Offer the theme the button will switch to. Keep its native focus and theme handler. */
+.mast .fleet-angel[data-home-theme] > svg{display:none}
+.mast .fleet-angel[data-home-theme]::before{
+ content:"";display:block;width:1.25rem;height:1.25rem;background:currentColor;
+ --theme-symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.55%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M12%202v2m0%2016v2M2%2012h2m16%200h2M4.93%204.93l1.42%201.42m11.3%2011.3%201.42%201.42m0-14.14-1.42%201.42m-11.3%2011.3-1.42%201.42%22%2F%3E%3C%2Fsvg%3E");
+ -webkit-mask:var(--theme-symbol) center/contain no-repeat;
+ mask:var(--theme-symbol) center/contain no-repeat;
+}
+:root[data-theme="light"] .mast .fleet-angel[data-home-theme]::before{--theme-symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.55%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20.9%2013.35A9%209%200%200%201%2010.65%203.1a9%209%200%201%200%2010.25%2010.25Z%22%2F%3E%3C%2Fsvg%3E")}
+@media(forced-colors:active){
+ .mast .fleet-angel[data-home-theme]::before{background:ButtonText;forced-color-adjust:none}
+}
