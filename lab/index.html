@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Plenum Lab</title><link rel="icon" href="../plenum-mark.svg"><link rel="stylesheet" href="lab.css?v=frontier-9"><link rel="stylesheet" href="../masthead.css?v=solid-1"><link rel="stylesheet" href="../fleet-intro.css?v=terminal-3"><script defer src="../fleet-intro.js?v=terminal-3"></script><script defer src="frontier.js?v=4" onerror="const reveal=()=>{const hero=document.querySelector('.frontier-hero');if(hero?.dataset.athr==='waiting')hero.dataset.athr='done';};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',reveal,{once:true});else reveal();"></script><link rel="stylesheet" href="light.css?v=1"><link rel="stylesheet" href="nav.css?v=1"><style id="lab-crosswind-css">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-visual"><meta name="color-scheme" content="dark"><title>Plenum Lab</title><link rel="icon" href="../plenum-mark.svg"><link rel="stylesheet" href="lab.css?v=frontier-9"><link rel="stylesheet" href="../masthead.css?v=solid-1"><link rel="stylesheet" href="../fleet-intro.css?v=terminal-3"><script defer src="../fleet-intro.js?v=terminal-3"></script><script defer src="frontier.js?v=4" onerror="const reveal=()=>{const hero=document.querySelector('.frontier-hero');if(hero?.dataset.athr==='waiting')hero.dataset.athr='done';};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',reveal,{once:true});else reveal();"></script><link rel="stylesheet" href="light.css?v=1"><link rel="stylesheet" href="nav.css?v=1"><style id="lab-crosswind-css">
 body.frontier-lab #lab-crosswind{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .65s ease}
 body.frontier-lab main.crosswind-ready #lab-crosswind{opacity:1}
 body.frontier-lab .frontier-hero{z-index:1}
@@ -30,18 +30,23 @@ html[data-theme="light"] .frontier-dual-link .frontier-chain{--frontier-wordmark
 body.frontier-lab .lockup > a.frontier-dual-link,
 body.frontier-lab .lockup > a.frontier-dual-link:is(:link,:visited,:hover,:focus,:active){text-decoration:none!important}
 </style><noscript><style>body.frontier-lab .frontier-hero:not([data-athr="done"]) .lockup{opacity:1;visibility:visible;pointer-events:auto}</style></noscript><style id="lab-faq-style">
+body.frontier-lab > main[data-faq-keyboard="on"]{bottom:auto;height:var(--faq-fixed-height)}
+body.frontier-lab > main[data-faq-keyboard="on"] .frontier-hero[data-athr="done"]{--frontier-width:var(--faq-fixed-width);top:var(--faq-fixed-top);transform:var(--faq-fixed-transform)}
+body.frontier-lab > main[data-faq-keyboard="on"] .lab-faq{bottom:var(--faq-fixed-gap)}
+body.frontier-lab > main[data-faq-keyboard="on"] .overview-perpetual-rain,body.frontier-lab > main[data-faq-keyboard="on"] .overview-perpetual-track svg{height:var(--faq-fixed-height)}
+body.frontier-lab > main[data-faq-keyboard="on"] .overview-perpetual-track{height:calc(2 * var(--faq-fixed-height))}
 .lab-faq{position:absolute;inset-inline:0;bottom:calc(100% + var(--faq-gap,clamp(12px,3dvh,28px)));z-index:2;color:#eee9e1}
 .frontier-hero:not([data-athr="done"]) .lab-faq,.lab-faq[hidden]{display:none}
 @media(min-height:380px){
- body.frontier-lab .frontier-hero[data-athr="done"]{--faq-gap:clamp(12px,3dvh,28px);top:calc(50% + 22.5px + var(--faq-gap));transform:translateX(-50%)}
+ body.frontier-lab .frontier-hero[data-athr="done"]{--faq-gap:clamp(12px,3dvh,28px);top:calc(50% + 22px + var(--faq-gap));transform:translateX(-50%)}
 }
 html[data-theme="light"] .lab-faq{color:#28241f}
 .lab-faq-stream{position:relative;height:var(--faq-room,0px);overflow:hidden;pointer-events:none;--faq-fade:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.24) 7px,rgba(0,0,0,.76) 20px,#000 34px);-webkit-mask-image:var(--faq-fade);mask-image:var(--faq-fade)}
 .lab-faq-trail{position:absolute;inset:auto 0 8px;display:grid;gap:13px;overflow-wrap:anywhere;font:400 clamp(12px,3vw,14px)/1.45 system-ui,sans-serif}
 .lab-faq-turn{display:grid;gap:5px;margin:0;transition:opacity .45s}
 .lab-faq-turn p{margin:0}.lab-faq-q{opacity:.68;font-size:.87em}
-.lab-faq-form{display:flex;gap:4px;align-items:center;background:transparent;border-block-end:1px solid currentColor}
-.lab-faq-form:focus-within{outline:1px solid currentColor;outline-offset:4px}
+.lab-faq-form{display:flex;gap:4px;align-items:center;background:transparent;border:0}
+.lab-faq-form:has(button:focus-visible){outline:1px solid currentColor;outline-offset:4px}
 .lab-faq-form input,.lab-faq-form button{color:inherit;font:inherit;background:transparent;border:0;min-height:44px}
 .lab-faq-form input{flex:1;min-width:0;padding-inline:4px;font-size:16px;outline:none}
 .lab-faq-form input::placeholder{color:inherit;opacity:.68;font-size:clamp(10px,2.9vw,13px)}
@@ -214,8 +219,42 @@ function startDemo(){
   }
   tick=setTimeout(()=>type(0,1),1150);
 }
+const stage=hero.parentElement;
+const touchInput=matchMedia('(any-pointer: coarse)');
+const viewport=window.visualViewport;
+let pinned=null, releaseTimer=0;
+function pinForKeyboard(){
+  clearTimeout(releaseTimer);
+  if(!touchInput.matches||pinned||wrap.hidden)return;
+  const before=getComputedStyle(hero), bounds=stage.getBoundingClientRect();
+  const gap=getComputedStyle(wrap).bottom;
+  pinned={width:document.documentElement.clientWidth,visualHeight:viewport?.height||window.innerHeight};
+  stage.style.setProperty('--faq-fixed-height',bounds.height+'px');
+  stage.style.setProperty('--faq-fixed-top',before.top);
+  stage.style.setProperty('--faq-fixed-width',before.width);
+  stage.style.setProperty('--faq-fixed-transform',before.transform);
+  stage.style.setProperty('--faq-fixed-gap',gap);
+  stage.dataset.faqKeyboard='on';
+}
+function unpin(){
+  if(!pinned)return;
+  clearTimeout(releaseTimer);
+  pinned=null;
+  delete stage.dataset.faqKeyboard;
+  for(const key of ['height','top','width','transform','gap'])stage.style.removeProperty('--faq-fixed-'+key);
+  layout();
+}
+function viewportChanged(){
+  if(!pinned){layout();return;}
+  if(Math.abs(document.documentElement.clientWidth-pinned.width)>32){unpin();return;}
+  if(document.activeElement!==field&&(viewport?.height||window.innerHeight)>=pinned.visualHeight-24)unpin();
+}
+field.addEventListener('pointerdown',pinForKeyboard);
+field.addEventListener('focus',pinForKeyboard);
+field.addEventListener('blur',()=>{clearTimeout(releaseTimer);releaseTimer=setTimeout(unpin,650);});
+field.addEventListener('pointercancel',()=>{if(document.activeElement!==field)unpin();});
 const obs=new ResizeObserver(layout);obs.observe(hero);obs.observe(mast);
 new MutationObserver(layout).observe(hero,{attributes:true,attributeFilter:['data-athr']});
-window.addEventListener('resize',layout);window.visualViewport?.addEventListener('resize',layout);layout();
+window.addEventListener('resize',viewportChanged);viewport?.addEventListener('resize',viewportChanged);layout();
 })();
 </script></body></html>
