@@ -106,6 +106,12 @@
  const stopTimer=()=>{clearTimeout(timer);timer=0;};
  const finish=()=>{if(finished)return;finished=true;stopTimer();video.pause();hero.dataset.athr='done';};
  const guard=()=>{stopTimer();if(!finished&&!document.hidden)timer=setTimeout(finish,3000);};
+ // The pinned film completes the geometry at 5.2s and begins removing
+ // guides at 5.4s. Freeze that complete drawing and fade its whole layer.
+ const dissolveTogether=mediaTime=>{
+  if(finished||document.hidden||document.body.dataset.fleetOpening==='1'||video.paused||video.seeking)return;
+  if(Number.isFinite(video.duration)&&Math.abs(video.duration-16.125)<=.025&&mediaTime>=5.34)finish();
+ };
  function sync(){
   if(finished)return;
   if(reduced.matches){finish();return;}
@@ -120,7 +126,14 @@
   });
  }
  video.addEventListener('playing',()=>{if(!finished){hero.dataset.athr='playing';guard();}});
- video.addEventListener('timeupdate',guard);
+ video.addEventListener('timeupdate',()=>{guard();dissolveTogether(video.currentTime);});
+ if(typeof video.requestVideoFrameCallback==='function'){
+  const frame=(_,metadata)=>{
+   dissolveTogether(metadata.mediaTime);
+   if(!finished)video.requestVideoFrameCallback(frame);
+  };
+  video.requestVideoFrameCallback(frame);
+ }
  video.addEventListener('ended',finish,{once:true});
  video.addEventListener('error',finish,{once:true});
  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['data-fleet-opening']});
