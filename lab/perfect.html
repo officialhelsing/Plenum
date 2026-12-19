@@ -181,6 +181,14 @@
         }
         @media (max-width: 768px) and (orientation: portrait) {
         }
+        #perfect-turn-prompt {
+            width:100%;max-width:calc(100vw - 3rem);margin:0 auto;padding:0;
+            font-size:clamp(.875rem,4vw,1rem);font-weight:500;line-height:1.35;
+            letter-spacing:normal;text-align:center;
+        }
+        @media (max-width: 768px) and (orientation: portrait) {
+            body:not(.card-latched) .responsive-scaler { transform:none!important }
+        }
         .card-reset {
             position:fixed;z-index:26;right:max(.8rem,env(safe-area-inset-right));
             bottom:max(.65rem,env(safe-area-inset-bottom));
@@ -256,9 +264,7 @@
                 <div class="portrait-content w-full flex-col items-center justify-center text-center space-y-2">
                     <div class="relative inline-flex flex-col items-center text-center">
                         <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(214,209,198,0.96)_35%,rgba(214,209,198,0.78)_65%,transparent_100%)] blur-md -z-10 pointer-events-none"></div>
-                        <h2 id="perfect-turn-prompt" tabindex="-1" class="serif-title text-center text-charcoal text-[1.35rem] sm:text-[1.6rem] md:text-[1.85rem] font-light leading-[1.22] tracking-tight py-1">
-                            TURN ME FOR BUSINESS CARD
-                        </h2>
+                        <h2 id="perfect-turn-prompt" tabindex="-1" class="serif-title">Turn me for business card.</h2>
                     </div>
                 </div>
 
