@@ -35,6 +35,11 @@ h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:.16em 0 0;line-height:1.13;letter-s
 .disclosure p:last-child{margin-bottom:.18rem}.receipt-link{color:var(--accent);font-weight:650}
 .wallet-footer{padding:.95rem .15rem 0;color:var(--muted);font-size:.78rem;display:flex;justify-content:space-between;gap:.4rem 1rem;flex-wrap:wrap}
 @media(max-width:40rem){.grid{grid-template-columns:1fr;gap:.75rem}.balance{min-height:12.6rem}.wallet{padding-top:.55rem}}
+.wallet-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}.wallet-actions a{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.55rem .9rem;border:1px solid var(--edge);border-radius:999px;text-decoration:none;font-size:.84rem;font-weight:630;background:var(--panel)}.wallet-actions a:first-child{background:var(--accent);color:var(--bg)}.wallet-actions a:hover{border-color:var(--accent)}
+.wallet-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.wallet-grid .panel{scroll-margin-top:1rem}
+.activity-record{border:1px solid var(--edge);border-radius:.85rem;background:var(--bg);overflow:hidden}.activity-record summary{display:flex;align-items:center;gap:.52rem;padding:.75rem;min-height:56px;cursor:pointer;list-style:none}.activity-record summary::-webkit-details-marker{display:none}.activity-record summary:focus-visible{outline-offset:-3px}.activity-record summary::after{content:"+";color:var(--accent);font-weight:650}.activity-record[open] summary::after{content:"−"}.record-title,.activity-record time{display:block}.record-title{font-weight:675;letter-spacing:-.02em}.activity-record time{font-size:.74rem;color:var(--muted)}.activity-record .status{white-space:normal;text-align:center;line-height:1.15}
+.receipt-body{padding:.82rem;border-top:1px solid var(--edge)}.receipt-body dl{margin:0 0 .95rem}.receipt-body dl div{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;padding:.36rem 0}.receipt-body dt{color:var(--muted);font-size:.8rem}.receipt-body dd{margin:0;font-size:.78rem;text-align:right;font-family:ui-monospace,monospace}.receipt-body p,.panel-note{font-size:.81rem;color:var(--muted);margin:0 0 .8rem}.receipt-link{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:40rem){.wallet-grid{grid-template-columns:1fr}}
 </style></head><body>
 <!-- masthead:start -->
 <header class="mast"><div class="identity"><a class="brand" href="../" aria-label="Plenum home"><span class="brand-word">Plenum</span></a><a class="division-name" href="./">Lab</a></div><nav class="fleet-navigation" aria-label="Main navigation"><a href="./" aria-current="page">Lab</a><a href="../research/">Research</a><button class="fleet-angel" type="button" data-home-theme aria-label="Light mode" aria-pressed="false" title="Switch to light mode" disabled><svg aria-hidden="true" width="24" height="22" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
@@ -43,22 +48,29 @@ h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:.16em 0 0;line-height:1.13;letter-s
       <path d="M14.1 19C15 11 20 12 26.2 7.2c-.6 4-2.4 7-6.7 8.3M23 14c-1.2 3.8-4 5.6-7 6.2"/>
     </svg></button></nav></header><script src="../home-theme.js?v=fleet-1"></script>
 <!-- masthead:end -->
-<main class="wallet" data-kash-layout="wallet-2">
+<main class="wallet" data-kash-layout="wallet-3">
 <header class="wallet-head"><div><p class="eyebrow">The Kompute Credit</p><h1>KASH Wallet</h1></div><div class="wallet-mark" aria-hidden="true"><svg viewBox="0 0 36 7" width="105" height="21" focusable="false"><path data-kash-mark="mint" fill="currentColor" shape-rendering="crispEdges" d="M0 5h11v2H0zM1 2h7v2H1zM5.5 0H11v1H5.5zM8 1h3v3H8z"/><path transform="translate(13 0)" fill="currentColor" shape-rendering="crispEdges" d="M0 0h1v1h-1zM4 0h1v1h-1zM0 1h1v1h-1zM3 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM0 5h1v1h-1zM3 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM6 6h1v1h-1zM10 6h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM12 1h1v1h-1zM12 2h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 4h1v1h-1zM16 5h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM18 0h1v1h-1zM22 0h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM18 6h1v1h-1zM22 6h1v1h-1z"/></svg></div></header>
 <section class="balance" aria-label="Kompute Credits issued">
   <div><p class="eyebrow">Credits issued in this pilot</p><p class="amount">0 <span>KASH</span></p><small>No transferable balance or payouts.</small></div>
   <span class="status">Read-only pilot</span>
 </section>
-<div class="grid">
-  <section class="panel" aria-labelledby="hardware">
+<nav class="wallet-actions" aria-label="Wallet shortcuts"><a href="#activity">Activity <span aria-hidden="true">↓</span></a><a href="#hardware">Hardware <span aria-hidden="true">↓</span></a></nav>
+<div class="grid wallet-grid">
+<section class="panel" aria-labelledby="activity">
+  <h2 id="activity">Activity</h2><p class="panel-note">Recorded compute, not payment history.</p>
+  <details class="activity-record">
+    <summary><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h10a1 1 0 0 1 1 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 0 1 1-1z"/><path d="m9 11 2 2 4-4"/></svg></span><span class="row-copy"><span class="record-title">First Motion</span><time datetime="2026-12-19T16:57:59.0457881Z">Dec 19, 2026 · 16:57 UTC</time></span><span class="status">Result checked</span></summary>
+    <div class="receipt-body">
+      <dl><div><dt>Runtime</dt><dd>Qwen3 14B (local)</dd></div><div><dt>Expected sum</dt><dd>237</dd></div><div><dt>Observed sum</dt><dd>237</dd></div><div><dt>KASH issued</dt><dd>0 KASH</dd></div></dl>
+      <p>A separate arithmetic check accepted the result. This receipt does not verify continuous uptime or record a settlement.</p>
+      <a class="receipt-link" href="receipts/first-motion.json">Open compute receipt ↗</a>
+    </div>
+  </details>
+</section>
+<section class="panel" aria-labelledby="hardware">
     <h2 id="hardware">Hardware</h2>
-    <div class="row"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M12 16v4m-4 0h8"/></svg></span><div class="row-copy"><h3>Calvin</h3><p>Ryan Stanton Baker · ALCHMY local compute</p></div><span class="status">Run verified</span></div>
+    <div class="row"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M12 16v4m-4 0h8"/></svg></span><div class="row-copy"><h3>Calvin</h3><p>Ryan Stanton Baker · ALCHMY local compute</p></div><span class="status">Recorded run</span></div>
     <details class="disclosure"><summary>Hardware pairing status</summary><p>Web pairing isn’t connected. Calvin’s completed run does not verify ongoing uptime.</p></details>
-  </section>
-  <section class="panel" aria-labelledby="activity">
-    <h2 id="activity">Activity</h2>
-    <div class="row"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h10a1 1 0 0 1 1 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 0 1 1-1z"/><path d="m9 11 2 2 4-4"/></svg></span><div class="row-copy"><h3>First Motion</h3><p><time datetime="2026-12-19T16:57:59.0457881Z">Dec 19, 2026 · 16:57 UTC</time></p></div><span class="status">Verified</span></div>
-    <details class="disclosure"><summary>View compute details</summary><p>Local Qwen3 14B produced the correct result, independently checked by exact arithmetic. No KASH was issued.</p><p><a class="receipt-link" href="receipts/first-motion.json">Open compute receipt ↗</a></p></details>
   </section>
 </div>
 <footer class="wallet-footer"><span>Knowledge Accounting for Shared Hardware</span><a href="open-problems.html#verified-compute">AKASHK research record ↗</a></footer>
