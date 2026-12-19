@@ -1,83 +1,431 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-[#D6D1C6]">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#D6D1C6">
-<meta name="description" content="Perfect is Plenum’s financial research platform for commodity exposure, hedging scenarios, and quantitative risk.">
-<title>PRRFCT · Perfect</title>
-<link rel="icon" href="../plenum-mark.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light;--paper:#d6d1c6;--ink:#2d2b28;--muted:#544b40;--accent:#634d36;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Plus Jakarta Sans",system-ui,sans-serif}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
-::selection{background:#aca294;color:#251f1a}
-#contour-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
-.sheet{min-block-size:100vh;min-block-size:100svh;display:grid;align-items:center;justify-items:center;padding:max(2rem,env(safe-area-inset-top)) max(clamp(1.35rem,7vw,4rem),env(safe-area-inset-right)) max(2rem,env(safe-area-inset-bottom)) max(clamp(1.35rem,7vw,4rem),env(safe-area-inset-left))}
-.card{position:relative;isolation:isolate;width:min(100%,37rem)}
-.card::before{content:"";position:absolute;inset:-1rem -1.25rem;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,rgba(214,209,198,.97) 40%,rgba(214,209,198,.79) 66%,transparent 100%)}
-.kicker{display:flex;align-items:center;gap:.75rem;font-size:.66rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin:0 0 clamp(1.7rem,6vh,3.3rem)}
-.kicker::before{content:"";width:1.35rem;height:1px;background:#856c51}
-h1{font:500 clamp(4rem,13.2vw,8rem)/.77 var(--serif);letter-spacing:-.075em;margin:0 0 clamp(1.5rem,4vw,2.15rem);overflow-wrap:normal}
-.expansion{font:500 clamp(.78rem,2.6vw,.98rem)/1.6 var(--sans);letter-spacing:.02em;color:var(--accent);margin:0 0 .75rem}
-.lede{max-width:32rem;font:500 clamp(1.2rem,3.4vw,1.56rem)/1.24 var(--serif);margin:0;text-wrap:pretty}
-.footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.4rem 1rem;border-top:1px solid #a79a87;margin-top:clamp(1.65rem,5vh,2.9rem);padding-top:.2rem;color:var(--muted);font-size:.72rem;letter-spacing:.02em}
-.footer p{margin:.45rem 0}.footer nav{display:flex;flex-wrap:wrap;gap:.25rem 1rem}.footer a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;text-underline-offset:.25em}.footer a:hover{text-decoration:underline}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-@media(prefers-reduced-motion:no-preference){.card{animation:arrive .55s cubic-bezier(.16,1,.3,1) both}@keyframes arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}}
-@media(max-height:480px){.sheet{padding-block:max(1.2rem,env(safe-area-inset-top)) max(1.2rem,env(safe-area-inset-bottom))}.kicker{margin-bottom:1.25rem}h1{font-size:clamp(3.45rem,12vw,5.6rem);margin-bottom:1.2rem}.footer{margin-top:1rem}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRRFCT · Perfect</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: '#2D2B28',
+                        mutedGrey: '#6E685F',
+                        lightGrey: '#9E988F',
+                        paper: '#D6D1C6',
+                    },
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        html, body {
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            background-color: #D6D1C6;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        body {
+            color: #2D2B28;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .serif-title {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        #blank-view {
+            opacity: 1;
+            transition: opacity 1000ms cubic-bezier(0.16, 1, 0.3, 1);
+            background-color: #D6D1C6;
+        }
+
+        #landing-view {
+            opacity: 0;
+            transition: opacity 1000ms cubic-bezier(0.16, 1, 0.3, 1);
+            background-color: #D6D1C6;
+        }
+
+        @keyframes pageEntranceFade {
+            0% {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-entrance {
+            animation: pageEntranceFade 2500ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes subtleGreyShimmer {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .portrait-color-gradient {
+            background: linear-gradient(90deg, #2D2B28 0%, #6E5A44 30%, #8A7359 50%, #6E5A44 70%, #2D2B28 100%);
+            background-size: 250% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: subtleGreyShimmer 14s ease infinite;
+        }
+
+        #contour-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 2500ms ease-in-out;
+        }
+
+        .section-screen {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            padding: 3rem 1.5rem;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .scale-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+        }
+
+        .responsive-scaler {
+            width: 100%;
+            max-width: 38.45rem;
+            transform-origin: center;
+            transition: transform 0.1s ease-out;
+        }
+
+        .main-heading-text {
+            text-align: justify;
+            text-align-last: justify;
+            -moz-text-align-last: justify;
+        }
+
+        .desktop-content {
+            display: flex !important;
+            flex-direction: column;
+        }
+
+        .portrait-content {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) and (orientation: portrait) {
+            .desktop-content {
+                display: none !important;
+            }
+            .portrait-content {
+                display: flex !important;
+                flex-direction: column;
+            }
+        }
+
+        /* Prevent scrolling across all mobile device orientations */
+        @media (max-width: 1024px) {
+            html, body {
+                overflow: hidden !important;
+                height: 100vh !important;
+                touch-action: none;
+            }
+            .section-screen {
+                height: 100vh !important;
+                min-height: 100vh !important;
+                overflow: hidden !important;
+            }
+        }
+        .portrait-card-link {
+            min-height:44px;padding:.45rem;text-decoration:underline;text-underline-offset:.24em;
+            color:#544b40;font:400 .76rem 'Plus Jakarta Sans',system-ui,sans-serif;
+        }
+        .portrait-card-link:focus-visible { outline:1px solid #544b40;outline-offset:3px }
+        @media (max-width: 768px) and (orientation: portrait) {
+            html,body { touch-action:pan-y }
+            body.portrait-card-open #page-one { min-height:100svh!important;height:auto!important;overflow:visible!important }
+            html:has(body.portrait-card-open), body.portrait-card-open { overflow-y:auto!important;touch-action:pan-y!important }
+            body.portrait-card-open .responsive-scaler { transform:none!important }
+            body.portrait-card-open .desktop-content { display:flex!important }
+            body.portrait-card-open .portrait-content { display:none!important }
+            body.portrait-card-open .main-heading-text { text-align:left;text-align-last:auto }
+            body.portrait-card-open .perfect-card-footer { flex-wrap:wrap;gap:.65rem;white-space:normal }
+            body.portrait-card-open .perfect-card-footer a { display:inline-flex;align-items:center;min-height:44px }
+        }
+        @media(prefers-reduced-motion:reduce) {
+            .animate-entrance,.portrait-color-gradient { animation:none!important }
+            #contour-canvas,#page-one { transition:none!important }
+        }
+    </style>
+    <noscript><style>#blank-view,#landing-view,.portrait-content{display:none!important}#page-one{opacity:1!important;pointer-events:auto!important;height:auto!important}.desktop-content{display:flex!important}</style></noscript>
 </head>
-<body>
-<canvas id="contour-canvas" aria-hidden="true"></canvas>
-<main class="sheet">
-<article class="card" aria-labelledby="perfect-title">
-<p class="kicker">Plenum Research / Finance</p>
-<h1 id="perfect-title" aria-label="Perfect">PRRFCT</h1>
-<p class="expansion">Perpetual Risk Research, Frontier Capital Theory</p>
-<p class="lede">Plenum’s financial research platform for examining commodity exposure, hedging scenarios, and quantitative risk. Built around ALCHMY and AKASHK, with independent checks as part of the intended workflow.</p>
-<footer class="footer"><p>Financial research platform</p><nav aria-label="Explore Plenum"><a href="./">← Plenum Lab</a><a href="../research/">Research ↗</a></nav></footer>
-</article>
-</main>
-<script>
-(() => {
- const c=document.getElementById('contour-canvas'),ctx=c?.getContext('2d');if(!ctx)return;
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let width=0,height=0,frame=0,time=0,last=0;
- function paint(){
-   ctx.clearRect(0,0,width,height);
-   const n=16,step=height/(n+1);
-   for(let i=1;i<=n;i++){
-     const y0=step*i,amp=35+i*2.5;
-     ctx.beginPath();
-     for(let x=0;x<=width+15;x+=15){
-       const y=y0+Math.sin(x*.002+time+i*.4)*amp+Math.cos(x*.005-time*.7+i*.4)*amp*.4;
-       if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
-     }
-     ctx.strokeStyle='rgba(75,70,63,'+(.08+Math.sin(time+i)*.03)+')';
-     ctx.lineWidth=1;ctx.stroke();
-   }
- }
- function tick(now){
-   frame=0;
-   if(document.hidden||reduced.matches)return;
-   if(!last||now-last>=32){if(last)time+=Math.min(now-last,50)*.00018;last=now;paint();}
-   frame=requestAnimationFrame(tick);
- }
- function play(){cancelAnimationFrame(frame);frame=0;last=0;if(!document.hidden&&!reduced.matches)frame=requestAnimationFrame(tick);}
- function resize(){
-   width=innerWidth;height=innerHeight;const ratio=Math.min(2,devicePixelRatio||1);
-   c.width=Math.round(width*ratio);c.height=Math.round(height*ratio);
-   ctx.setTransform(ratio,0,0,ratio,0,0);paint();
- }
- addEventListener('resize',resize,{passive:true});
- document.addEventListener('visibilitychange',play);
- reduced.addEventListener('change',play);
- resize();play();
-})();
-</script>
+<body class="h-full relative flex flex-col selection:bg-stone-300 selection:text-charcoal bg-[#D6D1C6]">
+
+    <div id="blank-view" class="fixed inset-0 z-30 flex items-center justify-center bg-[#D6D1C6] pointer-events-none"></div>
+
+    <div id="landing-view" class="fixed inset-0 z-25 flex items-center justify-center bg-[#D6D1C6] opacity-0 pointer-events-none">
+        <div class="px-6 py-6 text-center select-none max-w-lg w-full flex flex-col items-center justify-center">
+            <h2 class="serif-title text-charcoal text-[1.35rem] sm:text-[1.6rem] md:text-[1.85rem] font-light leading-[1.22] tracking-tight py-1 min-h-[3rem] flex items-center justify-center">
+                <span id="typed-text"></span><span id="typing-cursor" class="inline-block text-stone-800 font-mono ml-0.5 animate-pulse align-baseline">_</span>
+            </h2>
+        </div>
+    </div>
+
+    <canvas id="contour-canvas"></canvas>
+
+    <section id="page-one" class="section-screen z-10 opacity-0 pointer-events-none transition-opacity duration-[2500ms] ease-in-out">
+        <div class="scale-container">
+            <div class="responsive-scaler relative z-10 flex flex-col items-start justify-center my-auto animate-entrance w-full max-w-[38.45rem] shrink-0 p-4 sm:p-6 space-y-4">
+                
+                <!-- Desktop & Landscape View -->
+                <div class="desktop-content w-full space-y-4" id="perfect-card">
+                    <div class="relative w-full">
+                        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(214,209,198,0.96)_35%,rgba(214,209,198,0.78)_65%,transparent_100%)] blur-md -z-10 pointer-events-none"></div>
+                        
+                        <h1 tabindex="-1" class="serif-title main-heading-text text-charcoal text-[1.15rem] sm:text-[1.35rem] md:text-[1.45rem] font-light leading-[1.35] tracking-tight cursor-default">
+                            <span class="font-sans font-normal not-italic portrait-color-gradient inline">Perpetual Risk Research, Frontier Capital Theory</span> is Plenum’s financial platform. It’s designed to use ALCHMY and AKASHK to study commodity exposure, hedging scenarios, and quantitative risk, with independent checks.
+                        </h1>
+                    </div>
+
+                    <div class="perfect-card-footer flex w-full justify-between items-center mt-8 pt-4 text-center whitespace-nowrap">
+                        <span class="font-sans text-[0.72rem] sm:text-[0.8rem] tracking-wide text-stone-500 font-normal">Plenum Research / Finance</span>
+                        
+                        <div class="flex items-center space-x-4">
+                            <div class="flex items-center space-x-1.5">
+                                <svg class="w-3 h-3 opacity-65 text-stone-500 inline-block" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6 6-6-6 6-6"/></svg>
+                                <a href="./" class="font-sans text-[0.72rem] sm:text-[0.8rem] tracking-wide text-stone-500 font-normal hover:text-charcoal transition-colors duration-300 relative rounded px-1 py-0.5">Plenum Lab</a>
+                            </div>
+                            
+                            <div class="flex items-center space-x-1.5">
+                                <svg class="w-3 h-3 opacity-65 text-stone-500 inline-block" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 4h12v16H6zM9 8h6m-6 4h6m-6 4h4"/></svg>
+                                <a href="../research/" class="font-sans text-[0.72rem] sm:text-[0.8rem] tracking-wide text-stone-500 font-normal hover:text-charcoal transition-colors duration-300 relative rounded px-1 py-0.5">Research</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Portrait Only View -->
+                <div class="portrait-content w-full flex-col items-center justify-center text-center space-y-2">
+                    <div class="relative inline-flex flex-col items-center text-center">
+                        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(214,209,198,0.96)_35%,rgba(214,209,198,0.78)_65%,transparent_100%)] blur-md -z-10 pointer-events-none"></div>
+                        <h2 class="serif-title text-charcoal text-[1.35rem] sm:text-[1.6rem] md:text-[1.85rem] font-light leading-[1.22] tracking-tight py-1">
+                            Turn me for business card
+                        </h2>
+                    </div>
+                    <button class="portrait-card-link" type="button" aria-controls="perfect-card">View without turning</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function updateScaling() {
+            const scaler = document.querySelector('.responsive-scaler');
+            if (!scaler) return;
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            
+            const targetWidth = 630;
+            const targetHeight = 280;
+
+            const scaleX = (windowWidth - 32) / targetWidth;
+            const scaleY = (windowHeight - 32) / targetHeight;
+            let scale = Math.min(scaleX, scaleY, 1);
+
+            scaler.style.transform = `scale(${Math.max(0.35, scale)})`;
+        }
+
+        window.addEventListener('resize', updateScaling);
+
+        function initContourCanvas() {
+            const canvas = document.getElementById('contour-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            
+            let width, height;
+            let time = 0;
+            const dpr = window.devicePixelRatio || 1;
+
+            function resize() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                canvas.style.width = width + 'px';
+                canvas.style.height = height + 'px';
+                ctx.setTransform(1, 0, 0, 1, 0, 0);
+                ctx.scale(dpr, dpr);
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                time += 0.003;
+
+                const numLines = 16;
+                const stepY = height / (numLines + 1);
+
+                for (let i = 1; i <= numLines; i++) {
+                    const baseY = stepY * i;
+                    ctx.beginPath();
+                    
+                    for (let x = 0; x <= width; x += 15) {
+                        const freq1 = 0.002;
+                        const freq2 = 0.005;
+                        const amplitude = 35 + (i * 2.5);
+                        
+                        const yOffset = Math.sin(x * freq1 + time + i * 0.4) * amplitude +
+                                        Math.cos(x * freq2 - time * 0.7) * (amplitude * 0.4);
+                        
+                        const currentY = baseY + yOffset;
+
+                        if (x === 0) {
+                            ctx.moveTo(x, currentY);
+                        } else {
+                            ctx.lineTo(x, currentY);
+                        }
+                    }
+
+                    const alpha = 0.08 + (Math.sin(time + i) * 0.03);
+                    ctx.strokeStyle = `rgba(75, 70, 63, ${Math.max(0.04, alpha)})`;
+                    ctx.lineWidth = 1.0;
+                    ctx.stroke();
+                }
+
+                if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', () => {
+                resize();
+                updateScaling();
+            });
+
+            resize();
+            updateScaling();
+            animate();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initContourCanvas();
+            updateScaling();
+
+            const blankView = document.getElementById('blank-view');
+            const landingView = document.getElementById('landing-view');
+            const mainView = document.getElementById('page-one');
+            const typedTextElement = document.getElementById('typed-text');
+            const contourCanvas = document.getElementById('contour-canvas');
+
+            document.querySelector('.portrait-card-link')?.addEventListener('click', () => {
+                document.body.classList.add('portrait-card-open');
+                document.querySelector('#perfect-card h1')?.focus({preventScroll:true});
+            });
+            if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+                landingView.classList.add('hidden');blankView.classList.add('hidden');
+                mainView.classList.remove('opacity-0','pointer-events-none');
+                mainView.classList.add('opacity-100','pointer-events-auto');
+                if(contourCanvas)contourCanvas.style.opacity='1';
+                return;
+            }
+
+            const prefix = "Welcome to ";
+            const brand = "PRRFCT";
+            const totalLen = prefix.length + brand.length;
+            let charIndex = 0;
+
+            setTimeout(() => {
+                blankView.style.opacity = '0';
+                landingView.style.opacity = '1';
+                setTimeout(typeNextChar, 500);
+            }, 300);
+
+            function renderTypedText(index) {
+                if (index <= prefix.length) {
+                    typedTextElement.textContent = prefix.substring(0, index);
+                } else {
+                    const typedBrand = brand.substring(0, index - prefix.length);
+                    typedTextElement.innerHTML = `${prefix}<span class="font-sans font-normal not-italic">${typedBrand}</span>`;
+                }
+            }
+
+            function typeNextChar() {
+                if (charIndex <= totalLen) {
+                    renderTypedText(charIndex);
+                    charIndex++;
+                    setTimeout(typeNextChar, 65);
+                } else {
+                    setTimeout(untypeNextChar, 2200);
+                }
+            }
+
+            function untypeNextChar() {
+                if (charIndex >= 0) {
+                    renderTypedText(charIndex);
+                    charIndex--;
+                    setTimeout(untypeNextChar, 30);
+                } else {
+                    setTimeout(transitionToMain, 300);
+                }
+            }
+
+            function transitionToMain() {
+                landingView.style.opacity = '0';
+
+                setTimeout(() => {
+                    landingView.classList.add('hidden');
+                    blankView.classList.add('hidden');
+
+                    mainView.classList.remove('opacity-0', 'pointer-events-none');
+                    mainView.classList.add('opacity-100', 'pointer-events-auto');
+
+                    if (contourCanvas) {
+                        contourCanvas.style.opacity = '1';
+                    }
+                }, 800);
+            }
+        });
+    </script>
 </body>
 </html>
