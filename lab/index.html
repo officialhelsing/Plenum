@@ -11,6 +11,11 @@ body.frontier-lab .frontier-hero{z-index:1}
  body.frontier-lab .frontier-hero[data-athr="crossfade"] .frontier-film{visibility:visible;animation:lab-film-out .88s ease-in-out both}
  body.frontier-lab .frontier-hero[data-athr^="crossfade"] .lockup{visibility:visible;opacity:1;animation:lab-wordmark-arrive .92s cubic-bezier(.25,.65,.25,1) both}
 }
+/* Give the squared circle and its scaffold more breathing room on phones.
+   Scale only the film, not the wheel or the crossfade stage. */
+@media(max-width:40rem){
+ body.frontier-lab .frontier-film video{width:calc(var(--frontier-width)*960/242*.80)}
+}
 @keyframes lab-film-arrive{from{opacity:0}to{opacity:1}}
 @keyframes lab-film-out{from{opacity:1}to{opacity:0}}
 @keyframes lab-wordmark-arrive{
