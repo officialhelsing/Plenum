@@ -42,7 +42,7 @@ for (const file of ['index.html', 'clifford-torus.html', 'feuran.html']) {
   fs.writeFileSync(fullPath, html);
 }
 
-for (const route of ['lab/index.html','lab/open-problems.html']) {
+for (const route of ['lab/index.html','lab/open-problems.html','lab/kash.html','lab/perfect.html']) {
   const labFile=path.join(root,route);
   fs.writeFileSync(labFile,fillSlot(fs.readFileSync(labFile,"utf8"),"masthead",masthead(route)));
 }
