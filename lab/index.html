@@ -69,7 +69,7 @@ html[data-theme="light"] .lab-faq{color:#28241f}
  // In the pinned 16.125s ATHR render, the guide particles are gone
  // by ~8s and the mark is still intact at 11.5s. Skip only still frames.
  let trimmed=false;
- const start=9.0,resume=11.5;
+ const start=8.8,resume=11.5;
  function trim(mediaTime){
   if(trimmed||document.hidden||video.paused||video.seeking||Math.abs(video.duration-16.125)>.025||!Number.isFinite(video.duration))return;
   if(mediaTime<start||mediaTime>=resume)return;
