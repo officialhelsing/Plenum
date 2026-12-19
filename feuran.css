@@ -293,3 +293,7 @@ html[data-solo] { overflow: hidden; }
 .feuran-lockup{width:max-content;max-width:100%}
 .feuran-lockup .feuran-expansion{display:block;width:0;min-width:100%;height:auto;overflow:visible}
 .feuran-lockup .feuran-expansion text{fill:currentColor;font:400 15px/1 "Helvetica Neue",Arial,sans-serif}
+
+/* FEURAN’s unchanged particle wordmark, placed in its own masthead. */
+.mast .identity > h1.feuran-name{margin:0;font:650 clamp(1.28rem,4.9vw,2.25rem)/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.005em}
+.torus .feuran-role{max-width:38ch;margin:.75rem 0 0}

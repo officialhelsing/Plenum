@@ -234,7 +234,7 @@ function begin(host, points) {
     page.main.querySelector('.feuran canvas').remove();
     alternate = page;
   }
-  if (!motionOff.matches) preload().catch(() => {});
+  if (!motionOff.matches && !host.hasAttribute('data-feuran-destination') && !document.querySelector('.mast .feuran-name')) preload().catch(() => {});
 
   function swap() {
     const old = readPage(document);

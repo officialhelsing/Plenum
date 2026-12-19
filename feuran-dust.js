@@ -172,7 +172,7 @@ function start() {
   }
   canvas.addEventListener('webglcontextlost',()=>{cancelAnimationFrame(frame);delete title.dataset.dust});
   // Echo a deliberate wing tap, never the initial appearance.
-  title.closest('main').querySelector('button.feuran')?.addEventListener('click',()=>{
+  document.querySelector('main button.feuran')?.addEventListener('click',()=>{
     if (!still.matches) pulse = t;
   });
   new ResizeObserver(typeset).observe(title);
