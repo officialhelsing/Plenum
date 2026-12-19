@@ -429,29 +429,41 @@
     </script>
 <script id="perfect-card-latch">
 (() => {
- const coarse=matchMedia('(pointer: coarse)'),portrait=matchMedia('(orientation: portrait)'),
+ const coarse=matchMedia('(any-pointer: coarse)'),portrait=matchMedia('(orientation: portrait)'),
        reset=document.getElementById('card-reset'),prompt=document.getElementById('perfect-turn-prompt');
  if(!reset||!prompt)return;
- let sawPortrait=false,latched=false,angle=90;
- const phone=()=>coarse.matches&&Math.min(innerWidth,innerHeight)<=768;
+ const key='plenum-perfect-card-turn-v1';
+ let latched=false,angle=90,armed=true,pending=0;
+ const phone=()=>Math.min(innerWidth,innerHeight)<=768&&(coarse.matches||(navigator.maxTouchPoints||0)>0);
+ const remember=()=>{try{sessionStorage.setItem(key,String(angle));}catch{}};
+ const forget=()=>{try{sessionStorage.removeItem(key);}catch{}};
+ try{const saved=sessionStorage.getItem(key);if(saved==='90'||saved==='-90'){latched=true;angle=Number(saved);}}catch{}
  function sync(){
-  if(!phone()){latched=false;sawPortrait=false;}
-  else if(portrait.matches){sawPortrait=true;}
-  else if(sawPortrait){
+  const mobile=phone(),upright=portrait.matches&&innerHeight>=innerWidth;
+  if(mobile&&upright)armed=true;
+  if(mobile&&!upright&&armed&&!latched){
    const reported=screen.orientation?.angle??window.orientation;
    angle=reported===270||reported===-90?-90:90;
-   latched=true;
+   latched=true;remember();
   }
-  document.body.classList.toggle('card-latched',latched);
+  document.body.classList.toggle('card-latched',mobile&&latched);
   document.body.style.setProperty('--card-turn',angle+'deg');
-  reset.hidden=!latched||!portrait.matches;
+  reset.hidden=!(mobile&&latched&&upright);
+ }
+ function onTurn(){
+   sync();clearTimeout(pending);pending=setTimeout(sync,210);
  }
  reset.addEventListener('click',()=>{
-  latched=false;sawPortrait=portrait.matches;sync();prompt.focus({preventScroll:true});
+  latched=false;forget();armed=false;sync();
+  prompt.focus({preventScroll:true});
  });
- portrait.addEventListener('change',sync);
- coarse.addEventListener('change',sync);
- addEventListener('resize',sync,{passive:true});
+ portrait.addEventListener?.('change',onTurn);
+ coarse.addEventListener?.('change',onTurn);
+ screen.orientation?.addEventListener?.('change',onTurn);
+ window.visualViewport?.addEventListener('resize',onTurn,{passive:true});
+ addEventListener('resize',onTurn,{passive:true});
+ addEventListener('orientationchange',onTurn,{passive:true});
+ addEventListener('pageshow',onTurn);
  sync();
 })();
 </script>
