@@ -240,11 +240,6 @@ function show(entry){
   index=(index+1)%entries.length;
   later(begin,4800);
  }
- if(typeof turn.animate==='function'){
-  const height=Number.parseFloat(wrap.style.getPropertyValue('--faq-room'))||120;
-  const drift=turn.animate([{transform:'translateY(0)'},{transform:'translateY(-'+(height+120)+'px)'}],{delay:9500,duration:19000,fill:'forwards'});
-  drift.onfinish=()=>turn.remove();
- }
  typeAnswer(3);
 }
 function begin(){
