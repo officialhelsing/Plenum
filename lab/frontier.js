@@ -106,20 +106,20 @@
  video.muted=true;video.defaultMuted=true;
  const stopTimer=()=>{clearTimeout(timer);timer=0;};
  const finish=()=>{if(finished)return;finished=true;stopTimer();clearTimeout(fadeTimer);video.pause();hero.dataset.athr='done';};
- const crossfade=()=>{
+ const crossfade=(keepPlaying=false)=>{
   if(finished||crossfading)return;
   if(reduced.matches){finish();return;}
-  crossfading=true;stopTimer();video.pause();
+  crossfading=true;stopTimer();if(!keepPlaying)video.pause();
   if(hero.dataset.athr==='playing')hero.dataset.athr='crossfade';
   else hero.dataset.athr='crossfade-fallback';
   fadeTimer=setTimeout(finish,940);
  };
  const guard=()=>{stopTimer();if(!finished&&!crossfading&&!document.hidden)timer=setTimeout(crossfade,hero.dataset.athr==='playing'?5000:8500);};
- // The pinned film completes the geometry at 5.2s and begins removing
- // guides at 5.4s. Freeze that complete drawing and fade its whole layer.
+ // The new film already contains a single joint particle dissolve.
+ // Overlap the wheel only after the rendered dissolve is well underway.
  const dissolveTogether=mediaTime=>{
   if(finished||crossfading||document.hidden||document.body.dataset.fleetOpening==='1'||video.paused||video.seeking)return;
-  if(Number.isFinite(video.duration)&&Math.abs(video.duration-16.125)<=.025&&mediaTime>=5.34)crossfade();
+  if(Number.isFinite(video.duration)&&video.duration>6.6&&video.duration<7&&mediaTime>=6.04)crossfade(true);
  };
  function sync(){
   if(finished)return;
@@ -144,8 +144,8 @@
   };
   video.requestVideoFrameCallback(frame);
  }
- video.addEventListener('ended',crossfade,{once:true});
- video.addEventListener('error',crossfade,{once:true});
+ video.addEventListener('ended',()=>crossfade(),{once:true});
+ video.addEventListener('error',()=>crossfade(),{once:true});
  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['data-fleet-opening']});
  document.addEventListener('visibilitychange',sync);
  reduced.addEventListener('change',sync);
