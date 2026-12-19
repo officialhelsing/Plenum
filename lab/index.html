@@ -95,10 +95,17 @@ html[data-theme="light"] .frontier-hero{--lab-perfect:#385333;--lab-piano-border
  if(!video)return;
  // In the pinned 16.125s ATHR render, the guide particles are gone
  // by ~8s and the mark is still intact at 11.5s. Skip only still frames.
- let trimmed=false;
+ let trimmed=false, dissolveSped=false;
+ const initialRate=video.playbackRate;
+ const dissolveStart=11.92, dissolveRate=1.10;
  const start=8.8,resume=11.5;
  function trim(mediaTime){
-  if(trimmed||document.hidden||video.paused||video.seeking||Math.abs(video.duration-16.125)>.025||!Number.isFinite(video.duration))return;
+  if(document.hidden||video.paused||video.seeking||Math.abs(video.duration-16.125)>.025||!Number.isFinite(video.duration))return;
+  if(!dissolveSped&&mediaTime>=dissolveStart){
+   dissolveSped=true;
+   try{video.playbackRate=initialRate*dissolveRate;}catch{}
+  }
+  if(trimmed)return;
   if(mediaTime<start||mediaTime>=resume)return;
   const buffered=video.buffered;
   let ready=false;
@@ -108,10 +115,11 @@ html[data-theme="light"] .frontier-hero{--lab-perfect:#385333;--lab-piano-border
   try{video.currentTime=resume;}catch{trimmed=false;}
  }
  video.addEventListener('timeupdate',()=>trim(video.currentTime));
+ video.addEventListener('ended',()=>{if(dissolveSped)video.playbackRate=initialRate;},{once:true});
  if(typeof video.requestVideoFrameCallback==='function'){
   function frame(_,metadata){
    trim(metadata.mediaTime);
-   if(!trimmed&&!video.ended)video.requestVideoFrameCallback(frame);
+   if((!trimmed||!dissolveSped)&&!video.ended)video.requestVideoFrameCallback(frame);
   }
   video.requestVideoFrameCallback(frame);
  }
