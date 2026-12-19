@@ -195,6 +195,24 @@
             body.portrait-card-open .perfect-card-footer { flex-wrap:wrap;gap:.65rem;white-space:normal }
             body.portrait-card-open .perfect-card-footer a { display:inline-flex;align-items:center;min-height:44px }
         }
+        .card-reset {
+            position:fixed;z-index:26;right:max(.8rem,env(safe-area-inset-right));
+            bottom:max(.65rem,env(safe-area-inset-bottom));
+            min-height:44px;padding:.4rem .65rem;color:#544b40;
+            background:#D6D1C6;border-radius:.4rem;font:400 .72rem 'Plus Jakarta Sans',system-ui,sans-serif;
+        }
+        .card-reset[hidden] { display:none!important }
+        .card-reset:focus-visible { outline:1px solid #544b40;outline-offset:3px }
+        @media (max-width: 768px) and (orientation: portrait) {
+            body.card-latched:not(.portrait-card-open) .responsive-scaler {
+                position:absolute;top:50%;left:50%;margin:0;
+                width:min(38.45rem,calc(100svh - 2.5rem));max-width:none;
+                transform:translate(-50%,-50%) rotate(var(--card-turn,90deg))!important;
+                transition:none;
+            }
+            body.card-latched:not(.portrait-card-open) .desktop-content {display:flex!important}
+            body.card-latched:not(.portrait-card-open) .portrait-content {display:none!important}
+        }
         @media(prefers-reduced-motion:reduce) {
             .animate-entrance,.portrait-color-gradient { animation:none!important }
             #contour-canvas,#page-one { transition:none!important }
@@ -215,6 +233,7 @@
     </div>
 
     <canvas id="contour-canvas"></canvas>
+    <button class="card-reset" id="card-reset" type="button" hidden>Reset card</button>
 
     <section id="page-one" class="section-screen z-10 opacity-0 pointer-events-none transition-opacity duration-[2500ms] ease-in-out">
         <div class="scale-container">
@@ -427,5 +446,34 @@
             }
         });
     </script>
+<script id="perfect-card-latch">
+(() => {
+ const coarse=matchMedia('(pointer: coarse)'),portrait=matchMedia('(orientation: portrait)'),
+       reset=document.getElementById('card-reset'),fallback=document.querySelector('.portrait-card-link');
+ if(!reset||!fallback)return;
+ let sawPortrait=false,latched=false,angle=90;
+ const phone=()=>coarse.matches&&Math.min(innerWidth,innerHeight)<=768;
+ function sync(){
+  if(!phone()){latched=false;sawPortrait=false;}
+  else if(portrait.matches){sawPortrait=true;}
+  else if(sawPortrait&&!document.body.classList.contains('portrait-card-open')){
+   const reported=screen.orientation?.angle??window.orientation;
+   angle=reported===270||reported===-90?-90:90;
+   latched=true;
+  }
+  document.body.classList.toggle('card-latched',latched);
+  document.body.style.setProperty('--card-turn',angle+'deg');
+  reset.hidden=!latched||!portrait.matches;
+ }
+ reset.addEventListener('click',()=>{
+  latched=false;sawPortrait=portrait.matches;sync();fallback.focus({preventScroll:true});
+ });
+ fallback.addEventListener('click',()=>{latched=false;sawPortrait=false;sync();});
+ portrait.addEventListener('change',sync);
+ coarse.addEventListener('change',sync);
+ addEventListener('resize',sync,{passive:true});
+ sync();
+})();
+</script>
 </body>
 </html>
