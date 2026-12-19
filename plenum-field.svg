@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" role="img" aria-labelledby="title">
+<title id="title">Plenum Field</title>
+<g fill="none" stroke="currentColor" stroke-width="2.55" stroke-linecap="round">
+<path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7"/>
+<path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7" transform="rotate(90 18 18)"/>
+<path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7" transform="rotate(180 18 18)"/>
+<path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7" transform="rotate(270 18 18)"/>
+</g></svg>

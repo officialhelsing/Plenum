@@ -154,11 +154,11 @@ body > .mast:has(> .fleet-navigation){grid-template:"identity nav" auto / minmax
 html body:has(main.landing) > header.mast:has(> .fleet-navigation){grid-template:"identity nav" auto / minmax(0,1fr) auto}
 html body:has(main.landing) > .mast > .fleet-navigation{margin-right:0}
 
-/* Plenum plum: keep the name as the link label, with a decorative shared mark. */
+/* Plenum Field: keep the name as the link label with a decorative mark. */
 .mast .brand:has(> .brand-word)::before{
  content:"";display:block;flex:0 0 auto;width:1.2rem;height:1.2rem;
- background-color:#c7a2dc;-webkit-mask:url("./plenum-plum.svg") center/contain no-repeat;
- mask:url("./plenum-plum.svg") center/contain no-repeat;
+ background-color:#c7a2dc;-webkit-mask:url("./plenum-field.svg") center/contain no-repeat;
+ mask:url("./plenum-field.svg") center/contain no-repeat;
 }
 :root[data-theme="light"] .mast .brand:has(> .brand-word)::before{background-color:#704287}
 @media(max-width:48rem){.mast .brand:has(> .brand-word)::before{width:1rem;height:1rem}}
