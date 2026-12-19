@@ -40,6 +40,12 @@ h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:.16em 0 0;line-height:1.13;letter-s
 .activity-record{border:1px solid var(--edge);border-radius:.85rem;background:var(--bg);overflow:hidden}.activity-record summary{display:flex;align-items:center;gap:.52rem;padding:.75rem;min-height:56px;cursor:pointer;list-style:none}.activity-record summary::-webkit-details-marker{display:none}.activity-record summary:focus-visible{outline-offset:-3px}.activity-record summary::after{content:"+";color:var(--accent);font-weight:650}.activity-record[open] summary::after{content:"−"}.record-title,.activity-record time{display:block}.record-title{font-weight:675;letter-spacing:-.02em}.activity-record time{font-size:.74rem;color:var(--muted)}.activity-record .status{white-space:normal;text-align:center;line-height:1.15}
 .receipt-body{padding:.82rem;border-top:1px solid var(--edge)}.receipt-body dl{margin:0 0 .95rem}.receipt-body dl div{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;padding:.36rem 0}.receipt-body dt{color:var(--muted);font-size:.8rem}.receipt-body dd{margin:0;font-size:.78rem;text-align:right;font-family:ui-monospace,monospace}.receipt-body p,.panel-note{font-size:.81rem;color:var(--muted);margin:0 0 .8rem}.receipt-link{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:40rem){.wallet-grid{grid-template-columns:1fr}}
+.wallet-head{margin-bottom:.7rem}.wallet-lockup{display:flex;align-items:center;gap:.55rem;color:var(--accent)}.wallet-lockup .wallet-mark{display:inline-flex;align-items:center;width:clamp(4.8rem,22vw,7rem);padding:0}.wallet-lockup>span:last-child{font-weight:600}
+.wallet-sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wallet-name{margin:0 0 1rem;background:var(--panel);border:1px solid var(--edge);border-radius:.9rem}.wallet-name summary{display:flex;justify-content:space-between;align-items:center;gap:.75rem;min-height:44px;padding:.55rem .8rem;cursor:pointer;list-style:none}.wallet-name summary::-webkit-details-marker{display:none}.wallet-name summary span:first-child{min-width:0;overflow-wrap:anywhere;font-weight:640}.wallet-name-edit{flex:none;color:var(--accent);font-size:.8rem}
+.wallet-name form{padding:.75rem .8rem;border-top:1px solid var(--edge)}.wallet-name form label{display:block;margin-bottom:.4rem;font-size:.86rem}.wallet-name form p{margin:.58rem 0 0;color:var(--muted);font-size:.78rem}
+.wallet-name-fields{display:flex;gap:.5rem}.wallet-name-fields input,.wallet-name-fields button{border:1px solid var(--edge);border-radius:.55rem;min-height:44px;font:inherit}.wallet-name-fields input{min-width:0;flex:1;padding:.42em .6em;background:var(--bg);color:var(--fg)}.wallet-name-fields button{padding:.4em .72em;background:var(--accent);color:var(--bg);cursor:pointer}
+.wallet-name-fields :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style></head><body>
 <!-- masthead:start -->
 <header class="mast"><div class="identity"><a class="brand" href="../" aria-label="Plenum home"><span class="brand-word">Plenum</span></a><a class="division-name" href="./">Lab</a></div><nav class="fleet-navigation" aria-label="Main navigation"><a href="./" aria-current="page">Lab</a><a href="../research/">Research</a><button class="fleet-angel" type="button" data-home-theme aria-label="Light mode" aria-pressed="false" title="Switch to light mode" disabled><svg aria-hidden="true" width="24" height="22" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
@@ -49,7 +55,21 @@ h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:.16em 0 0;line-height:1.13;letter-s
     </svg></button></nav></header><script src="../home-theme.js?v=fleet-1"></script>
 <!-- masthead:end -->
 <main class="wallet" data-kash-layout="wallet-3">
-<header class="wallet-head"><div><p class="eyebrow">The Kompute Credit</p><h1>KASH Wallet</h1></div><div class="wallet-mark" aria-hidden="true"><svg viewBox="0 0 36 7" width="105" height="21" focusable="false"><path data-kash-mark="mint" fill="currentColor" shape-rendering="crispEdges" d="M0 5h11v2H0zM1 2h7v2H1zM5.5 0H11v1H5.5zM8 1h3v3H8z"/><path transform="translate(13 0)" fill="currentColor" shape-rendering="crispEdges" d="M0 0h1v1h-1zM4 0h1v1h-1zM0 1h1v1h-1zM3 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM0 5h1v1h-1zM3 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM6 6h1v1h-1zM10 6h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM12 1h1v1h-1zM12 2h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 4h1v1h-1zM16 5h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM18 0h1v1h-1zM22 0h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM18 6h1v1h-1zM22 6h1v1h-1z"/></svg></div></header>
+<header class="wallet-head">
+  <div><p class="eyebrow">The Kompute Credit</p>
+    <h1 class="wallet-lockup"><span class="wallet-sr">KASH </span><span class="wallet-mark" aria-hidden="true"><svg viewBox="0 0 36 7" width="105" height="21" focusable="false"><path data-kash-mark="mint" fill="currentColor" shape-rendering="crispEdges" d="M0 5h11v2H0zM1 2h7v2H1zM5.5 0H11v1H5.5zM8 1h3v3H8z"/><path transform="translate(13 0)" fill="currentColor" shape-rendering="crispEdges" d="M0 0h1v1h-1zM4 0h1v1h-1zM0 1h1v1h-1zM3 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM0 5h1v1h-1zM3 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM6 6h1v1h-1zM10 6h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM12 1h1v1h-1zM12 2h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 4h1v1h-1zM16 5h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM18 0h1v1h-1zM22 0h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM18 6h1v1h-1zM22 6h1v1h-1z"/></svg></span><span>Wallet</span></h1>
+  </div>
+</header>
+<details class="wallet-name" id="wallet-name" hidden>
+  <summary><span id="wallet-nickname">Main wallet</span><span class="wallet-name-edit">Edit name</span></summary>
+  <form id="wallet-nickname-form">
+    <label for="wallet-nickname-input">Wallet display name</label>
+    <div class="wallet-name-fields"><input id="wallet-nickname-input" maxlength="32" autocomplete="off" placeholder="Main wallet"><button type="submit">Save</button></div>
+    <p>This name stays in this browser. It doesn’t create an account.</p>
+  </form>
+</details>
+<p class="wallet-sr" id="wallet-name-status" role="status"></p>
+
 <section class="balance" aria-label="Kompute Credits issued">
   <div><p class="eyebrow">Credits issued in this pilot</p><p class="amount">0 <span>KASH</span></p><small>No transferable balance or payouts.</small></div>
   <span class="status">Read-only pilot</span>
@@ -74,4 +94,28 @@ h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:.16em 0 0;line-height:1.13;letter-s
   </section>
 </div>
 <footer class="wallet-footer"><span>Knowledge Accounting for Shared Hardware</span><a href="open-problems.html#verified-compute">AKASHK research record ↗</a></footer>
-</main></body></html>
+</main><script>
+(() => {
+ const key='plenum.kash.wallet-nickname';
+ const root=document.querySelector('#wallet-name');
+ const input=document.querySelector('#wallet-nickname-input');
+ const name=document.querySelector('#wallet-nickname');
+ const status=document.querySelector('#wallet-name-status');
+ const form=document.querySelector('#wallet-nickname-form');
+ const trigger=root.querySelector('summary');
+ const normalize=value=>value.trim().slice(0,32).trim();
+ let value='';
+ try { value=normalize(localStorage.getItem(key)||''); } catch {}
+ const render=()=>{name.textContent=value||'Main wallet';input.value=value;};
+ render(); root.hidden=false;
+ root.addEventListener('toggle',()=>{if(root.open)input.value=value;});
+ form.addEventListener('submit',event=>{
+  event.preventDefault();
+  value=normalize(input.value);
+  let persisted=true;
+  try { if(value)localStorage.setItem(key,value); else localStorage.removeItem(key); } catch { persisted=false; }
+  render();root.open=false;trigger.focus();
+  status.textContent=persisted?'Wallet display name updated.':'Wallet display name updated for this visit only.';
+ });
+})();
+</script></body></html>
