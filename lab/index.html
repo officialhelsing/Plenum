@@ -72,7 +72,7 @@ html[data-theme="light"] .frontier-hero{--lab-kash:#583780;--wheel-edge:rgba(29,
 body.frontier-lab .lockup .lab-wheel .frontier-identity > svg{display:block;width:calc(var(--frontier-width) - 20px);height:auto;max-width:none;animation:none}
 body.frontier-lab .lockup .lab-wheel .frontier-identity > svg:first-child{height:calc((var(--frontier-width) - 20px) / 5)}
 </style><style id="lab-wheel-rotor">
-.lab-wheel{position:relative;overflow:hidden;scroll-snap-type:none;touch-action:pinch-zoom;cursor:grab;user-select:none}
+.lab-wheel{position:relative;overflow:hidden;scroll-snap-type:none;touch-action:none;cursor:grab;user-select:none}
 .lab-wheel:active{cursor:grabbing}
 .lab-wheel-strip{position:absolute;inset:0 0 auto;will-change:transform}
 .lab-wheel-shell{transition:box-shadow .22s ease}
@@ -271,7 +271,7 @@ wheel.replaceChildren(strip);
 const items=[...strip.querySelectorAll('.lab-wheel-item')];
 let phase=0,goal=0,active=null,activeName='',row=0,raf=0,last=0,auto=0,settle=0,glint=0;
 let ready=false,manual=false,gesture=null,dragClickUntil=0;
-let wheelLast=0,wheelVelocity=0;
+let wheelLast=0,wheelVelocity=0,coastVelocity=0;
 let detentTimer=0;
 function detent(){
  if(!reduced.matches){
@@ -306,9 +306,18 @@ function requestFrame(){if(!raf){last=0;raf=requestAnimationFrame(frame);}}
 function frame(now){
  raf=0;
  const dt=last?clamp(now-last,1,40):16;last=now;
- const prev=phase, diff=goal-phase;
- if(Math.abs(diff)<.006||reduced.matches){phase=goal;paint(manual);return;}
- phase+=diff*(1-Math.exp(-dt*.017));
+ const prev=phase;
+ if(coastVelocity&&!reduced.matches){
+  const damping=Math.exp(-dt/255);
+  phase+=coastVelocity*255*(1-damping);
+  coastVelocity*=damping;goal=phase;
+  if(Math.abs(coastVelocity)<.0011){coastVelocity=0;goal=Math.round(phase);}
+ }else{
+  coastVelocity=0;
+  const diff=goal-phase;
+  if(Math.abs(diff)<.006||reduced.matches){phase=goal;paint(manual);return;}
+  phase+=diff*(1-Math.exp(-dt*.021));
+ }
  if(manual&&Math.abs(phase-prev)>.016)feedback(clamp(Math.abs(phase-prev)*3,.08,.75));
  paint(manual);raf=requestAnimationFrame(frame);
 }
@@ -329,6 +338,7 @@ function layout(){
 wheel.addEventListener('wheel',e=>{
  if(!ready||e.ctrlKey||!e.deltaY)return;
  e.preventDefault();stopAuto();
+ if(coastVelocity){coastVelocity=0;goal=phase;}
  const pixels=e.deltaY*(e.deltaMode===1?row*.28:e.deltaMode===2?row*2:1);
  if(reduced.matches){goal=Math.round(goal)+Math.sign(pixels);}
  else{
@@ -340,24 +350,24 @@ wheel.addEventListener('wheel',e=>{
 },{passive:false});
 wheel.addEventListener('pointerdown',e=>{
  if(!ready||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;
- stopAuto();clearTimeout(settle);wheelVelocity=0;wheelLast=0;goal=phase;
+ stopAuto();clearTimeout(settle);wheelVelocity=0;wheelLast=0;coastVelocity=0;goal=phase;
  gesture={id:e.pointerId,y:e.clientY,origin:e.clientY,last:performance.now(),v:0,moved:false};
 },{passive:true});
 wheel.addEventListener('pointermove',e=>{
  if(!gesture||e.pointerId!==gesture.id)return;
  const now=performance.now(),dy=gesture.y-e.clientY;
- if(!gesture.moved&&Math.abs(e.clientY-gesture.origin)<5)return;
+ if(!gesture.moved&&Math.abs(e.clientY-gesture.origin)<3)return;
  if(!gesture.moved){gesture.moved=true;try{wheel.setPointerCapture(e.pointerId);}catch{}}
  const dt=clamp(now-gesture.last,8,80),delta=dy/Math.max(1,row);
- gesture.v=.38*gesture.v+.62*(delta/dt);gesture.y=e.clientY;gesture.last=now;
+ gesture.v=.25*gesture.v+.75*(delta/dt);gesture.y=e.clientY;gesture.last=now;
  if(reduced.matches){goal+=delta;phase=Math.round(goal);}else{goal=phase+=delta;}
  feedback(clamp(Math.abs(delta)*2.5,.08,1));paint(true);
 },{passive:true});
 function release(e){
  if(!gesture||e.pointerId!==gesture.id)return;
  if(gesture.moved){
-  const coast=!reduced.matches&&e.type!=='pointercancel'&&performance.now()-gesture.last<120?clamp(gesture.v*235,-7,7):0;
-  goal=Math.round(goal+coast);dragClickUntil=performance.now()+300;requestFrame();
+  coastVelocity=!reduced.matches&&e.type==='pointerup'&&performance.now()-gesture.last<130?clamp(gesture.v,-.064,.064):0;
+  goal=coastVelocity?phase:Math.round(goal);dragClickUntil=performance.now()+360;requestFrame();
  }
  gesture=null;
 }
@@ -366,16 +376,16 @@ wheel.addEventListener('focusin',stopAuto);
 wheel.addEventListener('focusout',e=>{const item=e.target.closest?.('.lab-wheel-item');if(item&&item!==active)item.setAttribute('aria-hidden','true');});
 wheel.addEventListener('keydown',e=>{
  if(!ready||!['ArrowUp','ArrowDown'].includes(e.key))return;
- e.preventDefault();stopAuto();clearTimeout(settle);wheelVelocity=0;wheelLast=0;
+ e.preventDefault();stopAuto();clearTimeout(settle);wheelVelocity=0;wheelLast=0;coastVelocity=0;
  if(e.target!==wheel)wheel.focus({preventScroll:true});
  goal=Math.round(goal)+(e.key==='ArrowDown'?1:-1);feedback(.35);requestFrame();
 });
 wheel.addEventListener('click',e=>{
  const item=e.target.closest('.lab-wheel-item');if(!item)return;
  if(performance.now()<dragClickUntil){e.preventDefault();return;}
- if(item!==active){e.preventDefault();stopAuto();goal=items.indexOf(item)-count;feedback(.30);requestFrame();}
+ if(item!==active){e.preventDefault();stopAuto();coastVelocity=0;goal=items.indexOf(item)-count;feedback(.30);requestFrame();}
 });
-function playback(){if(document.hidden||reduced.matches){clearInterval(auto);auto=0;}else startAuto();}
+function playback(){if(document.hidden||reduced.matches){clearInterval(auto);auto=0;if(coastVelocity){coastVelocity=0;goal=Math.round(phase);requestFrame();}}else startAuto();}
 new ResizeObserver(layout).observe(wheel);
 new MutationObserver(layout).observe(hero,{attributes:true,attributeFilter:['data-athr']});
 reduced.addEventListener('change',playback);document.addEventListener('visibilitychange',playback);layout();
