@@ -1,0 +1,35 @@
+{
+  "schema": "plenum.compute-receipt.v1",
+  "id": "FIRST-MOTION-20261219T165748339Z",
+  "contributor": "Ryan Stanton Baker",
+  "contributor_role": "founding contributor",
+  "workspace": "ALCHMY",
+  "backend": "Qwen3 14B (local)",
+  "started_utc": "2026-12-19T16:57:48.3392246Z",
+  "finished_utc": "2026-12-19T16:57:59.0457881Z",
+  "elapsed_ms": 10707,
+  "generated_tokens": 9,
+  "fixture": [
+    19,
+    31,
+    7,
+    43,
+    11,
+    29,
+    47,
+    13,
+    37
+  ],
+  "observed": {
+    "sum": 237
+  },
+  "expected": {
+    "sum": 237
+  },
+  "verification": "passed",
+  "verification_method": "Separate deterministic integer sum and exact response schema check",
+  "ledger": "public research record",
+  "settlement": "none",
+  "kash_issued": 0,
+  "continuous_uptime_verified": false
+}

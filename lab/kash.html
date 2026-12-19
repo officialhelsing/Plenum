@@ -38,23 +38,12 @@ html[data-theme="light"] .kash-wallet{--wallet-surface:#f0eaf3;--wallet-line:#c7
 <div><p class="product-label">AKASHK / KASH</p><h1>KASH Wallet</h1><p class="wallet-sub">The Kompute Credit. See what your hardware earns and the checks behind each reward.</p></div>
 <div class="wallet-mark" aria-hidden="true"><svg viewBox="0 0 32 7" width="105" height="21" focusable="false"><g data-kash-mark="receipt-seal" transform="translate(.12 -.22) scale(.31)"><path fill="currentColor" fill-rule="evenodd" d="M6.8 2.4h8.9l5.9 5.9v8.9l-4.4 4.4H7.45L2.4 16.55V6.8zM5.8 13.85h3.05l4.2-4.2h5.2v2.05h-4.34l-4.2 4.2H5.8zM15.65 5.42h2.58v2.58h-2.58z"/></g><path transform="translate(9 0)" fill="currentColor" shape-rendering="crispEdges" d="M0 0h1v1h-1zM4 0h1v1h-1zM0 1h1v1h-1zM3 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM0 5h1v1h-1zM3 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM6 6h1v1h-1zM10 6h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM12 1h1v1h-1zM12 2h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 4h1v1h-1zM16 5h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM18 0h1v1h-1zM22 0h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM18 6h1v1h-1zM22 6h1v1h-1z"/></svg></div>
 </header>
-<p class="wallet-preview"><strong>Preview · sample data</strong> No live account, connected device, or transferable balance.</p>
-<section class="wallet-balances" aria-label="Example wallet balances">
-<article class="wallet-card"><h2>Confirmed</h2><p class="wallet-amount">12.40 <span>KASH</span></p><p>Uptime checked and rewards recorded.</p></article>
-<article class="wallet-card"><h2>Pending</h2><p class="wallet-amount">0.80 <span>KASH</span></p><p>Awaiting an independent uptime check.</p></article>
+<p class="wallet-preview"><strong>Read-only preview</strong> No live wallet, transferable balance, or payouts.</p>
+<section class="wallet-section" aria-labelledby="wallet-contributor">
+<div class="wallet-section-head"><h2 id="wallet-contributor">Founding contributor</h2><p>Ryan Stanton Baker · ALCHMY local compute</p></div>
+<div class="wallet-list"><article class="wallet-row"><div><h3>First Motion</h3><p><time datetime="2026-12-19T16:57:59.0457881Z">2026-12-19 · 16:57:59 UTC</time> · 10.71 seconds · Exact result verified</p></div><span class="wallet-state">Verified</span></article></div>
+<details class="wallet-details"><summary>View recorded compute</summary><div><p>A local Qwen3 14B run passed a separate deterministic check. This is a compute receipt, not verified ongoing uptime.</p><p><a href="receipts/first-motion.json">Read receipt</a></p></div></details>
 </section>
-<section class="wallet-section" aria-labelledby="wallet-hardware">
-<div class="wallet-section-head"><h2 id="wallet-hardware">Hardware</h2><p>Your phone opens the wallet. Your hardware earns the credit.</p></div>
-<div class="wallet-list">
-<article class="wallet-row"><div><h3>Studio workstation</h3><p>Example device · 7 h 45 m verified today</p></div><span class="wallet-state wallet-ready">Ready</span></article>
-<article class="wallet-row"><div><h3>Home mini</h3><p>Example device · 0 h verified today</p></div><span class="wallet-state">Offline</span></article>
-</div>
-<details class="wallet-details wallet-pair"><summary>Preview device linking</summary><div><ol><li>Open your wallet on your phone.</li><li>Show a one-time pairing code on your computer.</li><li>Scan it and wait for the computer to pass its readiness check.</li></ol><p>This preview does not create a QR code, link a device, or ask for any personal information.</p></div></details>
-</section>
-<section class="wallet-section" aria-labelledby="wallet-rewards">
-<div class="wallet-section-head"><h2 id="wallet-rewards">Reward history</h2><p>Example receipts show why a device earned credit or is still waiting.</p></div>
-<details class="wallet-details"><summary><span>Confirmed uptime</span><span class="wallet-delta">+2.40 KASH</span></summary><div><p><strong>Sample receipt DEMO-001</strong> · Studio workstation</p><p>An independent readiness check accepted the credited window. The sample balance includes earlier rewards.</p></div></details>
-<details class="wallet-details"><summary><span>Uptime check pending</span><span class="wallet-delta">+0.80 KASH</span></summary><div><p><strong>Sample receipt DEMO-002</strong> · Studio workstation</p><p>This credit remains pending until an independent check accepts the window.</p></div></details>
-</section>
-<footer class="product-footer">KASH stands for Knowledge Accounting for Shared Hardware. The example activity shown here is not part of the <a href="open-problems.html">AKASHK research record</a>.</footer>
+<section class="wallet-section" aria-labelledby="wallet-rewards"><div class="wallet-section-head"><h2 id="wallet-rewards">KASH rewards</h2><p>No KASH was issued. Continuous device uptime and payouts are not connected.</p></div></section>
+<footer class="product-footer">Knowledge Accounting for Shared Hardware · <a href="open-problems.html#verified-compute">AKASHK research record</a></footer>
 </main></body></html>

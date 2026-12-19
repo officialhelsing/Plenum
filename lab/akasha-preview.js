@@ -44,14 +44,12 @@
   if(!queue.length)return;
   busy=true;
   try{
-   const r=queue.shift();
-   r.hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-384',encoder.encode('plenum.akasha.problem-agent/1\0'+r.id))),v=>v.toString(16).padStart(2,'0')).join('');
-   presented.set(r.hash,r);list.prepend(card(r));
-   if(list.childElementCount>5&&!list.lastElementChild.matches(':focus-within'))list.lastElementChild.remove();
-   status.textContent=presented.size+' / 100 previewed · No sessions launched by this page';
-  }catch{status.textContent='Hash preview unavailable in this browser.';clearInterval(timer);}
+   const batch=queue.splice(0,100-presented.size);
+   const rows=await Promise.all(batch.map(async r=>({...r,hash:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-384',encoder.encode('plenum.akasha.problem-agent/1\0'+r.id))),v=>v.toString(16).padStart(2,'0')).join('')})));
+   for(const r of rows){presented.set(r.hash,r);if(list.childElementCount<5)list.append(card(r));}
+   status.textContent=presented.size+' public catalogue identities indexed · Not compute activity';
+  }catch{status.textContent='Catalogue identity lookup unavailable in this browser.';}
   finally{busy=false;}
-  if(presented.size>=100)clearInterval(timer);
  }
  lookup.addEventListener('submit',e=>{
   e.preventDefault();const q=lookup.elements.namedItem('hash').value.trim().replace(/^#/,'').toLowerCase();
@@ -60,7 +58,10 @@
   if(rows.length!==1){match.append(make('li',rows.length?'More than one match. Enter more of the hash.':'No previewed match. Enter at least 8 hex characters.'));return;}
   match.append(card(rows[0],true));
  });
- const timer=setInterval(stage,1000);
+ const results=catalogue.querySelector('#results')||catalogue;
+ new MutationObserver(stage).observe(results,{childList:true,subtree:true});
+ document.addEventListener('visibilitychange',stage);
+ stage();
 })()
 ;(() => {
  const section=document.getElementById('akasha-public'),catalogue=document.getElementById('card-grid'),svg=document.getElementById('public-agent-map');
