@@ -22,6 +22,7 @@ html[data-theme="light"] body.frontier-lab #lab-crosswind-toggle{color:#555}
  const ctx=canvas?.getContext('2d');
  if(!main||!hero||!ctx||!button)return;
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const akasha=hero.querySelector('.frontier-chain');
  // Static public catalogue sample: https://lefttosolve.com/ (IDs/labels and published difficulty, not live activity).
  const records=['P_NE_NP 100/100','NP_NE_CONP 100/100','P_EQ_BPP 100/100','YANG_MILLS 100/100','BSD 100/100',
   'A307804 5/100','A177356 5/100','A262922 5/100','A269304 5/100','A351871 5/100'];
@@ -44,7 +45,10 @@ html[data-theme="light"] body.frontier-lab #lab-crosswind-toggle{color:#555}
  }
  function draw(){
   ctx.clearRect(0,0,width,height);
-  const color=document.documentElement.dataset.theme==='light'?'39,39,42':'218,218,223';
+  const light=document.documentElement.dataset.theme==='light';
+  const color=light?'39,39,42':'218,218,223';
+  const warm=light?'105,82,51':'238,218,184';
+  const akashaOpacity=akasha?Number(getComputedStyle(akasha).opacity):0;
   const step=height<650?13:15;
   columns.forEach((c,i)=>{
    // Each band catches the same passing gust at a slightly different time.
@@ -63,7 +67,8 @@ html[data-theme="light"] body.frontier-lab #lab-crosswind-toggle{color:#555}
     if(glyph===' ')continue;
     const x=mod(start+shift+(y-height*.5)*wind*.26,width);
     const opacity=(.022+.19*(1-j/c.length)**1.7)*c.ink*(1+.20*pulse);
-    ctx.fillStyle='rgba('+color+','+opacity.toFixed(3)+')';
+    const ink=akashaOpacity>.5&&mod(i*7+j*3,13)<3?warm:color;
+    ctx.fillStyle='rgba('+ink+','+opacity.toFixed(3)+')';
     ctx.fillText(glyph,x,y);
    }
   });
