@@ -6,4 +6,6 @@
 .company-footer a:is(:focus-visible,:hover){opacity:1;text-decoration:underline}
 body.plenum-home>.company-footer,body.frontier-lab>.company-footer{position:fixed;inset-inline-start:max(clamp(1.15rem,5.45vw,5.5rem),env(safe-area-inset-left));inset-inline-end:max(clamp(1.15rem,5.45vw,5.5rem),env(safe-area-inset-right));inset-block-end:0;z-index:4;width:auto;margin:0;padding-bottom:max(.25rem,env(safe-area-inset-bottom));pointer-events:none}
 body:is(.plenum-home,.frontier-lab)>.company-footer a{pointer-events:auto}
+.company-footer-contact,.company-footer .company-footer-contact:is(:focus-visible,:hover){text-decoration:none}
+.company-footer-contact:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 @media print{.company-footer{display:none}}
