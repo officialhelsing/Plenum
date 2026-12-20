@@ -59,6 +59,13 @@ body .mast nav.fleet-navigation .company-nav a:is(:hover,:active,[data-pressed])
   }
   body > :is(.mast,.top,.wallet-head,.archive-head):has(.company-nav) {
     position:sticky;inset-block-start:0;z-index:12;
-    background-color:light-dark(rgb(255 255 255 / .96),rgb(10 8 12 / .96));
+    background-color:var(--header-surface,var(--paper,light-dark(#fff,#000)));
+    border-block-end-color:transparent;box-shadow:none;
+  }
+  body > .top:has(.company-nav){
+    --header-surface:var(--black,var(--paper,light-dark(#fff,#000)));
+  }
+  body > .wallet-head:has(.company-nav){
+    --header-surface:var(--bg,var(--paper,light-dark(#fff,#000)));
   }
 }
