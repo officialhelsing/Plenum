@@ -156,12 +156,13 @@ html body:has(main.landing) > .mast > .fleet-navigation{margin-right:0}
 
 /* Plenum Field: keep the name as the link label with a decorative mark. */
 .mast .brand:has(> .brand-word)::before{
- content:"";display:block;flex:0 0 auto;width:1.2rem;height:1.2rem;
- background-color:#a3a4a8;-webkit-mask:url("./plenum-field.svg") center/contain no-repeat;
- mask:url("./plenum-field.svg") center/contain no-repeat;
+ content:"";display:block;flex:0 0 auto;width:.72em;height:.72em;width:1cap;height:1cap;
+ background-color:#a3a4a8;-webkit-mask:url("./plenum-field.svg") center/125.5% no-repeat;
+ mask:url("./plenum-field.svg") center/125.5% no-repeat;
 }
 :root[data-theme="light"] .mast .brand:has(> .brand-word)::before{background-color:#63666c}
-@media(max-width:48rem){.mast .brand:has(> .brand-word)::before{width:1rem;height:1rem}}
+.mast .brand:has(> .brand-word){font:500 1.25rem/1 "Helvetica Neue",Arial,sans-serif}
+@media(max-width:48rem){.mast .brand:has(> .brand-word){font-size:1.04rem}}
 @media(forced-colors:active){.mast .brand:has(> .brand-word)::before{background-color:LinkText;forced-color-adjust:none}}
 /* One optical gap on both sides; offset the small inset inside the SVG. */
 .mast .identity:has(> .brand > .brand-word){
