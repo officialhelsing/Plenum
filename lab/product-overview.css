@@ -1,0 +1,14 @@
+.product-mark{display:inline-flex;min-height:44px;align-items:center;color:var(--product-accent)}
+.product-mark svg{display:block;width:clamp(5.25rem,16vw,7.5rem);height:auto}
+body[data-product-page="alchmy"]{--product-accent:light-dark(#7a3621,#f19b71)}
+body[data-product-page="akashic"]{--product-accent:light-dark(#174d61,#a8deed)}
+.product-overview{box-sizing:border-box;width:min(calc(100% - clamp(2.5rem,8vw,8.5rem)),68rem);margin:auto;padding:clamp(2.25rem,10vh,7rem) 0 4rem;color:inherit}
+.product-kicker{font:650 .78rem/1.35 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--product-accent);margin:0 0 .8rem}
+.product-overview h1{font:500 clamp(2.65rem,6vw,5.65rem)/1.03 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.065em;max-width:16ch;margin:0}
+.product-lead{font:400 clamp(1.05rem,2vw,1.3rem)/1.55 system-ui,sans-serif;max-width:55ch;margin:1rem 0 0}
+.product-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,4vw,3rem);margin:clamp(2rem,7vh,4.5rem) 0 2rem}
+.product-sections section{border-top:1px solid light-dark(#d4d4d7,#3a3a41);padding:1rem 0}
+.product-sections h2{font:650 1.1rem/1.4 system-ui,sans-serif;margin:0}
+.product-sections p{font:400 .96rem/1.65 system-ui,sans-serif;max-width:43ch;margin:.5rem 0}
+.product-links{display:flex;flex-wrap:wrap;gap:.25rem 1.2rem}.product-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--product-accent)}
+@media(max-width:40rem){.product-sections{grid-template-columns:1fr}}
