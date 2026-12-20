@@ -18,8 +18,10 @@
     const button = document.querySelector('[data-home-theme]');
     if (!button) return;
     const sync = () => {
-      button.setAttribute('aria-pressed', String(light));
-      button.title = light ? 'Switch to dark mode' : 'Switch to light mode';
+      const label = light ? 'Switch to dark mode' : 'Switch to light mode';
+      button.title = label;
+      if (button.classList.contains('company-nav-theme')) button.textContent = label;
+      else button.setAttribute('aria-pressed', String(light));
     };
     sync();
     button.disabled = false;
