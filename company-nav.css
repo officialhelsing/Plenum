@@ -5,7 +5,7 @@
   .company-nav summary::-webkit-details-marker { display: none; }
   .company-nav summary::after { content: ""; width: .32rem; height: .32rem; border: solid currentColor; border-width: 0 1px 1px 0; transform: translateY(-.09rem) rotate(45deg); }
   .company-nav[open] summary::after { transform: translateY(.09rem) rotate(225deg); }
-  .company-nav ul { position: absolute; inset-block-start: 100%; inset-inline-end: 0; min-width: 9.5rem; max-width: calc(100vw - 2rem); list-style: none; margin: 0; padding: .3rem; background: light-dark(#fff,#171719); border: 1px solid light-dark(#dadadd,#3d3d42); border-radius: .6rem; box-shadow: 0 .4rem 1.15rem #0003; }
+  .company-nav ul { position: absolute; inset-block-start: 100%; inset-inline-end: 0; box-sizing:border-box;inline-size:max-content;max-inline-size:calc(100vw - 2rem); list-style: none; margin: 0; padding: .3rem; background: light-dark(#fff,#171719); border: 1px solid light-dark(#dadadd,#3d3d42); border-radius: .6rem; box-shadow: 0 .4rem 1.15rem #0003; }
   .company-nav li a { display: flex; padding-inline: .65rem; border-radius: .35rem; text-decoration: none; }
   .company-nav a[aria-current="page"] { font-weight: 700; }
   .company-nav :is(summary,a):focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
@@ -15,7 +15,6 @@
   @media print { .company-nav-floating { display: none; } }
 
   .company-nav-theme { appearance: none; display: block; width: 100%; min-height: 44px; padding-inline: .65rem; text-align: start; white-space: nowrap; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; border-radius: .35rem; }
-  .company-nav-theme:is(:hover,:focus-visible) { background: light-dark(#eeeff1,#2b2d31); }
   .company-nav-theme:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
   :root:not([data-theme="light"]) .company-nav-floating ul { color-scheme: dark; color:#f1efea; }
 
@@ -42,16 +41,12 @@
     box-shadow:inset 0 1px 0 light-dark(rgb(255 255 255 / .85),rgb(255 255 255 / .15)),0 .7rem 2rem #0004;
   }
 }
-.company-nav li a:is(:hover,:focus-visible) { background:light-dark(rgb(45 26 65 / .08),rgb(255 255 255 / .10)); }
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
   .company-nav > ul { background:light-dark(#fff,#171719); -webkit-backdrop-filter:none;backdrop-filter:none; }
 }
 
-/* Share the same gold interaction cue across pointer, keyboard and touch. */
-.company-nav li > a:is(:hover,:focus-visible,:active) {
-  color:light-dark(#795016,#f3c66d);
-  -webkit-tap-highlight-color:rgb(226 175 76 / .25);
-}
-@media (forced-colors:active) {
-  .company-nav li > a:is(:hover,:focus-visible,:active) { color:LinkText; }
-}
+
+/* No pointer highlight; keyboard focus remains visible. */
+.company-nav :is(summary,a,button){-webkit-tap-highlight-color:transparent}
+.company-nav .company-nav-theme:is(:hover,:active,:focus){background:transparent;box-shadow:none}
+body .mast nav.fleet-navigation .company-nav a:is(:hover,:active,[data-pressed]){opacity:1}
