@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light"><title>PLENUM MANAGEMENT</title>
+<meta name="description" content="A field manual for turning intent into verified deliverables and revising plans when evidence changes.">
+<link rel="canonical" href="https://officialhelsing.github.io/Plenum/management/">
+<link rel="stylesheet" href="../site.css?v=lines-4"><link rel="stylesheet" href="../masthead.css?v=brand-caps-1"><link rel="stylesheet" href="../company-nav.css?v=7"><script defer src="../company-nav.js?v=2"></script><script src="../home-theme.js?v=menu-2"></script>
+<style>
+.management{--soft:light-dark(#49474c,#bcb8c1);--edge:light-dark(#dfd9e4,#38323f);--panel:light-dark(#f7f4f9,#131016);--gain:light-dark(#146345,#8fe4b7);--badge:light-dark(#deefe5,#193529);box-sizing:border-box;width:min(68rem,calc(100% - clamp(2rem,8vw,8rem)));margin:auto;padding:clamp(3rem,10vh,7rem) 0 5rem;font:400 1rem/1.55 system-ui,sans-serif}
+.management :is(h1,h2,h3,p){margin:0}.management p{text-wrap:pretty}.management h1{font:650 clamp(2.5rem,7.9vw,7.2rem)/.96 system-ui,sans-serif;letter-spacing:-.075em;text-wrap:balance}
+.management h2{font:650 clamp(1.45rem,3.1vw,2.6rem)/1.12 system-ui,sans-serif;letter-spacing:-.045em}.management h3{font:650 1.06rem/1.3 system-ui,sans-serif}
+.management .lead{margin-top:1rem;max-width:53ch;color:var(--soft);font-size:clamp(1rem,2.4vw,1.26rem)}
+.management section{margin-top:clamp(2.6rem,8vw,5.7rem)}
+.management .note{margin-top:.55rem;color:var(--soft);max-width:68ch;font-size:.93rem}
+.loadout{margin:1.15rem 0 0;border:1px solid var(--edge);border-radius:1rem;background:var(--panel);overflow:hidden}
+.loadout table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:clamp(.72rem,1.45vw,1rem);line-height:1.35}
+.loadout :is(td,th){padding:clamp(.52rem,2.2vw,1.25rem);vertical-align:top;overflow-wrap:break-word}
+.loadout thead th{color:var(--soft);font:650 clamp(.63rem,1.1vw,.75rem)/1.4 ui-monospace,monospace;letter-spacing:.035em;text-transform:uppercase}
+.loadout tr>*:first-child{width:27%}.loadout tr>*:nth-child(2){width:31%}.loadout tbody tr{border-top:1px solid var(--edge)}
+.loadout td:nth-child(2){color:var(--soft)}.gain{display:block;color:var(--gain);font-weight:700;margin-bottom:.26em}
+.loadout figcaption{border-top:1px solid var(--edge);padding:.75rem clamp(.52rem,2.2vw,1.25rem);color:var(--soft);font-size:.8rem}
+.methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.8rem,3vw,1.8rem);list-style:none;padding:0;margin:1.3rem 0 0}
+.methods li{padding:1rem 0 0;border-top:1px solid var(--edge)}.methods p{margin-top:.5rem;color:var(--soft);font-size:.92rem}.methods strong{color:light-dark(#211a28,#f4eef7)}
+.case{padding:clamp(1rem,3vw,1.7rem);background:var(--panel);border-radius:.85rem}
+.case dl{display:grid;grid-template-columns:minmax(5rem,8rem) 1fr;gap:.65rem .9rem;margin:1rem 0 0;font-size:.92rem}.case dt{font-weight:650}.case dd{margin:0;color:var(--soft)}
+.management a:focus-visible{outline:2px solid var(--gain);outline-offset:.25rem}
+@media(max-width:38rem){.methods{grid-template-columns:1fr}.case dl{grid-template-columns:1fr;gap:.2rem}.case dt:not(:first-child){margin-top:.5rem}}
+</style></head><body>
+<header class="mast"><div class="identity"><a class="brand" href="../" aria-label="Plenum home"><span class="brand-word">Plenum</span></a><a class="division-name" href="./" aria-current="page">Management</a></div><nav class="fleet-navigation" aria-label="Main navigation"><details class="company-nav"><summary>MENU</summary><ul><li><a href="../psychonautica/">OMNISTITION</a></li><li><a href="../research/">RESEARCH</a></li><li><a href="../theseus/">THESEUS</a></li><li><a href="../lab/akashk.html">AKASHK</a></li><li><a href="../lab/alchmy.html">ALCHMY</a></li><li><a href="../feuran.html">FEURAN</a></li><li><a href="../">PLENUM</a></li><li><a href="../lab/perfect.html">PRRFCT</a></li><li><a href="../lab/kash.html">KASH</a></li><li><a href="../lab/">LABS</a></li><li><a href="../plum/">PLUM</a></li><li class="company-nav-preference"><button type="button" class="company-nav-theme" data-home-theme disabled>Switch to light mode</button></li></ul></details></nav></header>
+<main id="main" class="management">
+<h1>PLENUM<br>MANAGEMENT</h1>
+<p class="lead">Turn intent into a deliverable someone else can verify. When the evidence changes, change the plan and keep the record.</p>
+
+<section aria-labelledby="stats"><h2 id="stats">The stat sheet</h2><p class="note">Compare the same kind of work under both setups. The green upgrades are design targets, not reported gains.</p>
+<figure class="loadout">
+<table aria-labelledby="stats" aria-describedby="stats-note"><thead><tr><th scope="col">Stat</th><th scope="col">Friction to remove</th><th scope="col">Upgrade to test</th></tr></thead>
+<tbody>
+<tr><th scope="row">Speed to a checked result</th><td>Requests wait for handoffs or the next review.</td><td><span class="gain">+ Shorter feedback loop</span>Measure time from request to verification.</td></tr>
+<tr><th scope="row">Evidence at release</th><td>A ticket can close without evidence from the product.</td><td><span class="gain">+ Verifiable completion</span>Track which releases have a reproducible pass result and whether rework rises.</td></tr>
+<tr><th scope="row">Plan adaptability</th><td>A dated plan either stays wrong or changes without a record.</td><td><span class="gain">+ Traceable revisions</span>Track time from new evidence to a logged decision.</td></tr>
+<tr><th scope="row">Continuity</th><td>The next person needs the original meeting or chat.</td><td><span class="gain">+ Portable handoffs</span>Have a fresh person reproduce the check from the record alone.</td></tr>
+</tbody></table>
+<figcaption id="stats-note">Keep an upgrade only if it helps without increasing defects, rework, or coordination time. Verification and recordkeeping take effort; use the lightest check that fits the risk.</figcaption>
+</figure></section>
+
+<section aria-labelledby="methods"><h2 id="methods">Three methods, three deliverables</h2>
+<ol class="methods">
+<li><h3>INTRFC <small>(Interface)</small></h3><p>One accountable person directs the work in plain language. AI executes a bounded change; the person reviews it in context.</p><p><strong>Deliverable:</strong> A specific change with scope, constraints, and an owner.</p></li>
+<li><h3>P-LOOP <small>(Proof Loop)</small></h3><p>Name what passes before building. Check the real result. Until it passes, it’s not done.</p><p><strong>Deliverable:</strong> A demo or artifact, its acceptance check, and the result.</p></li>
+<li><h3>NMR <small>(Non-Monotonic Roadmapping)</small></h3><p>Move, split, or remove milestones when evidence warrants it. Keep the prior plan and the reason for the change.</p><p><strong>Deliverable:</strong> A dated decision in <a href="../theseus/">THESEUS</a>, the live roadmap.</p></li>
+</ol></section>
+
+<section class="case" aria-labelledby="case"><h2 id="case">Worked example: the shared menu</h2>
+<dl><dt>Intent</dt><dd>Make the right-aligned menu read longest-to-shortest by visible text width, not letter count.</dd>
+<dt>Pass condition</dt><dd>Open the menu on the homepage, LABS, and PLUM. Every visible link label should be no wider than the one above it. The theme icon stays last.</dd>
+<dt>Evidence</dt><dd><a href="https://github.com/officialhelsing/Plenum/commit/3fc2d40c3e8128d073c9f2589588f7d19c2d16e3">Implementation is on GitHub</a>. A code change alone isn’t proof that a deployed page passes.</dd>
+<dt>Next decision</dt><dd>If a public page fails, keep the change open and record where the result diverged. If a fresh reviewer can run the check alone, the handoff passes too.</dd></dl>
+</section>
+</main></body></html>
