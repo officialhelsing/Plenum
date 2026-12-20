@@ -7,7 +7,7 @@ const routes = [
   ['Plenum', ''],
   ['KASH', 'lab/kash.html'],
   ['LABS', 'lab/'],
-  ['plum', 'plum/'],
+  ['Plum', 'plum/'],
 ];
 
 export function companyMenu(page) {

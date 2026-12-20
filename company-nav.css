@@ -37,3 +37,42 @@ body .mast nav.fleet-navigation .company-nav a:is(:hover,:active,[data-pressed])
 @media screen {
   html:has(body > :is(.mast,.top,.wallet-head,.archive-head) .company-nav){overscroll-behavior-y:none}
 }
+
+/* Cover the entire viewport while the native modal makes the underlying page inert. */
+html:has(.company-menu-dialog[open]){overflow:hidden}
+.company-menu-dialog{
+  position:fixed;inset:0;margin:0;border:0;padding:0;
+  box-sizing:border-box;width:100%;max-width:none;
+  height:100%;height:100dvh;max-height:none;
+  overflow:auto;overscroll-behavior:contain;
+  background:light-dark(#fff,#000);color:light-dark(#111,#fff);
+}
+:root[data-theme="light"] .company-menu-dialog{background:#fff;color:#111;color-scheme:light}
+:root[data-theme="dark"] .company-menu-dialog{background:#000;color:#fff;color-scheme:dark}
+.company-menu-dialog::backdrop{background:transparent}
+.company-menu-panel{
+  --menu-inset:max(var(--menu-edge,.75rem),env(safe-area-inset-right));
+  display:flex;flex-direction:column;align-items:flex-end;
+  box-sizing:border-box;padding-block-start:max(var(--menu-top,.5rem),env(safe-area-inset-top));
+  padding-inline:1rem var(--menu-inset);
+  padding-block-end:max(1rem,env(safe-area-inset-bottom));
+  font:400 .875rem/1.4 system-ui,sans-serif;
+}
+.company-menu-close{
+  appearance:none;cursor:pointer;display:flex;align-items:center;gap:.35rem;
+  border:0;background:none;color:inherit;font:inherit;margin:0;padding:0;
+  min-height:44px;
+}
+.company-menu-close::after{
+  content:"";width:.32rem;height:.32rem;border:solid currentColor;border-width:0 1px 1px 0;
+  transform:translateY(.09rem) rotate(225deg);
+}
+.company-menu-panel ul{list-style:none;margin:0;padding:.1rem 0 0;max-inline-size:100%}
+.company-menu-panel li a{
+  display:flex;align-items:center;justify-content:flex-end;min-block-size:44px;
+  padding-inline:.35rem;color:inherit;text-decoration:none;text-align:end;overflow-wrap:anywhere
+}
+.company-menu-panel a[aria-current="page"]{font-weight:700}
+.company-menu-panel :is(a,button):focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.company-menu-panel :is(a,button){-webkit-tap-highlight-color:transparent}
+.company-menu-panel .company-nav-theme:is(:hover,:focus,:active){background:none;box-shadow:none}
