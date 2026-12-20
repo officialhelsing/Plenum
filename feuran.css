@@ -292,7 +292,8 @@ html[data-solo] { overflow: hidden; }
 /* Let the heading set the lockup width; fit the expansion to that same rail. */
 .feuran-lockup{width:max-content;max-width:100%}
 .feuran-lockup .feuran-expansion{display:block;width:0;min-width:100%;height:auto;overflow:visible}
-.feuran-lockup .feuran-expansion text{fill:currentColor;font:400 15px/1 "Helvetica Neue",Arial,sans-serif}
+body main.torus .feuran-lockup svg.feuran-expansion > text{fill:#fff;font:400 15px/1 "Helvetica Neue",Arial,sans-serif;text-transform:none}
+:root[data-theme="light"] body main.torus .feuran-lockup svg.feuran-expansion > text{fill:#171717}
 
 /* FEURAN’s unchanged particle wordmark, placed in its own masthead. */
 .mast .identity > h1.feuran-name{margin:0;font:650 clamp(1.28rem,4.9vw,2.25rem)/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.005em}
