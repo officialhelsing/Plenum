@@ -17,12 +17,11 @@ export function companyMenu(page) {
     const active = current === target ? ' aria-current="page"' : '';
     return `<li><a href="${root}${target}"${active}>${label}</a></li>`;
   }).join('');
-  const theme = '<button type="button" class="company-nav-theme" data-home-theme disabled>Switch to light mode</button>';
-  return `<div class="company-nav-controls">${theme}<details class="company-nav"><summary>MENU</summary><ul>${links}</ul></details></div>`;
+  return `<details class="company-nav"><summary>MENU</summary><ul>${links}</ul></details>`;
 }
 
 export function researchMasthead(route) {
   const identity = '<div class="identity"><a class="brand" href="../" aria-label="Plenum home"><span class="brand-word">Plenum</span></a><a class="division-name" href="./">Research</a></div>';
   const menu = companyMenu('research/' + route);
-  return `<header class="mast">${identity}<nav class="fleet-navigation" aria-label="Main navigation">${menu}</nav></header><script src="../home-theme.js?v=menu-2"></script>`;
+  return `<header class="mast">${identity}<nav class="fleet-navigation" aria-label="Main navigation">${menu}</nav></header>`;
 }

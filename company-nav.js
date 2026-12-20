@@ -3,8 +3,6 @@
     const list = menu.querySelector('ul');
     const summary = menu.querySelector('summary');
     if (!list || !summary) continue;
-    const controls = menu.closest('.company-nav-controls');
-    const theme = controls?.querySelector('.company-nav-theme');
     let dialog;
     const sortLinks = () => {
       if (!menu.open && !dialog?.open) return;
@@ -38,10 +36,7 @@
       close.className = 'company-menu-close';
       close.textContent = summary.textContent.trim();
       close.setAttribute('aria-label', 'Close menu');
-      const bar = document.createElement('div');
-      bar.className = 'company-menu-bar';
-      bar.append(close);
-      panel.append(bar);
+      panel.append(close);
       dialog.append(panel);
       document.body.append(dialog);
       summary.setAttribute('aria-haspopup','dialog');
@@ -58,7 +53,6 @@
         align();
         const scroller = document.scrollingElement;
         const y = scroller?.scrollTop ?? 0;
-        if (theme) bar.prepend(theme);
         panel.append(list);
         dialog.showModal();
         dialog.scrollTop = 0;
@@ -70,7 +64,6 @@
       close.addEventListener('click', () => dialog.close());
       dialog.addEventListener('close', () => {
         menu.append(list);
-        if (theme && controls) controls.insertBefore(theme,menu);
         menu.open = false;
         summary.focus({preventScroll:true});
       });

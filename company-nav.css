@@ -1,5 +1,5 @@
-
-  body > :is(.mast,.top,.wallet-head,.archive-head):has(.company-nav[open]) { position:relative; z-index:20; }
+:root{color-scheme:only dark}
+body > :is(.mast,.top,.wallet-head,.archive-head):has(.company-nav[open]) { position:relative; z-index:20; }
   .company-nav { position: relative; }
   .company-nav summary { display: flex; align-items: center; gap: .35rem; min-height: 44px; cursor: pointer; list-style: none; font-size: .875rem; }
   .company-nav summary::-webkit-details-marker { display: none; }
@@ -14,23 +14,15 @@
   .company-nav-floating { position: fixed; inset-block-start: max(.5rem,env(safe-area-inset-top)); inset-inline-end: max(.65rem,env(safe-area-inset-right)); z-index: 20; color-scheme: light; color: #32302b; font: 500 .875rem/1.4 system-ui,sans-serif; }
   @media print { .company-nav-floating { display: none; } }
 
-  .company-nav-theme { appearance: none; display: block; width: 100%; min-height: 44px; padding-inline: .65rem; text-align: start; white-space: nowrap; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; border-radius: .35rem; }
-  .company-nav-theme:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
   :root:not([data-theme="light"]) .company-nav-floating ul { color-scheme: dark; color:#f1efea; }
 
 body .company-nav > ul a{display:flex;align-items:center;justify-content:flex-end;min-block-size:44px;padding-inline:.35rem;color:inherit;font-size:.875rem;text-align:end}
-.company-nav-preference{display:flex;justify-content:flex-end}
-.company-nav-theme{display:grid;place-items:center;width:44px;padding:0;font-size:0}
-.company-nav-theme::before{--theme-symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.55%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M12%202v2m0%2016v2M2%2012h2m16%200h2M4.93%204.93l1.42%201.42m11.3%2011.3%201.42%201.42m0-14.14-1.42%201.42m-11.3%2011.3-1.42%201.42%22%2F%3E%3C%2Fsvg%3E");content:"";width:18px;height:18px;background:currentColor;-webkit-mask:var(--theme-symbol) center/contain no-repeat;mask:var(--theme-symbol) center/contain no-repeat}
-:root[data-theme="light"] .company-nav-theme::before{--theme-symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.55%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20.9%2013.35A9%209%200%200%201%2010.65%203.1a9%209%200%201%200%2010.25%2010.25Z%22%2F%3E%3C%2Fsvg%3E")}
-@media(forced-colors:active){.company-nav-theme::before{background:ButtonText;forced-color-adjust:none}}
 
 /* The full navigation remains usable on short mobile and landscape viewports. */
 .company-nav ul{max-block-size:min(74vh,34rem);max-block-size:min(74dvh,34rem);overflow:auto;overscroll-behavior:contain}
 
 /* No pointer highlight; keyboard focus remains visible. */
 .company-nav :is(summary,a,button){-webkit-tap-highlight-color:transparent}
-.company-nav .company-nav-theme:is(:hover,:active,:focus){background:transparent;box-shadow:none}
 body .mast nav.fleet-navigation .company-nav a:is(:hover,:active,[data-pressed]){opacity:1}
 
 /* Suppress the pull-to-refresh gesture where supported, without pinning the header. */
@@ -45,10 +37,8 @@ html:has(.company-menu-dialog[open]){overflow:hidden}
   box-sizing:border-box;width:100%;max-width:none;
   height:100%;height:100dvh;max-height:none;
   overflow:auto;overscroll-behavior:contain;
-  background:light-dark(#fff,#000);color:light-dark(#111,#fff);
+  background:#000;color:#fff;color-scheme:only dark;
 }
-:root[data-theme="light"] .company-menu-dialog{background:#fff;color:#111;color-scheme:light}
-:root[data-theme="dark"] .company-menu-dialog{background:#000;color:#fff;color-scheme:dark}
 .company-menu-dialog::backdrop{background:transparent}
 .company-menu-panel{
   --menu-inset:max(var(--menu-edge,.75rem),env(safe-area-inset-right));
@@ -75,7 +65,6 @@ html:has(.company-menu-dialog[open]){overflow:hidden}
 .company-menu-panel a[aria-current="page"]{font-weight:700}
 .company-menu-panel :is(a,button):focus-visible{outline:2px solid currentColor;outline-offset:-2px}
 .company-menu-panel :is(a,button){-webkit-tap-highlight-color:transparent}
-.company-menu-panel .company-nav-theme:is(:hover,:focus,:active){background:none;box-shadow:none}
 
 
 /* Make menu rows as wide as the longest label without adding text to any link. */
@@ -106,15 +95,3 @@ body :is(.company-menu-panel, .company-nav) ul li > a { justify-content:flex-sta
 @media (forced-colors: active) {
   .company-menu-panel :is(a,button):focus-visible { outline-color:Highlight; }
 }
-
-
-/* The same theme button travels with the menu controls into the modal. */
-.company-nav-controls, .company-menu-bar { display:flex; align-items:center; gap:.35rem; }
-.company-nav-controls > .company-nav-theme, .company-menu-bar > .company-nav-theme {
-  flex:0 0 44px;
-  inline-size:44px;
-  min-inline-size:44px;
-  min-block-size:44px;
-  margin:0;
-}
-.company-nav-controls > .company-nav-theme:disabled { visibility:hidden; }
