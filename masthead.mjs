@@ -17,8 +17,8 @@ export function companyMenu(page) {
     const active = current === target ? ' aria-current="page"' : '';
     return `<li><a href="${root}${target}"${active}>${label}</a></li>`;
   }).join('');
-  const theme = '<li class="company-nav-preference"><button type="button" class="company-nav-theme" data-home-theme disabled>Switch to light mode</button></li>';
-  return `<details class="company-nav"><summary>MENU</summary><ul>${links}${theme}</ul></details>`;
+  const theme = '<button type="button" class="company-nav-theme" data-home-theme disabled>Switch to light mode</button>';
+  return `<div class="company-nav-controls">${theme}<details class="company-nav"><summary>MENU</summary><ul>${links}</ul></details></div>`;
 }
 
 export function researchMasthead(route) {

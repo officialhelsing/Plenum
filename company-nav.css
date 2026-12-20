@@ -106,3 +106,15 @@ body :is(.company-menu-panel, .company-nav) ul li > a { justify-content:flex-sta
 @media (forced-colors: active) {
   .company-menu-panel :is(a,button):focus-visible { outline-color:Highlight; }
 }
+
+
+/* The same theme button travels with the menu controls into the modal. */
+.company-nav-controls, .company-menu-bar { display:flex; align-items:center; gap:.35rem; }
+.company-nav-controls > .company-nav-theme, .company-menu-bar > .company-nav-theme {
+  flex:0 0 44px;
+  inline-size:44px;
+  min-inline-size:44px;
+  min-block-size:44px;
+  margin:0;
+}
+.company-nav-controls > .company-nav-theme:disabled { visibility:hidden; }
