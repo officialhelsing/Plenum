@@ -1,19 +1,19 @@
 const routes = [
   ['SUPRASTITION', 'suprastition/'],
-  ['RESEARCH', 'research/'],
   ['THESEUS', 'theseus/'],
   ['AKASHK', 'lab/akashk.html'],
   ['ALCHMY', 'lab/alchmy.html'],
   ['Plenum', ''],
   ['KASH', 'lab/kash.html'],
-  ['LABS', 'lab/'],
+  ['Lab', 'lab/'],
   ['Plum', 'plum/'],
 ];
 
 export function companyMenu(page) {
   const root = '../'.repeat(page.split('/').length - 1) || './';
   const current = page.replace(/(^|\/)index\.html$/, '$1');
-  const links = routes.map(([label, target]) => {
+  const menuRoutes = page === 'lab/index.html' ? [...routes, ['Research', 'research/']] : routes;
+  const links = menuRoutes.map(([label, target]) => {
     const active = current === target ? ' aria-current="page"' : '';
     return `<li><a href="${root}${target}"${active}>${label}</a></li>`;
   }).join('');

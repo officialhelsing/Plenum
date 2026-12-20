@@ -96,12 +96,12 @@
 .plenum-overview{box-sizing:border-box;width:min(calc(100% - clamp(2.5rem,8vw,8.5rem)),78rem);margin-inline:auto;padding-block:clamp(2.75rem,11vh,8.5rem) 3rem}
 .overview-lead{max-width:44rem}
 .overview-lead h1{margin:0;max-width:24ch;font:500 clamp(1.9rem,5vw,4.25rem)/1.09 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.052em;color:light-dark(#171717,#fff);text-wrap:balance}
-.overview-pathways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.8rem,3vw,2.5rem);margin-top:clamp(2rem,7vh,5rem)}
-.overview-pathways a{display:grid;align-content:start;gap:.38rem;padding:.9rem 0 0;border-top:1px solid light-dark(#d6d7da,#393b41);color:inherit;text-decoration:none}
+.overview-pathways{display:grid;grid-template-columns:minmax(0,20rem);margin-top:clamp(2rem,7vh,5rem)}
+.overview-pathways a{display:grid;align-content:start;gap:.38rem;padding:.9rem 0 0;color:inherit;text-decoration:none}
 .overview-pathways a:hover strong,.overview-pathways a:focus-visible strong{text-decoration:underline;text-underline-offset:.2em}
 .overview-pathways strong{font:600 1rem/1.4 "Helvetica Neue",Arial,sans-serif}
 .overview-pathways span{font:400 .9rem/1.45 "Helvetica Neue",Arial,sans-serif;color:light-dark(#48494d,#bcbec5)}
-@media(min-width:56rem){.overview-lead,.overview-lead h1{max-width:none}.overview-lead h1{text-align:justify;text-wrap:wrap}}
+@media(min-width:56rem){.overview-lead{max-width:56rem}.overview-lead h1{max-width:32ch;text-align:start;text-wrap:balance}}
 @media(max-width:39rem){.overview-pathways{grid-template-columns:1fr;gap:1rem}}
 .mast .brand:has(>.brand-word){color:light-dark(#111,#fff)}
 .mast .brand:has(>.brand-word) .brand-word{color:inherit}
@@ -109,19 +109,13 @@
 @media(forced-colors:active){.mast .brand:has(>.brand-word)::before,:root[data-theme="light"] .mast .brand:has(>.brand-word)::before{background-color:LinkText}}
 </style></head><body class="plenum-home">
 <!-- masthead:start -->
-<header class="mast"><div class="identity"><a class="brand" href="./" aria-label="Plenum home"><span class="brand-word">Plenum</span></a></div><nav class="fleet-navigation" aria-label="Main navigation"><details class="company-nav"><summary>MENU</summary><ul><li><a href="./suprastition/">SUPRASTITION</a></li><li><a href="./research/">RESEARCH</a></li><li><a href="./theseus/">THESEUS</a></li><li><a href="./lab/akashk.html">AKASHK</a></li><li><a href="./lab/alchmy.html">ALCHMY</a></li><li><a href="./" aria-current="page">Plenum</a></li><li><a href="./lab/kash.html">KASH</a></li><li><a href="./lab/">LABS</a></li><li><a href="./plum/">Plum</a></li><li class="company-nav-preference"><button type="button" class="company-nav-theme" data-home-theme disabled>Switch to light mode</button></li></ul></details></nav></header>
+<header class="mast"><div class="identity"><a class="brand" href="./" aria-label="Plenum home"><span class="brand-word">Plenum</span></a></div><nav class="fleet-navigation" aria-label="Main navigation"><details class="company-nav"><summary>MENU</summary><ul><li><a href="./suprastition/">SUPRASTITION</a></li><li><a href="./theseus/">THESEUS</a></li><li><a href="./lab/akashk.html">AKASHK</a></li><li><a href="./lab/alchmy.html">ALCHMY</a></li><li><a href="./" aria-current="page">Plenum</a></li><li><a href="./lab/kash.html">KASH</a></li><li><a href="./lab/">Lab</a></li><li><a href="./plum/">Plum</a></li><li class="company-nav-preference"><button type="button" class="company-nav-theme" data-home-theme disabled>Switch to light mode</button></li></ul></details></nav></header>
 <!-- masthead:end -->
 <main id="main" class="plenum-overview">
   <section class="overview-lead" aria-labelledby="landing-title">
     <h1 id="landing-title">Plenum publishes research and builds tools for making machine reasoning easier to inspect, verify, and hand off.</h1>
   </section>
-  <nav class="overview-pathways" aria-label="Explore Plenum">
-    <a href="./management/"><strong>Management</strong><span>Use the playbook for delivering and verifying work.</span></a>
-    <a href="./research/"><strong>Research</strong><span>Read the papers, methods, and open questions.</span></a>
-    <a href="./theseus/"><strong>THESEUS</strong><span>See what Plenum is building and how the roadmap changes.</span></a>
-    
-    <a href="./lab/"><strong>Lab</strong><span>Explore the tools and prototypes.</span></a>
-  </nav>
+  <nav class="overview-pathways" aria-label="Explore Plenum"><a href="./lab/"><strong>Lab</strong><span>Explore Plenum’s research and tools.</span></a></nav>
 </main>
 
 
