@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en" class="management-page"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light"><title>PLENUM MANAGEMENT</title>
 <meta name="description" content="A field manual for turning intent into verified deliverables and revising plans when evidence changes.">
 <link rel="canonical" href="https://officialhelsing.github.io/Plenum/management/">
@@ -24,6 +24,15 @@
 .case dl{display:grid;grid-template-columns:minmax(5rem,8rem) 1fr;gap:.65rem .9rem;margin:1rem 0 0;font-size:.92rem}.case dt{font-weight:650}.case dd{margin:0;color:var(--soft)}
 .management a:focus-visible{outline:2px solid var(--gain);outline-offset:.25rem}
 @media(max-width:38rem){.methods{grid-template-columns:1fr}.case dl{grid-template-columns:1fr;gap:.2rem}.case dt:not(:first-child){margin-top:.5rem}}
+/* Keep this route within the viewport without blocking vertical scroll or zoom. */
+html.management-page,html.management-page body{overflow-x:hidden;overscroll-behavior-x:none}
+@supports (overflow:clip){html.management-page,html.management-page body{overflow-x:clip}}
+.management :is(.loadout,.case,.methods li){min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere}
+@media(max-width:24rem){
+ .management h1{font-size:clamp(1.625rem,11.4vw,2.5rem);overflow-wrap:anywhere}
+ .methods,.case dl{grid-template-columns:minmax(0,1fr)}
+ .loadout :is(th,td){padding-inline:.45rem;overflow-wrap:anywhere}
+}
 </style></head><body>
 <header class="mast"><div class="identity"><a class="brand" href="../" aria-label="Plenum home"><span class="brand-word">Plenum</span></a><a class="division-name" href="./" aria-current="page">Management</a></div><nav class="fleet-navigation" aria-label="Main navigation"><details class="company-nav"><summary>MENU</summary><ul><li><a href="../psychonautica/">OMNISTITION</a></li><li><a href="../research/">RESEARCH</a></li><li><a href="../theseus/">THESEUS</a></li><li><a href="../lab/akashk.html">AKASHK</a></li><li><a href="../lab/alchmy.html">ALCHMY</a></li><li><a href="../feuran.html">FEURAN</a></li><li><a href="../">PLENUM</a></li><li><a href="../lab/perfect.html">PRRFCT</a></li><li><a href="../lab/kash.html">KASH</a></li><li><a href="../lab/">LABS</a></li><li><a href="../plum/">PLUM</a></li><li class="company-nav-preference"><button type="button" class="company-nav-theme" data-home-theme disabled>Switch to light mode</button></li></ul></details></nav></header>
 <main id="main" class="management">
