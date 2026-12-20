@@ -1,5 +1,5 @@
 
-  body > :is(.mast,.top,.wallet-head,.archive-head):has(.company-nav[open]) { z-index: 20; }
+  body > :is(.mast,.top,.wallet-head,.archive-head):has(.company-nav[open]) { position:relative; z-index:20; }
   .company-nav { position: relative; }
   .company-nav summary { display: flex; align-items: center; gap: .35rem; min-height: 44px; cursor: pointer; list-style: none; font-size: .875rem; }
   .company-nav summary::-webkit-details-marker { display: none; }
@@ -51,21 +51,7 @@
 .company-nav .company-nav-theme:is(:hover,:active,:focus){background:transparent;box-shadow:none}
 body .mast nav.fleet-navigation .company-nav a:is(:hover,:active,[data-pressed]){opacity:1}
 
-/* Keep navigation reachable when the browser restores a scrolled page. */
+/* Suppress the pull-to-refresh gesture where supported, without pinning the header. */
 @media screen {
-  html:has(body > :is(.mast,.top,.wallet-head,.archive-head) .company-nav){
-    scroll-padding-block-start:var(--mast-height,4.5rem);
-    overscroll-behavior-y:none;
-  }
-  body > :is(.mast,.top,.wallet-head,.archive-head):has(.company-nav) {
-    position:sticky;inset-block-start:0;z-index:12;
-    background-color:var(--header-surface,var(--paper,light-dark(#fff,#000)));
-    border-block-end-color:transparent;box-shadow:none;
-  }
-  body > .top:has(.company-nav){
-    --header-surface:var(--black,var(--paper,light-dark(#fff,#000)));
-  }
-  body > .wallet-head:has(.company-nav){
-    --header-surface:var(--bg,var(--paper,light-dark(#fff,#000)));
-  }
+  html:has(body > :is(.mast,.top,.wallet-head,.archive-head) .company-nav){overscroll-behavior-y:none}
 }
