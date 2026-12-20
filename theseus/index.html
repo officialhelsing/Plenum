@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light"><title>The Ship of Theseus · Plenum</title>
+<meta name="description" content="Plenum’s non-monotonic product roadmap: concrete deliverables, pass conditions, and a public log of changes.">
+<link rel="canonical" href="https://officialhelsing.github.io/Plenum/theseus/">
+<link rel="stylesheet" href="../site.css?v=lines-4"><link rel="stylesheet" href="../masthead.css?v=plenum-field-3"><link rel="stylesheet" href="../company-nav.css?v=1"><script defer src="../company-nav.js?v=1"></script><script src="../home-theme.js?v=solid-1"></script>
+<style>
+.theseus{--edge:light-dark(#c9ccd0,#3a3e46);--quiet:light-dark(#525760,#b3b9c5);--tide:light-dark(#394f70,#a9c4e7);box-sizing:border-box;width:min(calc(100% - clamp(2.5rem,8vw,8.5rem)),66rem);margin:auto;padding:clamp(2rem,8vh,6.5rem) 0 5rem}
+.theseus h1,.theseus h2,.theseus h3,.theseus p{margin:0}
+.theseus-tag,.theseus-status,.theseus-number,.theseus time{font:600 .72rem/1.4 ui-monospace,monospace;letter-spacing:.08em;color:var(--tide)}
+.theseus h1{margin-top:.48rem;font:500 clamp(3.2rem,8vw,7.8rem)/.96 Georgia,serif;letter-spacing:-.07em}
+.theseus h2{font:500 clamp(1.9rem,4vw,3rem)/1.05 Georgia,serif;letter-spacing:-.04em}
+.theseus .theseus-intro{margin:1.1rem 0 0;max-width:55ch;color:var(--quiet);font:400 1.08rem/1.55 system-ui,sans-serif}
+.theseus-ship{width:min(100%,32rem);height:auto;color:var(--tide);display:block;margin:1.8rem 0 2.8rem}
+.theseus-list{list-style:none;padding:0;margin:1rem 0 0}
+.theseus-list li{display:grid;grid-template-columns:minmax(5.5rem,9rem) minmax(0,1fr);gap:1rem;padding:1.15rem 0;border-top:1px solid var(--edge)}
+.theseus-number,.theseus-status{display:block}.theseus-status{margin-top:.2rem}
+.theseus-list h3{font:600 1.08rem/1.35 system-ui,sans-serif}
+.theseus-list p,.theseus-log p{margin-top:.4rem;max-width:65ch;color:var(--quiet);font:400 .95rem/1.6 system-ui,sans-serif}
+.theseus-log{margin-top:3rem;border-top:1px solid var(--edge);padding-top:1.4rem}
+.theseus-log article{margin-top:1rem}
+@media(max-width:32rem){.theseus-list li{grid-template-columns:1fr;gap:.45rem}.theseus-number,.theseus-status{display:inline;margin-right:.5rem}}
+</style></head><body>
+<header class="mast"><div class="identity"><a class="brand" href="../" aria-label="Plenum home"><span class="brand-word">Plenum</span></a><a class="division-name" href="./" aria-current="page">Theseus</a></div><nav class="fleet-navigation" aria-label="Main navigation"><details class="company-nav"><summary>Menu</summary><ul><li><a href="../research/">Research</a></li><li><a href="../">Plenum</a></li><li><a href="../plum/">Plum</a></li><li><a href="../lab/">Lab</a></li></ul></details><button class="fleet-angel" type="button" data-home-theme aria-label="Light mode" aria-pressed="false" title="Switch to light mode" disabled><svg aria-hidden="true" width="24" height="22" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="14" cy="5" rx="4" ry="1.65"/>
+      <path d="M13.9 19C13 11 8 12 1.8 7.2c.6 4 2.4 7 6.7 8.3M5 14c1.2 3.8 4 5.6 7 6.2"/>
+      <path d="M14.1 19C15 11 20 12 26.2 7.2c-.6 4-2.4 7-6.7 8.3M23 14c-1.2 3.8-4 5.6-7 6.2"/>
+    </svg></button></nav></header>
+<main class="theseus" id="main">
+  <p class="theseus-tag">PLENUM / NON-MONOTONIC ROADMAPPING</p>
+  <h1>The Ship of Theseus</h1>
+  <p class="theseus-intro">Replace the planks. Keep the ship’s log. Milestones can move, split, or disappear when the evidence changes. Every revision keeps the prior decision and explains what changed and why.</p>
+  <svg class="theseus-ship" viewBox="0 0 460 100" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M17 58h426l-47 30H64L17 58Zm129 0V22l60 36m12 0V8l89 50m12 0V29l45 29M6 95h449" stroke-linecap="round" stroke-linejoin="round"/><path d="m65 59 38 29m32-29 26 29m41-29 17 29m41-29 10 29m43-29 2 29m52-29-9 29" stroke-dasharray="3 3" opacity=".6"/></svg>
+  <section aria-labelledby="theseus-route"><h2 id="theseus-route">Current course</h2>
+    <ol class="theseus-list"><li><div><span class="theseus-number">01</span><span class="theseus-status">Next test</span></div><div><h3>First earned credit</h3><p>A two-device demo where one machine does a job and another verifies it. One valid receipt adds one test KASH. A wrong result or replay adds nothing, and the balance survives a reload.</p></div></li><li><div><span class="theseus-number">02</span><span class="theseus-status">Planned</span></div><div><h3>A handoff that survives the original session</h3><p>An AKASHK packet carries a conjecture, a checked counterexample, and a sharper follow-up. A fresh worker can resume from the packet alone.</p></div></li><li><div><span class="theseus-number">03</span><span class="theseus-status">Planned</span></div><div><h3>A ledger that won’t settle twice</h3><p>A private validator network agrees on accepted receipts. It tolerates one unavailable validator when the remaining quorum can communicate, and pauses rather than finalizing conflicting balances during a split.</p></div></li><li><div><span class="theseus-number">04</span><span class="theseus-status">Planned</span></div><div><h3>One outside research workflow</h3><p>A person outside the project submits work, inspects the evidence, and understands the verdict without a guided walkthrough.</p></div></li></ol>
+  </section>
+  <section class="theseus-log" aria-labelledby="theseus-log"><h2 id="theseus-log">Ship’s log</h2>
+    <article><time datetime="2026-12-19">19 DEC 2026</time><p><strong>First course set.</strong> Put independent verification and one durable test credit ahead of distributed settlement. A two-device demo can prove that first loop, but it cannot prove consensus. Test KASH is not redeemable money.</p></article>
+    <p><a href="https://github.com/officialhelsing/Plenum/commits/main/theseus/index.html">View the roadmap’s revision history</a>.</p>
+  </section>
+</main></body></html>
