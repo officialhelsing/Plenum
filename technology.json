@@ -2,6 +2,1006 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "finite-determination",
+      "title": "Finite determination of avoidance counts for two forbidden words",
+      "area": "Research",
+      "kind": "Paper",
+      "url": "https://officialhelsing.github.io/Plenum/research/paper-finite-determination.html",
+      "summary": "How many binary strings avoid two forbidden words of length m? For m ≥ 4, matching counts through length 4m − 5 leave at most two possible sequences. If two occur, the next counts differ by one. The paper also proves a sharp limit for comparing counts using consecutive occurrences. Both conjectures in The last possible discrepancy for two forbidden words remain open.",
+      "artifacts": [
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/papers/finite-determination.pdf",
+          "role": "publication",
+          "bytes": 1405648,
+          "sha256": "e66b1216c89b0a2c962b4d0e2a5a3f9d3e71064aae28a1350b5a935b15a06bb7"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Determination.lean",
+          "role": "supplementary-file",
+          "bytes": 1105,
+          "sha256": "3b11530260bfdd43bfb39b5c9e51f2bfe55ba6f663790fbe1c5ff92d5a8e1898"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Absence.lean",
+          "role": "supplementary-file",
+          "bytes": 2836,
+          "sha256": "cf77a933725025a58a674f02b10c61a618e78e16ca77d57d5fda9b59a92b9c3e"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Adjacent.lean",
+          "role": "supplementary-file",
+          "bytes": 4604,
+          "sha256": "b6c1a7b5fb55750e7e50e37e5399711b4885635c0c8492edffae8ffe020fee40"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Atlas.lean",
+          "role": "supplementary-file",
+          "bytes": 2306,
+          "sha256": "37d20f4ebe873e193984bc85bec73ffda4794a4a464c8fa33c3418b353a2bb60"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Back.lean",
+          "role": "supplementary-file",
+          "bytes": 2891,
+          "sha256": "59adc7b38885d8ab648168ed858f907aa8d2dfdfbb1bfad9e05dd3aa2c851007"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Backstep.lean",
+          "role": "supplementary-file",
+          "bytes": 3215,
+          "sha256": "93aefeeb1e1cc5dd48a49d751999196cc50214a1d7e1fd7ac6815888d4c3bb3c"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Balanced.lean",
+          "role": "supplementary-file",
+          "bytes": 1888,
+          "sha256": "80a8d4b5e1ae4b14e077edf41acda50f191ab5613b75ec539ae1fccad00e835f"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Band.lean",
+          "role": "supplementary-file",
+          "bytes": 5313,
+          "sha256": "a2944531a443cd6b2f29e359d18636a46ad87b6c40af896e44987901c832a462"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Boundary.lean",
+          "role": "supplementary-file",
+          "bytes": 2785,
+          "sha256": "76e995574e7508eb09bbc23d05cbd3ffb68d14aea51c76a9e53267315ea69753"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/BoundaryReflection.lean",
+          "role": "supplementary-file",
+          "bytes": 3794,
+          "sha256": "e901eec7b243dc15c14db6988d2c99fb883a36c5c28d461a732f1ed19c955485"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsDA.lean",
+          "role": "supplementary-file",
+          "bytes": 455,
+          "sha256": "8b7957a335146dd1796919e13d8221d68b0c507056cf192425bf274df0370c2f"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsEA.lean",
+          "role": "supplementary-file",
+          "bytes": 2003,
+          "sha256": "b4e95a75adbca2b49ed24f3e05f4fca95bd42be0f8b9ee645a0264b1d87e2779"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsFA.lean",
+          "role": "supplementary-file",
+          "bytes": 4259,
+          "sha256": "be3ea62e782c957507c48a741b0242ac1e7461e1d336f38d08ef929e5030e0b2"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsFB.lean",
+          "role": "supplementary-file",
+          "bytes": 1675,
+          "sha256": "b9fc09b3861e1c62b25542f6e894e2e880a41e8f089181ab6db1b14600eff672"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsGA.lean",
+          "role": "supplementary-file",
+          "bytes": 2965,
+          "sha256": "b07974eedd9f6a0e03263a47cea502d6212bacc44b533a56910e84671cc5834e"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsGB.lean",
+          "role": "supplementary-file",
+          "bytes": 2943,
+          "sha256": "720781071ea9685939ba76d35d39f84f8e1cfaf50a8762289aa5e922fbc62c22"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsGC.lean",
+          "role": "supplementary-file",
+          "bytes": 2972,
+          "sha256": "001c9d78e9b29a667825b30843b455fba302e249005284d0a83e3f2705304055"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsHA.lean",
+          "role": "supplementary-file",
+          "bytes": 6945,
+          "sha256": "3302e3094f3a6b4403029594fa268f6eba3cf1435d4a333674d54b79419d4a76"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsHB.lean",
+          "role": "supplementary-file",
+          "bytes": 2324,
+          "sha256": "674802d6005be3e2e7468ca9b51a7f7cb667526fbe72e3c01e679602c014ec63"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsIA.lean",
+          "role": "supplementary-file",
+          "bytes": 3530,
+          "sha256": "6c87629d30ff6e9f29dc1fbe7791ebc424dc1acb52eadf6f44a943e1b3e8e484"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsIB.lean",
+          "role": "supplementary-file",
+          "bytes": 3542,
+          "sha256": "92d6dd2a6ec816254a3c861f9b1e2730eab84d9ec3a984250c9e4e509d1f2bb6"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsIC.lean",
+          "role": "supplementary-file",
+          "bytes": 3624,
+          "sha256": "c6ec70d33884423cd5d2c9218c99a550804df5766db1de48591bd169c7987885"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsID.lean",
+          "role": "supplementary-file",
+          "bytes": 3553,
+          "sha256": "58a89f8833927e759c8f2ce09d3b5ddb282e1f8968630e4377a7eb66bf3f2e16"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsIE.lean",
+          "role": "supplementary-file",
+          "bytes": 3570,
+          "sha256": "5147240a2ed1cb29b26b18922f76a205f2cbf34f0ea19d3fecf793ba7115090c"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsIF.lean",
+          "role": "supplementary-file",
+          "bytes": 334,
+          "sha256": "f3c221fd39c9802ed3354e9011d4edd07179098d4c0b66d669b6a8eba3aa27c5"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsJA.lean",
+          "role": "supplementary-file",
+          "bytes": 4086,
+          "sha256": "ccf7ffafcc853ec926d041aea5c897e4916d965e17cd89d2d7717550393c04be"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsJB.lean",
+          "role": "supplementary-file",
+          "bytes": 4508,
+          "sha256": "30085b76bc660dcbbb79d0f5f4b05eb58afb3ff8dede5719bc36821d6ddfa57b"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsJC.lean",
+          "role": "supplementary-file",
+          "bytes": 4234,
+          "sha256": "628a22ae6b61f03529e540aac6ec261f04367d0a445d745808fd62115ec2e06a"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsJD.lean",
+          "role": "supplementary-file",
+          "bytes": 1389,
+          "sha256": "0d8cd4a9984329e57f79104662d01cfc3f696f3758c6b6ebe7cb7d54e7cf8225"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsKA.lean",
+          "role": "supplementary-file",
+          "bytes": 2664,
+          "sha256": "6a68f62fbe53d14a3548b90ede0847c967c18a4df972d0b8208bbec606357440"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsKB.lean",
+          "role": "supplementary-file",
+          "bytes": 2427,
+          "sha256": "eb960a4220095633f14aaba25ba105e22b62e20f76b80e216d06c53c48c41f5b"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsKC.lean",
+          "role": "supplementary-file",
+          "bytes": 2378,
+          "sha256": "11b0fc99ade484570952ec0ab1ff63068f1126a2cfaedd542dc7965894db5321"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsKD.lean",
+          "role": "supplementary-file",
+          "bytes": 2675,
+          "sha256": "db4b640457fd69adecd3bc8408f50e506b86208ce5d1facaa94b6afb98604ec7"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsKE.lean",
+          "role": "supplementary-file",
+          "bytes": 2427,
+          "sha256": "7e4b212e1c262557fe81da53fa3d8ecf6c8122be3c261c30f4dca986e719601c"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsKF.lean",
+          "role": "supplementary-file",
+          "bytes": 1538,
+          "sha256": "c3f98c859e5a0b904f0ca2b0022009f1f1d5d0a24a821a09ec1c5ac97e15c861"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsLA.lean",
+          "role": "supplementary-file",
+          "bytes": 6127,
+          "sha256": "a5732b59aebfaad473e59cd86ace92a3649027af6d937e3fe2623902233e8060"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsLB.lean",
+          "role": "supplementary-file",
+          "bytes": 5330,
+          "sha256": "0aa9dfa4c447e3cc60f6aac298aa23f3eca52600e03abfe98906ab674bccf60a"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsLC.lean",
+          "role": "supplementary-file",
+          "bytes": 6192,
+          "sha256": "3d7d2cd28c9ce5f2b656f1aa3e5f1f18dfd46fa5a38d61a67ec40cf7861c86f5"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsLD.lean",
+          "role": "supplementary-file",
+          "bytes": 628,
+          "sha256": "e66b91de8d6e56302d3906770a678c005bb498750f43cfe924ef07963fa1f870"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsMA.lean",
+          "role": "supplementary-file",
+          "bytes": 2165,
+          "sha256": "877354215c56c24c3b7486364cf218841e6fbb37e322389a460f0ce6d693c160"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsMB.lean",
+          "role": "supplementary-file",
+          "bytes": 2176,
+          "sha256": "92173a8ffe891b0de9e048853da9560435e9949a4da604fef445b81a18593e87"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsMC.lean",
+          "role": "supplementary-file",
+          "bytes": 2176,
+          "sha256": "11c0c5767c3832f93f416e5a1d4060b5c09befe46d716cea7529c239a4def7cb"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsMD.lean",
+          "role": "supplementary-file",
+          "bytes": 2176,
+          "sha256": "3e1cd9ff0d94b13026c8fcf98327f27c9d0a8ffaf4846d15b2f8ee44cc7b0147"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsME.lean",
+          "role": "supplementary-file",
+          "bytes": 2176,
+          "sha256": "6350fdb6e4bb4ce168d8867ae5ba91a8d2164ce7721a7a311711a37605e80555"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsMF.lean",
+          "role": "supplementary-file",
+          "bytes": 2184,
+          "sha256": "3209a8134e99dc07ceee8e01026f2d87e9bbb19b723e23448d41cd138a42ec36"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsMG.lean",
+          "role": "supplementary-file",
+          "bytes": 2195,
+          "sha256": "df88ba663fe4cc7c69c93257973262293ab6569e2d326240748e14d4b68cf6c5"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsMH.lean",
+          "role": "supplementary-file",
+          "bytes": 2195,
+          "sha256": "64b53d98bbece73e4fb23ff2ba8f76eb14dfbc344b88710b0cf6caabb8a1bf0b"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsMI.lean",
+          "role": "supplementary-file",
+          "bytes": 2195,
+          "sha256": "ac408d810b77999859034619a777720bb7f205779d7fd357c16d74d43ddad536"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsMJ.lean",
+          "role": "supplementary-file",
+          "bytes": 2195,
+          "sha256": "c7fa0f825000eb242dd930188d0265f6be49233c97af05253c82c7d1b7365d03"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsMK.lean",
+          "role": "supplementary-file",
+          "bytes": 2195,
+          "sha256": "3c1e205cbcaac9d55465a4feae8bd8bd94bc2e5ebe2bdbe4215e4e8482a3607f"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CellsML.lean",
+          "role": "supplementary-file",
+          "bytes": 2195,
+          "sha256": "efa8e10e068319e601c0401ef82f957b4e73e24bcb2cfafdbe1c89144f15fed0"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Chain.lean",
+          "role": "supplementary-file",
+          "bytes": 3883,
+          "sha256": "540ff0308da33bebefbacaa3d7f85183c5c7d661975980fd35fd9723dfb59770"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Combined.lean",
+          "role": "supplementary-file",
+          "bytes": 1362,
+          "sha256": "a3443e0b3f8b1c9cd49077ba3d0aaef3a88671bd3448f8df11849e1b9e78074f"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Compare.lean",
+          "role": "supplementary-file",
+          "bytes": 4536,
+          "sha256": "4809c4a12dde94947797d689d6786bdae9011efd34ad04b3d30e7ca7e6cd8ccf"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Consequence.lean",
+          "role": "supplementary-file",
+          "bytes": 1715,
+          "sha256": "860cbb58911c0c1a019ecf6f27fd939131ab54fac4939a40649960139eeedd4a"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/ContrastCutoff.lean",
+          "role": "supplementary-file",
+          "bytes": 4483,
+          "sha256": "153335298f0997c803d590a42d1b175f4c24db0f25af6647329b9a838dd30f8c"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CoreRun.lean",
+          "role": "supplementary-file",
+          "bytes": 2689,
+          "sha256": "12cae9c30545f446a632cbb322eebcea2fdb52e01779d3940bd39feed600e269"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/CutSeries.lean",
+          "role": "supplementary-file",
+          "bytes": 3490,
+          "sha256": "12db8d093c5d3a09d4b97a76a3116e630604716de97d4f627f9600b8c6ee5f26"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Debt.lean",
+          "role": "supplementary-file",
+          "bytes": 4919,
+          "sha256": "2d4406d95fbfff46380389bd02a9126c28590ef465c278203fb9618955d4b7cb"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Decode.lean",
+          "role": "supplementary-file",
+          "bytes": 4049,
+          "sha256": "e62bff7f1bc5a09454b03ad61f0ab1ed128e82a315393ff670d8163fb3c2f457"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Delay.lean",
+          "role": "supplementary-file",
+          "bytes": 10317,
+          "sha256": "838a587502fe20f9a825ac311f9a4231697fc0a0060a967ec3cd82281b628d32"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Diagonal.lean",
+          "role": "supplementary-file",
+          "bytes": 3354,
+          "sha256": "4ae0d899ca26e7ac92ba4ff99af6f23f0a1450f69dc7b6d1442d251710c6d202"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Direction.lean",
+          "role": "supplementary-file",
+          "bytes": 10359,
+          "sha256": "5e647432e2576e9511e020368561d21d92ae0db328e49aa8a3341a7a0c8f3a4a"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/DirectionOnly.lean",
+          "role": "supplementary-file",
+          "bytes": 3721,
+          "sha256": "a264d81666e3fc2f3d8898782391c046fa78766e813b0e1409214644c05c2d9c"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Earlier.lean",
+          "role": "supplementary-file",
+          "bytes": 5169,
+          "sha256": "3dc791d4d605b34e3758ecfb9dc564adfade2924baa3444362d10191e8cf9c89"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/EndpointParity.lean",
+          "role": "supplementary-file",
+          "bytes": 3992,
+          "sha256": "4108a5b41171807b22a080539ed6649689bf7827ad59fa098bc87fba9598c0f7"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/EndpointRead.lean",
+          "role": "supplementary-file",
+          "bytes": 3740,
+          "sha256": "37dbc1fba69916fa83807016088ccd522b4d17c442c583c8690d1f89b5aa451a"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/EndsApart.lean",
+          "role": "supplementary-file",
+          "bytes": 2721,
+          "sha256": "629af7dacb72edf9ebf8be47107f5a20ad389041243d44c121304f2f2509cb1c"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/EqualPopulation.lean",
+          "role": "supplementary-file",
+          "bytes": 5293,
+          "sha256": "c1d7d9c4b93e56db04f63493e6a95d82f2d9f034183dd5837e5ebea864e19cbb"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Evaluate.lean",
+          "role": "supplementary-file",
+          "bytes": 3341,
+          "sha256": "5fa65ba0d13bac811bc8b30ac995a7113a83b3ac338fc7d8e35b12b56c9371d7"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/EveryStep.lean",
+          "role": "supplementary-file",
+          "bytes": 3938,
+          "sha256": "9edcb0b8ea8ed68c4d9d317e00bde2e0cd2c0c75d77423b675722d29e765d122"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/ExactRecovery.lean",
+          "role": "supplementary-file",
+          "bytes": 3070,
+          "sha256": "1efcf40353f0246b278b3d41cb4c60e876d3c4a7d0dc7eecce0380e2d06c94bb"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Example.lean",
+          "role": "supplementary-file",
+          "bytes": 1375,
+          "sha256": "da788f7dcd38b02e141105645e9b7d3c98aeb4f640d2f7907571f0a19ed3895c"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Exceptional.lean",
+          "role": "supplementary-file",
+          "bytes": 5801,
+          "sha256": "994c97ee679a04dcc2142548cd2fff3877e95d1864f58af4ac64cd639a5fdd4d"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/ExchangeCutoff.lean",
+          "role": "supplementary-file",
+          "bytes": 5711,
+          "sha256": "55297cfc43d3435d667755821d21d0b3370b9a7bd71a84309172e7c01ae00d87"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/FirstCut.lean",
+          "role": "supplementary-file",
+          "bytes": 3861,
+          "sha256": "500d0df03b127326889acdebb2751e6f9cd712f69e1f5ebe6609aee5aff52fd6"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/FirstFork.lean",
+          "role": "supplementary-file",
+          "bytes": 2849,
+          "sha256": "e4dd8520b7de9afd0ecfdee9b63073cb58f22c3555503936b31afb08e56128fc"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/FirstReturn.lean",
+          "role": "supplementary-file",
+          "bytes": 3979,
+          "sha256": "2bcabff53281f0ba02652bc635d7ff198827a5e2110a6d231d99a95f78ec0425"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/FirstSingle.lean",
+          "role": "supplementary-file",
+          "bytes": 3234,
+          "sha256": "fe54e1007af4e14d1f81fb1e0403447beddb483100ed55a61ebd76e9d82967f7"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/FirstSplit.lean",
+          "role": "supplementary-file",
+          "bytes": 6158,
+          "sha256": "fa741b8c28f6aba5d5b220ecd1ef5f4c4b65fca4211698255a96a4c275d49c7f"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/FiveLetters.lean",
+          "role": "supplementary-file",
+          "bytes": 1942,
+          "sha256": "d596fc5a347d610da4fbb3a04a030f99b543d1d984b43e0ba390eae74d9fbe67"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/ForcedRun.lean",
+          "role": "supplementary-file",
+          "bytes": 3030,
+          "sha256": "7e503fb9308309a2925a2639fc62ab6b95d349df328e7db18a195e050bbeb01b"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/FourCases.lean",
+          "role": "supplementary-file",
+          "bytes": 2695,
+          "sha256": "ae6ad9ae81b45e570fe8aff90e3bb7adc91fe4c0684d7b662dc0f9168d0e2a66"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Front.lean",
+          "role": "supplementary-file",
+          "bytes": 4436,
+          "sha256": "53faeff1d98f19bb6aa2f654e4ec08f2a0d5d3345743b75efaf963e090239e88"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Guard.lean",
+          "role": "supplementary-file",
+          "bytes": 2774,
+          "sha256": "c9f1603e5b8038ecbbcfd76af05824a6702a5efa958ace54a75dace55e071747"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/HalfCutoff.lean",
+          "role": "supplementary-file",
+          "bytes": 6926,
+          "sha256": "ada0e0eab7255d5909fe4bdb59211f588e3623669f7db64bc4ace7508ea69ce6"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/HiddenTotals.lean",
+          "role": "supplementary-file",
+          "bytes": 2445,
+          "sha256": "38c0a20d4562a3226ca5db1d266c5ef74d85d1fd8416ece7e0c5a89727241da4"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/InitialLoop.lean",
+          "role": "supplementary-file",
+          "bytes": 6378,
+          "sha256": "ff56a46813d6e2bb08e4d8d78fb2f679ecc56ff0acb44b5b201f67abb3606c2e"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/LastMarker.lean",
+          "role": "supplementary-file",
+          "bytes": 3246,
+          "sha256": "e8cdda00ee2d11431ebb939db522fe1fc3db04084a7c76d2fe587d0b7a6df6a1"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Letters.lean",
+          "role": "supplementary-file",
+          "bytes": 6891,
+          "sha256": "d9a465a537f164b8a353ec68b600b7e0386c60c9c6c1883e5535215813495950"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Limits.lean",
+          "role": "supplementary-file",
+          "bytes": 3917,
+          "sha256": "2942ddaefc464c05e50ec0af96c39f1c184234e728c86b5a39b89bcacfc61da5"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/LiteralDelay.lean",
+          "role": "supplementary-file",
+          "bytes": 2627,
+          "sha256": "2e922265add7de05d3fa391210c76d3066d7d3f4077c464db23a8c61e706c330"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/LiteralFamily.lean",
+          "role": "supplementary-file",
+          "bytes": 3529,
+          "sha256": "db794d9fef5dd2d8bb159e9d387aff09890f62af7fea3167d93778319d1af0d9"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/LiteralLinks.lean",
+          "role": "supplementary-file",
+          "bytes": 3135,
+          "sha256": "1b9a16e07ae185ce5d7aa42a7391055aedc0a490d72915c59f402338e6d8f708"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/LiteralSeries.lean",
+          "role": "supplementary-file",
+          "bytes": 2882,
+          "sha256": "751da88b891542685092120d57ea0169783963413eb6df297346e01f86e8d012"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/LongDelay.lean",
+          "role": "supplementary-file",
+          "bytes": 9073,
+          "sha256": "572647edd16508acb72ebdffb64939b5be6ebcbea1db630a3e8dbdb1571b7e90"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/MatchPersistence.lean",
+          "role": "supplementary-file",
+          "bytes": 3248,
+          "sha256": "7c2b237e31c2668dc9c2d2f927d3ad4eeeb5d4acebd6e963be7afa98bfe6f8d9"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/NoDiagonal.lean",
+          "role": "supplementary-file",
+          "bytes": 3235,
+          "sha256": "0399d3b619dd1899ffa73b09c2c4604d725820657c6109015f9ced5312efcfeb"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/NoPair.lean",
+          "role": "supplementary-file",
+          "bytes": 4407,
+          "sha256": "0915af02b03ab00f31a9dd02dc070780b35cbd4e3dfc4edd75fc1dec27f26537"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Observe.lean",
+          "role": "supplementary-file",
+          "bytes": 2939,
+          "sha256": "c49230ca8acf10b1affdf0175bda8566cc8ea923dd81202e1ffa6ee6678d33e6"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/OddLead.lean",
+          "role": "supplementary-file",
+          "bytes": 3114,
+          "sha256": "785da6a72d0841f273da4ee88ab4e36841b0ccb6d5a7158cc5527f17980b3483"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/OneBit.lean",
+          "role": "supplementary-file",
+          "bytes": 5792,
+          "sha256": "7f3c6bd1d2be17ef721e438f2f27c991554fa8937a482cccaf555e4d7899a2c9"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/OneSided.lean",
+          "role": "supplementary-file",
+          "bytes": 4558,
+          "sha256": "2afbc3a99879f07afaa8d12d82cf19983660baf01da2763894e31044b61b7737"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/OnlyRival.lean",
+          "role": "supplementary-file",
+          "bytes": 4052,
+          "sha256": "71e6b6eb8ea48c80c0929445a7e50ffe1acbcfa7d2d617e067f64ec84eae61e6"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/OpenPair.lean",
+          "role": "supplementary-file",
+          "bytes": 5604,
+          "sha256": "ee85a9328b44283eee14fc6064c421b570876ccd55bdca94f15822a8a495bffb"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/OptimalWindow.lean",
+          "role": "supplementary-file",
+          "bytes": 2763,
+          "sha256": "375e865024a4db070eada28062b2c18d92ec1bbd982718a62daca6b895337ee6"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Orbit.lean",
+          "role": "supplementary-file",
+          "bytes": 2105,
+          "sha256": "6c82d8e7f6372eacb3ae04fce9117fee40068ceb1468fa9ea896569e9771e7ad"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Overflow.lean",
+          "role": "supplementary-file",
+          "bytes": 3531,
+          "sha256": "e107d566abcf3c8fc415f1e938fda6937d3b0e1959872f517c7835e782e18da9"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Overlap.lean",
+          "role": "supplementary-file",
+          "bytes": 8053,
+          "sha256": "47b730fee8b1ac1f596c53fa08714b92f2d2f30e49b5ae7a3a9e668800169a0a"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/OverlapContrast.lean",
+          "role": "supplementary-file",
+          "bytes": 4572,
+          "sha256": "2ce26b2f63dfad6bfc6414d7173f6c0f4daa0f2ca24d14e71134d6c4ef366713"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/OverlapDensity.lean",
+          "role": "supplementary-file",
+          "bytes": 6176,
+          "sha256": "9dbd21390b6075b8f5fb41194d469d733c73ce082d6ae53a3bd5aafbfc1d0e37"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/ParityLift.lean",
+          "role": "supplementary-file",
+          "bytes": 4174,
+          "sha256": "39359e53065d4218cf4ca6d316311af5a2d8197192c89fe4abd7e1e4dc4fbca5"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Pencil.lean",
+          "role": "supplementary-file",
+          "bytes": 3411,
+          "sha256": "a3832fee116c377fb63c98cb32626b5b9bdca0a5e20cd3af9aea086b6084d253"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/PeriodChoice.lean",
+          "role": "supplementary-file",
+          "bytes": 6890,
+          "sha256": "09aba9650c4ca2c3e9459edd022f0dbe58b65403151d2f3f04bcc067497885b8"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/PeriodFork.lean",
+          "role": "supplementary-file",
+          "bytes": 4009,
+          "sha256": "ee460ebb674fec02d965199b0c5fae84459e237eafa3c0a201e19f3b5cd5f18e"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/PhaseTest.lean",
+          "role": "supplementary-file",
+          "bytes": 3457,
+          "sha256": "7108d66dc26cd452a8946dc5dd8465ccc12e91b213ff57eda5cdb80c0b4c06ac"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Place.lean",
+          "role": "supplementary-file",
+          "bytes": 5605,
+          "sha256": "fcc59ae1335a57c3294e1cba552cb0f536245fed70a8e3abd6d4e1e68e7063a9"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/PopulationRigidity.lean",
+          "role": "supplementary-file",
+          "bytes": 3530,
+          "sha256": "1097170cec94b7970e2f5824c61f16aa5c90458a0f5784b757a71209478f59a4"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/PrefixParity.lean",
+          "role": "supplementary-file",
+          "bytes": 2884,
+          "sha256": "c08c7dff772a533f33441776d49e446320c81d53d572fa40a027f1c32acb71c0"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Profile.lean",
+          "role": "supplementary-file",
+          "bytes": 3223,
+          "sha256": "8294f28d8b214e7d8ce1c2f2706c53297cf2ac72a9297538fbaf4914b211540e"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Progression.lean",
+          "role": "supplementary-file",
+          "bytes": 3393,
+          "sha256": "41af8d8c84d0019ab813c3f9bbfad1c9f4f1c436f3e38cd4fce7c24f0dc441a3"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Refine.lean",
+          "role": "supplementary-file",
+          "bytes": 3261,
+          "sha256": "f9602c44f6fbab024d93096766f5c246712afa717e68fd284e48ea52e557a73b"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Refined.lean",
+          "role": "supplementary-file",
+          "bytes": 8055,
+          "sha256": "a68c3655d1e075d0baa8d5c65195980b88397f24a13fa4c9e9e236591dc044d1"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/ReflectedPair.lean",
+          "role": "supplementary-file",
+          "bytes": 2415,
+          "sha256": "489e68d5da3b156f4738e7088e3b3737643e6060ec52fcceb6bea22e52d55709"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Remaining.lean",
+          "role": "supplementary-file",
+          "bytes": 2077,
+          "sha256": "0a37a6f3d13b20fdbfa7756ec7c32f14fba2a6c4b0383bededd173b18e620047"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/ReturnPaths.lean",
+          "role": "supplementary-file",
+          "bytes": 5056,
+          "sha256": "9a0b491b7fa56d411f45fe0356ba26dbea4bd26c451f0b1656b1154d20ea4268"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Rim.lean",
+          "role": "supplementary-file",
+          "bytes": 4227,
+          "sha256": "33c5b986137eac1bbd21ee23ade23fba1254ff869eb3760593bf1ad891280928"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/RimProduct.lean",
+          "role": "supplementary-file",
+          "bytes": 5019,
+          "sha256": "a59b50bd4861fea37a14d79c0b3b747d85383f9a41b289fb404b9bc73d531646"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/RingPath.lean",
+          "role": "supplementary-file",
+          "bytes": 2692,
+          "sha256": "7a58b67d0586d27144ecabe02222d2595f4aa0a1d47af29b82e5674c7a725838"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Rotations.lean",
+          "role": "supplementary-file",
+          "bytes": 5720,
+          "sha256": "0d4c67c8cc203a83ffd38d169c08c0b6f090348cc3f5a79a8842ba75a7250033"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/RunTotals.lean",
+          "role": "supplementary-file",
+          "bytes": 3631,
+          "sha256": "cca146db313ca3fab029edd2e12b33f49af4e6d30f84c3c11752302b4b8143be"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Seam.lean",
+          "role": "supplementary-file",
+          "bytes": 3781,
+          "sha256": "25b3774ea801f6bca0e0991e41e0e2a6c8d35dd9271075426fcd837c43278cf4"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/SharedSingle.lean",
+          "role": "supplementary-file",
+          "bytes": 3590,
+          "sha256": "f474e2322c7611bf10900ebb1ca343cc506b887dcbc80fb3aae8debaa8554c0b"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Sharp.lean",
+          "role": "supplementary-file",
+          "bytes": 3302,
+          "sha256": "64d45e93af23dd0c2bc419824cef8d7d497f9e03946b7d8d3f5466ba5f3cf0da"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/SharpWindow.lean",
+          "role": "supplementary-file",
+          "bytes": 3264,
+          "sha256": "3fd40a30c591a29207c527cb13dce37630cf5475cd79388ca5a0b039cca85b6c"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/ShiftLinks.lean",
+          "role": "supplementary-file",
+          "bytes": 2874,
+          "sha256": "c88bd6dc10984575728c23c56d5ea1f011574ca208d4271097c1a332bbb0cad4"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/ShortSharp.lean",
+          "role": "supplementary-file",
+          "bytes": 8155,
+          "sha256": "2b21fcef16fea92e3859ffc920b96bb4e976503799161f76c3128e7a584cb480"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Signal.lean",
+          "role": "supplementary-file",
+          "bytes": 4405,
+          "sha256": "c517b25bca391b639e52f5be35f4db6d0b9ccf966c71775ed156e37525b549f8"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Singleton.lean",
+          "role": "supplementary-file",
+          "bytes": 2969,
+          "sha256": "8253f37dd0e389c5a5b3ba8e0c9ac222e285a1a19f2d906c0784b8b8d8b9d232"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/SparseBlocks.lean",
+          "role": "supplementary-file",
+          "bytes": 3173,
+          "sha256": "70b0c8007e347f189a34c928dad55bb154b91b1ecbf0ad5a8163d5c5278f8118"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/SplitLimit.lean",
+          "role": "supplementary-file",
+          "bytes": 6864,
+          "sha256": "896254989bd67acaf8818f99ce522a54bab343e86bfd331165e8395a0fcbd302"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/SplitSharp.lean",
+          "role": "supplementary-file",
+          "bytes": 8214,
+          "sha256": "a72a4244f95cae7a10cdf556165dbd4aee91ea5d7e60dcdfc62762e8a82c744c"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Stride.lean",
+          "role": "supplementary-file",
+          "bytes": 25774,
+          "sha256": "8a00ec2bf3e0899164249215dba7f76809610cfa9a2c364f7c050d34a1624250"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Terminal.lean",
+          "role": "supplementary-file",
+          "bytes": 12873,
+          "sha256": "e54fd438f00d93bb44278e3e9c5b230bf352f80c1b8314549a8456e8ac2e3612"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Third.lean",
+          "role": "supplementary-file",
+          "bytes": 2879,
+          "sha256": "a0085296ae33a8c5e3a3c67d7ebdfdd1104145050c2dc404c065314965db26bf"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/TotalRecovery.lean",
+          "role": "supplementary-file",
+          "bytes": 2636,
+          "sha256": "17388a03432aade3c9ab1c942d1e4b141946587cf8f2c24a3f409d76935c46f5"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Totals.lean",
+          "role": "supplementary-file",
+          "bytes": 3734,
+          "sha256": "7271abb1fdab57431541bd3922b31fe708fd7b15c14762c1492c519d0af7d465"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Trace.lean",
+          "role": "supplementary-file",
+          "bytes": 5065,
+          "sha256": "031e8f5bf2a3c73f8b40a9308603f03300d68fa595c19fb2fced6fa7afb8789e"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/TraceGap.lean",
+          "role": "supplementary-file",
+          "bytes": 5495,
+          "sha256": "ac9ba14104e3107e4139d6912c17ab64ac654fb52c1d47e61cb949e0b954eb28"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/TransferPeriod.lean",
+          "role": "supplementary-file",
+          "bytes": 6745,
+          "sha256": "1e986e2c9d26ee8b6ae5a4d048ab93cff4cc65fb20276656d13809e0a3645927"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Turns.lean",
+          "role": "supplementary-file",
+          "bytes": 5143,
+          "sha256": "ec111f11830eb0a9bb3b42ff2a857d7e2380bc90302642ce084ead194b72fa14"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/TwoEnds.lean",
+          "role": "supplementary-file",
+          "bytes": 4986,
+          "sha256": "d59a465b14c0fe50e0a29c7f6f0bfc9ff3e54ff3e800522072249fe84b670792"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/TwoGap.lean",
+          "role": "supplementary-file",
+          "bytes": 3520,
+          "sha256": "f3eb8ecb98bc9c131e97db241c549f088475d84de25a9a78f723ebdce97e9d3c"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/TwoPaths.lean",
+          "role": "supplementary-file",
+          "bytes": 4087,
+          "sha256": "876b6bd03d29ebf75a1256944995f7c54266dbf9cb0501c2cef414925703f30e"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/TwoSamples.lean",
+          "role": "supplementary-file",
+          "bytes": 5829,
+          "sha256": "a67ca590cfb3fe1b3babc011e4080f40fa0b09dcde64595c429f2a030ed16973"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/TwoShifts.lean",
+          "role": "supplementary-file",
+          "bytes": 5051,
+          "sha256": "1e377c6ba09930ce7df891a7292725fce83398b4ef4b447e5af081a9a140f3b1"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/UnitGap.lean",
+          "role": "supplementary-file",
+          "bytes": 1085,
+          "sha256": "67a96f7ccc8d75340938052c27bdc50d3540bd29aeaaf3d8a89afb5cdbe75e33"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/UnitPrice.lean",
+          "role": "supplementary-file",
+          "bytes": 2270,
+          "sha256": "9360866231aeca8f38f2e5b0b05130da4ce17339e7f58c479f9cd261fdf263d2"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/UpperDelay.lean",
+          "role": "supplementary-file",
+          "bytes": 8159,
+          "sha256": "8f03d717cb03c3f50d14ac61f6d0a864eb78659d96b6a7947d6f81dfd78f0a10"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Verified.lean",
+          "role": "supplementary-file",
+          "bytes": 49787,
+          "sha256": "8471e7f733a91c1cb9db92efe14c5ed86069ca65a77e0ec82ff87800afe9f57d"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Window.lean",
+          "role": "supplementary-file",
+          "bytes": 3628,
+          "sha256": "278e251ea590f30af97da181f105fbc2751f24d9b2c61561a1884fdba389aeaa"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/WindowProfile.lean",
+          "role": "supplementary-file",
+          "bytes": 5101,
+          "sha256": "998686b64d5f89cd6f845367142f7ca82708b189eafca54aa4ff97c96de21329"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/Windows.lean",
+          "role": "supplementary-file",
+          "bytes": 8441,
+          "sha256": "a9bbf607e55c2be419803158deccfc64c848c03f398fd9c9a9df681552a941cb"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/finite-determination/proof.zip",
+          "role": "supplementary-file",
+          "bytes": 285325,
+          "sha256": "d720385a04e08596f446d634450086de619f9ee224ae46ed351935c70b7153e9"
+        }
+      ]
+    },
+    {
       "id": "two-forbidden-words",
       "title": "The last possible discrepancy for two forbidden words",
       "area": "Research",
