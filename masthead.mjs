@@ -15,9 +15,11 @@ export function companyMenu(page) {
   const menuRoutes = page === 'lab/index.html' ? [...routes, ['Research', 'research/']] : routes;
   const links = menuRoutes.map(([label, target]) => {
     const active = current === target ? ' aria-current="page"' : '';
-    return `<li><a href="${root}${target}"${active}>${label}</a></li>`;
+    const title = /^(ALCHMY|AKASHK|KASH)$/.test(label)
+      ? `<span class="menu-wordmark menu-wordmark-${label.toLowerCase()}">${label}</span>` : label;
+    return `<li><a href="${root}${target}"${active}>${title}</a></li>`;
   }).join('');
-  return `<details class="company-nav"><summary>MENU</summary><ul>${links}</ul></details>`;
+  return `<details class="company-nav"><summary>Menu</summary><ul>${links}</ul></details>`;
 }
 
 export function researchMasthead(route) {
