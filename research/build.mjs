@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto';
 import { researchCatalogue } from './publication-feed.mjs';
 import { forms, artwork, detail } from './forms.mjs';
 import { strategyPage } from './p-vs-np.mjs';
-import { masthead } from '../masthead.mjs';
+import { researchMasthead } from '../masthead.mjs';
 import { renderFinding } from './finding-plates.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -135,14 +135,14 @@ ${route==='index.html' ? `    // Choose once before the browser can download a d
   <link rel="icon" href="plenum-mark.svg?v=knot-1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
   <link rel="stylesheet" href="journal.css?v=${journalStyles[route] ?? 'nav-1'}-weave1">
-  <link rel="stylesheet" href="../masthead.css?v=plum-2">${route === 'p-vs-np.html' || route === 'index.html' ? '\n  <link rel="stylesheet" href="p-vs-np.css?v=' + (route === 'p-vs-np.html' ? 'sections-1' : 'tree-2-atlas') + '">' : ''}
+  <link rel="stylesheet" href="../masthead.css?v=brand-caps-1">${route === 'p-vs-np.html' || route === 'index.html' ? '\n  <link rel="stylesheet" href="p-vs-np.css?v=' + (route === 'p-vs-np.html' ? 'sections-1' : 'tree-2-atlas') + '">' : ''}
 ${route === 'index.html' || forms.some(f=>route===f.id+'.html') ? '  <link rel="stylesheet" href="forms.css?v=direct-1"><script type="module" src="form-view.js?v=gallery-2"></script>\n' : ''}  <link rel="stylesheet" href="../atlas.css?v=caret-1">
   <link rel="stylesheet" href="edition.css${route === 'p-vs-np.html' ? '?v=sections-1' : ''}">
   <script defer src="../scroll.js"></script>
-  ${route === 'index.html' || route === 'p-vs-np.html' ? '<link rel="stylesheet" href="../fleet-intro.css?v=' + (route === 'index.html' ? 'credit-4' : 'terminal-4') + '"><script defer src="../fleet-intro.js?v=terminal-3"></script>\n  ' : ''}<script defer src="journal.js?v=atlas-${route === 'papers.html' ? 'paper-order-2' : route === 'index.html' ? 'thumbs-1' : 'research-1'}"></script>
-</head>
+  ${route === 'index.html' ? '<link rel="stylesheet" href="../fleet-intro.css?v=credit-4"><script defer src="../fleet-intro.js?v=terminal-3"></script>\n  ' : ''}<script defer src="journal.js?v=atlas-${route === 'papers.html' ? 'paper-order-2' : route === 'index.html' ? 'thumbs-1' : 'research-1'}"></script>${route === 'index.html' ? '\n' : ''}
+<link rel="stylesheet" href="../company-nav.css?v=12"><script defer src="../company-nav.js?v=2"></script></head>
 <body data-route="${route}" data-newest="${escape(latest.published)}">
-  ${masthead('research/' + route)}
+  ${researchMasthead(route)}
   ${main}
 </body>
 </html>
@@ -210,7 +210,8 @@ function research() {
     <a class="legacy-link" id="recent-papers" href="papers.html#recent-papers">Full publication catalogue</a>
   </main>
   <template id="frontier-art"><dialog class="frontier-view" aria-label="Frontier artwork" autofocus>${frontierArtwork}</dialog></template>
-  <script defer src="frontier.js?v=glitch-2"></script>`);
+  <script defer src="frontier.js?v=glitch-2"></script>
+`);
 }
 function fileLabel(name, paperId){
   if(paperId==='projective-simplex' && name==='proof.zip') return 'Complete supplement (ZIP)';

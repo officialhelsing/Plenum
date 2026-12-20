@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { navigationHead } from './navigation-head.mjs';
 import { orbitArtwork } from './orbit-shape.mjs';
-import { masthead } from './masthead.mjs';
+import { companyMenu } from './masthead.mjs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -29,20 +29,23 @@ function fillSlot(html, name, content) {
   if (from < 0 || to < from || html.lastIndexOf(start) !== from || html.lastIndexOf(end) !== to) {
     throw Error('Missing or ambiguous HTML slot: ' + name);
   }
-  return html.slice(0, from + start.length) + '\n' + content + '\n' + html.slice(to);
+  const body = html.slice(from + start.length, to);
+  const next = typeof content === 'function' ? content(body) : '\n' + content + '\n';
+  return html.slice(0, from + start.length) + next + html.slice(to);
 }
 
-for (const file of ['index.html', 'clifford-torus.html', 'feuran.html']) {
+// Only pages with a shared masthead belong here. Lab redirects have no header.
+for (const file of ['index.html', 'clifford-torus.html', 'feuran.html', 'lab/index.html', 'lab/kash.html']) {
   const fullPath = path.join(root, file);
-  let html = fillSlot(fs.readFileSync(fullPath, 'utf8'), 'masthead', masthead(file));
-  html = fillSlot(html, 'motion', navigationHead('./'));
+  // Keep each page's own identity, artwork and controls around the menu.
+  let html = fillSlot(fs.readFileSync(fullPath, 'utf8'), 'masthead', header => {
+    const menu = /<details class="company-nav">[\s\S]*?<\/details>/g;
+    if (header.match(menu)?.length !== 1) throw Error('Expected one company menu in ' + file);
+    return header.replace(menu, () => companyMenu(file));
+  });
+  if (!file.startsWith('lab/')) html = fillSlot(html, 'motion', navigationHead('./'));
   if (file === 'clifford-torus.html') {
     html = fillSlot(html, 'orbit', orbitArtwork());
   }
   fs.writeFileSync(fullPath, html);
-}
-
-for (const route of ['lab/index.html','lab/open-problems.html','lab/kash.html','lab/perfect.html']) {
-  const labFile=path.join(root,route);
-  fs.writeFileSync(labFile,fillSlot(fs.readFileSync(labFile,"utf8"),"masthead",masthead(route)));
 }
