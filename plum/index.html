@@ -12,7 +12,7 @@ a{color:inherit;text-decoration-thickness:.08em;text-underline-offset:.25em}a:fo
 h1,h2,p{margin-top:0}h1{font-size:clamp(3.3rem,11vw,9rem);line-height:.9;letter-spacing:-.08em;font-weight:680;margin:0 0 .23em}
 .lede{font-size:clamp(1.1rem,2.6vw,2rem);letter-spacing:-.035em;line-height:1.21;max-width:20ch;margin:0 0 .7em}.summary{color:var(--muted);max-width:36ch;margin:0}
 .object{margin:0;position:relative;text-align:center;min-width:0}.object svg{display:block;width:100%;height:auto;overflow:visible}.object figcaption{font:600 .65rem/1.5 ui-monospace,monospace;color:#cabed0;letter-spacing:.09em;text-transform:uppercase}
-.story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,6vw,5rem);padding:clamp(2.75rem,8vw,6rem) 0}.story h2{font-size:clamp(1.7rem,4vw,3rem);line-height:1.02;letter-spacing:-.045em;margin:0 0 .55em}.story p:not(.eyebrow){color:var(--muted);max-width:42ch}.story a{display:inline-flex;align-items:center;min-height:44px;color:var(--purple)}
+.story{padding:clamp(2.75rem,8vw,6rem) 0}.story h2{font-size:clamp(1.7rem,4vw,3rem);line-height:1.02;letter-spacing:-.045em;margin:0 0 .55em}.story p:not(.eyebrow){color:var(--muted);max-width:42ch}.story a{display:inline-flex;align-items:center;min-height:44px;color:var(--purple)}
 .bottom{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.25rem 0 2rem;color:var(--muted);font-size:.78rem}
 @media(max-width:44rem){.top{min-height:58px}.hero{display:block;min-height:0;padding-top:3rem}.object{margin:1.25rem auto 0;max-width:32rem}.story{grid-template-columns:1fr}.hero h1{font-size:clamp(4rem,16vw,6rem)}}
 :root[data-theme="light"]{--black:#f5edf8;--paper:#231628;--muted:#54475b;--purple:#704287;--line:#d7c5de}
@@ -54,10 +54,9 @@ h1,h2,p{margin-top:0}h1{font-size:clamp(3.3rem,11vw,9rem);line-height:.9;letter-
   </figure>
 </section>
 <section class="story" aria-label="Plum’s work">
-  <article><p class="eyebrow">01 / Research &amp; software</p><h2>Meet Plenum.</h2><p>Plenum builds tools for people and AI to run work, check results and hand off the evidence so another worker can pick up where they left off.</p><a href="../">Explore Plenum ↗</a></article>
-  <article><p class="eyebrow">02 / Industrial design</p><h2>Built around the silicon.</h2><p>The device study asks what a handheld computer could become if the enclosure followed a circular silicon substrate, instead of fitting the compute into a rectangle.</p><p>Design concept only. No hardware is in production or available to order.</p></article>
+  <article><p class="eyebrow">Research &amp; software</p><h2>Meet Plenum.</h2><p>Plenum builds tools for people and AI to run work, check results and hand off the evidence so another worker can pick up where they left off.</p><a href="../">Explore Plenum ↗</a></article>
 </section>
-<section class="story" id="contact" aria-labelledby="contact-title"><div><p class="eyebrow">Contact</p><h2 id="contact-title">Talk to Plum.</h2></div><div><p>For public questions or feedback about Plenum, open an issue in the project’s GitHub repository. Issues are public; don’t include personal information.</p><a href="https://github.com/officialhelsing/Plenum/issues">Plenum on GitHub ↗</a></div></section></main><footer class="bottom"><a href="../research/">Plenum Research ↗</a></footer><script>(()=>{
+</main><footer class="bottom"><a href="../research/">Plenum Research ↗</a></footer><script>(()=>{
   const svg=document.querySelector('.object svg'), root=svg.querySelector('#plum-volume');
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const points=[],edges=[],beads=[];
