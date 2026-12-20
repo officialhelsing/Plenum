@@ -29,6 +29,14 @@ h1,h2,p{margin-top:0}h1{font-size:clamp(3.3rem,11vw,9rem);line-height:.9;letter-
   .hero h1{text-align:left;margin-inline:0;font-size:clamp(1.75rem,6.8vw,2.65rem);max-width:15ch}
   .hero .object{display:block;place-self:center;width:100%;margin:-4% 0 0}
 }
+.plum-network-scaffold{stroke:#e0a6eb;stroke-width:1.15;opacity:.24}
+.plum-flow{stroke:#f4c9fb;stroke-width:1.75;stroke-linecap:round;stroke-dasharray:3 97;opacity:.72;animation:plum-signal 5.4s linear infinite}
+.plum-flow-b{animation-duration:7.3s;animation-delay:-1.8s;stroke:#c492f0}
+.plum-flow-c{animation-duration:6.4s;animation-delay:-3.2s}
+.plum-flow-d{animation-duration:8.2s;animation-delay:-5.1s;stroke:#c492f0}
+.plum-nodes{fill:#efc1f7;opacity:.52}
+@keyframes plum-signal{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.plum-flow{animation:none;display:none}}
 </style><link rel="stylesheet" href="../company-nav.css?v=5"><script defer src="../company-nav.js?v=1"></script><script src="../home-theme.js?v=menu-2"></script></head><body>
 <header class="top"><a class="brand" href="./" aria-label="Plum home"><svg class="plum-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12.1 7.38C10.76 6.07 8.87 5.68 7.06 6.21C3.62 7.23 2.05 10.46 2.24 14.2C2.46 18.17 4.74 21.43 8.25 22.35C12.02 23.33 16.94 22.6 19.75 19.44C22.45 16.4 22.82 11.57 20.56 8.47C18.73 5.97 15.47 5.68 12.1 7.38ZM12.33 8.56C10.75 10.16 10.44 12.41 10.64 14.72C10.81 16.77 11.68 18.84 13 20.27C11.23 19.21 10.17 17.21 9.89 15.01C9.56 12.34 10.24 9.87 12.33 8.56Z"/><path d="M12.04 5.88C12.40 2.95 14.63 1.17 18.1 1.33C17.63 3.93 15.57 5.56 12.04 5.88Z"/></svg>
 <span>PLUM</span></a><nav aria-label="Company"><details class="company-nav"><summary>MENU</summary><ul><li><a href="../psychonautica/">PSYCHONAUTICA</a></li><li><a href="../theseus/">THE SHIP OF THESEUS</a></li><li><a href="../research/">RESEARCH</a></li><li><a href="../lab/perfect.html">PERFECT</a></li><li><a href="../lab/alchmy.html">ALCHMY</a></li><li><a href="../lab/akashk.html">AKASHK</a></li><li><a href="../feuran.html">FEURAN</a></li><li><a href="../">PLENUM</a></li><li><a href="../plum/" aria-current="page">PLUM</a></li><li><a href="../lab/kash.html">KASH</a></li><li><a href="../lab/">LABS</a></li><li class="company-nav-preference"><button type="button" class="company-nav-theme" data-home-theme disabled>Switch to light mode</button></li></ul></details></nav></header>
@@ -37,7 +45,7 @@ h1,h2,p{margin-top:0}h1{font-size:clamp(3.3rem,11vw,9rem);line-height:.9;letter-
   <div><h1 id="plum-title">The Autonomous Superintelligence Company</h1></div>
   <figure class="object">
   <svg viewBox="0 0 560 500" role="img" aria-labelledby="study-title">
-    <title id="study-title">Illustration of an unbuilt plum-shaped device in deep violet, with a single continuous glass surface</title>
+    <title id="study-title">Illustration of an unbuilt plum-shaped device with a decorative animated network beneath the glass</title>
     <defs>
       <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f0bad7"/><stop offset=".19" stop-color="#925887"/><stop offset=".48" stop-color="#261531"/><stop offset=".8" stop-color="#050408"/><stop offset="1" stop-color="#925981"/></linearGradient>
       <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#5f386a"/><stop offset=".28" stop-color="#2a1739"/><stop offset=".66" stop-color="#110c21"/><stop offset="1" stop-color="#392043"/></linearGradient>
@@ -53,6 +61,19 @@ h1,h2,p{margin-top:0}h1{font-size:clamp(3.3rem,11vw,9rem);line-height:.9;letter-
       <use href="#shell" fill="url(#glass)" stroke="url(#edge)" stroke-width="5"/>
       <g clip-path="url(#glass-clip)">
         <rect x="66" y="62" width="425" height="369" fill="url(#bloom)"/>
+        <g class="plum-network" aria-hidden="true" fill="none">
+          <path class="plum-network-scaffold" d="M111 159L151 196 186 150 236 189 281 152 325 196 369 151 423 181 M111 270L155 242 151 196 211 224 236 189 270 240 325 196 351 245 407 229 449 268 M111 270L164 295 155 242 211 224 208 281 270 240 294 282 351 245 365 301 407 229 M164 295L180 345 208 281 235 332 294 282 312 335 365 301 385 347 430 312 M136 317L164 295 235 332 255 385 312 335 347 384 385 347 416 361 M186 150L213 111 281 152 312 105 369 151 M325 196L377 199 407 229" />
+          <path class="plum-flow plum-flow-a" pathLength="100" d="M111 159L151 196 211 224 208 281 235 332 255 385" />
+          <path class="plum-flow plum-flow-b" pathLength="100" d="M213 111L281 152 325 196 351 245 365 301 385 347 416 361" />
+          <path class="plum-flow plum-flow-c" pathLength="100" d="M111 270L155 242 211 224 236 189 281 152 312 105" />
+          <path class="plum-flow plum-flow-d" pathLength="100" d="M180 345L208 281 270 240 294 282 351 245 407 229 449 268" />
+          <g class="plum-nodes" stroke="none">
+            <circle cx="151" cy="196" r="2"/><circle cx="236" cy="189" r="2"/><circle cx="281" cy="152" r="2"/>
+            <circle cx="325" cy="196" r="2"/><circle cx="211" cy="224" r="2"/><circle cx="270" cy="240" r="2"/>
+            <circle cx="351" cy="245" r="2"/><circle cx="208" cy="281" r="2"/><circle cx="294" cy="282" r="2"/>
+            <circle cx="235" cy="332" r="2"/><circle cx="365" cy="301" r="2"/><circle cx="312" cy="335" r="2"/>
+          </g>
+        </g>
         <path d="M269 79C303 119 296 178 269 227C237 284 244 345 279 417" fill="none" stroke="#a867a5" stroke-opacity=".35" stroke-width="2"/>
         <path d="M270 87C300 126 289 179 265 223C235 279 237 345 271 409" fill="none" stroke="#100a20" stroke-opacity=".5" stroke-width="4"/>
         <path d="M129 132C164 94 208 84 244 97" fill="none" stroke="#f5cae9" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/>
