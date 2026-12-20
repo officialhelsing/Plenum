@@ -80,7 +80,8 @@ html:has(.company-menu-dialog[open]){overflow:hidden}
 
 /* Make menu rows as wide as the longest label without adding text to any link. */
 .company-menu-panel ul { inline-size: max-content; }
-:is(.company-menu-panel, .company-nav) li > a::before {
+body :is(.company-menu-panel, .company-nav) ul li > a { justify-content:flex-start; text-align:start; }
+:is(.company-menu-panel, .company-nav) li > a::after {
   content: "";
   flex: 1 1 0;
   min-inline-size: 0;
@@ -89,10 +90,10 @@ html:has(.company-menu-dialog[open]){overflow:hidden}
   transform: translateY(.22em);
   background: radial-gradient(circle, currentColor 0 .8px, transparent 1px)
               left center / .36em 100% repeat-x;
-  clip-path: inset(0 .42em 0 0);
+  clip-path: inset(0 0 0 .42em);
   opacity: .46;
   pointer-events: none;
 }
 @media (forced-colors: active) {
-  :is(.company-menu-panel, .company-nav) li > a::before { display: none; }
+  :is(.company-menu-panel, .company-nav) li > a::after { display: none; }
 }
