@@ -14,7 +14,6 @@
   .company-nav-floating { position: fixed; inset-block-start: max(.5rem,env(safe-area-inset-top)); inset-inline-end: max(.65rem,env(safe-area-inset-right)); z-index: 20; color-scheme: light; color: #32302b; font: 500 .875rem/1.4 system-ui,sans-serif; }
   @media print { .company-nav-floating { display: none; } }
 
-  .company-nav-preference { border-top: 1px solid light-dark(#dadadd,#3d3d42); margin-top: .2rem; padding-top: .2rem; }
   .company-nav-theme { appearance: none; display: block; width: 100%; min-height: 44px; padding-inline: .65rem; text-align: start; white-space: nowrap; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; border-radius: .35rem; }
   .company-nav-theme:is(:hover,:focus-visible) { background: light-dark(#eeeff1,#2b2d31); }
   .company-nav-theme:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
