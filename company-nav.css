@@ -76,3 +76,23 @@ html:has(.company-menu-dialog[open]){overflow:hidden}
 .company-menu-panel :is(a,button):focus-visible{outline:2px solid currentColor;outline-offset:-2px}
 .company-menu-panel :is(a,button){-webkit-tap-highlight-color:transparent}
 .company-menu-panel .company-nav-theme:is(:hover,:focus,:active){background:none;box-shadow:none}
+
+
+/* Make menu rows as wide as the longest label without adding text to any link. */
+.company-menu-panel ul { inline-size: max-content; }
+:is(.company-menu-panel, .company-nav) li > a::before {
+  content: "";
+  flex: 1 1 0;
+  min-inline-size: 0;
+  block-size: .26em;
+  align-self: center;
+  transform: translateY(.22em);
+  background: radial-gradient(circle, currentColor 0 .8px, transparent 1px)
+              left center / .36em 100% repeat-x;
+  clip-path: inset(0 .42em 0 0);
+  opacity: .46;
+  pointer-events: none;
+}
+@media (forced-colors: active) {
+  :is(.company-menu-panel, .company-nav) li > a::before { display: none; }
+}
