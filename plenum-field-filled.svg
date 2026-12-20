@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" role="img" aria-label="Filled Plenum Field">
+<defs><mask id="field-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="36" height="36">
+<rect width="36" height="36" fill="white"/>
+<g fill="none" stroke="black" stroke-width="1.7" stroke-linecap="round">
+<path id="field-seam" d="M22.1 6.5a7.25 7.25 0 0 1-5.4 12.85"/>
+<use href="#field-seam" transform="rotate(90 18 18)"/><use href="#field-seam" transform="rotate(180 18 18)"/><use href="#field-seam" transform="rotate(270 18 18)"/>
+</g></mask></defs>
+<g fill="black" mask="url(#field-cut)"><circle cx="23.5" cy="11.5" r="8.8"/><circle cx="24.5" cy="23.5" r="8.8"/><circle cx="12.5" cy="24.5" r="8.8"/><circle cx="11.5" cy="12.5" r="8.8"/></g>
+</svg>

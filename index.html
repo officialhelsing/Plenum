@@ -95,8 +95,8 @@
 <link rel="stylesheet" href="./company-nav.css?v=7"><script defer src="./company-nav.js?v=2"></script><style>
 .plenum-overview{box-sizing:border-box;width:min(calc(100% - clamp(2.5rem,8vw,8.5rem)),78rem);margin-inline:auto;padding-block:clamp(2.75rem,11vh,8.5rem) 3rem}
 .overview-lead{max-width:44rem}
-.overview-lead h1{margin:0;font:500 clamp(3.75rem,12vw,9rem)/.92 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.085em}
-.overview-lead p{margin:1.4rem 0 0;max-width:36ch;font:400 clamp(1.15rem,2.2vw,1.55rem)/1.48 "Helvetica Neue",Arial,sans-serif;color:light-dark(#48494d,#bcbec5)}
+.overview-lead h1{margin:0;max-width:24ch;font:500 clamp(1.9rem,5vw,4.25rem)/1.09 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.052em;color:light-dark(#171717,#fff);text-wrap:balance}
+body.plenum-home>.mast .brand:has(>.brand-word)::before{-webkit-mask-image:url("./plenum-field-filled.svg");mask-image:url("./plenum-field-filled.svg")}
 .overview-pathways{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(.8rem,3vw,2.5rem);margin-top:clamp(2rem,7vh,5rem)}
 .overview-pathways a{display:grid;align-content:start;gap:.38rem;padding:.9rem 0 0;border-top:1px solid light-dark(#d6d7da,#393b41);color:inherit;text-decoration:none}
 .overview-pathways a:hover strong,.overview-pathways a:focus-visible strong{text-decoration:underline;text-underline-offset:.2em}
@@ -109,8 +109,7 @@
 <!-- masthead:end -->
 <main id="main" class="plenum-overview">
   <section class="overview-lead" aria-labelledby="landing-title">
-    <h1 id="landing-title">Plenum</h1>
-    <p>Plenum publishes research and builds tools for making machine reasoning easier to inspect, verify, and hand off.</p>
+    <h1 id="landing-title">Plenum publishes research and builds tools for making machine reasoning easier to inspect, verify, and hand off.</h1>
   </section>
   <nav class="overview-pathways" aria-label="Explore Plenum">
     <a href="./management/"><strong>Management</strong><span>Use the playbook for delivering and verifying work.</span></a>
