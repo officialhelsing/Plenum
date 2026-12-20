@@ -184,4 +184,4 @@ html body:has(main.landing) > .mast > .fleet-navigation{margin-right:0}
 }
 
 /* Wordmarks stay uppercase; publication labels and prose keep their editorial spelling. */
-.mast .brand .brand-word{text-transform:uppercase}
+.mast .brand .brand-word{text-transform:none}

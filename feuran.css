@@ -296,7 +296,9 @@ html[data-solo] { overflow: hidden; }
 
 /* FEURAN’s unchanged particle wordmark, placed in its own masthead. */
 .mast .identity > h1.feuran-name{margin:0;font:650 clamp(1.28rem,4.9vw,2.25rem)/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.005em}
-.torus .feuran-role{max-width:38ch;margin:.75rem 0 0}
+.torus .feuran-role{max-width:38ch;margin:.75rem 0 0;text-align:justify;text-align-last:left;hyphens:auto}
+.feuran-lockup .feuran-expansion{color:#fff}
+:root[data-theme="light"] .feuran-lockup .feuran-expansion{color:#171717}
 
 .torus:has(.feuran-role) .feuran-lockup{width:min(100%,20rem)}
 
