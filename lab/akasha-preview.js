@@ -18,6 +18,14 @@
    if(seen.size>=100)break;
   }
  }
+ // Card space opens the source; title and specialized controls keep their native actions.
+ function openProblemCard(e){
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!(e.target instanceof Element)||e.target.closest('a,button,input,select,label')||window.getSelection()?.toString())return;
+  const link=e.target.closest('li[data-agent-hash]')?.querySelector('h4 a');
+  if(link)window.location.assign(link.href);
+ }
+ list.addEventListener('click',openProblemCard);
+ match.addEventListener('click',openProblemCard);
  function card(r,detail=false){
   const item=make('li',''),a=make('a',r.title);
   item.dataset.agentHash=r.hash;a.href='https://lefttosolve.com/p/'+encodeURIComponent(r.id);
@@ -158,11 +166,6 @@
    label();
   });
  }
- catalogue.addEventListener('click',e=>{
-  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!(e.target instanceof Element)||e.target.closest('a,button,input,select,label')||window.getSelection()?.toString())return;
-  const card=e.target.closest('.row');if(!card||!data(card))return;
-  e.preventDefault();e.stopImmediatePropagation();locate(card).catch(()=>{});
- },true);
  document.addEventListener('akasha:public-locate-hash',e=>{const hit=[...records].find(([,r])=>r.hash===e.detail);if(hit)focus(hit[0],true);});
  new MutationObserver(scan).observe(catalogue,{childList:true,subtree:true});
  scan();

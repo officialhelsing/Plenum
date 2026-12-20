@@ -4,11 +4,10 @@ const routes = [
   ['THESEUS', 'theseus/'],
   ['AKASHK', 'lab/akashk.html'],
   ['ALCHMY', 'lab/alchmy.html'],
-  ['FEURAN', 'feuran.html'],
-  ['PLENUM', ''],
+  ['Plenum', ''],
   ['KASH', 'lab/kash.html'],
   ['LABS', 'lab/'],
-  ['PLUM', 'plum/'],
+  ['plum', 'plum/'],
 ];
 
 export function companyMenu(page) {
