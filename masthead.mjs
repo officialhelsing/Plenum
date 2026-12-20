@@ -1,5 +1,5 @@
 const routes = [
-  ['OMNISTITION', 'psychonautica/'],
+  ['SUPRASTITION', 'psychonautica/'],
   ['RESEARCH', 'research/'],
   ['THESEUS', 'theseus/'],
   ['AKASHK', 'lab/akashk.html'],
