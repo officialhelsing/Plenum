@@ -1,4 +1,4 @@
-.product-mark{display:inline-flex;min-height:44px;align-items:center;color:var(--product-accent)}
+.mast .product-mark{display:inline-flex;min-height:44px;align-items:center;color:var(--product-accent)}
 .product-mark svg{display:block;width:clamp(5.25rem,16vw,7.5rem);height:auto}
 body[data-product-page="alchmy"]{--product-accent:light-dark(#7a3621,#f19b71)}
 body[data-product-page="akashic"]{--product-accent:light-dark(#174d61,#a8deed)}
