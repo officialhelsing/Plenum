@@ -37,6 +37,10 @@ h1,h2,p{margin-top:0}h1{font-size:clamp(3.3rem,11vw,9rem);line-height:.9;letter-
 .plum-nodes{fill:#efc1f7;opacity:.52}
 @keyframes plum-signal{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.plum-flow{animation:none;display:none}}
+.volume-ready .plum-network{opacity:.12}.volume-ready .plum-flow{display:none}
+.volume-edge{stroke:#bd8df2;stroke-width:1}.volume-core{stroke:#ffc8ec;stroke-width:1.65}
+.volume-node{fill:#e9bdff}.core-node{fill:#ffe2f6}.volume-pulse{fill:#fff0fb;filter:drop-shadow(0 0 3px #fcaaf4)}
+@media(prefers-reduced-motion:reduce){.volume-pulse{display:none}}
 </style><link rel="stylesheet" href="../company-nav.css?v=5"><script defer src="../company-nav.js?v=1"></script><script src="../home-theme.js?v=menu-2"></script></head><body>
 <header class="top"><a class="brand" href="./" aria-label="Plum home"><svg class="plum-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12.1 7.38C10.76 6.07 8.87 5.68 7.06 6.21C3.62 7.23 2.05 10.46 2.24 14.2C2.46 18.17 4.74 21.43 8.25 22.35C12.02 23.33 16.94 22.6 19.75 19.44C22.45 16.4 22.82 11.57 20.56 8.47C18.73 5.97 15.47 5.68 12.1 7.38ZM12.33 8.56C10.75 10.16 10.44 12.41 10.64 14.72C10.81 16.77 11.68 18.84 13 20.27C11.23 19.21 10.17 17.21 9.89 15.01C9.56 12.34 10.24 9.87 12.33 8.56Z"/><path d="M12.04 5.88C12.40 2.95 14.63 1.17 18.1 1.33C17.63 3.93 15.57 5.56 12.04 5.88Z"/></svg>
 <span>PLUM</span></a><nav aria-label="Company"><details class="company-nav"><summary>MENU</summary><ul><li><a href="../psychonautica/">PSYCHONAUTICA</a></li><li><a href="../research/">RESEARCH</a></li><li><a href="../theseus/">THESEUS</a></li><li><a href="../lab/akashk.html">AKASHK</a></li><li><a href="../lab/alchmy.html">ALCHMY</a></li><li><a href="../feuran.html">FEURAN</a></li><li><a href="../">PLENUM</a></li><li><a href="../lab/perfect.html">PRRFCT</a></li><li><a href="../lab/kash.html">KASH</a></li><li><a href="../lab/">LABS</a></li><li><a href="../plum/" aria-current="page">PLUM</a></li><li class="company-nav-preference"><button type="button" class="company-nav-theme" data-home-theme disabled>Switch to light mode</button></li></ul></details></nav></header>
@@ -45,7 +49,7 @@ h1,h2,p{margin-top:0}h1{font-size:clamp(3.3rem,11vw,9rem);line-height:.9;letter-
   <div><h1 id="plum-title">The Autonomous Superintelligence Company</h1></div>
   <figure class="object">
   <svg viewBox="0 0 560 500" role="img" aria-labelledby="study-title">
-    <title id="study-title">Illustration of an unbuilt plum-shaped device with a decorative animated network beneath the glass</title>
+    <title id="study-title">Illustration of an unbuilt plum-shaped device with a breathing geometric lattice and projected four-dimensional core beneath the glass</title>
     <defs>
       <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f0bad7"/><stop offset=".19" stop-color="#925887"/><stop offset=".48" stop-color="#261531"/><stop offset=".8" stop-color="#050408"/><stop offset="1" stop-color="#925981"/></linearGradient>
       <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#5f386a"/><stop offset=".28" stop-color="#2a1739"/><stop offset=".66" stop-color="#110c21"/><stop offset="1" stop-color="#392043"/></linearGradient>
@@ -74,6 +78,7 @@ h1,h2,p{margin-top:0}h1{font-size:clamp(3.3rem,11vw,9rem);line-height:.9;letter-
             <circle cx="235" cy="332" r="2"/><circle cx="365" cy="301" r="2"/><circle cx="312" cy="335" r="2"/>
           </g>
         </g>
+        <g id="plum-volume" aria-hidden="true"/>
         <path d="M269 79C303 119 296 178 269 227C237 284 244 345 279 417" fill="none" stroke="#a867a5" stroke-opacity=".35" stroke-width="2"/>
         <path d="M270 87C300 126 289 179 265 223C235 279 237 345 271 409" fill="none" stroke="#100a20" stroke-opacity=".5" stroke-width="4"/>
         <path d="M129 132C164 94 208 84 244 97" fill="none" stroke="#f5cae9" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/>
@@ -88,4 +93,73 @@ h1,h2,p{margin-top:0}h1{font-size:clamp(3.3rem,11vw,9rem);line-height:.9;letter-
   <article><p class="eyebrow">01 / Research &amp; software</p><h2>Meet Plenum.</h2><p>Plenum builds tools for people and AI to run work, check results and hand off the evidence so another worker can pick up where they left off.</p><a href="../">Explore Plenum ↗</a></article>
   <article><p class="eyebrow">02 / Industrial design</p><h2>Built around the silicon.</h2><p>The device study asks what a handheld computer could become if the enclosure followed a circular silicon substrate, instead of fitting the compute into a rectangle.</p><p>Design concept only. No hardware is in production or available to order.</p></article>
 </section>
-<section class="story" id="contact" aria-labelledby="contact-title"><div><p class="eyebrow">Contact</p><h2 id="contact-title">Talk to Plum.</h2></div><div><p>For public questions or feedback about Plenum, open an issue in the project’s GitHub repository. Issues are public; don’t include personal information.</p><a href="https://github.com/officialhelsing/Plenum/issues">Plenum on GitHub ↗</a></div></section></main><footer class="bottom"><a href="../research/">Plenum Research ↗</a></footer></body></html>
+<section class="story" id="contact" aria-labelledby="contact-title"><div><p class="eyebrow">Contact</p><h2 id="contact-title">Talk to Plum.</h2></div><div><p>For public questions or feedback about Plenum, open an issue in the project’s GitHub repository. Issues are public; don’t include personal information.</p><a href="https://github.com/officialhelsing/Plenum/issues">Plenum on GitHub ↗</a></div></section></main><footer class="bottom"><a href="../research/">Plenum Research ↗</a></footer><script>(()=>{
+  const svg=document.querySelector('.object svg'), root=svg.querySelector('#plum-volume');
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const points=[],edges=[],beads=[];
+  const make=(tag,attrs={})=>{
+    const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [name,value] of Object.entries(attrs))el.setAttribute(name,value);
+    root.append(el);return el;
+  };
+  const line=(a,b,kind=0)=>edges.push({a,b,kind});
+  const rings=15,sides=32;
+  for(let j=0;j<rings;j++){
+    const lat=Math.PI*((j+1)/(rings+1)-.5);
+    for(let i=0;i<sides;i++){
+      const a=2*Math.PI*(i+(j%2)*.5)/sides;
+      points.push([Math.cos(a)*Math.cos(lat),Math.sin(lat),Math.sin(a)*Math.cos(lat),0]);
+      const k=j*sides+i;
+      line(k,j*sides+(i+1)%sides);
+      if(j){line(k,k-sides);line(k,(j-1)*sides+(i+(j%2?1:sides-1))%sides);}
+      if((i+2*j)%5===0)beads.push({k,el:make('circle',{class:'volume-node'})});
+    }
+  }
+  const first=points.length;
+  for(let i=0;i<16;i++){
+    points.push([0,1,2,3].map(b=>(i&(1<<b))?.38:-.38));
+    beads.push({k:first+i,el:make('circle',{class:'volume-node core-node'})});
+    for(let b=0;b<4;b++)if(i&(1<<b))line(first+i,first+(i^(1<<b)),1);
+  }
+  const bins=Array.from({length:12},(_,i)=>make('path',{class:i>=8?'volume-core':'volume-edge',fill:'none',opacity:i>=8?.34+.5*(i-8)/3:.06+.42*(i/7)**2}));
+  const routes=Array.from({length:12},(_,i)=>({i,el:make('circle',{class:'volume-pulse',r:i%3===0?2.25:1.55})}));
+  const attrs=(el,map)=>{for(const [k,v] of Object.entries(map))el.setAttribute(k,v.toFixed(2));};
+  function draw(t){
+    const turn=t*.115,cs=Math.cos(turn),sn=Math.sin(turn);
+    const q=t*.27+.5,c=Math.cos(q),s=Math.sin(q);
+    const breathe=1+.027*Math.sin(t*1.26);
+    const p=points.map(([x,y,z,w],i)=>{
+      if(i>=first){const a=x*c-w*s;w=x*s+w*c;x=a;const d=2.2/(2.2-w);x*=d;y*=d;z*=d;}
+      const xr=x*cs-z*sn,zr=x*sn+z*cs;
+      const yy=y*.981-zr*.194, zz=y*.194+zr*.981;
+      const perspective=2.8/(2.8-.48*zz);
+      const seam=Math.max(0,-yy)**7*Math.exp(-14*xr*xr);
+      return [278+168*xr*perspective*breathe,250+161*(yy+.14*seam)*perspective*breathe,zz];
+    });
+    const paths=Array(12).fill('');
+    for(const {a,b,kind} of edges){
+      const [x1,y1,z1]=p[a],[x2,y2,z2]=p[b];
+      const d=Math.max(0,Math.min(1,(z1+z2+2)/4));
+      paths[kind?8+Math.round(d*3):Math.round(d*7)]+='M'+x1.toFixed(1)+' '+y1.toFixed(1)+'L'+x2.toFixed(1)+' '+y2.toFixed(1);
+    }
+    for(let i=0;i<bins.length;i++)bins[i].setAttribute('d',paths[i]);
+    for(const {k,el} of beads){
+      const [cx,cy,z]=p[k];
+      attrs(el,{cx,cy,r:k>=first?1.8+z*.55:.8+Math.max(0,z),opacity:k>=first?.78:.24+Math.max(0,z)*.5});
+    }
+    for(const {i,el} of routes){
+      const start=(i*41+9)%edges.length, u=t*(.42+i*.025)+i*.19;
+      const edge=edges[(start+Math.floor(u)*3)%edges.length], phase=u%1;
+      const a=p[edge.a],b=p[edge.b];
+      attrs(el,{cx:a[0]+(b[0]-a[0])*phase,cy:a[1]+(b[1]-a[1])*phase,opacity:.88*Math.sin(phase*Math.PI)**.45});
+    }
+  }
+  let frame=0,last=0,time=0,onscreen=true;
+  function tick(now){frame=0;if(!onscreen||document.hidden||motion.matches)return;
+    if(!last)last=now;if(now-last>=31){time+=Math.min(65,now-last)/1000;last=now;draw(time);}frame=requestAnimationFrame(tick);}
+  function sync(){if(frame)cancelAnimationFrame(frame);frame=0;last=0;
+    if(motion.matches){draw(0);return;}if(onscreen&&!document.hidden)frame=requestAnimationFrame(tick);}
+  draw(0);svg.classList.add('volume-ready');
+  if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{onscreen=e.isIntersecting;sync();}).observe(svg);
+  document.addEventListener('visibilitychange',sync);motion.addEventListener('change',sync);sync();
+})();</script></body></html>
