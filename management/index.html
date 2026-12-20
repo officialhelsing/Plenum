@@ -33,22 +33,30 @@ html.management-page,html.management-page body{overflow-x:hidden;overscroll-beha
  .methods,.case dl{grid-template-columns:minmax(0,1fr)}
  .loadout :is(th,td){padding-inline:.45rem;overflow-wrap:anywhere}
 }
+.loadout tbody th,.loadout tbody td:nth-child(2){font-weight:500}
+.loadout .small{display:block;margin-top:.35rem;color:var(--soft);font-weight:400}
+.mast .brand:has(>.brand-word){color:light-dark(#111,#fff)}
+.mast .brand:has(>.brand-word) .brand-word{color:inherit}
+.mast .brand:has(>.brand-word)::before,:root[data-theme="light"] .mast .brand:has(>.brand-word)::before{background-color:currentColor}
+@media(forced-colors:active){.mast .brand:has(>.brand-word)::before,:root[data-theme="light"] .mast .brand:has(>.brand-word)::before{background-color:LinkText}}
 </style></head><body>
 <header class="mast"><div class="identity"><a class="brand" href="../" aria-label="Plenum home"><span class="brand-word">Plenum</span></a><a class="division-name" href="./" aria-current="page">Management</a></div><nav class="fleet-navigation" aria-label="Main navigation"><details class="company-nav"><summary>MENU</summary><ul><li><a href="../psychonautica/">OMNISTITION</a></li><li><a href="../research/">RESEARCH</a></li><li><a href="../theseus/">THESEUS</a></li><li><a href="../lab/akashk.html">AKASHK</a></li><li><a href="../lab/alchmy.html">ALCHMY</a></li><li><a href="../feuran.html">FEURAN</a></li><li><a href="../">PLENUM</a></li><li><a href="../lab/perfect.html">PRRFCT</a></li><li><a href="../lab/kash.html">KASH</a></li><li><a href="../lab/">LABS</a></li><li><a href="../plum/">PLUM</a></li><li class="company-nav-preference"><button type="button" class="company-nav-theme" data-home-theme disabled>Switch to light mode</button></li></ul></details></nav></header>
 <main id="main" class="management">
 <h1>PLENUM<br>MANAGEMENT</h1>
 <p class="lead">Turn intent into a deliverable someone else can verify. When the evidence changes, change the plan and keep the record.</p>
 
-<section aria-labelledby="stats"><h2 id="stats">The stat sheet</h2><p class="note">Compare the same kind of work under both setups. The green upgrades are design targets, not reported gains.</p>
+<section aria-labelledby="stats">
+<h2 id="stats">The upgrade chart</h2>
+<p class="note">Keep what works. Upgrade the part that costs you time, hides evidence, or forces someone to reconstruct the work.</p>
 <figure class="loadout">
-<table aria-labelledby="stats" aria-describedby="stats-note"><thead><tr><th scope="col">Stat</th><th scope="col">Friction to remove</th><th scope="col">Upgrade to test</th></tr></thead>
+<table aria-labelledby="stats" aria-describedby="stats-note"><thead><tr><th scope="col">Established approach</th><th scope="col">PLENUM approach</th><th scope="col">What improves, and how to check</th></tr></thead>
 <tbody>
-<tr><th scope="row">Speed to a checked result</th><td>Requests wait for handoffs or the next review.</td><td><span class="gain">+ Shorter feedback loop</span>Measure time from request to verification.</td></tr>
-<tr><th scope="row">Evidence at release</th><td>A ticket can close without evidence from the product.</td><td><span class="gain">+ Verifiable completion</span>Track which releases have a reproducible pass result and whether rework rises.</td></tr>
-<tr><th scope="row">Plan adaptability</th><td>A dated plan either stays wrong or changes without a record.</td><td><span class="gain">+ Traceable revisions</span>Track time from new evidence to a logged decision.</td></tr>
-<tr><th scope="row">Continuity</th><td>The next person needs the original meeting or chat.</td><td><span class="gain">+ Portable handoffs</span>Have a fresh person reproduce the check from the record alone.</td></tr>
+<tr><th scope="row"><a href="https://agilemanifesto.org/principles.html">Agile</a><span class="small">Use feedback to adapt and deliver working software frequently.</span></th><td><strong>INTRFC</strong><span class="small">One accountable person gives AI a bounded request, then inspects the working result in the same conversation.</span></td><td><span class="gain">+ Faster feedback</span>Measure time from a clear request to a verified result on comparable changes. Track rework so speed doesn’t hide cleanup.</td></tr>
+<tr><th scope="row"><a href="https://scrumguides.org/scrum-guide.html">Scrum</a><span class="small">A team inspects increments against a Definition of Done. It can release before the sprint ends.</span></th><td><strong>P-LOOP</strong><span class="small">Write the release-specific pass condition first. Attach evidence from the real result before calling it done.</span></td><td><span class="gain">+ Reproducible completion</span>Hand the check to a second person. Can they repeat it without asking what “done” meant?</td></tr>
+<tr><th scope="row">Baseline roadmap<span class="small">Set milestones to communicate scope, dependencies, and commitments. Changes can already be managed formally.</span></th><td><strong>NMR</strong><span class="small">Move, split, or remove a milestone when evidence changes. Keep the old plan and the reason in THESEUS.</span></td><td><span class="gain">+ Traceable decisions</span>Time the path from evidence to a recorded decision. Can a new reader tell what changed and why?</td></tr>
+<tr><th scope="row">Credentials<span class="small"><a href="https://www.pmi.org/certifications/project-management-pmp">PMP</a> and <a href="https://www.scrum.org/assessments/professional-scrum-master-i-certification">PSM I</a> assess different professional skills. Neither is a release method.</span></th><td><strong>A worked proof of delivery</strong><span class="small">Show the change, its acceptance check, and the evidence. Keep a handoff someone else can use.</span></td><td><span class="gain">+ Evidence about this job</span>Can a reviewer reproduce the result without the original owner? A credential and this record answer different questions.</td></tr>
 </tbody></table>
-<figcaption id="stats-note">Keep an upgrade only if it helps without increasing defects, rework, or coordination time. Verification and recordkeeping take effort; use the lightest check that fits the risk.</figcaption>
+<figcaption id="stats-note">These are proposed advantages for small, reversible, AI-assisted work, not measured gains or a claim that Scrum, Agile, or formal project management are obsolete.</figcaption>
 </figure></section>
 
 <section aria-labelledby="methods"><h2 id="methods">Three methods, three deliverables</h2>
@@ -61,7 +69,7 @@ html.management-page,html.management-page body{overflow-x:hidden;overscroll-beha
 <section class="case" aria-labelledby="case"><h2 id="case">Worked example: the shared menu</h2>
 <dl><dt>Intent</dt><dd>Make the right-aligned menu read longest-to-shortest by visible text width, not letter count.</dd>
 <dt>Pass condition</dt><dd>Open the menu on the homepage, LABS, and PLUM. Every visible link label should be no wider than the one above it. The theme icon stays last.</dd>
-<dt>Evidence</dt><dd><a href="https://github.com/officialhelsing/Plenum/commit/3fc2d40c3e8128d073c9f2589588f7d19c2d16e3">Implementation is on GitHub</a>. A code change alone isn’t proof that a deployed page passes.</dd>
+<dt>Evidence</dt><dd><a href="https://github.com/officialhelsing/Plenum/commit/3fc2d40c3e8128d073c9f2589588f7d19c2d16e3">Implementation is on GitHub</a>. The live check passed on PLENUM, LABS, and PLUM: labels descended by visible width and the theme icon stayed last.</dd>
 <dt>Next decision</dt><dd>If a public page fails, keep the change open and record where the result diverged. If a fresh reviewer can run the check alone, the handoff passes too.</dd></dl>
 </section>
 </main></body></html>

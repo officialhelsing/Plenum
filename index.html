@@ -103,6 +103,10 @@ body.plenum-home>.mast .brand:has(>.brand-word)::before{-webkit-mask-image:url("
 .overview-pathways strong{font:600 1rem/1.4 "Helvetica Neue",Arial,sans-serif}
 .overview-pathways span{font:400 .9rem/1.45 "Helvetica Neue",Arial,sans-serif;color:light-dark(#48494d,#bcbec5)}
 @media(max-width:39rem){.overview-pathways{grid-template-columns:1fr;gap:1rem}}
+.mast .brand:has(>.brand-word){color:light-dark(#111,#fff)}
+.mast .brand:has(>.brand-word) .brand-word{color:inherit}
+.mast .brand:has(>.brand-word)::before,:root[data-theme="light"] .mast .brand:has(>.brand-word)::before{background-color:currentColor}
+@media(forced-colors:active){.mast .brand:has(>.brand-word)::before,:root[data-theme="light"] .mast .brand:has(>.brand-word)::before{background-color:LinkText}}
 </style></head><body class="plenum-home">
 <!-- masthead:start -->
 <header class="mast"><div class="identity"><a class="brand" href="./" aria-label="Plenum home"><span class="brand-word">Plenum</span></a></div><nav class="fleet-navigation" aria-label="Main navigation"><details class="company-nav"><summary>MENU</summary><ul><li><a href="./psychonautica/">OMNISTITION</a></li><li><a href="./research/">RESEARCH</a></li><li><a href="./theseus/">THESEUS</a></li><li><a href="./lab/akashk.html">AKASHK</a></li><li><a href="./lab/alchmy.html">ALCHMY</a></li><li><a href="./feuran.html">FEURAN</a></li><li><a href="./" aria-current="page">PLENUM</a></li><li><a href="./lab/perfect.html">PRRFCT</a></li><li><a href="./lab/kash.html">KASH</a></li><li><a href="./lab/">LABS</a></li><li><a href="./plum/">PLUM</a></li><li class="company-nav-preference"><button type="button" class="company-nav-theme" data-home-theme disabled>Switch to light mode</button></li></ul></details></nav></header>
