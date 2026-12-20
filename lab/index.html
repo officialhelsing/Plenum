@@ -271,9 +271,9 @@ const strip=document.createElement('div');strip.className='lab-wheel-strip';
 for(let i=0;i<3;i++)for(const seed of seeds)strip.append(seed.cloneNode(true));
 wheel.replaceChildren(strip);
 const items=[...strip.querySelectorAll('.lab-wheel-item')];
-let phase=0,goal=0,active=null,activeName='',row=0,raf=0,last=0,auto=0,settle=0,glint=0;
+let phase=0,goal=0,active=null,activeName='',row=0,raf=0,last=0,auto=0,glint=0;
 let ready=false,manual=false,gesture=null,dragClickUntil=0;
-let wheelLast=0,wheelVelocity=0,coastVelocity=0;
+let wheelLast=-Infinity,wheelDirection=0,wheelNotch=0,coastVelocity=0;
 let detentTimer=0;
 function detent(){
  if(!reduced.matches){
@@ -328,7 +328,6 @@ function startAuto(){
  auto=setInterval(()=>{goal=Math.round(goal)+1;requestFrame();},4400);
 }
 function stopAuto(){manual=true;clearInterval(auto);auto=0;}
-function settleSoon(){clearTimeout(settle);settle=setTimeout(()=>{goal=Math.round(goal+clamp(wheelVelocity*105,-2.8,2.8));wheelVelocity=0;wheelLast=0;requestFrame();},145);}
 for(const item of items){item.tabIndex=-1;item.removeAttribute('aria-current');item.setAttribute('aria-hidden','true');}
 function layout(){
  if(!['done','crossfade','crossfade-fallback'].includes(hero.dataset.athr))return;
@@ -342,18 +341,19 @@ wheel.addEventListener('wheel',e=>{
  e.preventDefault();stopAuto();
  if(coastVelocity){coastVelocity=0;goal=phase;}
  const pixels=e.deltaY*(e.deltaMode===1?row*.28:e.deltaMode===2?row*2:1);
- if(reduced.matches){goal=Math.round(goal)+Math.sign(pixels);}
- else{
-  const now=performance.now(),delta=clamp(pixels/row,-4,4),dt=wheelLast?clamp(now-wheelLast,12,90):45;
-  wheelVelocity=.46*wheelVelocity+.54*delta/dt;wheelLast=now;
-  goal+=delta;settleSoon();
- }
+ const now=performance.now(),direction=Math.sign(pixels);
+ // Discrete wheel notches step immediately; group continuous pixel momentum.
+ const notch=e.deltaMode!==0||[100,120].includes(Math.abs(e.deltaY))?Math.abs(e.deltaY):0;
+ const next=direction!==wheelDirection||now-wheelLast>180||(notch!==0&&notch===wheelNotch);
+ wheelLast=now;wheelDirection=direction;wheelNotch=notch;
+ if(!next)return;
+ goal=Math.round(goal)+direction;
  feedback(clamp(Math.abs(pixels)/row,.10,1));requestFrame();
 },{passive:false});
 function beginDrag(id,y){
  if(!ready)layout();
  if(!ready)return;
- stopAuto();clearTimeout(settle);wheelVelocity=0;wheelLast=0;coastVelocity=0;goal=phase;
+ stopAuto();wheelLast=-Infinity;wheelDirection=0;wheelNotch=0;coastVelocity=0;goal=phase;
  gesture={id,y,origin:y,last:performance.now(),v:0,moved:false};
 }
 wheel.addEventListener('pointerdown',e=>{
@@ -404,7 +404,7 @@ wheel.addEventListener('focusin',stopAuto);
 wheel.addEventListener('focusout',e=>{const item=e.target.closest?.('.lab-wheel-item');if(item&&item!==active)item.setAttribute('aria-hidden','true');});
 wheel.addEventListener('keydown',e=>{
  if(!ready||!['ArrowUp','ArrowDown'].includes(e.key))return;
- e.preventDefault();stopAuto();clearTimeout(settle);wheelVelocity=0;wheelLast=0;coastVelocity=0;
+ e.preventDefault();stopAuto();wheelLast=-Infinity;wheelDirection=0;wheelNotch=0;coastVelocity=0;
  if(e.target!==wheel)wheel.focus({preventScroll:true});
  goal=Math.round(goal)+(e.key==='ArrowDown'?1:-1);feedback(.35);requestFrame();
 });
