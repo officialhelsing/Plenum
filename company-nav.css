@@ -46,3 +46,12 @@
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
   .company-nav > ul { background:light-dark(#fff,#171719); -webkit-backdrop-filter:none;backdrop-filter:none; }
 }
+
+/* Share the same gold interaction cue across pointer, keyboard and touch. */
+.company-nav li > a:is(:hover,:focus-visible,:active) {
+  color:light-dark(#795016,#f3c66d);
+  -webkit-tap-highlight-color:rgb(226 175 76 / .25);
+}
+@media (forced-colors:active) {
+  .company-nav li > a:is(:hover,:focus-visible,:active) { color:LinkText; }
+}
