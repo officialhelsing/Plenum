@@ -17,7 +17,7 @@ export function companyMenu(page) {
     const active = current === target ? ' aria-current="page"' : '';
     const title = /^(ALCHMY|AKASHK|KASH)$/.test(label)
       ? `<span class="menu-wordmark menu-wordmark-${label.toLowerCase()}">${label}</span>` : label;
-    return `<li><a href="${root}${target}"${active}>${title}</a></li>`;
+    return `<li><a href="${root}${target}"${active} data-menu-brand="${label.toLowerCase()}">${title}</a></li>`;
   }).join('');
   return `<details class="company-nav"><summary>Menu</summary><ul>${links}</ul></details>`;
 }
