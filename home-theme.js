@@ -20,7 +20,10 @@
     const sync = () => {
       const label = light ? 'Switch to dark mode' : 'Switch to light mode';
       button.title = label;
-      if (button.classList.contains('company-nav-theme')) button.textContent = label;
+      if (button.classList.contains('company-nav-theme')) {
+        button.textContent = label;
+        button.setAttribute('aria-label', label);
+      }
       else button.setAttribute('aria-pressed', String(light));
     };
     sync();
