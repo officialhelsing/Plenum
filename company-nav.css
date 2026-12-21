@@ -118,9 +118,29 @@ body :is(.company-menu-panel, .company-nav) ul li > a { justify-content:flex-sta
 }
 
 
-/* Set one ink height for paired brand symbols in the public header. */
-:root { --header-lockup-height:.94rem; }
-@media (max-width:48rem) { :root { --header-lockup-height:.78rem; } }
+/* One typography and optical sizing scale for public brand lockups. */
+:root {
+  --header-lockup-font:1.25rem;
+  --header-lockup-height:.94rem;
+  --header-lockup-family:"Helvetica Neue",Arial,sans-serif;
+}
+@media (max-width:48rem) {
+  :root { --header-lockup-font:1.04rem; --header-lockup-height:.78rem; }
+}
+body > .mast .identity > .brand:has(> .brand-word),
+body > .mast .identity > .brand > .brand-word,
+body > .mast .identity > .division-name,
+body > .top .brand > .plum-signature {
+  font-family:var(--header-lockup-family);
+  font-size:var(--header-lockup-font);
+  font-weight:500;
+  line-height:1;
+  letter-spacing:-.036em;
+}
+body > .top .brand > .plum-signature { align-items:center; column-gap:.405rem; }
+@media (max-width:48rem) {
+  body > .top .brand > .plum-signature { column-gap:.255rem; }
+}
 body .mast .identity > .brand:has(> .brand-word)::before {
   inline-size:var(--header-lockup-height); block-size:var(--header-lockup-height);
 }
