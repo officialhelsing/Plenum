@@ -143,6 +143,9 @@
 
 <link rel="stylesheet" href="../company-nav.css?v=fleet-division-1"><script defer src="../company-nav.js?v=fleet-menu-202"></script><link rel="stylesheet" href="../baslsk-sweep.css?v=pass-1">
 <style id="research-feuran-credit">
+.institution .format .feuran-credit a.feuran-link:is(:link,:visited,:hover,:focus-visible,:active){color:inherit;text-decoration:none;border:0;box-shadow:none;background:none;padding:0}
+.institution .format .feuran-credit a.feuran-link::before,.institution .format .feuran-credit a.feuran-link::after{content:none}
+.institution .format .feuran-credit a.feuran-link:focus-visible{outline:1px solid currentColor;outline-offset:.25em}
 .institution .feuran-credit{display:inline-flex;align-items:baseline;gap:.42em;white-space:nowrap;text-decoration:none}
 .institution .feuran-credit .feuran-name{position:relative;width:max-content;color:#e0dfda;font:650 .98em/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.005em}
 .institution .feuran-credit .feuran-name canvas{display:none;pointer-events:none;position:absolute;inset:-.42em;width:calc(100% + .84em);height:calc(100% + .84em)}
@@ -204,7 +207,7 @@
       <div class="institution-copy">
         <h1 id="institution-title">Mathinstinct</h1>
         <p class="company-intro">A machine can check a proof. How does it choose which conjecture to pursue?</p>
-        <div class="actions"><a class="button" href="papers.html">Read the papers <svg class="pointer" width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M1 10h21m-7-7 7 7-7 7"/></svg></a><span class="format"><a class="feuran-credit" href="../feuran.html">Powered by <strong class="feuran-name">FEURAN</strong></a></span></div>
+        <div class="actions"><a class="button" href="papers.html">Read the papers <svg class="pointer" width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M1 10h21m-7-7 7 7-7 7"/></svg></a><span class="format"><span class="feuran-credit"><span>Powered by</span> <a class="feuran-link" href="../feuran.html"><strong class="feuran-name">FEURAN</strong></a></span></span></div>
       </div>
       <div class="form-study">
     <a class="math-form" data-form="hopf" href="hopf.html" aria-label="Learn about Hopf fibration"><noscript><img class="form-still" src="forms/hopf-dark.webp" width="1080" height="900" alt=""></noscript><canvas aria-hidden="true" hidden></canvas></a>
