@@ -77,6 +77,9 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
 @media(forced-colors:active){.ledger :is(a,summary,select,button,input):focus-visible{outline-color:Highlight}}
 </style>
 <style id="kash-wallet-style">
+.kash-workspace .kash-earning-preview{margin-block-end:1rem}
+.kash-workspace .kash-earning-preview summary{cursor:pointer}
+.kash-workspace .kash-earning-preview #kash-earning-balance{font:inherit;color:inherit;letter-spacing:inherit}
 .kash-workspace .kash-wallet-overview{margin:0 0 clamp(.8rem,2.2vw,1.65rem);padding:clamp(1rem,3.3vw,2.3rem)}
 .kash-workspace .kash-wallet-overview h2{margin:0;font:650 1.02rem/1.3 system-ui,sans-serif}
 .kash-workspace .kash-wallet-number{margin:.5rem 0 .55rem;font:550 clamp(3rem,8vw,6rem)/.95 system-ui,sans-serif;letter-spacing:-.09em;font-variant-numeric:tabular-nums}
@@ -104,6 +107,13 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
 </details>
 <p class="wallet-sr" id="wallet-name-status" role="status"></p></div>
   </section>
+  <details class="panel kash-earning-preview" id="kash-earning-preview">
+    <summary>Watch KASH being earned</summary>
+    <p class="panel-note">Earning preview · Runs a sample job in this browser. No KASH is issued.</p>
+    <p class="kash-wallet-number"><span id="kash-earning-balance">0</span> <span>KASH</span></p>
+    <p class="panel-note" id="kash-earning-state" role="status">Waiting for sample job.</p>
+    <p id="kash-earning-entry" hidden><strong>+1 KASH</strong> · Sample receipt: 300 expected, 300 observed.</p>
+  </details>
   <section id="first-motion-preview" aria-labelledby="activity">
     <div class="ledger-streams"><section class="panel ledger-activity" aria-labelledby="activity">
 <div class="ledger-section-head"><h2 id="activity">Checked activity</h2><span>Recorded compute</span></div>
@@ -149,4 +159,43 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
 })();
 </script>
 
+<script id="kash-earning-flow">
+(() => {
+  const preview = document.getElementById('kash-earning-preview');
+  const balance = document.getElementById('kash-earning-balance');
+  const state = document.getElementById('kash-earning-state');
+  const entry = document.getElementById('kash-earning-entry');
+  const key = 'plenum.kash.earning-preview.v1';
+  let started = false;
+  let earned = false;
+  try { earned = localStorage.getItem(key) === 'earned'; } catch {}
+  function showEarned() {
+    balance.textContent = '1';
+    entry.hidden = false;
+    state.textContent = 'Sample job verified · +1 KASH earned in this preview.';
+  }
+  if (earned) showEarned();
+  function start() {
+    if (!preview.open || started || earned) return;
+    started = true;
+    state.textContent = 'Running sample job…';
+    setTimeout(() => {
+      const values = Array.from({length:24}, (_,i) => i + 1);
+      const result = values.reduce((n,v) => n + v, 0);
+      state.textContent = 'Checking the result…';
+      setTimeout(() => {
+        if (result !== 300) {
+          state.textContent = 'Sample check failed. No KASH earned.';
+          return;
+        }
+        earned = true;
+        try { localStorage.setItem(key, 'earned'); } catch {}
+        showEarned();
+      }, 850);
+    }, 1150);
+  }
+  preview.addEventListener('toggle', start);
+  start();
+})();
+</script>
 </body></html>
