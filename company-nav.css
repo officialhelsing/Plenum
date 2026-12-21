@@ -126,6 +126,7 @@ body :is(.company-menu-panel, .company-nav) ul li > a { justify-content:flex-sta
   [data-menu-brand="akashk"] { --menu-link-ink:#a8deed; }
   [data-menu-brand="alchmy"] { --menu-link-ink:#f19b71; }
   [data-menu-brand="kash"] { --menu-link-ink:#d0b3f4; }
+  [data-menu-brand="plum"] { --menu-link-ink:#c98bad; }
   body :is(.company-menu-panel,.company-nav) li > a[data-menu-brand] { color:var(--menu-link-ink,#fff); }
   :is(.company-menu-panel,.company-nav) li > a[data-menu-brand]::after { color:#a1a1aa; }
 }
