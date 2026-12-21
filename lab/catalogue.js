@@ -173,7 +173,7 @@
  }
  function replacePage(){
    clearTimeout(delay);controller?.abort();controller=new AbortController();seq++;count=0;next=0;clearRows();liveSignature=null;more.hidden=true;
-   const params=new URLSearchParams(settings());if(live.checked)params.set('view','live');history.replaceState(history.state,'',location.pathname+(params.size?'?'+params:'')+location.hash);
+   const params=new URLSearchParams(settings());if(new URLSearchParams(location.search).get('mode')==='simulation')params.set('mode','simulation');if(live.checked)params.set('view','live');history.replaceState(history.state,'',location.pathname+(params.size?'?'+params:'')+location.hash);
    for(const b of document.querySelectorAll('[data-kind]'))b.setAttribute('aria-pressed',String(b.dataset.kind===by('kind').value&&(b.dataset.kind!==''||!live.checked)));
    by('flagship').hidden=['q','field','kind'].some(k=>form.elements.namedItem(k).value.trim());
    if(live.checked){status.textContent='Checking live activity.';livePage();}else page();refreshFlagship();
