@@ -124,24 +124,15 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
     <h2 id="kash-wallet-title">Wallet</h2>
     <p class="kash-wallet-number">0 <span>KASH</span></p>
     <p class="kash-wallet-note panel-note">No KASH has been issued. Payments and transfers aren’t connected.</p>
-    <div class="kash-wallet-name"><details class="wallet-name" id="wallet-name" hidden>
-  <summary><span id="wallet-nickname">Main wallet</span><span class="wallet-name-edit">Edit name</span></summary>
-  <form id="wallet-nickname-form">
-    <label for="wallet-nickname-input">Wallet display name</label>
-    <div class="wallet-name-fields"><input id="wallet-nickname-input" maxlength="32" autocomplete="off" placeholder="Main wallet"><button type="submit">Save</button></div>
-    <p>This name stays in this browser. It doesn’t create an account.</p>
-  </form>
-</details>
-<p class="wallet-sr" id="wallet-name-status" role="status"></p></div>
   </section>
   <section class="panel kash-pool" aria-labelledby="kash-pool-title">
     <div class="kash-pool-head"><h2 id="kash-pool-title">Universal Compute Income</h2><span class="kash-pool-badge">Simulation</span></div>
     <p class="panel-note">See how donating compute could earn KASH. This simulation uses sample work, not your device’s compute capacity, and does not issue real credits.</p>
     <div class="kash-pool-identity">
-      <span>Preview wallet hash</span>
+      <span>Simulated device wallet</span>
       <code id="kash-pool-id" aria-describedby="kash-id-hint">Preparing preview ID…</code>
       <button type="button" id="kash-pool-copy" disabled>Copy hash</button>
-      <small id="kash-id-hint">Not a deposit address.</small>
+      <small id="kash-id-hint">Browser-local device ID · SHA-384 · Not a deposit address.</small>
       <p class="wallet-sr" id="kash-id-status" role="status"></p>
     </div>
     <div class="kash-pool-grid">
@@ -149,8 +140,7 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
         <h3>Earned this run</h3>
         <p class="kash-wallet-number"><span id="kash-pool-earned">0</span> <span>KASH</span></p>
         <form class="kash-pool-form" id="kash-pool-form">
-          <label for="kash-pool-name">Wallet name</label>
-          <div class="kash-pool-actions"><input id="kash-pool-name" maxlength="32" required autocomplete="off" placeholder="Name your wallet"><button type="submit" id="kash-pool-connect" disabled>Connect to pool</button></div>
+          <div class="kash-pool-actions"><button type="submit" id="kash-pool-connect" disabled>Connect to pool</button></div>
         </form>
         <p class="panel-note" id="kash-pool-state" role="status">No sample device connected</p>
         <div class="kash-pool-progress"><progress id="kash-pool-progress" max="3" value="0" aria-label="Verified sample jobs"></progress><small id="kash-pool-checked">0 / 3 jobs checked</small></div>
@@ -177,54 +167,23 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
   </section></div>
   </section>
   <footer class="wallet-footer"><span>Knowledge Accounting for Shared Hardware</span><a href="open-problems.html#verified-compute">AKASHK research record</a></footer>
-</main><script>
-(() => {
- const key='plenum.kash.wallet-nickname';
- const root=document.querySelector('#wallet-name');
- const input=document.querySelector('#wallet-nickname-input');
- const name=document.querySelector('#wallet-nickname');
- const status=document.querySelector('#wallet-name-status');
- const form=document.querySelector('#wallet-nickname-form');
- const trigger=root.querySelector('summary');
- const normalize=value=>value.trim().slice(0,32).trim();
- let value='';
- try { value=normalize(localStorage.getItem(key)||''); } catch {}
- const render=()=>{name.textContent=value||'Main wallet';input.value=value;};
- render(); root.hidden=false;
- root.addEventListener('toggle',()=>{if(root.open)input.value=value;});
- form.addEventListener('submit',event=>{
-  event.preventDefault();
-  value=normalize(input.value);
-  let persisted=true;
-  try { if(value)localStorage.setItem(key,value); else localStorage.removeItem(key); } catch { persisted=false; }
-  render();root.open=false;trigger.focus();
-  status.textContent=persisted?'Wallet display name updated.':'Wallet display name updated for this visit only.';
- });
-})();
-</script>
+</main>
 
 <script id="kash-pool-flow">
 (() => {
   const byId=id=>document.getElementById('kash-pool-'+id);
-  const run=byId('connect'), form=byId('form'), name=byId('name'), state=byId('state'), earned=byId('earned'), feed=byId('activity'), empty=byId('empty');
+  const run=byId('connect'), form=byId('form'), state=byId('state'), earned=byId('earned'), feed=byId('activity'), empty=byId('empty');
   const meter=byId('progress'), checked=byId('checked'), wallet=byId('id');
   const jobs=[['Arithmetic receipt',24,300],['Batch reconciliation',32,528],['Compute handoff',48,1176]];
-  const key='plenum.kash.compute-receipts.v1';
-  let receipts=[], active=false, walletName='', runId='', walletId='';
+  const key='plenum.kash.device-receipts.v2';
+  let receipts=[], active=false, runId='', walletId='';
   const hashValid=s=>typeof s==='string' && /^[0-9a-f]{64}$/.test(s);
-  try {
-    const saved=JSON.parse(localStorage.getItem(key)||'null');
-    if(saved && typeof saved.name==='string' && Array.isArray(saved.receipts)){
-      name.value=saved.name.slice(0,32);
-      receipts=saved.receipts.slice(0,jobs.length).filter(r=>r&&r.mode==='simulation'&&r.input&&Number.isInteger(r.input.through)&&r.creditKash===1&&hashValid(r.targetHash)&&hashValid(r.receiptHash));
-    }
-  } catch {}
   async function digest(value) {
     const bytes=new TextEncoder().encode(JSON.stringify(value));
     const result=await crypto.subtle.digest('SHA-256',bytes);
     return Array.from(new Uint8Array(result),byte=>byte.toString(16).padStart(2,'0')).join('');
   }
-  function save() {try {localStorage.setItem(key,JSON.stringify({name:walletName,receipts}));} catch {}}
+  function save() {try {localStorage.setItem(key+':'+walletId,JSON.stringify(receipts));} catch {}}
   function element(tag,text) {const e=document.createElement(tag);e.textContent=text;return e;}
   function render() {
     earned.textContent=String(receipts.length);
@@ -242,7 +201,7 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
       label.append(text,element('strong','+1 KASH'));
       const desc=element('dl','');
       for(const [k,v] of [
-        ['Pool','Universal Compute Income · Simulation'],['Wallet name',r.walletName],['Wallet hash',r.walletId],
+        ['Pool','Universal Compute Income · Simulation'],['Device wallet hash',r.walletId],
         ['Run ID',r.runId],['Job',r.job],['Compute target','Sum integers 1 to '+r.input.through],
         ['Compute target hash',r.targetHash],['Expected',r.expected],['Observed',r.observed],['Check','Passed'],
         ['KASH earned','1 (simulation)'],['Completed (UTC)',r.completedAt],['Receipt hash',r.receiptHash]
@@ -254,7 +213,6 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
   function finish(message) {
     active=false;
     run.disabled=false;
-    name.readOnly=false;
     run.textContent='Connect to pool';
     state.textContent=message;
   }
@@ -273,7 +231,7 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
         setTimeout(async()=>{
           if(observed!==expected){finish('Check failed · no credit for this job');return;}
           try {
-            const receipt={schema:'kash.compute-receipt.v1',mode:'simulation',walletName,walletId,runId,job,input,targetHash,expected,observed,check:'passed',creditKash:1,completedAt:new Date().toISOString()};
+            const receipt={schema:'kash.compute-receipt.v1',mode:'simulation',walletId,runId,job,input,targetHash,expected,observed,check:'passed',creditKash:1,completedAt:new Date().toISOString()};
             const receiptHash=await digest(receipt);
             receipts.push({...receipt,receiptHash});
             save();
@@ -286,28 +244,34 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
     } catch {finish('Could not hash compute target · no credit for this job');}
   }
   render();
-  if(receipts.length)state.textContent='Showing your last simulated run';
   function ready() {
     walletId=wallet.dataset.walletId||'';
     run.disabled=!walletId;
-    if(!walletId)state.textContent='Preview wallet hash unavailable';
+    if(!walletId){state.textContent='Simulated device hash unavailable';return;}
+    try {
+      const saved=JSON.parse(localStorage.getItem(key+':'+walletId)||'[]');
+      if(Array.isArray(saved)) receipts=saved.slice(0,jobs.length).filter(r=>{
+        if(!r || !r.input || r.mode!=='simulation' || r.creditKash!==1)return false;
+        if(r.walletId!==walletId || !Number.isInteger(r.input.through))return false;
+        return hashValid(r.targetHash)&&hashValid(r.receiptHash);
+      });
+    } catch {}
+    render();
+    if(receipts.length)state.textContent='Showing this device’s last simulated run';
   }
   wallet.addEventListener('kash-wallet-id-ready',ready);
   if(wallet.dataset.walletId)ready();
   form.addEventListener('submit',event=>{
     event.preventDefault();
     if(active || !walletId)return;
-    walletName=name.value.trim().slice(0,32);
-    if(!walletName){name.focus();state.textContent='Enter a wallet name';return;}
     active=true;
     run.disabled=true;
-    name.readOnly=true;
     run.textContent='Connected to pool';
     runId=crypto.randomUUID();
     receipts=[];
     save();
     render();
-    state.textContent='Connecting '+walletName+' to the sample pool…';
+    state.textContent='Connecting device '+walletId.slice(0,14)+'… to the sample pool';
     setTimeout(()=>{
       state.textContent='Sample device connected · accepting work';
       setTimeout(step,850);
@@ -321,8 +285,8 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
   const copy=document.getElementById('kash-pool-copy');
   const hint=document.getElementById('kash-id-hint');
   const status=document.getElementById('kash-id-status');
-  const key='plenum.kash.preview-wallet-id.v1';
-  const valid=s=>typeof s==='string' && /^kash_[0-9a-f]{64}$/.test(s);
+  const key='plenum.kash.preview-device-id.v2';
+  const valid=s=>typeof s==='string' && /^kash_[0-9a-f]{96}$/.test(s);
   function read() {
     try { const value=localStorage.getItem(key);return valid(value)?value:null; } catch { return null; }
   }
@@ -331,7 +295,7 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
     if(stored) return stored;
     if(!globalThis.crypto?.subtle) return null;
     const bytes=crypto.getRandomValues(new Uint8Array(32));
-    const hash=await crypto.subtle.digest('SHA-256',bytes);
+    const hash=await crypto.subtle.digest('SHA-384',bytes);
     const fresh='kash_'+Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
     const writtenWhileHashing=read();
     if(writtenWhileHashing) return writtenWhileHashing;
