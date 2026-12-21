@@ -88,7 +88,7 @@ html[data-theme="light"] .overview-perpetual-rain{filter:invert(1)}
 .lab-frontier-portrait canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
 
 /* Anchor the middle of the geometry to the viewport, as on local Lab. */
-html:has(> body.frontier-lab){scrollbar-gutter:auto;overflow:hidden}
+html:has(> body.frontier-lab){scrollbar-gutter: stable;overflow:hidden}
 body.frontier-lab > .mast{position:relative;z-index:1;margin:0 auto;width:calc(100% - 2 * clamp(18px,5.45vw,88px));height:clamp(4.75rem,7.4vw,6rem);box-sizing:border-box}
 body.frontier-lab > main{position:absolute;inset:0;min-height:0;padding:0;overflow:clip}
 .frontier-hero{--frontier-width:min(18rem,calc(100vw - 32px),max(10rem,35dvh));--frontier-gap:clamp(12px,2dvh,24px);--frontier-lift:clamp(22px,4.5dvh,44px);position:absolute;width:var(--frontier-width);left:50%;top:calc(50dvh - var(--frontier-lift) - var(--frontier-width)*.83);transform:translateX(-50%);display:grid;gap:var(--frontier-gap)}
