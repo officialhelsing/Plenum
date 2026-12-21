@@ -3,19 +3,19 @@
  const root=document.querySelector('#akasha-simulation'), catalogue=document.querySelector('#card-grid'), map=document.querySelector('#public-agent-map');
  if(!root||!catalogue||!map||!window.crypto?.subtle)return;
  function allocation(input) {
- const rows=[...input].sort((a,b)=>b.difficulty-a.difficulty || Number(b.flagship)-Number(a.flagship) || a.id.localeCompare(b.id));
- return rows.map((r,i)=>({...r,agents:i<3?[84000,60000,50000][i]:i<9?30000-(i-3)*3600:8000+((i*977)%2001)}));
+ const rows=[...input].sort((a,b)=>Number(b.flagship)-Number(a.flagship) || b.difficulty-a.difficulty || a.id.localeCompare(b.id));
+ return rows.map((r,i)=>({...r,agents:i<3?[80000,60000,50000][i]:i<9?30000-(i-3)*3600:9000+((i*977)%2001)}));
 }
  const enc=new TextEncoder(), number=new Intl.NumberFormat('en-US'), svgNS='http://www.w3.org/2000/svg';
  const toggle=root.querySelector('[data-sim-toggle]'), panel=root.querySelector('[data-sim-panel]'), pause=root.querySelector('[data-sim-pause]'), step=root.querySelector('[data-sim-step]'), cards=root.querySelector('[data-sim-cards]'), feed=root.querySelector('[data-sim-feed]'), caption=root.querySelector('[data-sim-caption]'), count=root.querySelector('[data-sim-count]');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)'), points=new Map(), incidents=new Map(), cardValues=new Map();
- const stamp=Object.create(null);
+ const stamp=Object.create(null), previews=new Map();
  const verified=feed.querySelector('[data-verified-event]');
  let sourceSignature='';
  let currentJob=null;
  let active=false, paused=reduce.matches, rows=[], signature='', seq=0, cursor=0, interval, busy=false, last='';
  const seed='akashk-demo-v1';
- const types=['Job queued','Worker running','Checking result','Sample receipt recorded'];
+ const types=['Job queued','Proof branching','Checking','Sample receipt recorded'];
  const elem=(tag,value,cls)=>{const n=document.createElement(tag);if(value!==undefined)n.textContent=value;if(cls)n.className=cls;return n;};
  async function digest(kind,data){const buf=await crypto.subtle.digest(kind,enc.encode(data));return Array.from(new Uint8Array(buf),v=>v.toString(16).padStart(2,'0')).join('');}
  function showReportedAgents(){
@@ -51,10 +51,12 @@
    const id=c.querySelector('[data-problem]')?.dataset.problem, link=c.querySelector('h2 a');
    if(!id||!link||!(/^[A-Za-z0-9_.-]{1,500}$/.test(id)))continue;
    const value=c.querySelector('.rank')?.textContent.match(/(\d+(?:\.\d+)?)\s*\/\s*100/);
-   next.set(id,{id,title:link.textContent.trim()||id,flagship:c.id==='flagship',difficulty:value?+value[1]:0});
+   next.set(id,{id,title:link.textContent.trim()||id,flagship:c.id==='flagship',difficulty:value?+value[1]:0,card:c});
    if(next.size===100)break;
   }
-  const sorted=allocation([...next.values()]), sig=JSON.stringify(sorted);
+  const sorted=allocation([...next.values()]);
+  syncPreviews(sorted);
+  const sig=JSON.stringify(sorted.map(({card,...row})=>row));
   if(sig===signature)return;
   signature=sig;rows=sorted;cursor=0;cardValues.clear();
   const frag=document.createDocumentFragment();
@@ -65,6 +67,26 @@
   }
   cards.replaceChildren(frag);
   caption.textContent=rows.length?rows.length+' real catalogue entries with simulated allocations. Counts are not Left to Solve agent counts.':'Waiting for problem entries from the real catalogue.';
+ }
+ function syncPreviews(sorted){
+  for(const [id,item] of previews){
+   if(!sorted.some(r=>r.id===id&&r.card===item.card)){item.count.remove();item.trace.remove();previews.delete(id);}
+  }
+  for(const r of sorted){
+   const real=r.card.querySelector('.agent-count'), block=r.card.querySelector('.trace-block');
+   if(!real||!block)continue;
+   let view=previews.get(r.id);
+   if(!view){
+    const count=elem('span',undefined,'agent-count preview-agent-count'), trace=elem('div','Preview · Queued','preview-agent-trace');
+    count.dataset.cardPreview='';trace.dataset.cardPreview='';
+    count.title='Simulated agent allocation, not the reported active count';
+    real.after(count);block.prepend(trace);
+    view={card:r.card,count,trace};previews.set(r.id,view);
+   }
+   const value='Preview #Agents '+number.format(r.agents);
+   if(view.count.textContent!==value&&view.base!==r.agents)view.count.textContent=value;
+   view.base=r.agents;
+  }
  }
  function drawPulse(hash){
   const node=map.querySelector('[data-map-identity="'+hash+'"] .public-map-point');
@@ -92,6 +114,15 @@
    ]);
    if(!active)return;
    points.set(r.id,nodeId);
+   let rank=0;
+   for(const preview of previews.values()){
+    const offset=(Number.parseInt(tx.slice(0,4),16)+rank++*37)%119-59;
+    preview.count.textContent='Preview #Agents '+number.format(preview.base+offset);
+   }
+   const view=previews.get(r.id);
+   if(view){
+    view.trace.textContent='Preview · '+type+' · 0x'+tx.slice(0,12)+'…';
+   }
    const current=(incidents.get(r.id)||0)+1;incidents.set(r.id,current);
    const card=cardValues.get(r.id);if(card){
     card.activity.textContent=number.format(current)+' simulated events';
@@ -118,14 +149,14 @@
   toggle.setAttribute('aria-pressed',String(active));
   document.querySelector('#akasha-public')?.toggleAttribute('data-simulation-active',active);
   const url=new URL(location.href);if(persist){url.searchParams.set('mode',active?'simulation':'verified');history.replaceState(history.state,'',url);}
-  if(active)scan();else map.querySelectorAll('.sim-map-pulse').forEach(e=>e.remove());
+  if(active)scan();else {syncPreviews([]);map.querySelectorAll('.sim-map-pulse').forEach(e=>e.remove());}
   refresh();
  }
  toggle.addEventListener('click',()=>setMode(!active));
  pause.addEventListener('click',()=>{paused=!paused;refresh()});
  step.addEventListener('click',()=>{void tick(true)});
  reduce.addEventListener('change',()=>{paused=reduce.matches;refresh()});
- new MutationObserver(()=>{if(active){scan();if(!seq)void tick();}else showReportedAgents();}).observe(catalogue,{childList:true,subtree:true});
+ new MutationObserver(records=>{if(records.every(record=>record.target.closest?.('[data-card-preview]')))return;if(active){scan();if(!seq)void tick();}else showReportedAgents();}).observe(catalogue,{childList:true,subtree:true});
  document.addEventListener('visibilitychange',()=>{if(active&&!document.hidden){scan();refresh();}});
  const mode=new URL(location.href).searchParams.get('mode');
  if(mode==='simulation'||(verified&&mode!=='verified'))setMode(true,false);else showReportedAgents();
