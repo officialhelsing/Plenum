@@ -97,6 +97,9 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
 .kash-workspace .kash-pool-badge{border:1px solid #665082;border-radius:2rem;padding:.32rem .65rem;color:#e2c9ff;font-size:.78rem}
 .kash-workspace .kash-pool-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;margin-block:1rem}
 .kash-workspace .kash-pool-balance{border-block-start:1px solid #48365c;padding-block-start:.85rem}
+.kash-workspace .kash-pending{display:flex;gap:.3rem .65rem;flex-wrap:wrap;align-items:baseline;margin:.45rem 0 .8rem;color:var(--ledger-quiet);font-size:.83rem}
+.kash-workspace .kash-pending strong{font:650 .95rem/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ledger-mark)}
+.kash-workspace .kash-pending small{font-variant-numeric:tabular-nums}
 .kash-workspace #kash-pool-earned{font:inherit;color:inherit;letter-spacing:inherit}
 .kash-workspace .kash-pool-actions{justify-content:flex-start}
 .kash-workspace .kash-pool-actions button{padding:.6rem .9rem;min-height:44px;border-radius:.6rem;border:1px solid #aa81d5;background:#281b38;color:#f5eaff;font:inherit}
@@ -138,6 +141,7 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
       <div class="kash-pool-balance">
         <h3>Earned this run</h3>
         <p class="kash-wallet-number"><span id="kash-pool-earned">0</span> <span>KASH</span></p>
+        <div class="kash-pending"><span>Pending sample KASH</span><strong id="kash-pool-pending">0.000</strong><small id="kash-pool-tokens">0 sample tokens</small></div>
         <form class="kash-pool-form" id="kash-pool-form">
           <div class="kash-pool-actions"><button type="submit" id="kash-pool-connect" disabled>Connect to pool</button></div>
         </form>
@@ -173,6 +177,27 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
   const byId=id=>document.getElementById('kash-pool-'+id);
   const run=byId('connect'), form=byId('form'), state=byId('state'), earned=byId('earned'), feed=byId('activity'), empty=byId('empty');
   const meter=byId('progress'), checked=byId('checked'), wallet=byId('id');
+  const pending=byId('pending'), tokenCount=byId('tokens');
+  const SAMPLE_TPS=40, SAMPLE_TOKENS=100, SAMPLE_MS=1000*SAMPLE_TOKENS/SAMPLE_TPS;
+  let pendingFrame=0;
+  function paintPending(tokens){
+    pending.textContent=(tokens/SAMPLE_TOKENS).toFixed(3);
+    tokenCount.textContent=tokens+' / '+SAMPLE_TOKENS+' sample tokens';
+  }
+  function stopPending(){
+    cancelAnimationFrame(pendingFrame);pendingFrame=0;paintPending(0);
+  }
+  function startPending(){
+    cancelAnimationFrame(pendingFrame);
+    const start=performance.now();
+    let shown=-1;
+    function tick(now){
+      const tokens=Math.min(SAMPLE_TOKENS,Math.max(0,Math.floor((now-start)*SAMPLE_TPS/1000)));
+      if(tokens!==shown){shown=tokens;paintPending(tokens);}
+      if(tokens<SAMPLE_TOKENS&&active)pendingFrame=requestAnimationFrame(tick);
+    }
+    tick(start);
+  }
   const jobs=[['Arithmetic receipt',24,300],['Batch reconciliation',32,528],['Compute handoff',48,1176]];
   const key='plenum.kash.device-receipts.v2';
   let receipts=[], active=false, runId='', walletId='';
@@ -211,6 +236,7 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
   }
   function finish(message) {
     active=false;
+    stopPending();
     run.disabled=false;
     run.textContent='Connect to pool';
     state.textContent=message;
@@ -223,7 +249,9 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
     try {
       const input={operation:'sum-inclusive',from:1,through:n};
       const targetHash=await digest({schema:'kash.sample-target.v1',job,input});
+      startPending();
       setTimeout(()=>{
+        cancelAnimationFrame(pendingFrame);pendingFrame=0;paintPending(SAMPLE_TOKENS);
         let observed=0;
         for(let i=1;i<=n;i++)observed+=i;
         state.textContent='Checking result · '+job;
@@ -233,13 +261,14 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
             const receipt={schema:'kash.compute-receipt.v1',mode:'simulation',walletId,runId,job,input,targetHash,expected,observed,check:'passed',creditKash:1,completedAt:new Date().toISOString()};
             const receiptHash=await digest(receipt);
             receipts.push({...receipt,receiptHash});
+            stopPending();
             save();
             render();
             state.textContent='Result checked · +1 KASH earned';
             setTimeout(step,850);
           } catch {finish('Could not hash receipt · no credit for this job');}
         },850);
-      },1250);
+      },SAMPLE_MS);
     } catch {finish('Could not hash compute target · no credit for this job');}
   }
   render();
@@ -270,11 +299,8 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
     receipts=[];
     save();
     render();
-    state.textContent='Connecting device '+walletId.slice(0,14)+'… to the sample pool';
-    setTimeout(()=>{
-      state.textContent='Sample device connected · accepting work';
-      setTimeout(step,850);
-    },850);
+    stopPending();
+    step();
   });
 })();
 </script>
