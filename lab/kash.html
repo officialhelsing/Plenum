@@ -138,9 +138,9 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
 .kash-workspace .kash-pool-form{margin-block-start:.55rem}
 .kash-workspace .kash-pool-receipts{margin-top:1rem}
 .kash-workspace .kash-pool-receipts>summary{font-size:.85rem;color:var(--ledger-quiet);cursor:pointer}
-</style><style>.kash-demo-label{font-size:.73rem;color:var(--ledger-quiet);letter-spacing:.02em}</style><style id="kash-equal-panel-spacing">
+</style><style id="kash-equal-panel-spacing">
 body[data-baslsk-pass="kash"] > main.wallet.ledger.kash-workspace{
-  --kash-panel-gap:clamp(.7rem,1.65vw,1.15rem);
+  --kash-panel-gap:clamp(.4rem,1vw,.7rem);
   padding-block-start:var(--kash-panel-gap);
 }
 body[data-baslsk-pass="kash"] > main.kash-workspace > .kash-wallet-overview{
@@ -156,7 +156,7 @@ body[data-baslsk-pass="kash"] > main.kash-workspace > section[aria-labelledby="h
 <main class="wallet ledger kash-workspace" data-kash-layout="wallet-5">
   <h1 class="wallet-sr">KASH</h1>
   <section class="panel kash-pool kash-wallet-overview ledger-account" aria-labelledby="kash-pool-title">
-    <div class="kash-pool-head"><h2 id="kash-pool-title">Universal Compute Income</h2><span class="kash-demo-label" title="Sample earnings, not real funds">Demo</span></div>
+    <div class="kash-pool-head"><h2 id="kash-pool-title">Universal Compute Income</h2></div>
     <div class="kash-balance-lockup"><p class="kash-wallet-number kash-wide-digits"><strong id="kash-pool-earned">0.000</strong><span aria-hidden="true" class="kash-zero-tail" data-kash-zero-tail></span><span class="kash-unit">KASH</span></p></div>
     <div class="kash-balance-actions" aria-label="Wallet controls, not connected">
       <button type="button" data-wallet-action="send" disabled>Send</button>
