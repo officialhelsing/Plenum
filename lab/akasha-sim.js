@@ -16,7 +16,7 @@
  let active=false, paused=reduce.matches, rows=[], signature='', seq=0, cursor=0, interval, busy=false, last='';
  const seed='akashk-demo-v2|'+(crypto.randomUUID?.()||Date.now());
  const types=['Job queued','Proof branching','Checking','Sample receipt recorded'];
- const cardSteps=['Task picked up','Branch opened','Result checked','Receipt recorded'];
+ const cardSlots=4;
  const elem=(tag,value,cls)=>{const n=document.createElement(tag);if(value!==undefined)n.textContent=value;if(cls)n.className=cls;return n;};
  async function digest(kind,data){const buf=await crypto.subtle.digest(kind,enc.encode(data));return Array.from(new Uint8Array(buf),v=>v.toString(16).padStart(2,'0')).join('');}
  function showReportedAgents(){
@@ -79,34 +79,36 @@
    let view=previews.get(r.id);
    if(!view){
     const count=elem('span',undefined,'agent-count preview-agent-count'), trace=elem('div',undefined,'preview-agent-trace');
-    const disclosure=elem('details',undefined,'preview-card-disclosure'), summary=elem('summary');
-    const hash=elem('code','…','preview-card-hash'), full=elem('code','…','preview-card-full-hash'), quote=elem('blockquote',undefined,'preview-card-steps'), list=elem('ol');
-    summary.append(hash);disclosure.append(summary,full,quote);
-    quote.setAttribute('aria-label','Sample work steps');
-    const steps=cardSteps.map(line=>elem('li',line));
-    steps[0].classList.add('current');
-    list.append(...steps);quote.append(list);trace.append(disclosure);
+    const working=elem('strong','Working','preview-card-working'), list=elem('ol',undefined,'preview-card-hashes');
+    list.setAttribute('aria-label','Four sample compute hashes');
+    const hashes=Array.from({length:4},()=>elem('code','Awaiting sample hash','preview-card-hash'));
+    for(const hash of hashes){const line=elem('li');line.append(hash);list.append(line);}
+    trace.append(working,list);
     count.dataset.cardPreview='';trace.dataset.cardPreview='';
     count.title='Sample count. Hide preview to see the reported count.';
     real.before(count);block.prepend(trace);
     r.card.setAttribute('data-card-sample','');
-    view={card:r.card,count,trace,hash,full,steps,job:null};
+    view={card:r.card,count,trace,hashes,jobs:Array(cardSlots).fill(null)};
     previews.set(r.id,view);
-    setCardHash(r.id,view,0);
+    setCardHashes(r.id,view,0);
    }
    const value='#Agents '+number.format(r.agents);
    if(view.count.textContent!==value&&view.base!==r.agents)view.count.textContent=value;
    view.base=r.agents;
   }
  }
- function setCardHash(id,view,job){
-  if(view.job===job)return;
-  view.job=job;
-  void digest('SHA-256',seed+'|card-transaction|'+id+'|'+job).then(value=>{
-   if(previews.get(id)!==view||view.job!==job)return;
-   view.hash.textContent='0x'+value.slice(0,12)+'…';
-   view.full.textContent='0x'+value;
-  }).catch(()=>{if(view.job===job)view.hash.textContent='Sample hash unavailable';});
+ function cardPayload(id,slot,job){
+  return ['akashk.sample-compute.v1',seed,id,slot,job].join('|');
+ }
+ function setCardHashes(id,view,tick){
+  view.hashes.forEach((hash,slot)=>{
+   const job=Math.floor((tick+slot*2)/(cardSlots*2));
+   if(view.jobs[slot]===job)return;
+   view.jobs[slot]=job;
+   void digest('SHA-256',cardPayload(id,slot,job)).then(value=>{
+    if(previews.get(id)===view&&view.jobs[slot]===job)hash.textContent='0x'+value;
+   }).catch(()=>{if(view.jobs[slot]===job)hash.textContent='Sample hash unavailable';});
+  });
  }
  function drawPulse(hash){
   const node=map.querySelector('[data-map-identity="'+hash+'"] .public-map-point');
@@ -138,9 +140,7 @@
    for(const [id,preview] of previews){
     const offset=(Number.parseInt(tx.slice(0,4),16)+rank++*37)%119-59;
     preview.count.textContent='#Agents '+number.format(preview.base+offset);
-    setCardHash(id,preview,Math.floor((n+rank)/cardSteps.length));
-    const phase=(n+rank)%cardSteps.length;
-    preview.steps.forEach((line,i)=>line.classList.toggle('current',i===phase));
+    setCardHashes(id,preview,n+rank);
    }
    const current=(incidents.get(r.id)||0)+1;incidents.set(r.id,current);
    const card=cardValues.get(r.id);if(card){
