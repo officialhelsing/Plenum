@@ -136,3 +136,18 @@ body :is(.company-menu-panel, .company-nav) ul li > a { justify-content:flex-sta
 @media (forced-colors: none) and (hover: hover) and (pointer: fine) {
   body :is(.company-menu-panel,.company-nav) li > a[data-menu-brand]:hover { filter:brightness(1.18); }
 }
+
+
+/* Set one ink height for paired brand symbols in the public header. */
+:root { --header-lockup-height:.94rem; }
+@media (max-width:48rem) { :root { --header-lockup-height:.78rem; } }
+body .mast .identity > .brand:has(> .brand-word) { align-items:baseline; }
+body .mast .identity > .brand:has(> .brand-word)::before {
+  inline-size:var(--header-lockup-height); block-size:var(--header-lockup-height);
+}
+body .top .plum-signature > svg.plum-mark {
+  inline-size:auto; block-size:var(--header-lockup-height);
+}
+body .mast .identity > .wallet-brand > svg {
+  inline-size:auto; block-size:var(--header-lockup-height); max-inline-size:100%;
+}
