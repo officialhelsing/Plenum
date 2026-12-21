@@ -77,9 +77,23 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
 @media(forced-colors:active){.ledger :is(a,summary,select,button,input):focus-visible{outline-color:Highlight}}
 </style>
 <style id="kash-wallet-style">
-.kash-workspace .kash-earning-preview{margin-block-end:1rem}
-.kash-workspace .kash-earning-preview summary{cursor:pointer}
-.kash-workspace .kash-earning-preview #kash-earning-balance{font:inherit;color:inherit;letter-spacing:inherit}
+
+.kash-workspace .kash-pool{padding:clamp(1rem,3vw,1.8rem);margin-block-end:1rem;background:radial-gradient(ellipse at 100% 0%,#281c3b,#131019 72%);border-color:#48365c}
+.kash-workspace .kash-pool-head,.kash-workspace .kash-pool-actions,.kash-workspace .kash-pool-activity li{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.kash-workspace .kash-pool h2,.kash-workspace .kash-pool h3{margin:0}
+.kash-workspace .kash-pool-badge{border:1px solid #665082;border-radius:2rem;padding:.32rem .65rem;color:#e2c9ff;font-size:.78rem}
+.kash-workspace .kash-pool-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;margin-block:1rem}
+.kash-workspace .kash-pool-balance{border-block-start:1px solid #48365c;padding-block-start:.85rem}
+.kash-workspace #kash-pool-earned{font:inherit;color:inherit;letter-spacing:inherit}
+.kash-workspace .kash-pool-actions{justify-content:flex-start}
+.kash-workspace .kash-pool-actions button{padding:.6rem .9rem;min-height:44px;border-radius:.6rem;border:1px solid #aa81d5;background:#281b38;color:#f5eaff;font:inherit}
+.kash-workspace .kash-pool-actions button:disabled{opacity:.72}
+.kash-workspace .kash-pool-activity ol{padding:0;margin:.5rem 0 0;list-style:none}
+.kash-workspace .kash-pool-activity li{border-block-start:1px solid #48365c;padding:.6rem 0}
+.kash-workspace .kash-pool-activity li strong{color:#e2c9ff;white-space:nowrap}
+.kash-workspace .kash-pool-activity li small{display:block;color:#c4bace}
+@media(max-width:42rem){.kash-workspace .kash-pool-grid{grid-template-columns:minmax(0,1fr)}}
+@media(forced-colors:active){.kash-workspace .kash-pool{background:Canvas;color:CanvasText}.kash-workspace .kash-pool :is(strong,small,.kash-pool-badge){color:CanvasText}}
 .kash-workspace .kash-wallet-overview{margin:0 0 clamp(.8rem,2.2vw,1.65rem);padding:clamp(1rem,3.3vw,2.3rem)}
 .kash-workspace .kash-wallet-overview h2{margin:0;font:650 1.02rem/1.3 system-ui,sans-serif}
 .kash-workspace .kash-wallet-number{margin:.5rem 0 .55rem;font:550 clamp(3rem,8vw,6rem)/.95 system-ui,sans-serif;letter-spacing:-.09em;font-variant-numeric:tabular-nums}
@@ -107,13 +121,18 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
 </details>
 <p class="wallet-sr" id="wallet-name-status" role="status"></p></div>
   </section>
-  <details class="panel kash-earning-preview" id="kash-earning-preview">
-    <summary>Watch KASH being earned</summary>
-    <p class="panel-note">Earning preview · Runs a sample job in this browser. No KASH is issued.</p>
-    <p class="kash-wallet-number"><span id="kash-earning-balance">0</span> <span>KASH</span></p>
-    <p class="panel-note" id="kash-earning-state" role="status">Waiting for sample job.</p>
-    <p id="kash-earning-entry" hidden><strong>+1 KASH</strong> · Sample receipt: 300 expected, 300 observed.</p>
-  </details>
+  <section class="panel kash-pool" aria-labelledby="kash-pool-title">
+    <div class="kash-pool-head"><h2 id="kash-pool-title">Compute pool</h2><span class="kash-pool-badge">Preview</span></div>
+    <p class="panel-note">No real wallet connection, funds, or yield.</p>
+    <div class="kash-pool-grid">
+      <div class="kash-pool-balance">
+        <h3>Earned in preview</h3>
+        <p class="kash-wallet-number"><span id="kash-pool-earned">0</span> <span>KASH</span></p>
+        <div class="kash-pool-actions"><button type="button" id="kash-pool-connect">Connect preview wallet</button><span id="kash-pool-state" role="status">Disconnected</span></div>
+      </div>
+      <div class="kash-pool-activity"><h3>Activity</h3><p class="panel-note" id="kash-pool-empty">Checked jobs will appear here.</p><ol id="kash-pool-activity"></ol></div>
+    </div>
+  </section>
   <section id="first-motion-preview" aria-labelledby="activity">
     <div class="ledger-streams"><section class="panel ledger-activity" aria-labelledby="activity">
 <div class="ledger-section-head"><h2 id="activity">Checked activity</h2><span>Recorded compute</span></div>
@@ -159,43 +178,55 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
 })();
 </script>
 
-<script id="kash-earning-flow">
+<script id="kash-pool-flow">
 (() => {
-  const preview = document.getElementById('kash-earning-preview');
-  const balance = document.getElementById('kash-earning-balance');
-  const state = document.getElementById('kash-earning-state');
-  const entry = document.getElementById('kash-earning-entry');
-  const key = 'plenum.kash.earning-preview.v1';
-  let started = false;
-  let earned = false;
-  try { earned = localStorage.getItem(key) === 'earned'; } catch {}
-  function showEarned() {
-    balance.textContent = '1';
-    entry.hidden = false;
-    state.textContent = 'Sample job verified · +1 KASH earned in this preview.';
+  const byId = id => document.getElementById('kash-pool-'+id);
+  const connect=byId('connect'), state=byId('state'), earned=byId('earned'), feed=byId('activity'), empty=byId('empty');
+  const jobs=[['Arithmetic receipt',24,300],['Batch reconciliation',32,528],['Compute handoff',48,1176]];
+  const key='plenum.kash.pool-preview.v1';
+  let count=0, active=false;
+  try {
+    count=Number(localStorage.getItem(key) ?? (localStorage.getItem('plenum.kash.earning-preview.v1')==='earned' ? 1 : 0));
+    if(!Number.isInteger(count) || count<0 || count>jobs.length) count=0;
+  } catch {}
+  function element(tag,text) { const e=document.createElement(tag);e.textContent=text;return e; }
+  function render() {
+    earned.textContent=String(count);
+    empty.hidden=count>0;
+    feed.replaceChildren(...jobs.slice(0,count).map(([label,,result],i)=>{
+      const row=element('li',''), desc=element('span',label);
+      desc.append(element('small','Sample receipt '+String(i+1).padStart(2,'0')+' · checked '+result));
+      row.append(desc,element('strong','+1 KASH'));return row;
+    }).reverse());
   }
-  if (earned) showEarned();
-  function start() {
-    if (!preview.open || started || earned) return;
-    started = true;
-    state.textContent = 'Running sample job…';
-    setTimeout(() => {
-      const values = Array.from({length:24}, (_,i) => i + 1);
-      const result = values.reduce((n,v) => n + v, 0);
-      state.textContent = 'Checking the result…';
-      setTimeout(() => {
-        if (result !== 300) {
-          state.textContent = 'Sample check failed. No KASH earned.';
-          return;
-        }
-        earned = true;
-        try { localStorage.setItem(key, 'earned'); } catch {}
-        showEarned();
-      }, 850);
-    }, 1150);
+  function step() {
+    if(count>=jobs.length) {
+      connect.textContent='Preview complete';
+      state.textContent='Batch complete · 3 checked jobs';
+      return;
+    }
+    const [label,n,expected]=jobs[count];
+    state.textContent=label+' · running';
+    setTimeout(()=>{
+      let result=0;
+      for(let i=1;i<=n;i++) result+=i;
+      state.textContent=label+' · checking';
+      setTimeout(()=>{
+        if(result!==expected) {state.textContent='Verification failed · nothing earned';return;}
+        count++;
+        try { localStorage.setItem(key,String(count)); } catch {}
+        render();
+        state.textContent='Checked · +1 KASH earned';
+        setTimeout(step,900);
+      },850);
+    },1450);
   }
-  preview.addEventListener('toggle', start);
-  start();
+  render();
+  if(count===jobs.length){connect.textContent='Preview complete';connect.disabled=true;state.textContent='3 checked jobs';}
+  connect.addEventListener('click',()=>{
+    if(active || count===jobs.length) return;
+    active=true;connect.disabled=true;connect.textContent='Preview connected';step();
+  });
 })();
 </script>
 </body></html>
