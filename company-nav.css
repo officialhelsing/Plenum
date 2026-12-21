@@ -141,7 +141,6 @@ body :is(.company-menu-panel, .company-nav) ul li > a { justify-content:flex-sta
 /* Set one ink height for paired brand symbols in the public header. */
 :root { --header-lockup-height:.94rem; }
 @media (max-width:48rem) { :root { --header-lockup-height:.78rem; } }
-body .mast .identity > .brand:has(> .brand-word) { align-items:baseline; }
 body .mast .identity > .brand:has(> .brand-word)::before {
   inline-size:var(--header-lockup-height); block-size:var(--header-lockup-height);
 }
