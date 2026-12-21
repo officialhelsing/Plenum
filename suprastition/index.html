@@ -20,6 +20,16 @@ h1 a{color:var(--ink);text-decoration:none}
 h1 a:focus-visible{outline:2px solid currentColor;outline-offset:.15em}
 .think-tank-note{display:block;width:clamp(8rem,39%,22rem);max-width:100%;height:auto;margin:.25rem 0 0 auto;color:light-dark(#ad0054,#f43c99);transform:rotate(-1.6deg);transform-origin:right center;overflow:visible}
 .think-tank-note path{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+/* A quiet halo around the title, not a card or a full-page texture. */
+:root{--halo-core:rgba(124,89,160,.105);--halo-edge:rgba(103,104,177,.075);--halo-line:rgba(80,55,110,.072)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--halo-core:rgba(139,100,175,.18);--halo-edge:rgba(83,105,156,.115);--halo-line:rgba(207,187,233,.104)}}
+:root[data-theme="dark"]{--halo-core:rgba(139,100,175,.18);--halo-edge:rgba(83,105,156,.115);--halo-line:rgba(207,187,233,.104)}
+main{position:relative;isolation:isolate;overflow:hidden}
+main::before,main::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+main::before{background:radial-gradient(ellipse min(49vw,44rem) min(34vh,22rem) at 46% 49%,var(--halo-core),transparent 100%),radial-gradient(ellipse min(41vw,32rem) min(30vh,19rem) at 57% 54%,var(--halo-edge),transparent 100%)}
+main::after{background:repeating-radial-gradient(ellipse 72% 105% at 47% 54%,transparent 0 1.7rem,var(--halo-line) 1.72rem 1.77rem,transparent 1.8rem 2.55rem);mask-image:radial-gradient(ellipse min(46vw,41rem) min(30vh,19rem) at 50% 52%,transparent 18%,#000 63%,transparent 100%)}
+@media(max-width:40rem){main::before{background:radial-gradient(ellipse 63vw 13rem at 50% 50%,var(--halo-core),transparent 100%)}main::after{mask-image:radial-gradient(ellipse 66vw 13rem at 50% 51%,transparent 20%,#000 64%,transparent 100%)}}
+@media(forced-colors:active){main::before,main::after{display:none}}
 </style>
 </head><body><main><div class="lockup">
 <h1><a href="../plum/">¿SUPRASTITION?</a></h1>
