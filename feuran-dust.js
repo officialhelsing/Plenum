@@ -1,6 +1,6 @@
 // A screen-space particle field seeded from the browser's actual letterforms.
 // The heading stays readable and selectable without the graphics layer.
-const title = document.querySelector('.feuran-name');
+function mountWordmark(title) {
 const canvas = document.createElement('canvas');
 canvas.setAttribute('aria-hidden', 'true');
 const gl = canvas.getContext('webgl2', {
@@ -181,4 +181,6 @@ function start() {
   still.addEventListener('change',resume);
   document.addEventListener('visibilitychange',resume);
 }
-if (title && gl) start();
+if (gl) start();
+}
+for (const title of document.querySelectorAll('.feuran-name')) mountWordmark(title);
