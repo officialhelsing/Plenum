@@ -1,15 +1,16 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-visual"><meta name="color-scheme" content="dark"><title>Plenum Lab</title><link rel="icon" href="../plenum-mark.svg"><link rel="stylesheet" href="lab.css?v=frontier-9"><link rel="stylesheet" href="../masthead.css?v=cap-height-1"><link rel="stylesheet" href="../fleet-intro.css?v=terminal-3"><script defer src="../fleet-intro.js?v=terminal-3"></script><script defer src="frontier.js?v=rendered-dissolve-3" onerror="const reveal=()=>{const hero=document.querySelector('.frontier-hero');if(hero?.dataset.athr==='waiting')hero.dataset.athr='done';};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',reveal,{once:true});else reveal();"></script><link rel="stylesheet" href="light.css?v=1"><link rel="stylesheet" href="nav.css?v=1"><style id="lab-crosswind-css">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-visual"><meta name="color-scheme" content="dark"><title>Plenum Lab</title><link rel="icon" href="../plenum-mark.svg"><link rel="stylesheet" href="lab.css?v=frontier-9"><link rel="stylesheet" href="../masthead.css?v=cap-height-1"><link rel="stylesheet" href="../fleet-intro.css?v=terminal-3"><script defer src="../fleet-intro.js?v=terminal-3"></script><script defer src="frontier.js?v=soft-dissolve-1" onerror="const reveal=()=>{const hero=document.querySelector('.frontier-hero');if(hero?.dataset.athr==='waiting')hero.dataset.athr='done';};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',reveal,{once:true});else reveal();"></script><link rel="stylesheet" href="light.css?v=1"><link rel="stylesheet" href="nav.css?v=1"><style id="lab-crosswind-css">
 body.frontier-lab #lab-crosswind{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .65s ease}
 body.frontier-lab main.crosswind-ready #lab-crosswind{opacity:1}
 body.frontier-lab .frontier-hero{z-index:1}
 @media(prefers-reduced-motion:reduce){body.frontier-lab #lab-crosswind{transition:none}}
 
-/* The video and wheel do not change position when their layers crossfade. */
+/* One opacity handoff; keep the two layers in the same stage. */
+body.frontier-lab .frontier-hero{--lab-handoff:1450ms;--lab-handoff-ease:cubic-bezier(.42,0,.58,1)}
 @media(prefers-reduced-motion:no-preference){
  body.frontier-lab .frontier-hero .frontier-film{opacity:0;visibility:hidden}
  body.frontier-lab .frontier-hero[data-athr="playing"] .frontier-film{opacity:1;visibility:visible;animation:lab-film-arrive .45s ease-out both}
- body.frontier-lab .frontier-hero[data-athr="crossfade"] .frontier-film{visibility:visible;animation:lab-film-out .88s ease-in-out both}
- body.frontier-lab .frontier-hero[data-athr^="crossfade"] .lockup{visibility:visible;opacity:1;animation:lab-wordmark-arrive .92s cubic-bezier(.25,.65,.25,1) both}
+ body.frontier-lab .frontier-hero[data-athr="crossfade"] .frontier-film{visibility:visible;animation:lab-film-out var(--lab-handoff) var(--lab-handoff-ease) both}
+ body.frontier-lab .frontier-hero[data-athr^="crossfade"] .lockup{visibility:visible;opacity:1;animation:lab-wordmark-arrive var(--lab-handoff) var(--lab-handoff-ease) both}
 }
 /* Give the squared circle and its scaffold more breathing room on phones.
    Scale only the film, not the wheel or the crossfade stage. */
@@ -18,18 +19,14 @@ body.frontier-lab .frontier-hero{z-index:1}
 }
 @keyframes lab-film-arrive{from{opacity:0}to{opacity:1}}
 @keyframes lab-film-out{from{opacity:1}to{opacity:0}}
-@keyframes lab-wordmark-arrive{
- 0%{opacity:0;filter:blur(5px)}
- 22%{opacity:.10}
- 72%{opacity:.88;filter:blur(.65px)}
- 100%{opacity:1;filter:none}
-}
+@keyframes lab-wordmark-arrive{from{opacity:0}to{opacity:1}}
 
 /* Hide both wordmarks on first paint, not just once the film starts playing. */
 body.frontier-lab .frontier-hero:not([data-athr="done"]):not([data-athr^="crossfade"]) .lockup{opacity:0;visibility:hidden;pointer-events:none}
 
 body.frontier-lab .overview-perpetual-rain{opacity:0;visibility:hidden}
 body.frontier-lab .frontier-hero[data-athr="done"] .overview-perpetual-rain{opacity:1;visibility:visible}
+@media(prefers-reduced-motion:no-preference){body.frontier-lab .frontier-hero[data-athr="done"] .overview-perpetual-rain{animation:lab-wordmark-arrive 1s ease-out both}}
 
 /* Original pixel geometry with the approved solid branding colors. */
 body.frontier-lab{--lab-alchmy:#f19b71;--lab-akashk:#a8deed}

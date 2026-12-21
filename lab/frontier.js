@@ -101,6 +101,7 @@
 (() => {
  const hero=document.querySelector('.frontier-hero'),video=hero?.querySelector('.frontier-film video');
  if(!hero||!video)return;
+ const lockup=hero.querySelector('.lockup');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let finished=false,crossfading=false,timer=0,fadeTimer=0,attempt=0;
  video.muted=true;video.defaultMuted=true;
@@ -112,14 +113,15 @@
   crossfading=true;stopTimer();if(!keepPlaying)video.pause();
   if(hero.dataset.athr==='playing')hero.dataset.athr='crossfade';
   else hero.dataset.athr='crossfade-fallback';
-  fadeTimer=setTimeout(finish,940);
+  const cssMs=Number.parseFloat(getComputedStyle(hero).getPropertyValue('--lab-handoff'));
+  fadeTimer=setTimeout(finish,(Number.isFinite(cssMs)?cssMs:1450)+120);
  };
  const guard=()=>{stopTimer();if(!finished&&!crossfading&&!document.hidden)timer=setTimeout(crossfade,hero.dataset.athr==='playing'?5000:8500);};
  // The new film already contains a single joint particle dissolve.
- // Overlap the wheel only after the rendered dissolve is well underway.
+ // Start the crossfade during the rendered dissolve, before the film goes dark.
  const dissolveTogether=mediaTime=>{
   if(finished||crossfading||document.hidden||document.body.dataset.fleetOpening==='1'||video.paused||video.seeking)return;
-  if(Number.isFinite(video.duration)&&video.duration>6.6&&video.duration<7&&mediaTime>=6.04)crossfade(true);
+  if(Number.isFinite(video.duration)&&video.duration>6.6&&video.duration<7&&mediaTime>=5.70)crossfade(true);
  };
  function sync(){
   if(finished)return;
@@ -135,7 +137,10 @@
    if(!document.hidden&&document.body.dataset.fleetOpening!=='1')crossfade();
   });
  }
- video.addEventListener('playing',()=>{if(!finished){hero.dataset.athr='playing';guard();}});
+ lockup?.addEventListener('animationend',event=>{
+  if(crossfading&&event.target===lockup&&event.animationName==='lab-wordmark-arrive')finish();
+ });
+ video.addEventListener('playing',()=>{if(!finished&&!crossfading){hero.dataset.athr='playing';guard();}});
  video.addEventListener('timeupdate',()=>{guard();dissolveTogether(video.currentTime);});
  if(typeof video.requestVideoFrameCallback==='function'){
   const frame=(_,metadata)=>{
