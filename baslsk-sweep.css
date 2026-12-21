@@ -79,4 +79,5 @@ body[data-baslsk-pass="akashk"] #akasha-public > nav{display:flex;align-items:ce
 body[data-baslsk-pass="akashk"] #akasha-public > nav a{padding:.45rem .2rem;text-underline-offset:.28em}
 body[data-baslsk-pass="lab"] .lab-wheel-item[aria-current="true"]:focus-visible{outline-offset:.5rem}
 body[data-baslsk-pass="theseus"] .theseus-tag{margin-block:.65rem 1.2rem;letter-spacing:.015em;text-transform:none}
-
+/* Stop document-level sideways movement; nested panels keep their own scroll. */
+@media screen{html:has(body[data-baslsk-pass]){overflow-x:clip;overscroll-behavior-x:none}}
