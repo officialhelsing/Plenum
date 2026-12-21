@@ -3,17 +3,6 @@
     const list = menu.querySelector('ul');
     const summary = menu.querySelector('summary');
     if (!list || !summary) continue;
-    // Older static pages share this script but may predate the Schematics route.
-    const lab = list.querySelector('a[data-menu-brand="lab"]');
-    if (lab && !list.querySelector('a[data-menu-brand="schematics"]')) {
-      const row = document.createElement('li');
-      const link = document.createElement('a');
-      link.href = new URL('schematics/', lab.href).href;
-      link.dataset.menuBrand = 'schematics';
-      link.textContent = 'Schematics';
-      row.append(link);
-      lab.parentElement.after(row);
-    }
     let dialog;
     const sortLinks = () => {
       if (!menu.open && !dialog?.open) return;

@@ -6,7 +6,6 @@ const routes = [
   ['Plenum', ''],
   ['KASH', 'lab/kash.html'],
   ['Lab', 'lab/'],
-  ['Schematics', 'lab/schematics/'],
   ['Plum', 'plum/'],
 ];
 
