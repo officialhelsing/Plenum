@@ -16,6 +16,7 @@
  let active=false, paused=reduce.matches, rows=[], signature='', seq=0, cursor=0, interval, busy=false, last='';
  const seed='akashk-demo-v1';
  const types=['Job queued','Proof branching','Checking','Sample receipt recorded'];
+ const cardSteps=['Task picked up','Branch opened','Result checked','Receipt recorded'];
  const elem=(tag,value,cls)=>{const n=document.createElement(tag);if(value!==undefined)n.textContent=value;if(cls)n.className=cls;return n;};
  async function digest(kind,data){const buf=await crypto.subtle.digest(kind,enc.encode(data));return Array.from(new Uint8Array(buf),v=>v.toString(16).padStart(2,'0')).join('');}
  function showReportedAgents(){
@@ -78,13 +79,16 @@
    let view=previews.get(r.id);
    if(!view){
     const count=elem('span',undefined,'agent-count preview-agent-count'), trace=elem('div',undefined,'preview-agent-trace');
-    const hash=elem('code','…','preview-card-hash'), working=elem('small','Working');
-    trace.append(hash,working);
+    const hash=elem('code','…','preview-card-hash'), quote=elem('blockquote',undefined,'preview-card-steps'), list=elem('ol');
+    quote.setAttribute('aria-label','Sample work steps');
+    const steps=cardSteps.map(line=>elem('li',line));
+    steps[0].classList.add('current');
+    list.append(...steps);quote.append(list);trace.append(hash,quote);
     count.dataset.cardPreview='';trace.dataset.cardPreview='';
     count.title='Sample count. Hide preview to see the reported count.';
     real.before(count);block.prepend(trace);
     r.card.setAttribute('data-card-sample','');
-    view={card:r.card,count,trace,hash,seed:null};
+    view={card:r.card,count,trace,hash,steps,seed:null};
     previews.set(r.id,view);
     const item=view;
     void digest('SHA-256',seed+'|card-preview|'+r.id).then(value=>{
@@ -128,6 +132,8 @@
     const offset=(Number.parseInt(tx.slice(0,4),16)+rank++*37)%119-59;
     preview.count.textContent='#Agents '+number.format(preview.base+offset);
     if(preview.seed){const position=(n+rank*3)%53;preview.hash.textContent='0x'+preview.seed.slice(position,position+12)+'…';}
+    const phase=(n+rank)%cardSteps.length;
+    preview.steps.forEach((line,i)=>line.classList.toggle('current',i===phase));
    }
    const view=previews.get(r.id);
    if(view){
