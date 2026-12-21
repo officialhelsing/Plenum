@@ -117,8 +117,15 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
 <style>.kash-balance-lockup{display:flex;gap:.8rem;align-items:baseline;flex-wrap:wrap}
 #kash-pool-withdrawn{font:inherit;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .kash-balance-preview{font-size:.76rem;color:var(--ledger-quiet)}
-.kash-balance-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.1rem}
-.kash-balance-actions button{display:inline-grid;place-items:center;min-height:44px;min-width:44px;padding:.45rem 1rem;border:1px solid #574a69;border-radius:.45rem;background:transparent;color:var(--ledger-quiet);font:inherit;opacity:1}
+.kash-balance-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:1.1rem}
+.kash-balance-actions button{min-width:0;padding-inline:.25rem;width:100%}
+.kash-workspace .kash-pool-actions button{width:100%}
+.kash-workspace .kash-pool-progress{display:grid;grid-template-columns:minmax(0,1fr) auto}
+.kash-workspace .kash-pool-progress progress{width:100%}
+.kash-workspace .kash-pool-identity{display:grid;grid-template-columns:minmax(0,1fr) auto}
+.kash-workspace .kash-pool-identity small{grid-column:1/-1}
+.kash-workspace .kash-pool-identity code,.kash-slice summary{display:block;width:100%;border:1px solid #574a69;border-radius:.45rem;padding:.42rem .65rem;overflow-wrap:anywhere}
+.kash-balance-actions button{display:inline-grid;place-items:center;min-height:44px;min-width:0;padding:.45rem .25rem;border:1px solid #574a69;border-radius:.45rem;background:transparent;color:var(--ledger-quiet);font:inherit;opacity:1}
 .kash-balance-actions [data-wallet-action="scan"]{padding-inline:.65rem}#kash-pool-earned{font:inherit;color:inherit;letter-spacing:inherit}</style><style>.kash-slice{margin:.5rem 0 .85rem;color:var(--ledger-quiet);font-size:.8rem}.kash-slice summary{cursor:pointer;color:var(--ledger-mark)}.kash-slice code{overflow-wrap:anywhere}.kash-slice small{display:block}.kash-slice p{margin:.35rem 0 .12rem}</style></head><body data-baslsk-pass="kash">
 <!-- masthead:start -->
 <header class="mast"><div class="identity"><a class="wallet-brand" href="./kash.html" aria-label="KASH wallet"><svg aria-hidden="true" viewBox="0 0 36 7" width="105" height="21" focusable="false"><path data-kash-mark="mint" fill="currentColor" shape-rendering="crispEdges" d="M0 5h11v2H0zM1 2h7v2H1zM5.5 0H11v1H5.5zM8 1h3v3H8z"/><path transform="translate(13 0)" fill="currentColor" shape-rendering="crispEdges" d="M0 0h1v1h-1zM4 0h1v1h-1zM0 1h1v1h-1zM3 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM0 5h1v1h-1zM3 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM6 6h1v1h-1zM10 6h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM12 1h1v1h-1zM12 2h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 4h1v1h-1zM16 5h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM18 0h1v1h-1zM22 0h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM18 6h1v1h-1zM22 6h1v1h-1z"/></svg></a></div><nav class="fleet-navigation" aria-label="Main navigation"><details class="company-nav"><summary>Menu</summary><ul><li><a href="../suprastition/" data-menu-brand="suprastition">SUPRASTITION</a></li><li><a href="../research/" data-menu-brand="research">Research</a></li><li><a href="../theseus/" data-menu-brand="theseus"><span class="menu-wordmark menu-wordmark-theseus">THESEUS</span></a></li><li><a href="../lab/akashk.html" data-menu-brand="akashk"><span class="menu-wordmark menu-wordmark-akashk">AKASHK</span></a></li><li><a href="../lab/alchmy.html" data-menu-brand="alchmy"><span class="menu-wordmark menu-wordmark-alchmy">ALCHMY</span></a></li><li><a href="../" data-menu-brand="plenum">Plenum</a></li><li><a href="../lab/kash.html" aria-current="page" data-menu-brand="kash"><span class="menu-wordmark menu-wordmark-kash">KASH</span></a></li><li><a href="../lab/" data-menu-brand="lab">Lab</a></li><li><a href="../plum/" data-menu-brand="plum">Plum</a></li><li><a href="../baslsk/" data-menu-brand="baslsk">BASLSK</a></li></ul></details></nav></header>
@@ -127,7 +134,7 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
   <h1 class="wallet-sr">KASH</h1>
   <section class="kash-wallet-overview ledger-account" aria-labelledby="kash-wallet-title">
     <h2 id="kash-wallet-title" class="wallet-sr">Balance</h2>
-    <div class="kash-balance-lockup"><p class="kash-wallet-number"><strong id="kash-pool-withdrawn">0.000</strong> <span>KASH</span></p><small class="kash-balance-preview">Preview</small></div>
+    <div class="kash-balance-lockup"><p class="kash-wallet-number"><strong id="kash-pool-withdrawn">0.000</strong> <span>KASH</span></p></div>
     <div class="kash-balance-actions" aria-label="Wallet controls, not connected">
       <button type="button" data-wallet-action="send" disabled>Send</button>
       <button type="button" data-wallet-action="receive" disabled>Receive</button>
@@ -136,7 +143,7 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
   </section>
   <section class="panel kash-pool" aria-labelledby="kash-pool-title">
     <div class="kash-pool-head"><h2 id="kash-pool-title">Universal Compute Income</h2></div>
-    <p class="panel-note">This preview uses sample work, not your device’s compute. The run counter includes work in progress. Disconnect adds checked earnings to the preview balance; no real KASH is issued.</p>
+    <p class="panel-note">This preview uses sample work, not your device’s compute. The run counter includes work in progress. The balance above is sample KASH only. Disconnect adds checked sample earnings; no real KASH is issued.</p>
     <div class="kash-pool-identity">
       <code id="kash-pool-id" aria-describedby="kash-id-hint">Preparing preview ID…</code>
       <button type="button" id="kash-pool-copy" disabled>Copy hash</button>
@@ -192,11 +199,11 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
   const key='plenum.kash.preview-ledger.v3:', rate=40, tokensPerCredit=100, jobMs=1000*tokensPerCredit/rate, historyLimit=18;
   const previousKey='plenum.kash.device-receipts.v2:';
   const hashValid=s=>typeof s==='string' && /^[0-9a-f]{64}$/.test(s);
-  let active=false,generation=0,frame=0,timer=0,device='',runId='',verified=0,balance=0,receipts=[];
+  let active=false,settling=false,generation=0,frame=0,timer=0,device='',runId='',verified=0,balanceUnits=0,receipts=[],current=null;
   const shortHash=byId('slice-hash'),fullHash=byId('slice-full'),sliceRange=byId('slice-range'),tokensPerSlice=10;
   const fmt=n=>n.toFixed(3);
   function read(k){try{return JSON.parse(localStorage.getItem(k));}catch{return null;}}
-  function save(){try{localStorage.setItem(key+device,JSON.stringify({balance,verified,runId,receipts}));}catch{}}
+  function save(){try{localStorage.setItem(key+device,JSON.stringify({balanceUnits,verified,runId,receipts}));}catch{}}
   async function digest(value){
     const bytes=new TextEncoder().encode(JSON.stringify(value));
     const result=await crypto.subtle.digest('SHA-256',bytes);
@@ -205,7 +212,7 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
   function element(tag,value){const e=document.createElement(tag);e.textContent=value;return e;}
   function render(){
     earned.textContent=fmt(active?verified:0);
-    settled.textContent=fmt(balance);
+    settled.textContent=fmt(balanceUnits/tokensPerCredit);
     checked.textContent=verified+' '+(verified===1?'job':'jobs')+' checked';
     empty.hidden=receipts.length>0;
     const open=new Set(Array.from(feed.querySelectorAll('details[open]'),d=>d.dataset.receiptHash));
@@ -216,13 +223,13 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
       record.open=open.has(r.receiptHash);
       const summary=element('span',r.job);
       summary.append(element('small','Target '+r.targetHash.slice(0,10)+'… · Receipt '+r.receiptHash.slice(0,10)+'…'));
-      label.append(summary,element('strong','+1 KASH'));
+      label.append(summary,element('strong','+'+Number(r.creditKash).toString()+' KASH'));
       const desc=element('dl','');
       for(const [k,v] of [
         ['Pool','Universal Compute Income · Simulation'],['Device hash',r.walletId],
         ['Job',r.job],['Operation','Sum integers 1 to '+r.input.through],
         ['Compute target hash',r.targetHash],['Expected',r.expected],['Observed',r.observed],['Check','Passed'],
-        ['KASH earned','1 (simulation)'],['Completed (UTC)',r.completedAt],['Receipt hash',r.receiptHash]
+        ['KASH earned',r.creditKash+' (simulation)'],['Completed (UTC)',r.completedAt],['Receipt hash',r.receiptHash]
       ])desc.append(element('dt',k),element('dd',String(v)));
       record.append(label,desc);
       if(Array.isArray(r.computeSlices)){
@@ -235,21 +242,43 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
     feed.replaceChildren(frag);
   }
   function controls(){
-    run.disabled=!device;
-    run.textContent=active?'Disconnect from pool':'Connect to pool';
+    run.disabled=!device||settling;
+    run.textContent=settling?'Checking final fraction…':active?'Disconnect from pool':'Connect to pool';
     phone.textContent=active?'Preview · contributing':'Preview · disconnected';
   }
   function stopClock(){
     ++generation;active=false;cancelAnimationFrame(frame);clearTimeout(timer);frame=0;timer=0;meter.value=0;
   }
-  function disconnect(){
-    stopClock();
-    const credited=verified;
-    balance+=credited;verified=0;runId='';
-    save();controls();
-    settled.textContent=fmt(balance);
-    earned.textContent=fmt(0);
-    state.textContent=credited?'Disconnected · '+fmt(credited)+' KASH added to preview balance':'Disconnected · no checked work to add';
+  async function checkedFraction(job){
+    const units=job.ticks;
+    if(!units)return null;
+    const through=units, jobName='Final sample compute', input={operation:'sum-inclusive',from:1,through};
+    let observed=0;for(let i=1;i<=through;i++)observed+=i;
+    const expected=through*(through+1)/2;
+    if(observed!==expected)throw Error('Final fraction did not check');
+    job.emitSlices(units);
+    const tasks=[...job.slices];
+    const remainder=units%tokensPerSlice;
+    if(remainder)tasks.push(job.hashSlice(units-remainder+1,units));
+    const [targetHash,computeSlices]=await Promise.all([digest({schema:'kash.sample-target.v1',job:jobName,input}),Promise.all(tasks)]);
+    if(computeSlices.length!==Math.ceil(units/tokensPerSlice)||computeSlices.some(part=>!part))throw Error('Could not hash final sample slice');
+    const receipt={schema:'kash.compute-receipt.v2',mode:'simulation',walletId:device,runId,sequence:verified+1,job:jobName,input,targetHash,computeSlices,expected,observed,check:'passed',creditKash:units/tokensPerCredit,completedAt:new Date().toISOString()};
+    return {...receipt,receiptHash:await digest(receipt)};
+  }
+  async function disconnect(){
+    if(settling)return;
+    settling=true;
+    const finalJob=current;
+    current=null;
+    stopClock();controls();
+    let creditUnits=verified*tokensPerCredit, failed=false;
+    try{
+      const part=finalJob&&await checkedFraction(finalJob);
+      if(part){creditUnits+=finalJob.ticks;receipts.push(part);receipts=receipts.slice(-historyLimit);}
+    }catch{failed=true;}
+    balanceUnits+=creditUnits;verified=0;runId='';
+    settling=false;save();controls();render();
+    state.textContent=failed?'Disconnected · final fraction could not be checked':creditUnits?'Disconnected · '+fmt(creditUnits/tokensPerCredit)+' sample KASH added':'Disconnected · no checked work to add';
   }
   function step(token){
     if(!active||token!==generation)return;
@@ -257,20 +286,26 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
     const input={operation:'sum-inclusive',from:1,through:n};
     const start=performance.now(), slices=[];
     let displayed=0;
+    function hashSlice(from,through){
+      const payload={schema:'kash.compute-slice.v1',mode:'simulation',walletId:device,runId,sequence:index+1,operation:input.operation,n,from,through};
+      return digest(payload).then(hash=>({from,through,hash}),()=>null);
+    }
+    const jobState={ticks:0,slices,emitSlices,hashSlice};current=jobState;
     function emitSlices(ticks){
       const limit=Math.floor(ticks/tokensPerSlice);
       while(slices.length<limit){
         const slice=slices.length+1,from=(slice-1)*tokensPerSlice+1,through=slice*tokensPerSlice;
-        const payload={schema:'kash.compute-slice.v1',mode:'simulation',walletId:device,runId,sequence:index+1,operation:input.operation,n,from,through};
-        const promise=digest(payload).then(hash=>{
+        const promise=hashSlice(from,through).then(part=>{
+          if(!part)return null;
+          const {hash}=part;
           if(active&&token===generation&&verified===index&&slice>displayed){
             displayed=slice;
             shortHash.textContent='0x'+hash.slice(0,14)+'…';
             fullHash.textContent='0x'+hash;
             sliceRange.textContent=job+' · sample tokens '+from+'–'+through+' of '+tokensPerCredit+' · 0.1 KASH in progress';
           }
-          return {from,through,hash};
-        },()=>null);
+          return part;
+        });
         slices.push(promise);
       }
     }
@@ -278,6 +313,7 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
     function tick(now){
       if(!active||token!==generation)return;
       const ticks=Math.min(tokensPerCredit,Math.max(0,Math.floor((now-start)*rate/1000)));
+      jobState.ticks=ticks;
       earned.textContent=fmt(verified+ticks/tokensPerCredit);
       meter.value=ticks;
       emitSlices(ticks);
@@ -286,6 +322,8 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
     tick(start);
     timer=setTimeout(async()=>{
       if(!active||token!==generation)return;
+      cancelAnimationFrame(frame);frame=0;jobState.ticks=tokensPerCredit;
+      earned.textContent=fmt(verified+1);
       state.textContent='Checking sample result · '+job;
       try{
         let observed=0;for(let i=1;i<=n;i++)observed+=i;
@@ -303,7 +341,7 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
         step(token);
       }catch{
         if(!active||token!==generation)return;
-        stopClock();controls();render();state.textContent='Sample check failed · reconnect to resume checked work';
+        current=null;stopClock();controls();render();state.textContent='Sample check failed · reconnect to resume checked work';
       }
     },jobMs);
   }
@@ -312,7 +350,7 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
     controls();if(!device){state.textContent='Simulated device hash unavailable';return;}
     const prior=read(key+device), aged=read(previousKey+device);
     const validCount=x=>Number.isSafeInteger(x)&&x>=0?x:0;
-    balance=validCount(prior?.balance);verified=validCount(prior?.verified);
+    balanceUnits=validCount(prior?.balanceUnits??(typeof prior?.balance==='number'?Math.round(prior.balance*tokensPerCredit):0));verified=validCount(prior?.verified);
     runId=typeof prior?.runId==='string'?prior.runId:'';
     receipts=(Array.isArray(prior?.receipts)?prior.receipts:Array.isArray(aged)?aged:[]).slice(-historyLimit).filter(r=>r?.input&&r.mode==='simulation'&&r.walletId===device&&hashValid(r.targetHash)&&hashValid(r.receiptHash));
     render();
@@ -322,8 +360,8 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
   render();wallet.addEventListener('kash-wallet-id-ready',ready);
   if(wallet.dataset.walletId)ready();
   form.addEventListener('submit',event=>{
-    event.preventDefault();if(!device)return;
-    if(active){disconnect();return;}
+    event.preventDefault();if(!device||settling)return;
+    if(active){void disconnect();return;}
     active=true;runId=runId||crypto.randomUUID();
     controls();save();step(++generation);
   });
