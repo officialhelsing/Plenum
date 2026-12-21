@@ -21,19 +21,80 @@
 .theseus-log article{margin-top:1rem}
 @media(max-width:32rem){.theseus-list li{grid-template-columns:1fr;gap:.45rem}.theseus-number,.theseus-status{display:inline;margin-right:.5rem}}
 </style><link rel="stylesheet" href="../baslsk-sweep.css?v=pass-1">
+<style id="theseus-course-ui">
+.course{width:min(89rem,100% - 2 * clamp(1.15rem,4.8vw,5rem));margin:0 auto;padding:clamp(1.9rem,5.4vw,5rem) 0 4rem;color:#f1f0ea;--tide:#c0cbff;--course-text:#b3b7c1;--course-border:#363b49}
+.course *{box-sizing:border-box}
+.course-intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.6fr);align-items:end;gap:.5rem 2rem;margin:0 0 clamp(1.3rem,4vw,3.3rem)}
+.course-name{grid-column:1/-1;color:var(--tide);font:600 .8rem/1.3 system-ui,sans-serif;letter-spacing:.15em;margin:0}
+.course h1{font:400 clamp(2.45rem,6.5vw,6.7rem)/.99 Georgia,serif;letter-spacing:-.07em;margin:0}
+.course-intro>p:not(.course-name){max-width:33ch;margin:.4rem 0;color:var(--course-text);font:400 1rem/1.55 system-ui,sans-serif;text-wrap:pretty}
+.course-board{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(1rem,3vw,2.3rem);align-items:start}
+.course-panel{min-width:0;border:1px solid var(--course-border);border-radius:1rem;overflow:hidden;background:#0d0e14}
+.course-heading{display:flex;gap:.65rem;align-items:center;justify-content:space-between;padding:1rem clamp(.9rem,2.7vw,1.7rem);border-bottom:1px solid var(--course-border)}
+.course h2{font:600 1.1rem/1.25 system-ui,sans-serif;margin:0;letter-spacing:-.025em}
+.course-heading>span,.course time,.course-status{font:600 .75rem/1.35 system-ui,sans-serif;color:var(--course-text)}
+.course-route{list-style:none;margin:0;padding:0}
+.course-route>li+li{border-top:1px solid #292e39}
+.course-route summary{display:grid;grid-template-columns:1.1rem minmax(0,1fr) auto;align-items:center;gap:.55rem;min-height:3.55rem;padding:.7rem clamp(.8rem,2.7vw,1.7rem);cursor:pointer;list-style:none}
+.course-route summary::-webkit-details-marker{display:none}
+.course-step{width:.65rem;height:.65rem;border:1px solid #9098ac;border-radius:50%;justify-self:center}
+.course-now .course-step,.course-route details[open] .course-step{background:var(--tide);border-color:var(--tide);box-shadow:0 0 0 .2rem #c0cbff22}
+.course-label{font:600 clamp(.88rem,2vw,1.12rem)/1.3 system-ui,sans-serif}
+.course-route details[open]{background:#171a2a}
+.course-route summary:hover{background:#c0cbff12}
+.course-now .course-status{color:var(--tide)}
+.course-detail{padding:0 clamp(.9rem,2.7vw,1.7rem) 1.15rem calc(clamp(.8rem,2.7vw,1.7rem) + 1.65rem)}
+.course-detail p,.course-history p,.course-footer p{max-width:59ch;margin:0 0 .75rem;font:400 .93rem/1.55 system-ui,sans-serif;color:var(--course-text)}
+.course a{color:var(--tide);text-underline-offset:.24em;font:500 .87rem/1.45 system-ui,sans-serif}
+.course :is(a,summary):focus-visible{outline:2px solid var(--tide);outline-offset:-3px}
+.course-history{min-width:0;padding:.95rem 0 1rem clamp(.85rem,2.5vw,1.65rem);border-inline-start:1px solid var(--course-border)}
+.course-history article{margin:1rem 0;padding:0 0 .1rem;scroll-margin-top:1.5rem}
+.course-history article:target{border-inline-start:2px solid var(--tide);padding-inline-start:.65rem}
+.course-history h3{font:400 clamp(1.4rem,3.6vw,2.3rem)/1.12 Georgia,serif;margin:.35rem 0 .45rem;letter-spacing:-.045em}
+.course-footer{margin-top:1.75rem;border-top:1px solid var(--course-border);padding-top:1rem}
+@media(max-width:48rem){.course-intro,.course-board{grid-template-columns:1fr}.course-history{margin-top:.4rem}.course-intro>p:not(.course-name){max-width:46ch}}
+@media(max-width:23rem){.course-route summary{grid-template-columns:.8rem minmax(0,1fr) auto;gap:.4rem}.course-status{font-size:.66rem}}
+@media(forced-colors:active){.course-step{border-color:CanvasText}.course-route details[open] .course-step{background:Highlight}.course :is(summary,a):focus-visible{outline-color:Highlight}}
+</style>
 </head><body data-baslsk-pass="theseus">
 <header class="mast"><div class="identity"><a class="brand" href="../" aria-label="Plenum Theseus · Plenum home"><span class="brand-word">Plenum <i class="brand-division">Theseus</i></span></a></div><nav class="fleet-navigation" aria-label="Main navigation"><details class="company-nav"><summary>Menu</summary><ul><li><a href="../suprastition/" data-menu-brand="suprastition">SUPRASTITION</a></li><li><a href="../research/" data-menu-brand="research">Research</a></li><li><a href="../theseus/" aria-current="page" data-menu-brand="theseus"><span class="menu-wordmark menu-wordmark-theseus">THESEUS</span></a></li><li><a href="../lab/akashk.html" data-menu-brand="akashk"><span class="menu-wordmark menu-wordmark-akashk">AKASHK</span></a></li><li><a href="../lab/alchmy.html" data-menu-brand="alchmy"><span class="menu-wordmark menu-wordmark-alchmy">ALCHMY</span></a></li><li><a href="../" data-menu-brand="plenum">Plenum</a></li><li><a href="../lab/kash.html" data-menu-brand="kash"><span class="menu-wordmark menu-wordmark-kash">KASH</span></a></li><li><a href="../lab/" data-menu-brand="lab">Lab</a></li><li><a href="../plum/" data-menu-brand="plum">Plum</a></li><li><a href="../baslsk/" data-menu-brand="baslsk">BASLSK</a></li></ul></details></nav></header>
-<main class="theseus" id="main">
-  <h1>THESEUS</h1>
-  <p class="theseus-tag">Non-monotonic roadmapping</p>
-  <p class="theseus-intro">The Ship of Theseus gives us the metaphor: replace the planks, keep the ship’s log. Milestones can move, split, or disappear when the evidence changes. Every revision keeps the prior decision and explains what changed and why.</p>
-  <svg class="theseus-ship" viewBox="0 0 460 100" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M17 58h426l-47 30H64L17 58Zm129 0V22l60 36m12 0V8l89 50m12 0V29l45 29M6 95h449" stroke-linecap="round" stroke-linejoin="round"/><path d="m65 59 38 29m32-29 26 29m41-29 17 29m41-29 10 29m43-29 2 29m52-29-9 29" stroke-dasharray="3 3" opacity=".6"/></svg>
-  <section aria-labelledby="theseus-route"><h2 id="theseus-route">Current course</h2>
-    <ol class="theseus-list"><li><div><span class="theseus-number">01</span><span class="theseus-status">Next test</span></div><div><h3>First earned credit</h3><p>A two-device demo where one machine does a job and another verifies it. One valid receipt adds one test KASH. A wrong result or replay adds nothing, and the balance survives a reload.</p></div></li><li><div><span class="theseus-number">02</span><span class="theseus-status">Planned</span></div><div><h3>A handoff that survives the original session</h3><p>An AKASHK packet carries a conjecture, a checked counterexample, and a sharper follow-up. A fresh worker can resume from the packet alone.</p></div></li><li><div><span class="theseus-number">03</span><span class="theseus-status">Planned</span></div><div><h3>A ledger that won’t settle twice</h3><p>A private validator network agrees on accepted receipts. It tolerates one unavailable validator when the remaining quorum can communicate, and pauses rather than finalizing conflicting balances during a split.</p></div></li><li><div><span class="theseus-number">04</span><span class="theseus-status">Planned</span></div><div><h3>One outside research workflow</h3><p>A person outside the project submits work, inspects the evidence, and understands the verdict without a guided walkthrough.</p></div></li></ol>
-  </section>
-  <section class="theseus-log" aria-labelledby="theseus-log"><h2 id="theseus-log">Ship’s log</h2>
-    <article><time datetime="2026-12-19">19 DEC 2026</time><p><strong>First course set.</strong> Put independent verification and one durable test credit ahead of distributed settlement. A two-device demo can prove that first loop, but it cannot prove consensus. Test KASH is not redeemable money.</p></article>
-    <p><a href="https://github.com/officialhelsing/Plenum/commits/main/theseus/index.html">View the roadmap’s revision history</a>.</p>
-    <p>For the methods behind the roadmap, see <a href="../management/">PLENUM MANAGEMENT</a>.</p>
-  </section>
+<main class="course" id="main">
+  <header class="course-intro">
+    <p class="course-name">THESEUS</p>
+    <h1>What changes next?</h1>
+    <p>Follow the work in order, inspect what each step needs, and see why the plan was set this way.</p>
+  </header>
+  <div class="course-board">
+    <section class="course-panel" aria-labelledby="theseus-route">
+      <div class="course-heading"><h2 id="theseus-route">Current route</h2><span>4 milestones</span></div>
+      <ol class="course-route">
+        <li class="course-now"><details name="course-milestone" id="first-credit" open>
+          <summary><span class="course-step" aria-hidden="true"></span><span class="course-label">First earned credit</span><span class="course-status">Next test</span></summary>
+          <div class="course-detail"><p>One device does a job and another verifies it. One valid receipt adds one Test KASH. An invalid result or replay adds nothing, and the balance must survive a reload.</p><a href="../lab/kash.html#first-motion-preview">See the separate Test KASH preview <span aria-hidden="true">↗</span></a></div>
+        </details></li>
+        <li><details name="course-milestone" id="restartable-handoff">
+          <summary><span class="course-step" aria-hidden="true"></span><span class="course-label">Handoff without the original session</span><span class="course-status">Planned</span></summary>
+          <div class="course-detail"><p>A fresh worker should be able to pick up a problem, checked finding, and next question from the saved AKASHK packet alone.</p><a href="../lab/akashk.html">Open the problem pool <span aria-hidden="true">↗</span></a></div>
+        </details></li>
+        <li><details name="course-milestone" id="settlement">
+          <summary><span class="course-step" aria-hidden="true"></span><span class="course-label">Settlement that can’t happen twice</span><span class="course-status">Planned</span></summary>
+          <div class="course-detail"><p>Start after the single-credit test. Validators must agree on accepted receipts and pause rather than finalize conflicting balances during a network split.</p><a href="#decision-first-course">Read why this comes later <span aria-hidden="true">↓</span></a></div>
+        </details></li>
+        <li><details name="course-milestone" id="outside-use">
+          <summary><span class="course-step" aria-hidden="true"></span><span class="course-label">First external research workflow</span><span class="course-status">Planned</span></summary>
+          <div class="course-detail"><p>Someone outside Plenum should be able to submit work, inspect the evidence, and understand the verdict without a guided walkthrough.</p></div>
+        </details></li>
+      </ol>
+    </section>
+    <aside class="course-history" aria-labelledby="theseus-log">
+      <h2 id="theseus-log">Decision log</h2>
+      <article id="decision-first-course">
+        <time datetime="2026-12-19">Dec 19, 2026</time>
+        <h3>Verify first. Settle later.</h3>
+        <p>A two-device demo can prove one verified test credit. It can’t prove that a distributed network agrees, so settlement stays later on the route.</p>
+      </article>
+      <a href="https://github.com/officialhelsing/Plenum/commits/main/theseus/index.html">Open revision history <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+  <footer class="course-footer"><p>This is the published plan, not a live scheduler. Test KASH is not redeemable. <a href="../management/">Read the roadmapping method</a>.</p></footer>
 </main></body></html>
