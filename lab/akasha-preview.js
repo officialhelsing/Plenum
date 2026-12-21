@@ -55,7 +55,7 @@
    const batch=queue.splice(0,100-presented.size);
    const rows=await Promise.all(batch.map(async r=>({...r,hash:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-384',encoder.encode('plenum.akasha.problem-agent/1\0'+r.id))),v=>v.toString(16).padStart(2,'0')).join('')})));
    for(const r of rows){presented.set(r.hash,r);if(list.childElementCount<5)list.append(card(r));}
-   status.textContent=presented.size+' public catalogue identities indexed · Not compute activity';
+   status.textContent=presented.size+' problem identities indexed';
   }catch{status.textContent='Catalogue identity lookup unavailable in this browser.';}
   finally{busy=false;}
  }
@@ -115,7 +115,7 @@
  function label(){
   if(selected&&records.has(selected)){
    const r=records.get(selected);desc.textContent=r.title+' · #'+r.hash+' · Problem color '+r.color+' · Public problem identity, not live compute.';
-  }else desc.textContent=records.size+' public problem '+(records.size===1?'identity':'identities')+' shown · No live AKASHA runtime feed';
+  }else desc.textContent=records.size+' public problem '+(records.size===1?'identity':'identities')+' mapped';
  }
  function focus(id,scroll=false){
   if(!records.has(id))return;
