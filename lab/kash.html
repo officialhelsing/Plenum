@@ -114,7 +114,12 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
 .kash-workspace .kash-wallet-note{margin:0;max-width:45ch}
 .kash-workspace .kash-wallet-name{margin-block-start:.75rem}
 </style>
-<style>.kash-preview-balance{margin:.75rem 0 0;color:var(--ledger-quiet);font-size:.85rem}.kash-preview-balance strong{margin-inline-start:.35rem;font-variant-numeric:tabular-nums;color:var(--ledger-mark)}#kash-pool-earned{font:inherit;color:inherit;letter-spacing:inherit}</style><style>.kash-slice{margin:.5rem 0 .85rem;color:var(--ledger-quiet);font-size:.8rem}.kash-slice summary{cursor:pointer;color:var(--ledger-mark)}.kash-slice code{overflow-wrap:anywhere}.kash-slice small{display:block}.kash-slice p{margin:.35rem 0 .12rem}</style></head><body data-baslsk-pass="kash">
+<style>.kash-balance-lockup{display:flex;gap:.8rem;align-items:baseline;flex-wrap:wrap}
+#kash-pool-withdrawn{font:inherit;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kash-balance-preview{font-size:.76rem;color:var(--ledger-quiet)}
+.kash-balance-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.1rem}
+.kash-balance-actions button{display:inline-grid;place-items:center;min-height:44px;min-width:44px;padding:.45rem 1rem;border:1px solid #574a69;border-radius:.45rem;background:transparent;color:var(--ledger-quiet);font:inherit;opacity:1}
+.kash-balance-actions [data-wallet-action="scan"]{padding-inline:.65rem}#kash-pool-earned{font:inherit;color:inherit;letter-spacing:inherit}</style><style>.kash-slice{margin:.5rem 0 .85rem;color:var(--ledger-quiet);font-size:.8rem}.kash-slice summary{cursor:pointer;color:var(--ledger-mark)}.kash-slice code{overflow-wrap:anywhere}.kash-slice small{display:block}.kash-slice p{margin:.35rem 0 .12rem}</style></head><body data-baslsk-pass="kash">
 <!-- masthead:start -->
 <header class="mast"><div class="identity"><a class="wallet-brand" href="./kash.html" aria-label="KASH wallet"><svg aria-hidden="true" viewBox="0 0 36 7" width="105" height="21" focusable="false"><path data-kash-mark="mint" fill="currentColor" shape-rendering="crispEdges" d="M0 5h11v2H0zM1 2h7v2H1zM5.5 0H11v1H5.5zM8 1h3v3H8z"/><path transform="translate(13 0)" fill="currentColor" shape-rendering="crispEdges" d="M0 0h1v1h-1zM4 0h1v1h-1zM0 1h1v1h-1zM3 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM0 5h1v1h-1zM3 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM6 6h1v1h-1zM10 6h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM12 1h1v1h-1zM12 2h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 4h1v1h-1zM16 5h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM18 0h1v1h-1zM22 0h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM18 6h1v1h-1zM22 6h1v1h-1z"/></svg></a></div><nav class="fleet-navigation" aria-label="Main navigation"><details class="company-nav"><summary>Menu</summary><ul><li><a href="../suprastition/" data-menu-brand="suprastition">SUPRASTITION</a></li><li><a href="../research/" data-menu-brand="research">Research</a></li><li><a href="../theseus/" data-menu-brand="theseus"><span class="menu-wordmark menu-wordmark-theseus">THESEUS</span></a></li><li><a href="../lab/akashk.html" data-menu-brand="akashk"><span class="menu-wordmark menu-wordmark-akashk">AKASHK</span></a></li><li><a href="../lab/alchmy.html" data-menu-brand="alchmy"><span class="menu-wordmark menu-wordmark-alchmy">ALCHMY</span></a></li><li><a href="../" data-menu-brand="plenum">Plenum</a></li><li><a href="../lab/kash.html" aria-current="page" data-menu-brand="kash"><span class="menu-wordmark menu-wordmark-kash">KASH</span></a></li><li><a href="../lab/" data-menu-brand="lab">Lab</a></li><li><a href="../plum/" data-menu-brand="plum">Plum</a></li><li><a href="../baslsk/" data-menu-brand="baslsk">BASLSK</a></li></ul></details></nav></header>
 <!-- masthead:end -->
@@ -122,9 +127,12 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
   <h1 class="wallet-sr">KASH</h1>
   <section class="kash-wallet-overview ledger-account" aria-labelledby="kash-wallet-title">
     <h2 id="kash-wallet-title" class="wallet-sr">Balance</h2>
-    <p class="kash-wallet-number">0 <span>KASH</span></p>
-    <p class="kash-wallet-note panel-note">Payments and transfers aren’t connected.</p>
-    <p class="kash-preview-balance">Preview balance <strong id="kash-pool-withdrawn">0.000 KASH</strong></p>
+    <div class="kash-balance-lockup"><p class="kash-wallet-number"><strong id="kash-pool-withdrawn">0.000</strong> <span>KASH</span></p><small class="kash-balance-preview">Preview</small></div>
+    <div class="kash-balance-actions" aria-label="Wallet controls, not connected">
+      <button type="button" data-wallet-action="send" disabled>Send</button>
+      <button type="button" data-wallet-action="receive" disabled>Receive</button>
+      <button type="button" data-wallet-action="scan" aria-label="Scan QR code" disabled><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M8 8h3v3H8zm5 0h3v3h-3zm-5 5h3v3H8zm5 0v3h3v-3"/></svg></button>
+    </div>
   </section>
   <section class="panel kash-pool" aria-labelledby="kash-pool-title">
     <div class="kash-pool-head"><h2 id="kash-pool-title">Universal Compute Income</h2></div>
@@ -197,8 +205,8 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
   }
   function element(tag,value){const e=document.createElement(tag);e.textContent=value;return e;}
   function render(){
-    earned.textContent=fmt(verified);
-    settled.textContent=fmt(balance)+' KASH';
+    earned.textContent=fmt(active?verified:0);
+    settled.textContent=fmt(balance);
     checked.textContent=verified+' '+(verified===1?'job':'jobs')+' checked';
     empty.hidden=receipts.length>0;
     const open=new Set(Array.from(feed.querySelectorAll('details[open]'),d=>d.dataset.receiptHash));
@@ -240,8 +248,8 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
     const credited=verified;
     balance+=credited;verified=0;runId='';
     save();controls();
-    settled.textContent=fmt(balance)+' KASH';
-    earned.textContent=fmt(credited);
+    settled.textContent=fmt(balance);
+    earned.textContent=fmt(0);
     state.textContent=credited?'Disconnected · '+fmt(credited)+' KASH added to preview balance':'Disconnected · no checked work to add';
   }
   function step(token){
