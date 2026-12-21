@@ -38,7 +38,8 @@ body.supra-home{isolation:isolate}
 .supra-home>.supra-wordfield{position:fixed;inset:0;z-index:-1;display:grid;grid-template-rows:repeat(12,minmax(0,1fr));overflow:hidden;overflow:clip;pointer-events:none;user-select:none;color:var(--ink);opacity:.065;mask-image:none;font:560 clamp(.90rem,min(3.6vw,6.1svh),3.4rem)/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.035em}
 .supra-home .field-lane{display:flex;align-items:center;min-block-size:0;overflow:hidden;overflow:clip}
 .supra-home .field-run,.supra-home .field-group{display:flex;flex:none;inline-size:max-content;white-space:nowrap}
-.supra-home .field-group>span{padding-inline-end:1.65em}
+.supra-home .field-group>span{margin-inline-end:1.65em}
+.supra-home .field-lane:nth-child(even) .field-group>span{transform:rotate(180deg);transform-origin:center;display:inline-block}
 .supra-home .field-run{animation:supra-wordfield-drift var(--field-duration,270s) linear var(--field-phase,0s) infinite}
 .supra-home .field-lane:nth-child(even)>.field-run{animation-direction:reverse}
 .supra-home:has(.company-menu-dialog[open]) .field-run,.supra-home:focus-within .field-run{animation-play-state:paused}
