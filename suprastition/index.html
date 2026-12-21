@@ -18,8 +18,8 @@ main{display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:
 h1{margin:0;text-align:center;font-size:clamp(2rem,9vw,8rem);line-height:1.05;font-weight:650;letter-spacing:-.065em}
 h1 a{display:inline-block;color:var(--ink);text-decoration:none}
 @media(prefers-reduced-motion:no-preference){
-  h1 a{animation:title-glitch 13s steps(1,end) infinite}
-  h1 a:focus-visible{animation:none}
+  .lockup{animation:title-glitch 13s steps(1,end) infinite}
+  .lockup:focus-within{animation:none}
 }
 @keyframes title-glitch{
   0%,90%,91.5%,100%{transform:none;text-shadow:none}
@@ -27,18 +27,10 @@ h1 a{display:inline-block;color:var(--ink);text-decoration:none}
   90.5%{transform:none;text-shadow:none}
   91.1%{transform:translateX(1px);text-shadow:-1px 0 rgba(164,98,137,.28)}
 }
-@media(forced-colors:active){h1 a{animation:none;color:LinkText}}
+@media(forced-colors:active){.lockup{animation:none}h1 a{color:LinkText}}
 h1 a:focus-visible{outline:2px solid currentColor;outline-offset:.15em}
 .think-tank-note{display:block;width:clamp(8rem,39%,22rem);max-width:100%;height:auto;margin:.25rem 0 0 auto;color:light-dark(#ad0054,#f43c99);transform:rotate(-1.6deg);transform-origin:right center;overflow:visible}
 .think-tank-note path{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-/* A dim, static sheet of light, falling away before the title. */
-:root{--slit:rgba(40,54,82,.12);--slit-edge:rgba(50,65,95,.14)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--slit:rgba(126,149,183,.22);--slit-edge:rgba(160,175,195,.24)}}
-:root[data-theme="dark"]{--slit:rgba(126,149,183,.22);--slit-edge:rgba(160,175,195,.24)}
-main{position:relative;isolation:isolate;overflow:hidden}
-main::before{content:"";position:absolute;z-index:-1;inset:-12%;pointer-events:none;background:linear-gradient(156deg,transparent 43%,var(--slit) 49%,var(--slit-edge) 49.45%,transparent 50.4%);mask-image:radial-gradient(ellipse 57% 49% at 72% 44%,#000 0%,transparent 96%)}
-@media(max-width:40rem){main::before{background:linear-gradient(153deg,transparent 45%,var(--slit) 49%,var(--slit-edge) 49.45%,transparent 50.4%);mask-image:radial-gradient(ellipse 66% 40% at 69% 46%,#000,transparent 99%)}}
-@media(forced-colors:active){main::before{display:none}}
 </style>
 </head><body><main><div class="lockup">
 <h1><a href="../plum/">¿SUPRASTITION?</a></h1>
