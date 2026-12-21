@@ -2,9 +2,12 @@
   const motion=matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
   if(motion.matches)return;
   const base=document.querySelector('.mast .brand-word,.lab-mark-base');
-  const suffix=document.querySelector('.mast .division-name,.lab-mark-division');
+  const nested=base?.querySelector(':scope > .brand-division');
+  const suffix=nested||document.querySelector('.mast .division-name,.lab-mark-division');
   if(!base||(!suffix&&document.documentElement.hasAttribute('data-entered')))return;
-  const fields=[base,suffix].filter(Boolean).map(e=>({name:e.textContent.trim(),style:getComputedStyle(e)}));
+  const baseName=nested?Array.from(base.childNodes).filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim():base.textContent.trim();
+  const fields=[{name:baseName,style:getComputedStyle(base)}];
+  if(suffix)fields.push({name:suffix.textContent.trim(),style:getComputedStyle(suffix)});
   function part(field,value){
     const e=document.createElement('span');
     const {fontFamily,fontSize,fontStyle,fontWeight,letterSpacing,color}=field.style;
