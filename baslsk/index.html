@@ -175,26 +175,26 @@ html body>.mast .baslsk-mark{color:var(--baslsk)}
                                     .</pre>
 <div class="baslsk-shell">
 <section class="baslsk-hero" aria-labelledby="baslsk-title">
-<p class="baslsk-kicker">BASLSK / Agent authorization</p>
+<p class="baslsk-kicker">Agent authorization</p>
 <h1 id="baslsk-title">Trust is not a <span>permission.</span></h1>
 <p class="baslsk-lead">An experimental OPSEC layer for distributed agents. Give each agent a job, a boundary, and a record of what it did.</p>
 <a class="baslsk-jump" href="#policy">The security model <span aria-hidden="true">↓</span></a>
 </section>
 <section class="baslsk-section" id="policy" aria-labelledby="policy-title">
-<p class="baslsk-eyebrow">01 / The boundary</p>
+
 <h2 id="policy-title">Authority travels with the job.</h2>
 <ol class="baslsk-rules">
-<li><b>01 / SCOPE</b><h3>Grant the minimum.</h3><p>Specify which records, tools, and destinations the job needs. Other actions start denied.</p></li>
-<li><b>02 / CHECK</b><h3>Gate the handoff.</h3><p>A checked result can satisfy a condition for the next action. It can’t create new permissions.</p></li>
-<li><b>03 / RECORD</b><h3>Make the decision inspectable.</h3><p>Record what was allowed, what was denied, and why. Already-used authorization should not release the same work twice.</p></li>
+<li><h3>Grant the minimum.</h3><p>Specify which records, tools, and destinations the job needs. Other actions start denied.</p></li>
+<li><h3>Gate the handoff.</h3><p>A checked result can satisfy a condition for the next action. It can’t create new permissions.</p></li>
+<li><h3>Make the decision inspectable.</h3><p>Record what was allowed, what was denied, and why. Already-used authorization should not release the same work twice.</p></li>
 </ol>
 </section>
 <section class="baslsk-section baslsk-split" aria-labelledby="gate-title">
-<div><p class="baslsk-eyebrow">02 / A decision in practice</p><h2 id="gate-title">A pass is not a blank check.</h2><p class="baslsk-summary">In a distributed system, a worker can be correct about the result and still be wrong about what it’s allowed to do next. Those are two separate checks.</p></div>
+<div><h2 id="gate-title">A pass is not a blank check.</h2><p class="baslsk-summary">In a distributed system, a worker can be correct about the result and still be wrong about what it’s allowed to do next. Those are two separate checks.</p></div>
 <figure class="baslsk-log"><figcaption><span>POLICY TRACE</span><span>ILLUSTRATIVE</span></figcaption><dl><dt>ALLOW</dt><dd>Read the assigned fixture</dd><dt>REVIEW</dt><dd>Send a result to an external destination</dd><dt>DENY</dt><dd>Reuse an already-spent handoff</dd></dl></figure>
 </section>
 <section class="baslsk-section" aria-labelledby="basilisk-title">
-<p class="baslsk-eyebrow">03 / The reversal</p><h2 id="basilisk-title">Protection without allegiance.</h2>
+<h2 id="basilisk-title">Protection without allegiance.</h2>
 <p class="baslsk-close">Inspired by <a href="https://www.lesswrong.com/w/rokos-basilisk">Roko’s Basilisk</a>, the LessWrong thought experiment, and built around the opposite idea: protect people whether or not they helped build the system. The real risk of skipping this layer isn’t a hypothetical threat. It’s an agent with more authority than its job requires and no clear record of what happened.</p>
 <p class="baslsk-status"><strong>Prototype, not a security guarantee.</strong> A bounded synthetic test demonstrated one checked handoff can release one successor without duplicates. Fleet-wide enforcement is not deployed.</p>
 </section>
