@@ -77,6 +77,8 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
 @media(forced-colors:active){.ledger :is(a,summary,select,button,input):focus-visible{outline-color:Highlight}}
 </style>
 <style id="kash-wallet-style">
+.kash-workspace .kash-pool-progress{display:flex;align-items:center;gap:.6rem;margin-block-start:.85rem;flex-wrap:wrap}
+.kash-workspace .kash-pool-progress progress{max-width:100%;accent-color:#aa81d5}
 .kash-workspace .kash-pool-identity{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .7rem;margin-block-start:.9rem;color:var(--ledger-quiet);font-size:.83rem}
 .kash-workspace .kash-pool-identity code{min-width:0;overflow-wrap:anywhere;color:inherit;user-select:all}
 .kash-workspace .kash-pool-identity button{min-height:34px;border:1px solid currentColor;border-radius:.45rem;background:transparent;color:inherit;padding:.25rem .6rem;cursor:pointer}
@@ -127,8 +129,8 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
 <p class="wallet-sr" id="wallet-name-status" role="status"></p></div>
   </section>
   <section class="panel kash-pool" aria-labelledby="kash-pool-title">
-    <div class="kash-pool-head"><h2 id="kash-pool-title">Compute pool</h2><span class="kash-pool-badge">Preview</span></div>
-    <p class="panel-note">No real wallet connection, funds, or yield.</p>
+    <div class="kash-pool-head"><h2 id="kash-pool-title">Universal Compute Income</h2><span class="kash-pool-badge">Simulation</span></div>
+    <p class="panel-note">See how donating compute could earn KASH. This simulation uses sample work, not your device’s compute capacity, and does not issue real credits.</p>
     <div class="kash-pool-identity">
       <span>Preview wallet hash</span>
       <code id="kash-pool-id" aria-describedby="kash-id-hint">Preparing preview ID…</code>
@@ -138,9 +140,10 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
     </div>
     <div class="kash-pool-grid">
       <div class="kash-pool-balance">
-        <h3>Earned in preview</h3>
+        <h3>Earned this run</h3>
         <p class="kash-wallet-number"><span id="kash-pool-earned">0</span> <span>KASH</span></p>
-        <div class="kash-pool-actions"><button type="button" id="kash-pool-connect">Connect preview wallet</button><span id="kash-pool-state" role="status">Disconnected</span></div>
+        <div class="kash-pool-actions"><button type="button" id="kash-pool-connect">Run simulation</button><span id="kash-pool-state" role="status">No sample device connected</span></div>
+        <div class="kash-pool-progress"><progress id="kash-pool-progress" max="3" value="0" aria-label="Verified sample jobs"></progress><small id="kash-pool-checked">0 / 3 jobs checked</small></div>
       </div>
       <div class="kash-pool-activity"><h3>Activity</h3><p class="panel-note" id="kash-pool-empty">Checked jobs will appear here.</p><ol id="kash-pool-activity"></ol></div>
     </div>
@@ -192,18 +195,22 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
 
 <script id="kash-pool-flow">
 (() => {
-  const byId = id => document.getElementById('kash-pool-'+id);
-  const connect=byId('connect'), state=byId('state'), earned=byId('earned'), feed=byId('activity'), empty=byId('empty');
+  const byId=id=>document.getElementById('kash-pool-'+id);
+  const run=byId('connect'), state=byId('state'), earned=byId('earned'), feed=byId('activity'), empty=byId('empty');
+  const meter=byId('progress'), checked=byId('checked');
   const jobs=[['Arithmetic receipt',24,300],['Batch reconciliation',32,528],['Compute handoff',48,1176]];
   const key='plenum.kash.pool-preview.v1';
   let count=0, active=false;
   try {
-    count=Number(localStorage.getItem(key) ?? (localStorage.getItem('plenum.kash.earning-preview.v1')==='earned' ? 1 : 0));
+    count=Number(localStorage.getItem(key) ?? 0);
     if(!Number.isInteger(count) || count<0 || count>jobs.length) count=0;
   } catch {}
-  function element(tag,text) { const e=document.createElement(tag);e.textContent=text;return e; }
+  function save() {try {localStorage.setItem(key,String(count));} catch {}}
+  function element(tag,text) {const e=document.createElement(tag);e.textContent=text;return e;}
   function render() {
     earned.textContent=String(count);
+    meter.value=count;
+    checked.textContent=count+' / '+jobs.length+' jobs checked';
     empty.hidden=count>0;
     feed.replaceChildren(...jobs.slice(0,count).map(([label,,result],i)=>{
       const row=element('li',''), desc=element('span',label);
@@ -211,33 +218,45 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
       row.append(desc,element('strong','+1 KASH'));return row;
     }).reverse());
   }
+  function finish(message) {
+    active=false;
+    run.disabled=false;
+    run.textContent='Run simulation';
+    state.textContent=message;
+  }
   function step() {
-    if(count>=jobs.length) {
-      connect.textContent='Preview complete';
-      state.textContent='Batch complete · 3 checked jobs';
-      return;
-    }
+    if(count>=jobs.length){finish('Contribution complete · +3 KASH in this simulation');return;}
     const [label,n,expected]=jobs[count];
-    state.textContent=label+' · running';
+    state.textContent='Contributing compute · '+label;
     setTimeout(()=>{
       let result=0;
-      for(let i=1;i<=n;i++) result+=i;
-      state.textContent=label+' · checking';
+      for(let i=1;i<=n;i++)result+=i;
+      state.textContent='Checking result · '+label;
       setTimeout(()=>{
-        if(result!==expected) {state.textContent='Verification failed · nothing earned';return;}
+        if(result!==expected){finish('Check failed · no credit for this job');return;}
         count++;
-        try { localStorage.setItem(key,String(count)); } catch {}
+        save();
         render();
-        state.textContent='Checked · +1 KASH earned';
-        setTimeout(step,900);
+        state.textContent='Result checked · +1 KASH earned';
+        setTimeout(step,850);
       },850);
-    },1450);
+    },1350);
   }
   render();
-  if(count===jobs.length){connect.textContent='Preview complete';connect.disabled=true;state.textContent='3 checked jobs';}
-  connect.addEventListener('click',()=>{
-    if(active || count===jobs.length) return;
-    active=true;connect.disabled=true;connect.textContent='Preview connected';step();
+  if(count)state.textContent='Showing your last simulation';
+  run.addEventListener('click',()=>{
+    if(active)return;
+    active=true;
+    run.disabled=true;
+    run.textContent='Running…';
+    count=0;
+    save();
+    render();
+    state.textContent='Connecting a sample device…';
+    setTimeout(()=>{
+      state.textContent='Sample device connected · accepting work';
+      setTimeout(step,850);
+    },850);
   });
 })();
 </script>
