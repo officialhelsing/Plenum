@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AKASHA Pool</title><link rel="canonical" href="https://officialhelsing.github.io/Plenum/lab/akashk.html"><style>
 .akasha-lab-page .mast .product-mark{display:inline-flex;align-items:center;min-height:44px;color:#a8deed}.akasha-lab-page .mast .product-mark svg{display:block;max-width:100%;height:auto}:root[data-theme="light"] .akasha-lab-page .mast .product-mark{color:#174d61}
 .akasha-lab-page #akasha-public{margin-block-start:.35rem}.pool-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-</style><link rel="stylesheet" href="catalogue.css?v=1"><link rel="stylesheet" href="../masthead.css?v=cap-height-1"><script defer src="catalogue.js?v=simulation-routing-1"></script><link rel="stylesheet" href="akasha-preview.css?v=9"><script defer src="akasha-preview.js?v=source-link-2"></script><link rel="stylesheet" href="light.css?v=1"><link rel="stylesheet" href="nav.css?v=1"><link rel="stylesheet" href="../company-nav.css?v=fleet-header-202"><script defer src="../company-nav.js?v=fleet-menu-202"></script><link rel="stylesheet" href="akasha-sim.css?v=1"><script defer src="akasha-sim.js?v=5"></script><link rel="stylesheet" href="../baslsk-sweep.css?v=pass-1">
+</style><link rel="stylesheet" href="catalogue.css?v=1"><link rel="stylesheet" href="../masthead.css?v=cap-height-1"><script defer src="catalogue.js?v=simulation-routing-1"></script><link rel="stylesheet" href="akasha-preview.css?v=9"><script defer src="akasha-preview.js?v=source-link-2"></script><link rel="stylesheet" href="light.css?v=1"><link rel="stylesheet" href="nav.css?v=1"><link rel="stylesheet" href="../company-nav.css?v=fleet-header-202"><script defer src="../company-nav.js?v=fleet-menu-202"></script><link rel="stylesheet" href="akasha-sim.css?v=1"><script defer src="akasha-sim.js?v=6"></script><link rel="stylesheet" href="../baslsk-sweep.css?v=pass-1">
 <style id="akashk-explorer-layout">
 #akasha-public .pool-explorer{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(15rem,1fr);gap:.9rem;margin-block:.5rem 1.35rem;color:var(--ink,#edf4f7);--pool-accent:#91dbe8;--pool-neutral:#aec0c8;--pool-border:#32434a}
 #akasha-public .pool-field,#akasha-public .pool-inspector{min-width:0;border:1px solid var(--pool-border);border-radius:.85rem;background:#0b1014}
@@ -40,6 +40,8 @@
 #catalogue[data-catalogue-preview] [data-card-sample] .trace-working,
 #catalogue[data-catalogue-preview] [data-card-sample]:has(.agent-count[data-reported="0"]) .trace-history{display:none}
 .preview-agent-trace{display:grid;gap:.2rem;margin-bottom:.28rem;color:#e1b97d}
+.preview-card-disclosure summary{cursor:pointer}
+.preview-card-full-hash{display:block;margin:.3rem 0;overflow-wrap:anywhere}
 .preview-card-steps{border-inline-start:2px solid currentColor;margin:.12rem 0 .2rem .15rem;padding:.12rem 0 .12rem .66rem;font:.70rem/1.45 ui-monospace,monospace}
 .preview-card-steps ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
 .preview-card-steps li{opacity:.72}
@@ -54,7 +56,7 @@
 <h1 class="pool-sr-only" id="akasha-title">AKASHA Pool</h1>
 <div class="pool-explorer">
   <section class="pool-field" aria-labelledby="problem-map-title">
-    <header class="pool-field-bar"><div><h2 id="problem-map-title">Problem map</h2></div><a href="#catalogue">Browse all problems</a></header>
+    <header class="pool-field-bar"><div><h2 id="problem-map-title">Problem Map</h2></div><a href="#catalogue">Browse all problems</a></header>
     <div class="akasha-frame"><svg id="public-agent-map" role="group" viewBox="0 0 1120 400" aria-labelledby="problem-map-title"></svg><p id="public-map-status" data-public-map-status tabindex="-1">Loading public problem identities.</p></div>
   </section>
   <aside class="pool-inspector" aria-labelledby="pool-inspector-label">
