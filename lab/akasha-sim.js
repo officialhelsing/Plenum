@@ -10,12 +10,42 @@
  const toggle=root.querySelector('[data-sim-toggle]'), panel=root.querySelector('[data-sim-panel]'), pause=root.querySelector('[data-sim-pause]'), step=root.querySelector('[data-sim-step]'), cards=root.querySelector('[data-sim-cards]'), feed=root.querySelector('[data-sim-feed]'), caption=root.querySelector('[data-sim-caption]'), count=root.querySelector('[data-sim-count]');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)'), points=new Map(), incidents=new Map(), cardValues=new Map();
  const stamp=Object.create(null);
+ const verified=feed.querySelector('[data-verified-event]');
+ let sourceSignature='';
+ let currentJob=null;
  let active=false, paused=reduce.matches, rows=[], signature='', seq=0, cursor=0, interval, busy=false, last='';
  const seed='akashk-demo-v1';
- const types=['Candidate submitted','Check queued','Fixture verified','Checkpoint recorded'];
+ const types=['Job queued','Worker running','Checking result','Sample receipt recorded'];
  const elem=(tag,value,cls)=>{const n=document.createElement(tag);if(value!==undefined)n.textContent=value;if(cls)n.className=cls;return n;};
  async function digest(kind,data){const buf=await crypto.subtle.digest(kind,enc.encode(data));return Array.from(new Uint8Array(buf),v=>v.toString(16).padStart(2,'0')).join('');}
+ function showReportedAgents(){
+  const reported=new Map();
+  for(const card of catalogue.querySelectorAll('.row:not([hidden])')){
+   const source=card.querySelector('.agent-count[data-reported]');
+   const link=card.querySelector('h2 a');
+   const id=source?.dataset.problem, n=Number(source?.dataset.reported);
+   if(!link||!id||!(/^[A-Za-z0-9_.-]{1,500}$/.test(id))||!Number.isSafeInteger(n)||n<1)continue;
+   reported.set(id,{id,n,title:link.textContent.trim()||id});
+  }
+  const next=[...reported.values()].sort((a,b)=>b.n-a.n||a.id.localeCompare(b.id));
+  const sig=JSON.stringify(next);
+  if(sig===sourceSignature)return;
+  sourceSignature=sig;
+  feed.querySelectorAll('[data-source-event]').forEach(row=>row.remove());
+  const frag=document.createDocumentFragment();
+  for(const item of next){
+   const row=elem('li'), title=elem('a',item.title,'sim-event-title');
+   row.dataset.sourceEvent='';
+   title.href='https://lefttosolve.com/p/'+encodeURIComponent(item.id);
+   const source=elem('a','Open source problem','sim-hash');
+   source.href=title.href;
+   row.append(elem('span','Reported','sim-badge'),title,elem('small',number.format(item.n)+' active '+(item.n===1?'agent':'agents')+' reported by Left to Solve'),source);
+   frag.append(row);
+  }
+  if(verified)verified.after(frag);else feed.prepend(frag);
+ }
  function scan(){
+  showReportedAgents();
   const next=new Map();
   for(const c of catalogue.querySelectorAll('.row:not([hidden])')){
    const id=c.querySelector('[data-problem]')?.dataset.problem, link=c.querySelector('h2 a');
@@ -49,10 +79,13 @@
   if(!active||(!force&&(paused||document.hidden))||!rows.length||busy)return;
   busy=true;
   try{
-   let r=(seq%4===0&&rows.length>3)?rows[Math.floor(seq/4)%3]:rows[cursor++%rows.length];
-   if(rows.length>1&&r.id===last)r=rows[cursor++%rows.length];
-   last=r.id;
-   const n=++seq,type=types[(n-1)%types.length];
+   if(!currentJob||seq%types.length===0){
+    let r=rows[cursor++%rows.length];
+    if(rows.length>1&&r.id===last)r=rows[cursor++%rows.length];
+    last=r.id;
+    currentJob=r;
+   }
+   const r=currentJob,n=++seq,type=types[(n-1)%types.length];
    const [tx,nodeId]=await Promise.all([
     digest('SHA-256',seed+'|transaction|'+r.id+'|'+n+'|'+type),
     points.get(r.id)||digest('SHA-384','plenum.akasha.problem-agent/1\0'+r.id)
@@ -64,10 +97,13 @@
     card.activity.textContent=number.format(current)+' simulated events';
     if(!reduce.matches){const version=(stamp[r.id]||0)+1;stamp[r.id]=version;card.item.classList.add('sim-pulse-card');setTimeout(()=>{if(stamp[r.id]===version)card.item.classList.remove('sim-pulse-card')},950);}
    }
-   const row=elem('li'), title=elem('span',r.title,'sim-event-title'), badge=elem('span','SIM','sim-badge');
+   const row=elem('li'), title=elem('span',r.title,'sim-event-title'), badge=elem('span','Preview','sim-badge');
    const hash=elem('code','0x'+tx,'sim-hash');hash.title='Simulated transaction hash: 0x'+tx;
-   const kind=elem('small',type+' · event '+number.format(n));
-   row.append(badge,title,kind,hash);feed.prepend(row);while(feed.childElementCount>9)feed.lastElementChild.remove();
+   const kind=elem('small',type+' · job '+number.format(Math.ceil(n/types.length)));
+   row.dataset.simEvent='';
+   row.append(badge,title,kind,hash);feed.prepend(row);
+   const samples=feed.querySelectorAll('[data-sim-event]');
+   if(samples.length>9)samples[samples.length-1].remove();
    count.textContent=number.format(n)+' simulated events this session';drawPulse(nodeId);
   }finally{busy=false;}
  }
@@ -76,12 +112,12 @@
   pause.textContent=paused?'Resume':'Pause';
   if(active&&!paused){void tick();interval=setInterval(tick,850);}
  }
- function setMode(value){
-  active=value;panel.hidden=!active;toggle.textContent=active?'Exit simulation':'Run simulation';
+ function setMode(value,persist=true){
+  active=value;panel.hidden=!active;toggle.textContent=active?'Hide preview':'Show preview';
+  feed.querySelectorAll('[data-sim-event]').forEach(row=>row.hidden=!active);
   toggle.setAttribute('aria-pressed',String(active));
   document.querySelector('#akasha-public')?.toggleAttribute('data-simulation-active',active);
-  const url=new URL(location.href);if(active)url.searchParams.set('mode','simulation');else url.searchParams.delete('mode');
-  history.replaceState(history.state,'',url);
+  const url=new URL(location.href);if(persist){url.searchParams.set('mode',active?'simulation':'verified');history.replaceState(history.state,'',url);}
   if(active)scan();else map.querySelectorAll('.sim-map-pulse').forEach(e=>e.remove());
   refresh();
  }
@@ -89,7 +125,8 @@
  pause.addEventListener('click',()=>{paused=!paused;refresh()});
  step.addEventListener('click',()=>{void tick(true)});
  reduce.addEventListener('change',()=>{paused=reduce.matches;refresh()});
- new MutationObserver(()=>{if(active){scan();if(!seq)void tick();}}).observe(catalogue,{childList:true,subtree:true});
+ new MutationObserver(()=>{if(active){scan();if(!seq)void tick();}else showReportedAgents();}).observe(catalogue,{childList:true,subtree:true});
  document.addEventListener('visibilitychange',()=>{if(active&&!document.hidden){scan();refresh();}});
- if(new URL(location.href).searchParams.get('mode')==='simulation')setMode(true);
+ const mode=new URL(location.href).searchParams.get('mode');
+ if(mode==='simulation'||(verified&&mode!=='verified'))setMode(true,false);else showReportedAgents();
 })();
