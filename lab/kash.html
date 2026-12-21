@@ -77,6 +77,11 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
 @media(forced-colors:active){.ledger :is(a,summary,select,button,input):focus-visible{outline-color:Highlight}}
 </style>
 <style id="kash-wallet-style">
+.kash-workspace .kash-pool-identity{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .7rem;margin-block-start:.9rem;color:var(--ledger-quiet);font-size:.83rem}
+.kash-workspace .kash-pool-identity code{min-width:0;overflow-wrap:anywhere;color:inherit;user-select:all}
+.kash-workspace .kash-pool-identity button{min-height:34px;border:1px solid currentColor;border-radius:.45rem;background:transparent;color:inherit;padding:.25rem .6rem;cursor:pointer}
+.kash-workspace .kash-pool-identity button:disabled{opacity:.55;cursor:default}
+.kash-workspace .kash-pool-identity small{flex-basis:100%}
 
 .kash-workspace .kash-pool{padding:clamp(1rem,3vw,1.8rem);margin-block-end:1rem;background:radial-gradient(ellipse at 100% 0%,#281c3b,#131019 72%);border-color:#48365c}
 .kash-workspace .kash-pool-head,.kash-workspace .kash-pool-actions,.kash-workspace .kash-pool-activity li{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
@@ -124,6 +129,13 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
   <section class="panel kash-pool" aria-labelledby="kash-pool-title">
     <div class="kash-pool-head"><h2 id="kash-pool-title">Compute pool</h2><span class="kash-pool-badge">Preview</span></div>
     <p class="panel-note">No real wallet connection, funds, or yield.</p>
+    <div class="kash-pool-identity">
+      <span>Preview wallet hash</span>
+      <code id="kash-pool-id" aria-describedby="kash-id-hint">Preparing preview ID…</code>
+      <button type="button" id="kash-pool-copy" disabled>Copy hash</button>
+      <small id="kash-id-hint">Not a deposit address.</small>
+      <p class="wallet-sr" id="kash-id-status" role="status"></p>
+    </div>
     <div class="kash-pool-grid">
       <div class="kash-pool-balance">
         <h3>Earned in preview</h3>
@@ -226,6 +238,46 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
   connect.addEventListener('click',()=>{
     if(active || count===jobs.length) return;
     active=true;connect.disabled=true;connect.textContent='Preview connected';step();
+  });
+})();
+</script>
+<script id="kash-pool-hash">
+(() => {
+  const field=document.getElementById('kash-pool-id');
+  const copy=document.getElementById('kash-pool-copy');
+  const hint=document.getElementById('kash-id-hint');
+  const status=document.getElementById('kash-id-status');
+  const key='plenum.kash.preview-wallet-id.v1';
+  const valid=s=>typeof s==='string' && /^kash_[0-9a-f]{64}$/.test(s);
+  function read() {
+    try { const value=localStorage.getItem(key);return valid(value)?value:null; } catch { return null; }
+  }
+  async function getId() {
+    const stored=read();
+    if(stored) return stored;
+    if(!globalThis.crypto?.subtle) return null;
+    const bytes=crypto.getRandomValues(new Uint8Array(32));
+    const hash=await crypto.subtle.digest('SHA-256',bytes);
+    const fresh='kash_'+Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
+    const writtenWhileHashing=read();
+    if(writtenWhileHashing) return writtenWhileHashing;
+    try { localStorage.setItem(key,fresh); } catch {
+      hint.textContent='Not a deposit address. Saved for this visit only.';
+    }
+    return fresh;
+  }
+  getId().catch(()=>null).then(value=>{
+    field.textContent=value||'Preview ID unavailable';
+    if(!value) return;
+    copy.disabled=false;
+    copy.addEventListener('click',async()=>{
+      try {
+        await navigator.clipboard.writeText(value);
+        status.textContent='Preview wallet ID copied.';
+      } catch {
+        status.textContent='Copy unavailable. Select the displayed ID to copy it manually.';
+      }
+    });
   });
 })();
 </script>
