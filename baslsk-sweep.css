@@ -1,0 +1,82 @@
+/* BASLSK fleet pass: each route keeps its product identity. The shared header is out of scope. */
+body[data-baslsk-pass]{--sweep-ink:#f4f3ef;--sweep-secondary:#aaa9a7;--sweep-rule:rgba(187,187,187,.23)}
+body[data-baslsk-pass] main :focus-visible{outline:2px solid currentColor;outline-offset:5px}
+body[data-baslsk-pass] main :is(h1,h2){text-wrap:balance}
+@media (prefers-reduced-motion:reduce){body[data-baslsk-pass] main :focus-within{scroll-behavior:auto}}
+/* Plenum: one editorial lead, two parallel destinations. */
+body[data-baslsk-pass="plenum"] .plenum-overview{max-inline-size:75rem}
+body[data-baslsk-pass="plenum"] .overview-statement{max-inline-size:100%}
+body[data-baslsk-pass="plenum"] .overview-continuation{color:var(--sweep-secondary);text-wrap:pretty}
+body[data-baslsk-pass="plenum"] .overview-destinations{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.8rem,3vw,2rem)}
+body[data-baslsk-pass="plenum"] .overview-destination{border:0;border-block-start:1px solid var(--sweep-rule);padding:.95rem 1.5rem .85rem 0;min-inline-size:0}
+body[data-baslsk-pass="plenum"] .overview-destination:hover{border-block-start-color:currentColor}
+@media(max-width:34rem),(min-width:54rem){body[data-baslsk-pass="plenum"] .overview-destinations{grid-template-columns:1fr}}
+/* Research: the title and art share the opening, while the archive stays dense. */
+body[data-baslsk-pass="research"] #institution-title{font-size:clamp(2.1rem,7vw,7.25rem);overflow-wrap:anywhere;max-inline-size:100%}
+body[data-baslsk-pass="research"] .institution .company-intro{max-inline-size:37ch;text-wrap:pretty}
+body[data-baslsk-pass="research"] .recent-entry{padding-block:clamp(1rem,2.2vw,1.75rem)}
+body[data-baslsk-pass="research"] .findings .finding{border-block-start-color:var(--sweep-rule)}
+@media(max-width:48rem){body[data-baslsk-pass="research"] #institution-title{font-size:clamp(2.1rem,12vw,4.95rem)}}
+body[data-baslsk-pass="archive"] .archive-bar{border-block-end:1px solid var(--sweep-rule);padding-block-end:.8rem}
+body[data-baslsk-pass="archive"] .record{min-inline-size:0}
+body[data-baslsk-pass="archive"] .record-main h2{overflow-wrap:anywhere}
+body[data-baslsk-pass="paper"] .reader{min-inline-size:0}
+body[data-baslsk-pass="paper"] .reader > h1{max-inline-size:24ch;overflow-wrap:anywhere}
+body[data-baslsk-pass="paper"] .reader > p{max-inline-size:70ch}
+body[data-baslsk-pass="paper"] .reading-rail .actions{row-gap:.7rem}
+body[data-baslsk-pass="gallery"] .form-index{gap:clamp(.7rem,2.4vw,1.65rem)}
+body[data-baslsk-pass="form"] main :is(.math-form,.orbit){border-radius:.65rem}
+body[data-baslsk-pass="form"] .form-detail article>p{max-inline-size:53ch}
+body[data-baslsk-pass="form"] .form-steps{gap:.65rem;flex-wrap:wrap}
+body[data-baslsk-pass="feature"] main{min-inline-size:0}
+body[data-baslsk-pass="feature"] main p{text-wrap:pretty}
+body[data-baslsk-pass="frontier"] main :is(h1,p){overflow-wrap:anywhere}
+/* Lab: keep the existing intro and FAQ animation, improve the readable idle and controls. */
+body[data-baslsk-pass="lab"] .lab-faq-control:focus-visible{outline-offset:.2rem}
+body[data-baslsk-pass="lab"] .lab-faq-idle{letter-spacing:-.015em}
+body[data-baslsk-pass="lab"] .lab-faq-idle small{color:#aaa9a7}
+body[data-baslsk-pass="lab"] .lab-faq-piano{column-gap:clamp(.4rem,2vw,1rem)}
+/* AKASHK: the map deliberately remains the first visual surface. */
+body[data-baslsk-pass="akashk"] .akasha-frame{border-color:rgba(131,212,227,.28)}
+body[data-baslsk-pass="akashk"] #akasha-public > p{color:#9fb3b7;max-inline-size:68ch}
+body[data-baslsk-pass="akashk"] .akasha-status{display:grid;gap:clamp(.6rem,1.6vw,1.1rem);align-items:stretch}
+body[data-baslsk-pass="akashk"] .akasha-card{min-inline-size:0;border-color:rgba(131,212,227,.21)}
+body[data-baslsk-pass="akashk"] .akasha-status .akasha-card h2{letter-spacing:-.02em}
+@media(min-width:54rem){body[data-baslsk-pass="akashk"] .akasha-status{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ALCHMY: amber is reserved for the real handoff and evidence. */
+body[data-baslsk-pass="alchmy"] .al-hero h1{max-inline-size:11ch}
+body[data-baslsk-pass="alchmy"] .al-receipt{border-inline-start:2px solid #b9854c;padding-inline-start:clamp(1rem,2.2vw,1.8rem)}
+body[data-baslsk-pass="alchmy"] .al-receipt :is(dd,code){overflow-wrap:anywhere}
+body[data-baslsk-pass="alchmy"] .al-section p{text-wrap:pretty}
+/* KASH: balance first, simulation clearly separate, useful numbers aligned. */
+body[data-baslsk-pass="kash"] .wallet .balance{border-block-start:1px solid rgba(200,183,242,.34)}
+body[data-baslsk-pass="kash"] .wallet :is(.amount,time,dd){font-variant-numeric:tabular-nums}
+body[data-baslsk-pass="kash"] #first-motion-preview{border-inline-start:2px solid #ae8ed6}
+body[data-baslsk-pass="kash"] .panel-note{max-inline-size:65ch;text-wrap:pretty}
+body[data-baslsk-pass="kash"] .wallet-actions{gap:.75rem;flex-wrap:wrap}
+/* Theseus: a route through decisions, not matching marketing tiles. */
+body[data-baslsk-pass="theseus"] .theseus-intro{max-inline-size:49ch;text-wrap:pretty}
+body[data-baslsk-pass="theseus"] .theseus-list > li{border-inline-start:1px solid #49566d;padding-inline-start:clamp(.8rem,2vw,1.5rem)}
+body[data-baslsk-pass="theseus"] .theseus-list > li:first-child{border-inline-start-color:#a6bcf3}
+body[data-baslsk-pass="theseus"] .theseus-log time{font-variant-numeric:tabular-nums}
+/* Plum and SUPRA keep their existing quiet, single-composition entry. */
+body[data-baslsk-pass="plum"] .hero{isolation:isolate}
+body[data-baslsk-pass="plum"] .hero #plum-title{letter-spacing:-.048em;text-wrap:balance}
+body[data-baslsk-pass="plum"] .plenum-hero-link:focus-visible{outline-color:var(--purple)}
+body[data-baslsk-pass="supra"] .lockup{max-inline-size:100%}
+body[data-baslsk-pass="supra"] .lockup h1{letter-spacing:-.055em}
+body[data-baslsk-pass="supra"] .lockup a:focus-visible{outline-color:#f1bdde}
+/* Quiet maintenance pages, no copy or destination changes. */
+body[data-baslsk-pass="management"] .management h1{max-inline-size:19ch}
+body[data-baslsk-pass="feuran"] .torus>article{max-inline-size:56ch}
+body[data-baslsk-pass="missing"] .missing h1{margin-block-end:.45em}
+@media(forced-colors:active){body[data-baslsk-pass] main :focus-visible{outline-color:CanvasText}}
+
+body[data-baslsk-pass="frontier"]{margin:0;min-block-size:100svh;display:grid;place-items:center;background:#000;padding:clamp(.75rem,3vw,2rem)}
+body[data-baslsk-pass="frontier"] > a{display:block;max-inline-size:min(100%,55rem)}
+body[data-baslsk-pass="frontier"] > a > img{display:block;max-inline-size:100%;block-size:auto}
+body[data-baslsk-pass="akashk"] #akasha-public > nav{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem;min-block-size:44px}
+body[data-baslsk-pass="akashk"] #akasha-public > nav a{padding:.45rem .2rem;text-underline-offset:.28em}
+body[data-baslsk-pass="lab"] .lab-wheel-item[aria-current="true"]:focus-visible{outline-offset:.5rem}
+body[data-baslsk-pass="theseus"] .theseus-tag{margin-block:.65rem 1.2rem;letter-spacing:.015em;text-transform:none}
+
