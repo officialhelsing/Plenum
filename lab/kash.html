@@ -126,66 +126,57 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
 .kash-workspace .kash-pool-identity small{grid-column:1/-1}
 .kash-workspace .kash-pool-identity code,.kash-slice summary{display:block;width:100%;border:1px solid #574a69;border-radius:.45rem;padding:.42rem .65rem;overflow-wrap:anywhere}
 .kash-balance-actions button{display:inline-grid;place-items:center;min-height:44px;min-width:0;padding:.45rem .25rem;border:1px solid #574a69;border-radius:.45rem;background:transparent;color:var(--ledger-quiet);font:inherit;opacity:1}
-.kash-balance-actions [data-wallet-action="scan"]{padding-inline:.65rem}#kash-pool-earned{font:inherit;color:inherit;letter-spacing:inherit}</style><style>.kash-slice{margin:.5rem 0 .85rem;color:var(--ledger-quiet);font-size:.8rem}.kash-slice summary{cursor:pointer;color:var(--ledger-mark)}.kash-slice code{overflow-wrap:anywhere}.kash-slice small{display:block}.kash-slice p{margin:.35rem 0 .12rem}</style></head><body data-baslsk-pass="kash">
+.kash-balance-actions [data-wallet-action="scan"]{padding-inline:.65rem}#kash-pool-earned{font:inherit;color:inherit;letter-spacing:inherit}</style><style>.kash-slice{margin:.5rem 0 .85rem;color:var(--ledger-quiet);font-size:.8rem}.kash-slice summary{cursor:pointer;color:var(--ledger-mark)}.kash-slice code{overflow-wrap:anywhere}.kash-slice small{display:block}.kash-slice p{margin:.35rem 0 .12rem}</style><style id="kash-wide-digits">
+.kash-balance-lockup>.kash-wide-digits{width:100%}
+.kash-workspace .kash-wallet-number.kash-wide-digits{display:flex;align-items:baseline;min-width:0;white-space:nowrap;font-size:clamp(1.75rem,5.6vw,4rem);letter-spacing:-.05em}
+.kash-workspace .kash-wallet-number .kash-zero-tail{display:block;flex:1 1 0;min-width:0;overflow:hidden;font:inherit;letter-spacing:inherit;color:var(--ledger-quiet);opacity:.72}
+.kash-workspace .kash-zero-tail i{display:inline-block;font:inherit;letter-spacing:inherit;transform-origin:left}
+.kash-workspace .kash-zero-tail .kash-zero-probe{position:absolute;visibility:hidden;pointer-events:none;white-space:nowrap}
+.kash-workspace .kash-wallet-number .kash-unit{margin-inline-start:.45rem;flex:none}
+.kash-sample-note{white-space:normal}
+</style><style>.kash-slice summary{display:block}.kash-slice summary code,.kash-workspace .kash-pool-identity code{display:block;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;word-break:break-all}</style><style id="kash-unified-wallet">
+.kash-workspace .kash-pool-form{margin-block-start:.55rem}
+.kash-workspace .kash-pool-receipts{margin-top:1rem}
+.kash-workspace .kash-pool-receipts>summary{font-size:.85rem;color:var(--ledger-quiet);cursor:pointer}
+</style></head><body data-baslsk-pass="kash">
 <!-- masthead:start -->
 <header class="mast"><div class="identity"><a class="wallet-brand" href="./kash.html" aria-label="KASH wallet"><svg aria-hidden="true" viewBox="0 0 36 7" width="105" height="21" focusable="false"><path data-kash-mark="mint" fill="currentColor" shape-rendering="crispEdges" d="M0 5h11v2H0zM1 2h7v2H1zM5.5 0H11v1H5.5zM8 1h3v3H8z"/><path transform="translate(13 0)" fill="currentColor" shape-rendering="crispEdges" d="M0 0h1v1h-1zM4 0h1v1h-1zM0 1h1v1h-1zM3 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM0 5h1v1h-1zM3 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM6 6h1v1h-1zM10 6h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM12 1h1v1h-1zM12 2h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 4h1v1h-1zM16 5h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM18 0h1v1h-1zM22 0h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM18 6h1v1h-1zM22 6h1v1h-1z"/></svg></a></div><nav class="fleet-navigation" aria-label="Main navigation"><details class="company-nav"><summary>Menu</summary><ul><li><a href="../suprastition/" data-menu-brand="suprastition">SUPRASTITION</a></li><li><a href="../research/" data-menu-brand="research">Research</a></li><li><a href="../theseus/" data-menu-brand="theseus"><span class="menu-wordmark menu-wordmark-theseus">THESEUS</span></a></li><li><a href="../lab/akashk.html" data-menu-brand="akashk"><span class="menu-wordmark menu-wordmark-akashk">AKASHK</span></a></li><li><a href="../lab/alchmy.html" data-menu-brand="alchmy"><span class="menu-wordmark menu-wordmark-alchmy">ALCHMY</span></a></li><li><a href="../" data-menu-brand="plenum">Plenum</a></li><li><a href="../lab/kash.html" aria-current="page" data-menu-brand="kash"><span class="menu-wordmark menu-wordmark-kash">KASH</span></a></li><li><a href="../lab/" data-menu-brand="lab">Lab</a></li><li><a href="../plum/" data-menu-brand="plum">Plum</a></li><li><a href="../baslsk/" data-menu-brand="baslsk">BASLSK</a></li></ul></details></nav></header>
 <!-- masthead:end -->
 <main class="wallet ledger kash-workspace" data-kash-layout="wallet-5">
   <h1 class="wallet-sr">KASH</h1>
-  <section class="kash-wallet-overview ledger-account" aria-labelledby="kash-wallet-title">
-    <h2 id="kash-wallet-title" class="wallet-sr">Balance</h2>
-    <div class="kash-balance-lockup"><p class="kash-wallet-number"><strong id="kash-pool-withdrawn">0.000</strong> <span>KASH</span></p></div>
+  <section class="panel kash-pool kash-wallet-overview ledger-account" aria-labelledby="kash-pool-title">
+    <div class="kash-pool-head"><h2 id="kash-pool-title">Universal Compute Income</h2></div>
+    <div class="kash-balance-lockup"><p class="kash-wallet-number kash-wide-digits"><strong id="kash-pool-earned">0.000</strong><span aria-hidden="true" class="kash-zero-tail" data-kash-zero-tail></span><span class="kash-unit">KASH</span></p></div>
     <div class="kash-balance-actions" aria-label="Wallet controls, not connected">
       <button type="button" data-wallet-action="send" disabled>Send</button>
       <button type="button" data-wallet-action="receive" disabled>Receive</button>
       <button type="button" data-wallet-action="scan" aria-label="Scan QR code" disabled><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M8 8h3v3H8zm5 0h3v3h-3zm-5 5h3v3H8zm5 0v3h3v-3"/></svg></button>
     </div>
-  </section>
-  <section class="panel kash-pool" aria-labelledby="kash-pool-title">
-    <div class="kash-pool-head"><h2 id="kash-pool-title">Universal Compute Income</h2></div>
-    <p class="panel-note">This preview uses sample work, not your device’s compute. The run counter includes work in progress. The balance above is sample KASH only. Disconnect adds checked sample earnings; no real KASH is issued.</p>
+        <form class="kash-pool-form" id="kash-pool-form">
+          <div class="kash-pool-actions"><button type="submit" id="kash-pool-connect" disabled>Connect to pool</button></div>
+        </form>
+        <p class="panel-note" id="kash-pool-state" role="status">No sample device connected</p>
+        <div class="kash-pool-progress"><progress id="kash-pool-progress" max="3" value="0" aria-label="Verified sample jobs"></progress><small id="kash-pool-checked">0 jobs checked</small></div>
     <div class="kash-pool-identity">
       <code id="kash-pool-id" aria-describedby="kash-id-hint">Preparing preview ID…</code>
       <button type="button" id="kash-pool-copy" disabled>Copy hash</button>
-      <small id="kash-id-hint">Browser-local device ID · SHA-384 · Not a deposit address.</small>
+      <small id="kash-id-hint">Browser-local ID · SHA-384 · Not a deposit address. <span class="kash-sample-note">Sample compute only. No real KASH issued.</span></small>
       <p class="wallet-sr" id="kash-id-status" role="status"></p>
     </div>
-    <div class="kash-pool-grid">
-      <div class="kash-pool-balance">
-        <h3>Earned this run</h3>
-        <p class="kash-wallet-number"><span id="kash-pool-earned">0.000</span> <span>KASH</span></p>
         <details class="kash-slice">
           <summary><code id="kash-pool-slice-hash">No sample hash yet</code></summary>
           <p>Latest sample compute slice</p>
           <code id="kash-pool-slice-full"></code>
           <small id="kash-pool-slice-range">Connect to see hashes as sample compute runs.</small>
         </details>
-        <form class="kash-pool-form" id="kash-pool-form">
-          <div class="kash-pool-actions"><button type="submit" id="kash-pool-connect" disabled>Connect to pool</button></div>
-        </form>
-        <p class="panel-note" id="kash-pool-state" role="status">No sample device connected</p>
-        <div class="kash-pool-progress"><progress id="kash-pool-progress" max="3" value="0" aria-label="Verified sample jobs"></progress><small id="kash-pool-checked">0 jobs checked</small></div>
-      </div>
-      <div class="kash-pool-activity"><h3>Activity</h3><p class="panel-note" id="kash-pool-empty">Checked jobs will appear here.</p><ol id="kash-pool-activity"></ol></div>
-    </div>
+    <details class="kash-pool-receipts"><summary>Sample receipts</summary>
+      <div class="kash-pool-activity"><p class="panel-note" id="kash-pool-empty">Checked jobs will appear here.</p><ol id="kash-pool-activity"></ol></div>
+    </details>
   </section>
-  <section id="first-motion-preview" aria-labelledby="activity">
-    <div class="ledger-streams"><section class="panel ledger-activity" aria-labelledby="activity">
-<div class="ledger-section-head"><h2 id="activity">Checked activity</h2><span>Recorded compute</span></div>
-<p class="panel-note">Independently checked work, not a payment or credit issuance.</p>
-<details class="activity-record" open>
-    <summary><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h10a1 1 0 0 1 1 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 0 1 1-1z"/><path d="m9 11 2 2 4-4"/></svg></span><span class="row-copy"><span class="record-title">First Motion</span><time datetime="2026-12-19T16:57:59.0457881Z">Dec 19, 2026 · 16:57 UTC</time></span><span class="status">Result checked</span></summary>
-    <div class="receipt-body">
-      <dl><div><dt>Runtime</dt><dd>Qwen3 14B (local)</dd></div><div><dt>Hardware</dt><dd>Calvin</dd></div><div><dt>Expected sum</dt><dd>237</dd></div><div><dt>Observed sum</dt><dd>237</dd></div><div><dt>KASH issued</dt><dd>0 KASH</dd></div></dl>
-      <p>A separate arithmetic check accepted the result. This receipt does not verify continuous uptime or record a settlement.</p>
-      <a class="receipt-link" href="receipts/first-motion.json">Open Kompute receipt</a>
-    </div>
-  </details>
-</section><section class="panel" aria-labelledby="hardware">
+  <section class="panel" aria-labelledby="hardware">
     <h2 id="hardware">Hardware</h2>
     <div class="row"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.5h2"/></svg></span><div class="row-copy"><h3>iPhone</h3><p>ALCHMY local compute</p></div><span class="status" id="kash-pool-phone">Preview · disconnected</span></div>
-    <details class="disclosure"><summary>Hardware pairing status</summary><p>Web pairing isn’t connected. Calvin’s completed run does not verify ongoing uptime.</p></details>
-  </section></div>
+    <details class="disclosure"><summary>Hardware pairing status</summary><p>This is sample hardware. Web pairing isn’t connected.</p></details>
   </section>
   <footer class="wallet-footer"><span>Knowledge Accounting for Shared Hardware</span><a href="open-problems.html#verified-compute">AKASHK research record</a></footer>
 </main>
@@ -194,7 +185,7 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
 (() => {
   const byId=id=>document.getElementById('kash-pool-'+id);
   const run=byId('connect'), form=byId('form'), state=byId('state'), earned=byId('earned'), feed=byId('activity'), empty=byId('empty');
-  const meter=byId('progress'), checked=byId('checked'), wallet=byId('id'), settled=byId('withdrawn'), phone=byId('phone');
+  const meter=byId('progress'), checked=byId('checked'), wallet=byId('id'), phone=byId('phone');
   const jobs=[['Arithmetic receipt',24,300],['Batch reconciliation',32,528],['Compute handoff',48,1176]];
   const key='plenum.kash.preview-ledger.v3:', rate=40, tokensPerCredit=100, jobMs=1000*tokensPerCredit/rate, historyLimit=18;
   const previousKey='plenum.kash.device-receipts.v2:';
@@ -211,8 +202,7 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
   }
   function element(tag,value){const e=document.createElement(tag);e.textContent=value;return e;}
   function render(){
-    earned.textContent=fmt(active?verified:0);
-    settled.textContent=fmt(balanceUnits/tokensPerCredit);
+    earned.textContent=fmt(balanceUnits/tokensPerCredit+(active?verified:0));
     checked.textContent=verified+' '+(verified===1?'job':'jobs')+' checked';
     empty.hidden=receipts.length>0;
     const open=new Set(Array.from(feed.querySelectorAll('details[open]'),d=>d.dataset.receiptHash));
@@ -300,7 +290,7 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
           const {hash}=part;
           if(active&&token===generation&&verified===index&&slice>displayed){
             displayed=slice;
-            shortHash.textContent='0x'+hash.slice(0,14)+'…';
+            shortHash.textContent='0x'+hash;
             fullHash.textContent='0x'+hash;
             sliceRange.textContent=job+' · sample tokens '+from+'–'+through+' of '+tokensPerCredit+' · 0.1 KASH in progress';
           }
@@ -314,7 +304,7 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
       if(!active||token!==generation)return;
       const ticks=Math.min(tokensPerCredit,Math.max(0,Math.floor((now-start)*rate/1000)));
       jobState.ticks=ticks;
-      earned.textContent=fmt(verified+ticks/tokensPerCredit);
+      earned.textContent=fmt((balanceUnits+ticks)/tokensPerCredit+verified);
       meter.value=ticks;
       emitSlices(ticks);
       if(ticks<tokensPerCredit)frame=requestAnimationFrame(tick);
@@ -323,7 +313,7 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
     timer=setTimeout(async()=>{
       if(!active||token!==generation)return;
       cancelAnimationFrame(frame);frame=0;jobState.ticks=tokensPerCredit;
-      earned.textContent=fmt(verified+1);
+      earned.textContent=fmt(balanceUnits/tokensPerCredit+verified+1);
       state.textContent='Checking sample result · '+job;
       try{
         let observed=0;for(let i=1;i<=n;i++)observed+=i;
@@ -409,4 +399,25 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
   });
 })();
 </script>
-</body></html>
+<script id="kash-wide-digits-script">
+(()=>{
+  const tails=Array.from(document.querySelectorAll('[data-kash-zero-tail]'), tail=>{
+    const sample=document.createElement('i'),digits=document.createElement('i');
+    sample.className='kash-zero-probe';sample.textContent='0000000000';tail.append(sample,digits);
+    return {tail,sample,digits};
+  });
+  function fit(){
+    for(const {tail,sample,digits} of tails){
+      const width=tail.clientWidth,glyph=sample.getBoundingClientRect().width/10;
+      const count=glyph>0?Math.min(96,Math.floor(width/glyph)):0;
+      const zeros='0'.repeat(count);
+      if(digits.textContent!==zeros)digits.textContent=zeros;
+      digits.style.transform=count?'scaleX('+Math.min(1.14,width/(count*glyph))+')':'none';
+    }
+  }
+  if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(fit);for(const {tail} of tails)observer.observe(tail);}
+  else addEventListener('resize',fit,{passive:true});
+  document.fonts?.ready.then(fit);
+  fit();
+})();
+</script></body></html>
