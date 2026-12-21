@@ -70,20 +70,29 @@
  }
  function syncPreviews(sorted){
   for(const [id,item] of previews){
-   if(!sorted.some(r=>r.id===id&&r.card===item.card)){item.count.remove();item.trace.remove();previews.delete(id);}
+   if(!sorted.some(r=>r.id===id&&r.card===item.card)){item.card.removeAttribute('data-card-sample');item.count.remove();item.trace.remove();previews.delete(id);}
   }
   for(const r of sorted){
    const real=r.card.querySelector('.agent-count'), block=r.card.querySelector('.trace-block');
    if(!real||!block)continue;
    let view=previews.get(r.id);
    if(!view){
-    const count=elem('span',undefined,'agent-count preview-agent-count'), trace=elem('div','Preview · Queued','preview-agent-trace');
+    const count=elem('span',undefined,'agent-count preview-agent-count'), trace=elem('div',undefined,'preview-agent-trace');
+    const hash=elem('code','…','preview-card-hash'), working=elem('small','Working');
+    trace.append(hash,working);
     count.dataset.cardPreview='';trace.dataset.cardPreview='';
-    count.title='Simulated agent allocation, not the reported active count';
-    real.after(count);block.prepend(trace);
-    view={card:r.card,count,trace};previews.set(r.id,view);
+    count.title='Sample count. Hide preview to see the reported count.';
+    real.before(count);block.prepend(trace);
+    r.card.setAttribute('data-card-sample','');
+    view={card:r.card,count,trace,hash,seed:null};
+    previews.set(r.id,view);
+    const item=view;
+    void digest('SHA-256',seed+'|card-preview|'+r.id).then(value=>{
+      if(previews.get(r.id)!==item)return;
+      item.seed=value;item.hash.textContent='0x'+value.slice(0,12)+'…';
+    }).catch(()=>{item.hash.textContent='Sample hash unavailable';});
    }
-   const value='Preview #Agents '+number.format(r.agents);
+   const value='#Agents '+number.format(r.agents);
    if(view.count.textContent!==value&&view.base!==r.agents)view.count.textContent=value;
    view.base=r.agents;
   }
@@ -117,11 +126,12 @@
    let rank=0;
    for(const preview of previews.values()){
     const offset=(Number.parseInt(tx.slice(0,4),16)+rank++*37)%119-59;
-    preview.count.textContent='Preview #Agents '+number.format(preview.base+offset);
+    preview.count.textContent='#Agents '+number.format(preview.base+offset);
+    if(preview.seed){const position=(n+rank*3)%53;preview.hash.textContent='0x'+preview.seed.slice(position,position+12)+'…';}
    }
    const view=previews.get(r.id);
    if(view){
-    view.trace.textContent='Preview · '+type+' · 0x'+tx.slice(0,12)+'…';
+    view.hash.textContent='0x'+tx.slice(0,12)+'…';
    }
    const current=(incidents.get(r.id)||0)+1;incidents.set(r.id,current);
    const card=cardValues.get(r.id);if(card){
@@ -148,6 +158,7 @@
   feed.querySelectorAll('[data-sim-event]').forEach(row=>row.hidden=!active);
   toggle.setAttribute('aria-pressed',String(active));
   document.querySelector('#akasha-public')?.toggleAttribute('data-simulation-active',active);
+  document.querySelector('#catalogue')?.toggleAttribute('data-catalogue-preview',active);
   const url=new URL(location.href);if(persist){url.searchParams.set('mode',active?'simulation':'verified');history.replaceState(history.state,'',url);}
   if(active)scan();else {syncPreviews([]);map.querySelectorAll('.sim-map-pulse').forEach(e=>e.remove());}
   refresh();
