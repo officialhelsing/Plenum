@@ -88,8 +88,7 @@ body :is(.company-menu-panel, .company-nav) ul li > a { justify-content:flex-sta
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .company-menu-dialog { --menu-highlight:light-dark(#725219,#e8c184); }
-  .company-menu-panel :is(li>a,.company-menu-close):hover { color:var(--menu-highlight); }
+  .company-menu-panel :is(li>a,.company-menu-close):hover { text-decoration:underline;text-underline-offset:.24em; }
   .company-menu-panel li>a:hover::after { opacity:.52; }
 }
 @media (forced-colors: active) {
@@ -119,22 +118,6 @@ body :is(.company-menu-panel, .company-nav) ul li > a { justify-content:flex-sta
 }
 
 
-/* The destination names carry the palette; dot leaders stay neutral. */
-@media (forced-colors: none) {
-  [data-menu-brand="suprastition"] { --menu-link-ink:#ee83bd; }
-  [data-menu-brand="theseus"] { --menu-link-ink:#e8cd84; }
-  [data-menu-brand="akashk"] { --menu-link-ink:#a8deed; }
-  [data-menu-brand="alchmy"] { --menu-link-ink:#f19b71; }
-  [data-menu-brand="kash"] { --menu-link-ink:#d0b3f4; }
-  [data-menu-brand="plum"] { --menu-link-ink:#c98bad; }
-  body :is(.company-menu-panel,.company-nav) li > a[data-menu-brand] { color:var(--menu-link-ink,#fff); }
-  :is(.company-menu-panel,.company-nav) li > a[data-menu-brand]::after { color:#a1a1aa; }
-}
-@media (forced-colors: none) and (hover: hover) and (pointer: fine) {
-  body :is(.company-menu-panel,.company-nav) li > a[data-menu-brand]:hover { filter:brightness(1.18); }
-}
-
-
 /* Set one ink height for paired brand symbols in the public header. */
 :root { --header-lockup-height:.94rem; }
 @media (max-width:48rem) { :root { --header-lockup-height:.78rem; } }
@@ -146,4 +129,12 @@ body .top .plum-signature > svg.plum-mark {
 }
 body .mast .identity > .wallet-brand > svg {
   inline-size:auto; block-size:var(--header-lockup-height); max-inline-size:100%;
+}
+
+/* Use one foreground for Menu and its links, without changing wordmark art. */
+@media (forced-colors: none) {
+  html body .company-nav summary,
+  html body .company-menu-panel .company-menu-close,
+  html body :is(.company-nav,.company-menu-panel) li > a { color:#fff; }
+  :is(.company-nav,.company-menu-panel) li > a::after { color:#a1a1aa; }
 }
