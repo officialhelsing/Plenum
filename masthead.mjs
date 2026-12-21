@@ -23,7 +23,7 @@ export function companyMenu(page) {
 }
 
 export function researchMasthead(route) {
-  const identity = '<div class="identity"><a class="brand" href="../" aria-label="Plenum home"><span class="brand-word">Plenum</span></a><a class="division-name" href="./">Research</a></div>';
+  const identity = '<div class="identity"><a class="brand" href="../" aria-label="Plenum home"><span class="brand-word">Plenum</span></a>' + (route === 'index.html' ? '' : '<a class="division-name" href="./">Research</a>') + '</div>';
   const menu = companyMenu('research/' + route);
   return `<header class="mast">${identity}<nav class="fleet-navigation" aria-label="Main navigation">${menu}</nav></header>`;
 }

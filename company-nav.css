@@ -200,5 +200,5 @@ body > .mast .identity > .brand.plum-brand > .plum-mark {
 }
 
 html body :is(.company-nav summary,.company-menu-panel .company-menu-close) {
-  font-family:"Helvetica Neue",Arial,sans-serif;
+  font:400 var(--company-menu-font-size)/1.5 "Helvetica Neue",Arial,sans-serif;
 }
