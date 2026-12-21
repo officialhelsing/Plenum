@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en" class="supra-static"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -34,6 +34,8 @@ h1 a:focus-visible{outline:2px solid currentColor;outline-offset:.15em}
 </style>
 <link rel="stylesheet" href="../baslsk-sweep.css?v=pass-1">
 <style id="supra-wordfield-style">
+html.supra-static,html.supra-static body.supra-home{margin:0;block-size:100%;overflow:hidden;overscroll-behavior:none}
+html.supra-static body.supra-home{touch-action:pinch-zoom}
 body.supra-home{isolation:isolate}
 .supra-home>.supra-wordfield{position:fixed;inset:0;z-index:-1;display:block;overflow:hidden;overflow:clip;pointer-events:none;user-select:none;color:var(--ink);opacity:.065;mask-image:none;font:560 clamp(.90rem,min(3.6vw,6.1svh),3.4rem)/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.035em}
 .supra-home .supra-wordfield-belt{display:grid;block-size:200%;grid-template-rows:repeat(24,minmax(0,1fr));animation:supra-wordfield-fall 180s linear infinite}
