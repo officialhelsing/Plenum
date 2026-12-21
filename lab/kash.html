@@ -77,6 +77,12 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
 @media(forced-colors:active){.ledger :is(a,summary,select,button,input):focus-visible{outline-color:Highlight}}
 </style>
 <style id="kash-wallet-style">
+.kash-workspace .kash-pool-form{display:grid;gap:.5rem;margin:.85rem 0}
+.kash-workspace .kash-pool-form input{min-width:0;max-width:100%;color:inherit;background:#100d16;border:1px solid #665082;border-radius:.55rem;padding:.65rem;font:inherit}
+.kash-workspace .kash-pool-activity li>details{width:100%;min-width:0}
+.kash-workspace .kash-pool-activity summary{display:flex;align-items:center;justify-content:space-between;gap:.65rem;cursor:pointer}
+.kash-workspace .kash-pool-activity dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:.35rem .7rem;font-size:.82rem}
+.kash-workspace .kash-pool-activity dd{min-width:0;margin:0;overflow-wrap:anywhere}
 .kash-workspace .kash-pool-progress{display:flex;align-items:center;gap:.6rem;margin-block-start:.85rem;flex-wrap:wrap}
 .kash-workspace .kash-pool-progress progress{max-width:100%;accent-color:#aa81d5}
 .kash-workspace .kash-pool-identity{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .7rem;margin-block-start:.9rem;color:var(--ledger-quiet);font-size:.83rem}
@@ -142,7 +148,11 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
       <div class="kash-pool-balance">
         <h3>Earned this run</h3>
         <p class="kash-wallet-number"><span id="kash-pool-earned">0</span> <span>KASH</span></p>
-        <div class="kash-pool-actions"><button type="button" id="kash-pool-connect">Run simulation</button><span id="kash-pool-state" role="status">No sample device connected</span></div>
+        <form class="kash-pool-form" id="kash-pool-form">
+          <label for="kash-pool-name">Wallet name</label>
+          <div class="kash-pool-actions"><input id="kash-pool-name" maxlength="32" required autocomplete="off" placeholder="Name your wallet"><button type="submit" id="kash-pool-connect" disabled>Connect to pool</button></div>
+        </form>
+        <p class="panel-note" id="kash-pool-state" role="status">No sample device connected</p>
         <div class="kash-pool-progress"><progress id="kash-pool-progress" max="3" value="0" aria-label="Verified sample jobs"></progress><small id="kash-pool-checked">0 / 3 jobs checked</small></div>
       </div>
       <div class="kash-pool-activity"><h3>Activity</h3><p class="panel-note" id="kash-pool-empty">Checked jobs will appear here.</p><ol id="kash-pool-activity"></ol></div>
@@ -196,63 +206,108 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
 <script id="kash-pool-flow">
 (() => {
   const byId=id=>document.getElementById('kash-pool-'+id);
-  const run=byId('connect'), state=byId('state'), earned=byId('earned'), feed=byId('activity'), empty=byId('empty');
-  const meter=byId('progress'), checked=byId('checked');
+  const run=byId('connect'), form=byId('form'), name=byId('name'), state=byId('state'), earned=byId('earned'), feed=byId('activity'), empty=byId('empty');
+  const meter=byId('progress'), checked=byId('checked'), wallet=byId('id');
   const jobs=[['Arithmetic receipt',24,300],['Batch reconciliation',32,528],['Compute handoff',48,1176]];
-  const key='plenum.kash.pool-preview.v1';
-  let count=0, active=false;
+  const key='plenum.kash.compute-receipts.v1';
+  let receipts=[], active=false, walletName='', runId='', walletId='';
+  const hashValid=s=>typeof s==='string' && /^[0-9a-f]{64}$/.test(s);
   try {
-    count=Number(localStorage.getItem(key) ?? 0);
-    if(!Number.isInteger(count) || count<0 || count>jobs.length) count=0;
+    const saved=JSON.parse(localStorage.getItem(key)||'null');
+    if(saved && typeof saved.name==='string' && Array.isArray(saved.receipts)){
+      name.value=saved.name.slice(0,32);
+      receipts=saved.receipts.slice(0,jobs.length).filter(r=>r&&r.mode==='simulation'&&r.input&&Number.isInteger(r.input.through)&&r.creditKash===1&&hashValid(r.targetHash)&&hashValid(r.receiptHash));
+    }
   } catch {}
-  function save() {try {localStorage.setItem(key,String(count));} catch {}}
+  async function digest(value) {
+    const bytes=new TextEncoder().encode(JSON.stringify(value));
+    const result=await crypto.subtle.digest('SHA-256',bytes);
+    return Array.from(new Uint8Array(result),byte=>byte.toString(16).padStart(2,'0')).join('');
+  }
+  function save() {try {localStorage.setItem(key,JSON.stringify({name:walletName,receipts}));} catch {}}
   function element(tag,text) {const e=document.createElement(tag);e.textContent=text;return e;}
   function render() {
-    earned.textContent=String(count);
-    meter.value=count;
-    checked.textContent=count+' / '+jobs.length+' jobs checked';
-    empty.hidden=count>0;
-    feed.replaceChildren(...jobs.slice(0,count).map(([label,,result],i)=>{
-      const row=element('li',''), desc=element('span',label);
-      desc.append(element('small','Sample receipt '+String(i+1).padStart(2,'0')+' · checked '+result));
-      row.append(desc,element('strong','+1 KASH'));return row;
-    }).reverse());
+    earned.textContent=String(receipts.length);
+    meter.value=receipts.length;
+    checked.textContent=receipts.length+' / '+jobs.length+' jobs checked';
+    empty.hidden=receipts.length>0;
+    const open=new Set(Array.from(feed.querySelectorAll('details[open]'),d=>d.dataset.receiptHash));
+    const frag=document.createDocumentFragment();
+    [...receipts].reverse().forEach(r=>{
+      const row=element('li',''), record=element('details',''), label=element('summary','');
+      record.dataset.receiptHash=r.receiptHash;
+      record.open=open.has(r.receiptHash);
+      const text=element('span',r.job);
+      text.append(element('small','Target '+r.targetHash.slice(0,10)+'… · Receipt '+r.receiptHash.slice(0,10)+'…'));
+      label.append(text,element('strong','+1 KASH'));
+      const desc=element('dl','');
+      for(const [k,v] of [
+        ['Pool','Universal Compute Income · Simulation'],['Wallet name',r.walletName],['Wallet hash',r.walletId],
+        ['Run ID',r.runId],['Job',r.job],['Compute target','Sum integers 1 to '+r.input.through],
+        ['Compute target hash',r.targetHash],['Expected',r.expected],['Observed',r.observed],['Check','Passed'],
+        ['KASH earned','1 (simulation)'],['Completed (UTC)',r.completedAt],['Receipt hash',r.receiptHash]
+      ]){desc.append(element('dt',k),element('dd',String(v)));}
+      record.append(label,desc);row.append(record);frag.append(row);
+    });
+    feed.replaceChildren(frag);
   }
   function finish(message) {
     active=false;
     run.disabled=false;
-    run.textContent='Run simulation';
+    name.readOnly=false;
+    run.textContent='Connect to pool';
     state.textContent=message;
   }
-  function step() {
-    if(count>=jobs.length){finish('Contribution complete · +3 KASH in this simulation');return;}
-    const [label,n,expected]=jobs[count];
-    state.textContent='Contributing compute · '+label;
-    setTimeout(()=>{
-      let result=0;
-      for(let i=1;i<=n;i++)result+=i;
-      state.textContent='Checking result · '+label;
+  async function step() {
+    const index=receipts.length;
+    if(index>=jobs.length){finish('Contribution complete · +3 KASH in this simulation');return;}
+    const [job,n,expected]=jobs[index];
+    state.textContent='Contributing compute · '+job;
+    try {
+      const input={operation:'sum-inclusive',from:1,through:n};
+      const targetHash=await digest({schema:'kash.sample-target.v1',job,input});
       setTimeout(()=>{
-        if(result!==expected){finish('Check failed · no credit for this job');return;}
-        count++;
-        save();
-        render();
-        state.textContent='Result checked · +1 KASH earned';
-        setTimeout(step,850);
-      },850);
-    },1350);
+        let observed=0;
+        for(let i=1;i<=n;i++)observed+=i;
+        state.textContent='Checking result · '+job;
+        setTimeout(async()=>{
+          if(observed!==expected){finish('Check failed · no credit for this job');return;}
+          try {
+            const receipt={schema:'kash.compute-receipt.v1',mode:'simulation',walletName,walletId,runId,job,input,targetHash,expected,observed,check:'passed',creditKash:1,completedAt:new Date().toISOString()};
+            const receiptHash=await digest(receipt);
+            receipts.push({...receipt,receiptHash});
+            save();
+            render();
+            state.textContent='Result checked · +1 KASH earned';
+            setTimeout(step,850);
+          } catch {finish('Could not hash receipt · no credit for this job');}
+        },850);
+      },1250);
+    } catch {finish('Could not hash compute target · no credit for this job');}
   }
   render();
-  if(count)state.textContent='Showing your last simulation';
-  run.addEventListener('click',()=>{
-    if(active)return;
+  if(receipts.length)state.textContent='Showing your last simulated run';
+  function ready() {
+    walletId=wallet.dataset.walletId||'';
+    run.disabled=!walletId;
+    if(!walletId)state.textContent='Preview wallet hash unavailable';
+  }
+  wallet.addEventListener('kash-wallet-id-ready',ready);
+  if(wallet.dataset.walletId)ready();
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    if(active || !walletId)return;
+    walletName=name.value.trim().slice(0,32);
+    if(!walletName){name.focus();state.textContent='Enter a wallet name';return;}
     active=true;
     run.disabled=true;
-    run.textContent='Running…';
-    count=0;
+    name.readOnly=true;
+    run.textContent='Connected to pool';
+    runId=crypto.randomUUID();
+    receipts=[];
     save();
     render();
-    state.textContent='Connecting a sample device…';
+    state.textContent='Connecting '+walletName+' to the sample pool…';
     setTimeout(()=>{
       state.textContent='Sample device connected · accepting work';
       setTimeout(step,850);
@@ -287,6 +342,8 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
   }
   getId().catch(()=>null).then(value=>{
     field.textContent=value||'Preview ID unavailable';
+    if(value) field.dataset.walletId=value;
+    field.dispatchEvent(new Event('kash-wallet-id-ready'));
     if(!value) return;
     copy.disabled=false;
     copy.addEventListener('click',async()=>{
