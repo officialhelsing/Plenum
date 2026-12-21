@@ -12,7 +12,7 @@ const routes = [
 export function companyMenu(page) {
   const root = '../'.repeat(page.split('/').length - 1) || './';
   const current = page.replace(/(^|\/)index\.html$/, '$1');
-  const menuRoutes = page === 'lab/index.html' ? [...routes, ['Research', 'research/']] : routes;
+  const menuRoutes = [...routes, ['Research', 'research/']];
   const links = menuRoutes.map(([label, target]) => {
     const active = current === target ? ' aria-current="page"' : '';
     const title = /^(ALCHMY|AKASHK|KASH)$/.test(label)
