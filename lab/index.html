@@ -114,18 +114,7 @@ body.frontier-lab .launch-kash{color:#d0b3f4}
  body.frontier-lab .frontier-hero[data-athr="done"]{left:71%;--frontier-width:min(23rem,33vw,max(11rem,35dvh))}
 }
 @media (max-width:62.99rem),(max-height:39.99rem){
- body.frontier-lab .lab-launchpad{inset-inline:clamp(.8rem,5vw,2.2rem);inset-block-end:max(.65rem,env(safe-area-inset-bottom));padding:.42rem .6rem .3rem;border:1px solid var(--launch-line);border-radius:.65rem;background:#101010;max-width:38rem;margin-inline:auto}
- body.frontier-lab .lab-launchpad header{display:none}
- body.frontier-lab .lab-launchpad nav{grid-template-columns:repeat(3,minmax(0,1fr));border:0}
- body.frontier-lab .lab-launch-link{border:0;min-height:44px;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;padding:.25rem .15rem;text-align:center;min-width:0}
- body.frontier-lab .lab-launch-link+.lab-launch-link{border-inline-start:1px solid var(--launch-line)}
- body.frontier-lab .lab-launch-link strong{font-size:clamp(.68rem,3.05vw,.95rem)}
- body.frontier-lab .lab-launch-link :is(span,i){display:none}
- body.frontier-lab .frontier-hero[data-athr="done"]{top:calc(50% + clamp(-.3rem,1.8dvh,.85rem))}
-}
-@media (max-height:29rem){
- body.frontier-lab .frontier-hero[data-athr="done"]{top:48%}
- body.frontier-lab .lab-launchpad{inset-inline:.5rem}
+ body.frontier-lab main:has(.frontier-hero[data-athr="done"])>.lab-launchpad,body.frontier-lab main>.lab-launchpad{display:none}
 }
 @media (forced-colors:active){body.frontier-lab .lab-launchpad{background:Canvas;color:CanvasText}body.frontier-lab .lab-launch-link{color:LinkText}}
 </style>
