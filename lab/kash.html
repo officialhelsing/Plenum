@@ -138,14 +138,14 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
 .kash-workspace .kash-pool-form{margin-block-start:.55rem}
 .kash-workspace .kash-pool-receipts{margin-top:1rem}
 .kash-workspace .kash-pool-receipts>summary{font-size:.85rem;color:var(--ledger-quiet);cursor:pointer}
-</style></head><body data-baslsk-pass="kash">
+</style><style>.kash-demo-label{font-size:.73rem;color:var(--ledger-quiet);letter-spacing:.02em}</style></head><body data-baslsk-pass="kash">
 <!-- masthead:start -->
 <header class="mast"><div class="identity"><a class="wallet-brand" href="./kash.html" aria-label="KASH wallet"><svg aria-hidden="true" viewBox="0 0 36 7" width="105" height="21" focusable="false"><path data-kash-mark="mint" fill="currentColor" shape-rendering="crispEdges" d="M0 5h11v2H0zM1 2h7v2H1zM5.5 0H11v1H5.5zM8 1h3v3H8z"/><path transform="translate(13 0)" fill="currentColor" shape-rendering="crispEdges" d="M0 0h1v1h-1zM4 0h1v1h-1zM0 1h1v1h-1zM3 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM0 5h1v1h-1zM3 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM6 6h1v1h-1zM10 6h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM12 1h1v1h-1zM12 2h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 4h1v1h-1zM16 5h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM18 0h1v1h-1zM22 0h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM18 6h1v1h-1zM22 6h1v1h-1z"/></svg></a></div><nav class="fleet-navigation" aria-label="Main navigation"><details class="company-nav"><summary>Menu</summary><ul><li><a href="../suprastition/" data-menu-brand="suprastition">SUPRASTITION</a></li><li><a href="../research/" data-menu-brand="research">Research</a></li><li><a href="../theseus/" data-menu-brand="theseus"><span class="menu-wordmark menu-wordmark-theseus">THESEUS</span></a></li><li><a href="../lab/akashk.html" data-menu-brand="akashk"><span class="menu-wordmark menu-wordmark-akashk">AKASHK</span></a></li><li><a href="../lab/alchmy.html" data-menu-brand="alchmy"><span class="menu-wordmark menu-wordmark-alchmy">ALCHMY</span></a></li><li><a href="../" data-menu-brand="plenum">Plenum</a></li><li><a href="../lab/kash.html" aria-current="page" data-menu-brand="kash"><span class="menu-wordmark menu-wordmark-kash">KASH</span></a></li><li><a href="../lab/" data-menu-brand="lab">Lab</a></li><li><a href="../plum/" data-menu-brand="plum">Plum</a></li><li><a href="../baslsk/" data-menu-brand="baslsk">BASLSK</a></li></ul></details></nav></header>
 <!-- masthead:end -->
 <main class="wallet ledger kash-workspace" data-kash-layout="wallet-5">
   <h1 class="wallet-sr">KASH</h1>
   <section class="panel kash-pool kash-wallet-overview ledger-account" aria-labelledby="kash-pool-title">
-    <div class="kash-pool-head"><h2 id="kash-pool-title">Universal Compute Income</h2></div>
+    <div class="kash-pool-head"><h2 id="kash-pool-title">Universal Compute Income</h2><span class="kash-demo-label" title="Sample earnings, not real funds">Demo</span></div>
     <div class="kash-balance-lockup"><p class="kash-wallet-number kash-wide-digits"><strong id="kash-pool-earned">0.000</strong><span aria-hidden="true" class="kash-zero-tail" data-kash-zero-tail></span><span class="kash-unit">KASH</span></p></div>
     <div class="kash-balance-actions" aria-label="Wallet controls, not connected">
       <button type="button" data-wallet-action="send" disabled>Send</button>
@@ -158,9 +158,8 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
         <p class="panel-note" id="kash-pool-state" role="status">No sample device connected</p>
         <div class="kash-pool-progress"><progress id="kash-pool-progress" max="3" value="0" aria-label="Verified sample jobs"></progress><small id="kash-pool-checked">0 jobs checked</small></div>
     <div class="kash-pool-identity">
-      <code id="kash-pool-id" aria-describedby="kash-id-hint">Preparing preview ID…</code>
+      <code id="kash-pool-id">Preparing preview ID…</code>
       <button type="button" id="kash-pool-copy" disabled>Copy hash</button>
-      <small id="kash-id-hint">Browser-local ID · SHA-384 · Not a deposit address. <span class="kash-sample-note">Sample compute only. No real KASH issued.</span></small>
       <p class="wallet-sr" id="kash-id-status" role="status"></p>
     </div>
         <details class="kash-slice">
@@ -299,7 +298,7 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
         slices.push(promise);
       }
     }
-    state.textContent='Contributing sample compute · '+job;
+    state.textContent='Contributing — '+job;
     function tick(now){
       if(!active||token!==generation)return;
       const ticks=Math.min(tokensPerCredit,Math.max(0,Math.floor((now-start)*rate/1000)));
@@ -361,7 +360,6 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
 (() => {
   const field=document.getElementById('kash-pool-id');
   const copy=document.getElementById('kash-pool-copy');
-  const hint=document.getElementById('kash-id-hint');
   const status=document.getElementById('kash-id-status');
   const key='plenum.kash.preview-device-id.v2';
   const valid=s=>typeof s==='string' && /^kash_[0-9a-f]{96}$/.test(s);
@@ -378,7 +376,7 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
     const writtenWhileHashing=read();
     if(writtenWhileHashing) return writtenWhileHashing;
     try { localStorage.setItem(key,fresh); } catch {
-      hint.textContent='Not a deposit address. Saved for this visit only.';
+      status.textContent='Sample ID saved for this visit only.';
     }
     return fresh;
   }
