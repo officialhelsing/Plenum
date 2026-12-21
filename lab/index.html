@@ -192,7 +192,19 @@ html[data-theme="light"] .frontier-hero{--lab-piano-border:rgba(48,35,64,.26);--
  addEventListener('resize',()=>{if(started){size();if(!document.hidden)draw();}},{passive:true});
  sync();
 })();
-</script><style id="lab-faq-dissolve-style">.lab-faq-stream{overflow:hidden;touch-action:auto;pointer-events:none;scrollbar-width:none;mask-image:none;-webkit-mask-image:none}
+</script><style id="lab-faq-dissolve-style">.lab-faq [data-product="intrfc"]{color:#ff9e8c}
+.lab-faq [data-product="baslsk"]{color:#81d9a5}
+.lab-faq [data-product="acrnym"]{color:#c8d782}
+.lab-faq [data-product="plum"]{color:#c6a0ef}
+.lab-faq [data-product="theseus"]{color:#a4b3ff}
+.lab-faq [data-product="suprastition"]{color:#f88dce}
+html[data-theme="light"] .lab-faq [data-product="intrfc"]{color:#8c362c}
+html[data-theme="light"] .lab-faq [data-product="baslsk"]{color:#265e3b}
+html[data-theme="light"] .lab-faq [data-product="acrnym"]{color:#495c17}
+html[data-theme="light"] .lab-faq [data-product="plum"]{color:#633f89}
+html[data-theme="light"] .lab-faq [data-product="theseus"]{color:#394b99}
+html[data-theme="light"] .lab-faq [data-product="suprastition"]{color:#8d3167}
+.lab-faq-stream{overflow:hidden;touch-action:auto;pointer-events:none;scrollbar-width:none;mask-image:none;-webkit-mask-image:none}
 .lab-faq-trail{position:relative;gap:9px;padding:6px 4px 8px 1px}.lab-faq-turn{gap:3px}
 .lab-faq-particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .lab-faq-measure{position:absolute;visibility:hidden;pointer-events:none;inset-inline:1px 4px}
@@ -202,7 +214,7 @@ html[data-theme="light"] .frontier-hero{--lab-piano-border:rgba(48,35,64,.26);--
 const hero=document.querySelector('.frontier-hero'),wrap=hero?.querySelector('.lab-faq'),mast=document.querySelector('header.mast');
 if(!wrap||!mast)return;
 const stream=wrap.querySelector('.lab-faq-stream'),piano=wrap.querySelector('.lab-faq-piano'),typing=wrap.querySelector('.lab-faq-typing'),trail=wrap.querySelector('.lab-faq-trail'),button=wrap.querySelector('.lab-faq-control'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
-const entries=[{"p":"general","q":"What is PLENUM?","a":"Plenum Lab is where Plenum publishes research and builds and tests tools for making machine reasoning easier to inspect, verify, and hand off."},{"p":"alchmy","q":"What is ALCHMY?","a":"ALCHMY is the Unifying Model. It proposes results and carries meaning across languages, notation, and research tools."},{"p":"akashk","q":"What is AKASHK?","a":"AKASHK opens AKASHA Pool, the home of the problem map, Open Problems, and recorded work."},{"p":"akashk","q":"What is AKASHA?","a":"AKASHA Pool contains the Open Problems catalogue and recorded work. No live node feed is connected."},{"p":"kash","q":"What is KASH?","a":"KASH stands for Knowledge Accounting for Shared Hardware. It is a compute credit for independently verified work. Transferable balances and payouts are not live."},{"p":"general","q":"What is Plum?","a":"Plum stands for Persistent Learning, Unified Memory. It is the holding-company brand behind Plenum; the device study is a design concept, not a product for sale."},{"p":"general","q":"What is ACRNYM?","a":"ACRNYM is a proposed way to name concepts and unfold them into definitions, relationships, and evidence without flattening meaningful differences."},{"p":"general","q":"What is INTRFC?","a":"INTRFC, pronounced Interface, is a workflow for turning a live conversation into a checked change someone else can pick up."},{"p":"general","q":"What is BASLSK?","a":"BASLSK is a proposed defensive authorization layer. It was prototyped to check whether an agent is allowed to release a follow-up action."},{"p":"general","q":"What is the Ship of Theseus?","a":"It is the product roadmap. Milestones can move, split, or disappear as evidence changes; the Ship’s Log records why."},{"p":"general","q":"What is SUPRASTITION?","a":"SUPRASTITION is a founder-led think tank exploring retrocausality. It is distinct from the operating company."},{"p":"akashk","q":"What does the map show?","a":"The map ties identities to catalogue problems; it is not a count of running workers. The Pool previews assignments."},{"p":"kash","q":"What has the network proved so far?","a":"First Motion is a recorded local compute receipt. The two-device verification and settlement demo is the next test, not a live payout."}], limit=2;
+const entries=[{"p":"general","q":"What is PLENUM?","a":"Plenum Lab is where Plenum publishes research and builds and tests tools for making machine reasoning easier to inspect, verify, and hand off."},{"p":"alchmy","q":"What is ALCHMY?","a":"ALCHMY is the Unifying Model. It proposes results and carries meaning across languages, notation, and research tools."},{"p":"akashk","q":"What is AKASHK?","a":"AKASHK opens AKASHA Pool, the home of the problem map, Open Problems, and recorded work."},{"p":"akashk","q":"What is AKASHA?","a":"AKASHA Pool contains the Open Problems catalogue and recorded work. No live node feed is connected."},{"p":"kash","q":"What is KASH?","a":"KASH stands for Knowledge Accounting for Shared Hardware. It is a compute credit for independently verified work. Transferable balances and payouts are not live."},{"p":"plum","q":"What is Plum?","a":"Plum stands for Persistent Learning, Unified Memory. It is the holding-company brand behind Plenum; the device study is a design concept, not a product for sale."},{"p":"acrnym","q":"What is ACRNYM?","a":"ACRNYM is a proposed way to name concepts and unfold them into definitions, relationships, and evidence without flattening meaningful differences."},{"p":"intrfc","q":"What is INTRFC?","a":"INTRFC, pronounced Interface, is a workflow for turning a live conversation into a checked change someone else can pick up."},{"p":"baslsk","q":"What is BASLSK?","a":"BASLSK is a proposed defensive authorization layer. It was prototyped to check whether an agent is allowed to release a follow-up action."},{"p":"theseus","q":"What is the Ship of Theseus?","a":"It is the product roadmap. Milestones can move, split, or disappear as evidence changes; the Ship’s Log records why."},{"p":"suprastition","q":"What is SUPRASTITION?","a":"SUPRASTITION is a founder-led think tank exploring retrocausality. It is distinct from the operating company."},{"p":"akashk","q":"What does the map show?","a":"The map ties identities to catalogue problems; it is not a count of running workers. The Pool previews assignments."},{"p":"kash","q":"What has the network proved so far?","a":"First Motion is a recorded local compute receipt. The two-device verification and settlement demo is the next test, not a live payout."}], limit=2;
 let timer=0,raf=0,index=0,serial=0,playing=false,paused=false,active=null,canvas=null;
 function later(f,ms){clearTimeout(timer);const token=serial;timer=setTimeout(()=>{timer=0;if(playing&&token===serial)f();},ms);}
 function make(entry,full=false){
@@ -224,34 +236,38 @@ function fits(entry){
 }
 function dissolve(turn,finish){
  if(!turn||reduce.matches){turn?.remove();finish();return;}
- const area=stream.getBoundingClientRect(),box=turn.getBoundingClientRect(), dots=[],range=document.createRange();
- const size=Math.min(box.width*.18,box.height*.46,43);
+ const area=stream.getBoundingClientRect(),dots=[],range=document.createRange();
+ const glyphs=Array.from('01アイウエカキクシツナハミヤリ');
  let n=0;
  for(const line of turn.querySelectorAll('p')){
-  const t=line.firstChild;if(!t)continue;
-  const color=getComputedStyle(line).color;
-  for(let j=0;j<t.length;j++){
-   if(/\s/.test(t.textContent[j]))continue;
-   range.setStart(t,j);range.setEnd(t,j+1);const r=range.getBoundingClientRect();
-   for(let k=0;k<2;k++){
-    const d=n++,a=d*2.399963229728653,cx=Math.cos(a),cy=Math.sin(a),sx=Math.sign(cx)*Math.abs(cx)**.59,sy=Math.sign(cy)*Math.abs(cy)**.59;
-    dots.push({x:r.x-area.x+r.width*(k?.73:.23),y:r.y-area.y+r.height*(k?.37:.68),tx:box.x-area.x+box.width*.5+size*sx,ty:box.y-area.y+box.height*.5+size*sy,dx:sx*(9+d%24),dy:sy*(5+d%17),r:.68+d%4*.24,color});
-   }
+  const text=line.firstChild;if(!text)continue;const color=getComputedStyle(line).color;
+  for(let j=0;j<text.length;j++){
+   if(/\s/.test(text.textContent[j]))continue;
+   range.setStart(text,j);range.setEnd(text,j+1);const rect=range.getBoundingClientRect();
+   const x=rect.x-area.x+rect.width*.34,y=rect.y-area.y+rect.height*.64;
+   const col=Math.floor(x/7),seed=++n;
+   dots.push({x,y,color,glyph:glyphs[(seed*13+col*5)%glyphs.length],delay:(col%17)*27+(seed%5)*14,lift:30+(col%9)*6,alpha:.29+(seed%8)*.059,lane:(seed%5-2)*.34});
   }
  }
  if(!dots.length||area.width<2||area.height<2){turn.remove();finish();return;}
  canvas=document.createElement('canvas');canvas.className='lab-faq-particles';canvas.setAttribute('aria-hidden','true');
  const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(area.width*dpr);canvas.height=Math.round(area.height*dpr);
  const ctx=canvas.getContext('2d');if(!ctx){canvas=null;turn.remove();finish();return;}
- ctx.scale(dpr,dpr);stream.append(canvas);turn.dataset.dissolving='true';
- const start=performance.now(),token=serial;
+ ctx.scale(dpr,dpr);ctx.font='8px ui-monospace,monospace';ctx.textBaseline='middle';
+ stream.append(canvas);turn.dataset.dissolving='true';
+ const start=performance.now(),token=serial,duration=1620;
  function frame(now){
   if(token!==serial||!playing)return;
-  const t=Math.min(1,(now-start)/700),m=1-(1-Math.min(1,t/.66))**3,d=Math.max(0,(t-.50)/.50);
-  turn.style.opacity=String(Math.max(0,1-t*5));ctx.clearRect(0,0,area.width,area.height);
+  const ms=now-start,t=Math.min(1,ms/duration);
+  turn.style.opacity=String(Math.max(0,1-(ms/890)**1.38));
+  ctx.clearRect(0,0,area.width,area.height);
   for(const dot of dots){
-   ctx.globalAlpha=(.47+dot.r/4)*(1-d)**2;ctx.fillStyle=dot.color;
-   ctx.fillRect(dot.x+(dot.tx-dot.x)*m+dot.dx*d,dot.y+(dot.ty-dot.y)*m+dot.dy*d,dot.r,dot.r);
+   const a=Math.min(1,Math.max(0,(ms-dot.delay)/(duration-dot.delay)));
+   if(a<=0||a>=1)continue;
+   const lift=a*(.65+.35*a);
+   ctx.globalAlpha=dot.alpha*Math.min(1,a*7.2)*(1-a)**1.13;
+   ctx.fillStyle=dot.color;
+   ctx.fillText(dot.glyph,dot.x+dot.lane*a,dot.y-dot.lift*lift);
   }
   if(t<1){raf=requestAnimationFrame(frame);return;}
   raf=0;turn.remove();canvas?.remove();canvas=null;finish();
