@@ -28,6 +28,41 @@ html body>.mast .product-mark{color:var(--al)}
 .al-links{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:1.4rem;color:var(--al);text-underline-offset:.23em}
 @media(max-width:42rem){.al-hero{min-block-size:450px}.al-signal{opacity:.095;inset-inline-end:-6rem}.al-steps,.al-split{grid-template-columns:1fr}.al-steps{gap:1.1rem}.al-steps p{max-width:48ch}}@media(forced-colors:active){.al-signal,.al-kicker::before{display:none}}
 </style><link rel="stylesheet" href="../baslsk-sweep.css?v=pass-1">
+<style id="alchmy-trace-ui">
+.trace-shell{position:relative;z-index:1;width:min(80rem,100% - 2 * clamp(1.1rem,5vw,5rem));margin:0 auto;padding:clamp(2.1rem,7vw,6rem) 0 4rem;color:#f4f0e8;--trace-amber:#e9bc82;--trace-muted:#bfb5a8;--trace-rule:#4a3b2f}
+.trace-header{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1rem 2rem;align-items:end;margin-bottom:clamp(1.4rem,4vw,3.2rem)}
+.trace-product{font:600 .87rem/1.35 system-ui,sans-serif;color:var(--trace-amber);margin:0 0 .55rem}
+.trace-shell h1{font:500 clamp(2.6rem,7vw,7rem)/.96 system-ui,sans-serif;letter-spacing:-.09em;margin:0}
+.trace-header>p,.trace-next>p{color:var(--trace-muted);max-width:45ch;line-height:1.55;margin:0;text-wrap:pretty}
+.trace-workspace{border:1px solid var(--trace-rule);border-radius:1rem;overflow:hidden;background:#100d09;min-width:0}
+.trace-bar{display:flex;justify-content:space-between;align-items:center;gap:.6rem 1rem;flex-wrap:wrap;padding:1rem clamp(.85rem,2.9vw,1.8rem);background:#19130d;border-bottom:1px solid var(--trace-rule)}
+.trace-bar h2{margin:0;font:650 clamp(1.06rem,2vw,1.35rem)/1.2 system-ui,sans-serif;letter-spacing:-.02em}
+.trace-bar>span{font:.8rem/1.35 system-ui,sans-serif;color:var(--trace-amber)}
+.trace-bar i{display:inline-block;width:.45rem;height:.45rem;background:currentColor;border-radius:50%;margin-inline-end:.25rem}
+.trace-body{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.trace-stages{padding:0;margin:0;list-style:none;min-width:0}
+.trace-stages li+li{border-top:1px solid var(--trace-rule)}
+.trace-stages summary{display:grid;grid-template-columns:1.1rem minmax(0,1fr) auto;gap:.6rem;min-height:3.7rem;align-items:center;padding:.7rem clamp(.8rem,2.7vw,1.7rem);cursor:pointer;list-style:none;font:600 .98rem/1.3 system-ui,sans-serif}
+.trace-stages summary::-webkit-details-marker{display:none}
+.trace-stages details[open],.trace-stages summary:hover{background:#251a11}
+.trace-glyph{color:var(--trace-amber)}
+.trace-meta,.trace-facts dt{color:var(--trace-muted);font:.82rem/1.35 system-ui,sans-serif}
+.trace-stages details>div{padding:0 clamp(.85rem,2.7vw,1.7rem) 1.15rem calc(clamp(.8rem,2.7vw,1.7rem) + 1.7rem)}
+.trace-stages p{margin:0 0 .4rem;max-width:48ch;color:var(--trace-muted);font:400 .92rem/1.5 system-ui,sans-serif}
+.trace-stages p.trace-value{color:var(--trace-amber);font:550 clamp(2.2rem,5vw,4.5rem)/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.075em}
+.trace-facts{min-width:0;border-left:1px solid var(--trace-rule);padding:1.05rem clamp(.9rem,2.7vw,1.7rem);background:#14100b}
+.trace-facts h3{font:600 1.02rem/1.25 system-ui,sans-serif;margin:0}
+.trace-facts dl{margin:.7rem 0 1rem}
+.trace-facts dl div{display:grid;grid-template-columns:minmax(4rem,.8fr) minmax(0,1.2fr);gap:.6rem;padding:.45rem 0;border-bottom:1px solid var(--trace-rule)}
+.trace-facts dd{margin:0;font:.82rem/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.trace-shell a{color:var(--trace-amber);text-underline-offset:.25em;font:.85rem/1.35 system-ui,sans-serif}
+.trace-shell :is(a,summary):focus-visible{outline:2px solid var(--trace-amber);outline-offset:-3px}
+.trace-next{border-top:1px solid var(--trace-rule);margin-top:clamp(1.4rem,4vw,3rem);padding-top:1.05rem}
+.trace-next h2{font:550 clamp(1.4rem,3.2vw,2.4rem)/1.1 system-ui,sans-serif;letter-spacing:-.045em;margin:0 0 .55rem}
+.trace-next nav{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;margin-top:1rem}
+@media(max-width:45rem){.trace-header,.trace-body{grid-template-columns:minmax(0,1fr)}.trace-facts{border-left:0;border-top:1px solid var(--trace-rule)}}
+@media(forced-colors:active){.trace-shell :is(a,summary):focus-visible{outline-color:Highlight}}
+</style>
 </head>
 <body data-baslsk-pass="alchmy" data-product-page="alchmy"><header class="mast"><div class="identity"><a class="product-mark" href="./alchmy.html" aria-label="ALCHMY"><svg aria-hidden="true" viewBox="0 0 35 7" width="105" height="21" shape-rendering="crispEdges" focusable="false"><path fill="currentColor" d="M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM0 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1zM6 0h1v1h-1zM6 1h1v1h-1zM6 2h1v1h-1zM6 3h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM12 1h1v1h-1zM16 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 4h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM18 0h1v1h-1zM22 0h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM18 6h1v1h-1zM22 6h1v1h-1zM24 0h1v1h-1zM28 0h1v1h-1zM24 1h1v1h-1zM25 1h1v1h-1zM27 1h1v1h-1zM28 1h1v1h-1zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM24 4h1v1h-1zM28 4h1v1h-1zM24 5h1v1h-1zM28 5h1v1h-1zM24 6h1v1h-1zM28 6h1v1h-1zM30 0h1v1h-1zM34 0h1v1h-1zM30 1h1v1h-1zM34 1h1v1h-1zM31 2h1v1h-1zM33 2h1v1h-1zM32 3h1v1h-1zM32 4h1v1h-1zM32 5h1v1h-1zM32 6h1v1h-1z"/></svg></a></div><nav class="fleet-navigation" aria-label="Main navigation"><details class="company-nav"><summary>Menu</summary><ul><li><a href="../suprastition/" data-menu-brand="suprastition">SUPRASTITION</a></li><li><a href="../research/" data-menu-brand="research">Research</a></li><li><a href="../theseus/" data-menu-brand="theseus"><span class="menu-wordmark menu-wordmark-theseus">THESEUS</span></a></li><li><a href="../lab/akashk.html" data-menu-brand="akashk"><span class="menu-wordmark menu-wordmark-akashk">AKASHK</span></a></li><li><a href="../lab/alchmy.html" aria-current="page" data-menu-brand="alchmy"><span class="menu-wordmark menu-wordmark-alchmy">ALCHMY</span></a></li><li><a href="../" data-menu-brand="plenum">Plenum</a></li><li><a href="../lab/kash.html" data-menu-brand="kash"><span class="menu-wordmark menu-wordmark-kash">KASH</span></a></li><li><a href="../lab/" data-menu-brand="lab">Lab</a></li><li><a href="../plum/" data-menu-brand="plum">Plum</a></li><li><a href="../baslsk/" data-menu-brand="baslsk">BASLSK</a></li></ul></details></nav></header>
 <main id="main" class="al-main">
@@ -139,25 +174,35 @@ html body>.mast .product-mark{color:var(--al)}
                     ::=+*****++
                    :::=+*****+
                  :::==+****</pre>
-<div class="al-shell">
-<section class="al-hero" aria-labelledby="al-title">
-<p class="al-kicker">The Unifying Model</p>
-<h1 id="al-title">Make reasoning <span>travel.</span></h1>
-<p class="al-lead">A question goes in. A candidate answer, the evidence behind it, and enough context for the next worker to take over come out.</p>
-<a class="al-jump" href="#workflow">Follow the workflow <span aria-hidden="true">↓</span></a>
+<div class="trace-shell">
+<header class="trace-header">
+  <div><p class="trace-product">The Unifying Model</p><h1>Follow the handoff.</h1></div>
+  <p>Start with one recorded run. See what the model returned, what the checker confirmed, and what the receipt actually proves.</p>
+</header>
+<section class="trace-workspace" aria-labelledby="trace-title">
+  <header class="trace-bar"><h2 id="trace-title">First Motion</h2><span><i aria-hidden="true"></i> Recorded · independently checked</span></header>
+  <div class="trace-body">
+    <ol class="trace-stages" aria-label="First Motion stages">
+      <li><details name="first-motion-stage" open><summary><span class="trace-glyph" aria-hidden="true">↳</span><span>Candidate</span><span class="trace-meta">Local run</span></summary>
+        <div><p>Stock Qwen3 14B proposed a result for a small arithmetic fixture.</p><p class="trace-value">237</p></div>
+      </details></li>
+      <li><details name="first-motion-stage"><summary><span class="trace-glyph" aria-hidden="true">✓</span><span>Independent check</span><span class="trace-meta">Passed</span></summary>
+        <div><p>The deterministic checker expected 237, observed 237, and checked the response schema. It did not rely on the model’s confidence.</p></div>
+      </details></li>
+      <li><details name="first-motion-stage"><summary><span class="trace-glyph" aria-hidden="true">→</span><span>Receipt</span><span class="trace-meta">Recorded</span></summary>
+        <div><p>The receipt records what ran and what passed. No settlement occurred. This example does not show a successor worker taking over.</p><a href="receipts/first-motion.json">Inspect the source receipt <span aria-hidden="true">↗</span></a></div>
+      </details></li>
+    </ol>
+    <aside class="trace-facts" aria-labelledby="trace-facts-title">
+      <h3 id="trace-facts-title">Run facts</h3>
+      <dl><div><dt>Model</dt><dd>Stock Qwen3 14B, local</dd></div><div><dt>Expected</dt><dd>237</dd></div><div><dt>Observed</dt><dd>237</dd></div><div><dt>Settlement</dt><dd>None</dd></div></dl>
+      <a href="kash.html">View the KASH activity record <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
 </section>
-<section class="al-section" id="workflow" aria-labelledby="al-workflow">
-<h2 id="al-workflow">An answer someone else can check.</h2>
-<ol class="al-steps"><li><h3>Start with the question.</h3><p>State the problem, its constraints, and what would count as a valid result. The model proposes a candidate.</p></li>
-<li><h3>Check it independently.</h3><p>When a checker exists, it evaluates the candidate against the stated rules. The model’s confidence doesn’t decide the outcome.</p></li>
-<li><h3>Save what mattered.</h3><p>Preserve the result, the evidence, and the next step so another worker can continue without the original chat.</p></li></ol>
+<section class="trace-next" aria-labelledby="trace-goal">
+  <h2 id="trace-goal">Reasoning another worker can pick up.</h2>
+  <p>ALCHMY’s goal is to carry the question, constraints, checked evidence, and next action together. First Motion proves a narrow result and its check, not general reasoning ability or a promoted fine-tune.</p>
+  <nav aria-label="Explore the work"><a href="akashk.html">Open AKASHK</a><a href="../baslsk/">See BASLSK</a><a href="./">Back to Plenum Lab</a></nav>
 </section>
-<section class="al-section al-split" aria-labelledby="al-first">
-<div><h2 id="al-first">First Motion.</h2><p class="al-body">A local model returned a result for a small arithmetic fixture. A separate deterministic check accepted it. This is evidence of one verified run, not a claim of general reasoning ability.</p></div>
-<figure class="al-receipt"><figcaption><span>COMPUTE RECEIPT</span><span>RECORDED</span></figcaption><dl><dt>MODEL</dt><dd>Qwen3 14B · local</dd><dt>EXPECTED</dt><dd>237</dd><dt>OBSERVED</dt><dd>237</dd><dt>VERDICT</dt><dd>Independent arithmetic and schema check passed</dd><dt>SETTLEMENT</dt><dd>None</dd></dl><a href="kash.html">See the recorded Kompute receipt ↗</a></figure>
-</section>
-<section class="al-section" aria-labelledby="al-state">
-<h2 id="al-state">A working path, not a finished model.</h2>
-<p class="al-body">ALCHMY is Plenum Lab’s model project. The verified pilots used stock Qwen on a local machine. No fine-tuned model has been promoted, and the prototype isn’t evidence that it outperforms frontier models.</p>
-<nav class="al-links" aria-label="Explore the work"><a href="akashk.html">Open AKASHA Pool →</a><a href="../baslsk/">See BASLSK’s authorization model →</a><a href="./">Back to Plenum Lab →</a></nav>
-</section></div></main></body></html>
+</div></main></body></html>
