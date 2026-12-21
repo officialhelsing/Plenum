@@ -199,6 +199,57 @@ body > .mast .identity > .brand.plum-brand > .plum-mark {
   flex:none;color:var(--purple);
 }
 
+/* The fleet uses one header grid, one cap height, and one Menu treatment.
+   Page-specific marks provide artwork and color, not dimensions. */
+html body > header.mast:has(> nav.fleet-navigation) {
+  box-sizing:border-box;
+  padding:0;
+  text-align:start;
+}
+html body > header.mast:has(> nav.fleet-navigation) > .identity {
+  min-inline-size:0;
+  align-items:center;
+}
+html body > header.mast:has(> nav.fleet-navigation) .identity > :is(.product-mark,.wallet-brand) {
+  display:inline-flex;
+  align-items:center;
+  min-block-size:44px;
+  max-inline-size:100%;
+}
+html body > header.mast:has(> nav.fleet-navigation) .identity > :is(.product-mark,.wallet-brand) > svg {
+  display:block;
+  inline-size:auto;
+  block-size:var(--header-lockup-height);
+  max-inline-size:100%;
+  height:var(--header-lockup-height);
+  width:auto;
+  flex:none;
+}
+html body > header.mast:has(> nav.fleet-navigation) .identity > .brand > .brand-word,
+html body > header.mast:has(> nav.fleet-navigation) .identity > .division-name {
+  font:500 var(--header-lockup-font)/1 var(--header-lockup-family);
+  letter-spacing:-.036em;
+  white-space:nowrap;
+}
+html body > header.mast:has(> nav.fleet-navigation) .identity > .division-name {
+  font-style:normal;
+}
 html body :is(.company-nav summary,.company-menu-panel .company-menu-close) {
-  font:400 var(--company-menu-font-size)/1.5 "Helvetica Neue",Arial,sans-serif;
+  box-sizing:border-box;
+  max-inline-size:none;
+  margin:0;
+  padding:0;
+  font:400 var(--company-menu-font-size)/1.5 var(--header-lockup-family);
+  letter-spacing:normal;
+}
+html body :is(.company-nav summary,.company-menu-panel .company-menu-close):focus-visible {
+  font-weight:400;
+  outline:none;
+  text-shadow:0 0 .35em currentColor;
+}
+@media(forced-colors:active) {
+  html body :is(.company-nav summary,.company-menu-panel .company-menu-close):focus-visible {
+    outline:2px solid Highlight;
+    outline-offset:2px;
+  }
 }
