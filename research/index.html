@@ -142,6 +142,17 @@
   <script defer src="journal.js?v=atlas-thumbs-1"></script>
 
 <link rel="stylesheet" href="../company-nav.css?v=fleet-division-1"><script defer src="../company-nav.js?v=fleet-menu-202"></script><link rel="stylesheet" href="../baslsk-sweep.css?v=pass-1">
+<style id="research-feuran-credit">
+.institution .feuran-credit{display:inline-flex;align-items:baseline;gap:.42em;white-space:nowrap;text-decoration:none}
+.institution .feuran-credit strong{color:#e0dfda;font:750 .92em/1.2 "Helvetica Neue",Arial,sans-serif;letter-spacing:.105em}
+@supports (background-clip:text) or (-webkit-background-clip:text){
+  .institution .feuran-credit strong{background:linear-gradient(112deg,#9c9d9a 12%,#f6f5ef 42%,#a7a7a2 57%,#eeeae1 69%,#a2a3a0 86%) 35% center / 210% 100%;background-clip:text;-webkit-background-clip:text;color:transparent}
+  @media (prefers-reduced-motion:no-preference){.institution .feuran-credit:is(:hover,:focus-visible) strong{animation:research-feuran-sheen 1.05s ease-out 1}}
+  @keyframes research-feuran-sheen{from{background-position:100% center}to{background-position:0% center}}
+}
+:root[data-theme="light"] .institution .feuran-credit strong{color:#36352e;background:none}
+@media(forced-colors:active){.institution .feuran-credit strong{color:LinkText;background:none}}
+</style>
 </head>
 <body data-baslsk-pass="research" data-route="index.html" data-newest="2026-12-20T02:16:57-05:00">
   <header class="mast"><div class="identity"><a class="brand" href="../" aria-label="Plenum Research · Plenum home"><span class="brand-word">Plenum <i class="brand-division brand-division-research">Research</i></span></a></div><nav class="fleet-navigation" aria-label="Main navigation"><details class="company-nav"><summary>Menu</summary><ul><li><a href="../suprastition/" data-menu-brand="suprastition">SUPRASTITION</a></li><li><a href="../research/" aria-current="page" data-menu-brand="research">Research</a></li><li><a href="../theseus/" data-menu-brand="theseus"><span class="menu-wordmark menu-wordmark-theseus">THESEUS</span></a></li><li><a href="../lab/akashk.html" data-menu-brand="akashk"><span class="menu-wordmark menu-wordmark-akashk">AKASHK</span></a></li><li><a href="../lab/alchmy.html" data-menu-brand="alchmy"><span class="menu-wordmark menu-wordmark-alchmy">ALCHMY</span></a></li><li><a href="../" data-menu-brand="plenum">Plenum</a></li><li><a href="../lab/kash.html" data-menu-brand="kash"><span class="menu-wordmark menu-wordmark-kash">KASH</span></a></li><li><a href="../lab/" data-menu-brand="lab">Lab</a></li><li><a href="../plum/" data-menu-brand="plum">Plum</a></li><li><a href="../baslsk/" data-menu-brand="baslsk">BASLSK</a></li></ul></details></nav></header>
@@ -151,7 +162,7 @@
       <div class="institution-copy">
         <h1 id="institution-title">Mathinstinct</h1>
         <p class="company-intro">A machine can check a proof. How does it choose which conjecture to pursue?</p>
-        <div class="actions"><a class="button" href="papers.html">Read the papers <svg class="pointer" width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M1 10h21m-7-7 7 7-7 7"/></svg></a><span class="format"><a href="../feuran.html">Powered by FEURAN</a></span></div>
+        <div class="actions"><a class="button" href="papers.html">Read the papers <svg class="pointer" width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M1 10h21m-7-7 7 7-7 7"/></svg></a><span class="format"><a class="feuran-credit" href="../feuran.html">Powered by <strong>FEURAN</strong></a></span></div>
       </div>
       <div class="form-study">
     <a class="math-form" data-form="hopf" href="hopf.html" aria-label="Learn about Hopf fibration"><noscript><img class="form-still" src="forms/hopf-dark.webp" width="1080" height="900" alt=""></noscript><canvas aria-hidden="true" hidden></canvas></a>
