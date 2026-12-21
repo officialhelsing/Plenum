@@ -101,7 +101,10 @@
 .mast .identity > .feuran-wordmark{margin:0;font:650 clamp(1.28rem,4.9vw,2.25rem)/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.005em}
 body main.torus:has(.feuran) > article{container-type:inline-size;width:100%;min-width:0}
 body main.torus:has(.feuran) h1.feuran-os-title{font:650 min(2.6cqi,1.3rem)/1.15 "Helvetica Neue",Arial,sans-serif;letter-spacing:.005em;width:max-content;max-width:100%;margin:0;white-space:nowrap}
-@media screen and (forced-colors:none){body main.torus h1.feuran-os-title:not([data-dust]){background-image:linear-gradient(105deg,#e8ad5c 0%,#ffe4ad 24%,#e8ad5c 50%,#ffe4ad 74%,#e8ad5c 100%)}:root[data-theme="light"] body main.torus h1.feuran-os-title:not([data-dust]){background-image:linear-gradient(105deg,#805018 0%,#a36a24 24%,#805018 50%,#a36a24 74%,#805018 100%)}}
+@media (forced-colors:none){
+ body main.torus:has(.feuran) h1.feuran-os-title{color:#fff;-webkit-text-fill-color:currentColor;background:none;text-shadow:none}
+ :root[data-theme="light"] body main.torus:has(.feuran) h1.feuran-os-title{color:#111}
+}
 </style>
 </head><body data-baslsk-pass="feuran">
 <!-- masthead:start -->
@@ -118,7 +121,7 @@ body main.torus:has(.feuran) h1.feuran-os-title{font:650 min(2.6cqi,1.3rem)/1.15
       <span class="feuran-compass" aria-hidden="true"><span class="feuran-dial"></span></span>
     </button>
   </figure>
-  <article><h1 class="feuran-name feuran-os-title">FORMAL ENGINE FOR UNIFIED REASONING ACROSS NETWORKS</h1>
+  <article><h1 class="feuran-os-title">FORMAL ENGINE FOR UNIFIED REASONING ACROSS NETWORKS</h1>
     <a class="feuran-return" href="./#home"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M18 10H2m6-6-6 6 6 6"/></svg>Back to Plenum</a>
   </article>
 </main>
