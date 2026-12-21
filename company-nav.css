@@ -27,7 +27,7 @@ body .mast nav.fleet-navigation .company-nav a:is(:hover,:active,[data-pressed])
 
 /* Suppress the pull-to-refresh gesture where supported, without pinning the header. */
 @media screen {
-  html:has(body > :is(.mast,.top,.wallet-head,.archive-head) .company-nav){overscroll-behavior-y:none}
+  html:has(body > :is(.mast,.top,.wallet-head,.archive-head) .company-nav){overflow-x:clip;overscroll-behavior-x:none;overscroll-behavior-y:none}
 }
 
 /* Cover the entire viewport while the native modal makes the underlying page inert. */
