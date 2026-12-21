@@ -1,6 +1,7 @@
 const routes = [
   ['SUPRASTITION', 'suprastition/'],
   ['THESEUS', 'theseus/'],
+  ['BASLSK', 'baslsk/'],
   ['AKASHK', 'lab/akashk.html'],
   ['ALCHMY', 'lab/alchmy.html'],
   ['Plenum', ''],
