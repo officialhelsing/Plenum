@@ -1,13 +1,162 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
-<title>ALCHMY · Plenum Lab</title><meta name="description" content="ALCHMY is Plenum’s model for reasoning across code, mathematical statements, and evidence. It proposes a result and leaves enough context for another system to check it.">
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="dark">
+<title>ALCHMY · The Unifying Model</title>
+<meta name="description" content="ALCHMY is Plenum’s model project for making reasoning inspectable, checkable, and reusable across workers.">
 <link rel="canonical" href="https://officialhelsing.github.io/Plenum/lab/alchmy.html">
-<link rel="stylesheet" href="../site.css?v=lines-4"><link rel="stylesheet" href="../masthead.css?v=cap-height-1">
-<link rel="stylesheet" href="../company-nav.css?v=fleet-header-202"><link rel="stylesheet" href="./product-overview.css?v=2">
-<script defer src="../company-nav.js?v=fleet-menu-202"></script></head>
+<link rel="icon" href="../plenum-mark.svg"><link rel="stylesheet" href="../masthead.css?v=cap-height-1"><link rel="stylesheet" href="../company-nav.css?v=fleet-division-match-1"><script defer src="../company-nav.js?v=fleet-menu-202"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:#f3f0eb;font:400 1rem/1.55 "Helvetica Neue",Arial,sans-serif}a{color:inherit}
+:root{--al:#ecbd74;--al-muted:#bdb5a9;--al-line:#3d3326;--al-mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+html body>.mast .product-mark{color:var(--al)}
+.al-main{isolation:isolate;position:relative;overflow:hidden}.al-shell{position:relative;width:min(calc(100% - 2 * clamp(1.25rem,4vw,4.25rem)),78rem);margin-inline:auto}
+.al-signal{position:absolute;z-index:-1;inset-block:clamp(3rem,9vw,9rem) 0;inset-inline-end:max(0px,calc((100% - 93rem)/2));overflow:hidden;margin:0;pointer-events:none;user-select:none;white-space:pre;color:var(--al);font:400 clamp(.78rem,1.65vw,1.5rem)/.94 var(--al-mono);opacity:.15;mask-image:linear-gradient(180deg,transparent 0%,#000 10%,#000 77%,transparent 100%)}
+.al-hero{min-block-size:min(610px,77vh);display:grid;align-content:center;padding-block:clamp(3rem,8vw,7rem)}
+.al-kicker,.al-eyebrow{display:flex;align-items:center;gap:.7rem;color:var(--al);font:500 .74rem/1.4 var(--al-mono);letter-spacing:.11em;text-transform:uppercase}
+.al-kicker::before{content:"";block-size:6px;inline-size:6px;background:currentColor;box-shadow:0 0 .8rem #ecbd7480}
+.al-hero h1{font:520 clamp(3.6rem,10vw,9.5rem)/.9 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.083em;margin:.62rem 0 1.1rem;max-inline-size:9ch;text-wrap:balance}
+.al-hero h1 span{color:var(--al)}.al-lead{max-width:38ch;margin:0;color:var(--al-muted);font-size:clamp(1.1rem,2.3vw,1.54rem);line-height:1.42;text-wrap:pretty}
+.al-jump{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;justify-self:start;margin-top:1.6rem;color:var(--al);text-decoration:none}.al-jump:hover{text-decoration:underline;text-underline-offset:.24em}
+.al-section{border-top:1px solid var(--al-line);padding-block:clamp(2.5rem,7vw,5.2rem)}.al-section h2{font-size:clamp(1.8rem,4.4vw,3.7rem);line-height:1.04;letter-spacing:-.055em;font-weight:540;max-width:17ch;margin:.55rem 0 1.5rem}
+.al-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.7rem,3vw,2.4rem);padding:0;margin:0;list-style:none}
+.al-steps li{border-top:1px solid var(--al-line);padding:.95rem .4rem 0 0}.al-steps b{font:400 .75rem var(--al-mono);color:var(--al)}.al-steps h3{margin:.45rem 0 .28rem;font-size:1.15rem}.al-steps p{margin:0;color:var(--al-muted);max-width:35ch}
+.al-split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1.6rem,6vw,5rem);align-items:start}
+.al-body{color:var(--al-muted);margin:0;max-width:53ch}.al-receipt{margin:0;border:1px solid var(--al-line);border-radius:.85rem;background:#100d08e8;min-width:0;overflow:hidden}
+.al-receipt figcaption{display:flex;justify-content:space-between;gap:1rem;padding:.8rem .95rem;border-bottom:1px solid var(--al-line);color:var(--al-muted);font:.72rem var(--al-mono)}
+.al-receipt dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.55rem .95rem;margin:0;padding:.85rem .95rem;font:.82rem/1.5 var(--al-mono)}.al-receipt dt{color:var(--al)}.al-receipt dd{margin:0;overflow-wrap:anywhere}
+.al-receipt a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.95rem;color:var(--al);text-underline-offset:.23em}
+.al-links{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:1.4rem;color:var(--al);text-underline-offset:.23em}
+@media(max-width:42rem){.al-hero{min-block-size:450px}.al-signal{opacity:.095;inset-inline-end:-6rem}.al-steps,.al-split{grid-template-columns:1fr}.al-steps{gap:1.1rem}.al-steps p{max-width:48ch}}@media(forced-colors:active){.al-signal,.al-kicker::before{display:none}}
+</style></head>
 <body data-product-page="alchmy"><header class="mast"><div class="identity"><a class="product-mark" href="./alchmy.html" aria-label="ALCHMY"><svg aria-hidden="true" viewBox="0 0 35 7" width="105" height="21" shape-rendering="crispEdges" focusable="false"><path fill="currentColor" d="M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM0 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1zM6 0h1v1h-1zM6 1h1v1h-1zM6 2h1v1h-1zM6 3h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM12 1h1v1h-1zM16 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 4h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM18 0h1v1h-1zM22 0h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM18 6h1v1h-1zM22 6h1v1h-1zM24 0h1v1h-1zM28 0h1v1h-1zM24 1h1v1h-1zM25 1h1v1h-1zM27 1h1v1h-1zM28 1h1v1h-1zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM24 4h1v1h-1zM28 4h1v1h-1zM24 5h1v1h-1zM28 5h1v1h-1zM24 6h1v1h-1zM28 6h1v1h-1zM30 0h1v1h-1zM34 0h1v1h-1zM30 1h1v1h-1zM34 1h1v1h-1zM31 2h1v1h-1zM33 2h1v1h-1zM32 3h1v1h-1zM32 4h1v1h-1zM32 5h1v1h-1zM32 6h1v1h-1z"/></svg></a></div><nav class="fleet-navigation" aria-label="Main navigation"><details class="company-nav"><summary>Menu</summary><ul><li><a href="../suprastition/" data-menu-brand="suprastition">SUPRASTITION</a></li><li><a href="../research/" data-menu-brand="research">Research</a></li><li><a href="../theseus/" data-menu-brand="theseus"><span class="menu-wordmark menu-wordmark-theseus">THESEUS</span></a></li><li><a href="../lab/akashk.html" data-menu-brand="akashk"><span class="menu-wordmark menu-wordmark-akashk">AKASHK</span></a></li><li><a href="../lab/alchmy.html" aria-current="page" data-menu-brand="alchmy"><span class="menu-wordmark menu-wordmark-alchmy">ALCHMY</span></a></li><li><a href="../" data-menu-brand="plenum">Plenum</a></li><li><a href="../lab/kash.html" data-menu-brand="kash"><span class="menu-wordmark menu-wordmark-kash">KASH</span></a></li><li><a href="../lab/" data-menu-brand="lab">Lab</a></li><li><a href="../plum/" data-menu-brand="plum">Plum</a></li><li><a href="../baslsk/" data-menu-brand="baslsk">BASLSK</a></li></ul></details></nav></header>
-<main id="main" class="product-overview" aria-label="ALCHMY">
-<p class="product-kicker">The Unifying Model</p><h1>Propose work others can check.</h1><p class="product-lead">ALCHMY is Plenum’s model for reasoning across code, mathematical statements, and evidence. It proposes a result and leaves enough context for another system to check it.</p>
-<div class="product-sections"><section><h2>From question to candidate</h2><p>Describe a problem and the conditions a valid answer must meet. ALCHMY produces a candidate and its supporting work. Where a check exists, an independent checker tests whether the candidate meets the rules.</p></section><section><h2>What exists today</h2><p>Local-model experiments and checked receipts are prototypes. The model has not been shown to outperform frontier systems.</p></section></div>
-<nav class="product-links" aria-label="Explore the work"><a href="kash.html">See the recorded Kompute receipt</a><a href="akashk.html">Open AKASHA Pool</a></nav>
-</main></body></html>
+<main id="main" class="al-main">
+<pre class="al-signal" aria-hidden="true">                      ++*****+=::::  >
+                        =+*****++=::::
+                          :=+*****+==:::
+                            :==+*****+=::::
+                              ::=++*****+=:::
+                                :::=+*****++=::
+                                  ::::=+*****+==::
+                                   ::::==+*****+=::
+                                    :::::=++*****+=::
+                                     =:::::=+*****++=:
+                                      ==:::::=+*****+==
+                                      +=:::::==+*****+=:  >
+                                      *+=:::::=++*****+=
+                                      *++=:::::=+*****++
+                                     **+==:::::=+*****+
+                                     ***+=:::::==+*****
+                                    ****+=:::::=++****
+                                  ****++=:::::=+****
+                                 *****+==:::::=+***
+                               +*****+=:::::==+**
+                              ++*****+=:::::=++*
+                            =+*****++=:::::=+*
+                          :=+*****+==::::==+  >
+                        :==+*****+=:::::=+
+                       ::=++****++=:::::
+                     :::=+*****+==::::
+                    :::==+*****+=::::
+                  ::::=++*****+=::
+                 :::::=+*****++=:
+                =:::::=+*****+=
+                =:::::==+*****+
+               +=:::::=++****
+               ++=:::::=+****
+               *+==:::::=+**  >
+               **+=:::::==+*
+                ***+=:::::=+
+                 ***++=:::::=
+                  ****+==::::
+                   *****+=::::
+                     +*****+=::
+                      +*****++=:
+                        =+*****+==
+                          ==+*****+
+                            :=++*****
+                             ::=+*****  >
+                               :::=+***
+                                :::==+**
+                                  ::::=++*
+                                   :::::=+*
+                                    =:::::=+
+                                     =:::::=+
+                                      +=:::::=
+                                      +==:::::
+                                      *+=:::::
+                                      **+=::::
+                                     **++=:::  >
+                                    ***+==::
+                                   ****+=::
+                                  *****+=::
+                                *****++=:
+                              +*****+==
+                            =+*****+=:
+                          =++*****+=
+                        :=+*****++=
+                      ::=+*****+=
+                    ::==+*****+=
+                 :::=++*****+  >
+               ::::=+*****++
+             :::::=+*****+
+            :::::==+*****+
+          =:::::=++*****
+         +=:::::=+*****+
+       +==:::::=+*****
+       *+=:::::==+*****
+      **+=:::::=+*****
+      **+==:::::=+*****
+      ***+=:::::==+****
+      ****+=:::::=++***  >
+      ****++=:::::=+****
+       *****+==:::::=+***
+        +*****+=:::::==+**
+         ++*****+=:::::=++*
+           =+*****++=:::::=+*
+            :=+*****+==:::::=+
+              :==+*****+=:::::==
+                ::=++*****+=:::::=
+                 :::=+*****++=:::::
+                   ::::=+*****+==::::
+                     ::::==+*****+=::::  >
+                       :::::=++*****+=:::
+                        =:::::=+*****++=::
+                          ==:::::=+*****+==:
+                           +=:::::==+*****+=
+                            *+=:::::=++*****+
+                            *++=:::::=+*****
+                             **+==:::::=+****
+                             ***+=:::::==+***
+                             ****+=:::::=++*
+                             ****++=:::::=+*
+                            *****+=:::::==  >
+                           +*****+=:::::=
+                          +*****++=::::
+                         =+*****+==:::
+                        ==+*****+=::
+                      :=++*****+=:
+                    ::=+*****++
+                   :::=+*****+
+                 :::==+****</pre>
+<div class="al-shell">
+<section class="al-hero" aria-labelledby="al-title">
+<p class="al-kicker">ALCHMY / The Unifying Model</p>
+<h1 id="al-title">Make reasoning <span>travel.</span></h1>
+<p class="al-lead">A question goes in. A candidate answer, the evidence behind it, and enough context for the next worker to take over come out.</p>
+<a class="al-jump" href="#workflow">Follow the workflow <span aria-hidden="true">↓</span></a>
+</section>
+<section class="al-section" id="workflow" aria-labelledby="al-workflow">
+<p class="al-eyebrow">01 / Workflow</p><h2 id="al-workflow">An answer someone else can check.</h2>
+<ol class="al-steps"><li><b>01 / PROPOSE</b><h3>Start with the question.</h3><p>State the problem, its constraints, and what would count as a valid result. The model proposes a candidate.</p></li>
+<li><b>02 / VERIFY</b><h3>Check it independently.</h3><p>When a checker exists, it evaluates the candidate against the stated rules. The model’s confidence doesn’t decide the outcome.</p></li>
+<li><b>03 / HAND OFF</b><h3>Save what mattered.</h3><p>Preserve the result, the evidence, and the next step so another worker can continue without the original chat.</p></li></ol>
+</section>
+<section class="al-section al-split" aria-labelledby="al-first">
+<div><p class="al-eyebrow">02 / Recorded work</p><h2 id="al-first">First Motion.</h2><p class="al-body">A local model returned a result for a small arithmetic fixture. A separate deterministic check accepted it. This is evidence of one verified run, not a claim of general reasoning ability.</p></div>
+<figure class="al-receipt"><figcaption><span>COMPUTE RECEIPT</span><span>RECORDED</span></figcaption><dl><dt>MODEL</dt><dd>Qwen3 14B · local</dd><dt>EXPECTED</dt><dd>237</dd><dt>OBSERVED</dt><dd>237</dd><dt>VERDICT</dt><dd>Independent arithmetic and schema check passed</dd><dt>SETTLEMENT</dt><dd>None</dd></dl><a href="kash.html">See the recorded Kompute receipt ↗</a></figure>
+</section>
+<section class="al-section" aria-labelledby="al-state">
+<p class="al-eyebrow">03 / Current state</p><h2 id="al-state">A working path, not a finished model.</h2>
+<p class="al-body">ALCHMY is Plenum Lab’s model project. The verified pilots used stock Qwen on a local machine. No fine-tuned model has been promoted, and the prototype isn’t evidence that it outperforms frontier models.</p>
+<nav class="al-links" aria-label="Explore the work"><a href="akashk.html">Open AKASHA Pool →</a><a href="../baslsk/">See BASLSK’s authorization model →</a><a href="./">Back to Plenum Lab →</a></nav>
+</section></div></main></body></html>
