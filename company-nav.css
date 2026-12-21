@@ -188,6 +188,6 @@ html body :is(.company-nav,.company-menu-panel) li > a:not(:has(.menu-wordmark))
 }
 body > .mast .identity > .brand.plum-brand::before { content:none; }
 body > .mast .identity > .brand.plum-brand > .plum-mark {
-  display:block;inline-size:auto;block-size:var(--header-lockup-height);
+  display:block;inline-size:var(--header-lockup-height);block-size:var(--header-lockup-height);
   flex:none;color:var(--purple);
 }
