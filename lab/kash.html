@@ -97,9 +97,6 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
 .kash-workspace .kash-pool-badge{border:1px solid #665082;border-radius:2rem;padding:.32rem .65rem;color:#e2c9ff;font-size:.78rem}
 .kash-workspace .kash-pool-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;margin-block:1rem}
 .kash-workspace .kash-pool-balance{border-block-start:1px solid #48365c;padding-block-start:.85rem}
-.kash-workspace .kash-pending{display:flex;gap:.3rem .65rem;flex-wrap:wrap;align-items:baseline;margin:.45rem 0 .8rem;color:var(--ledger-quiet);font-size:.83rem}
-.kash-workspace .kash-pending strong{font:650 .95rem/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ledger-mark)}
-.kash-workspace .kash-pending small{font-variant-numeric:tabular-nums}
 .kash-workspace #kash-pool-earned{font:inherit;color:inherit;letter-spacing:inherit}
 .kash-workspace .kash-pool-actions{justify-content:flex-start}
 .kash-workspace .kash-pool-actions button{padding:.6rem .9rem;min-height:44px;border-radius:.6rem;border:1px solid #aa81d5;background:#281b38;color:#f5eaff;font:inherit}
@@ -117,7 +114,7 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
 .kash-workspace .kash-wallet-note{margin:0;max-width:45ch}
 .kash-workspace .kash-wallet-name{margin-block-start:.75rem}
 </style>
-</head><body data-baslsk-pass="kash">
+<style>.kash-preview-balance{margin:.75rem 0 0;color:var(--ledger-quiet);font-size:.85rem}.kash-preview-balance strong{margin-inline-start:.35rem;font-variant-numeric:tabular-nums;color:var(--ledger-mark)}#kash-pool-earned{font:inherit;color:inherit;letter-spacing:inherit}</style></head><body data-baslsk-pass="kash">
 <!-- masthead:start -->
 <header class="mast"><div class="identity"><a class="wallet-brand" href="./kash.html" aria-label="KASH wallet"><svg aria-hidden="true" viewBox="0 0 36 7" width="105" height="21" focusable="false"><path data-kash-mark="mint" fill="currentColor" shape-rendering="crispEdges" d="M0 5h11v2H0zM1 2h7v2H1zM5.5 0H11v1H5.5zM8 1h3v3H8z"/><path transform="translate(13 0)" fill="currentColor" shape-rendering="crispEdges" d="M0 0h1v1h-1zM4 0h1v1h-1zM0 1h1v1h-1zM3 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM0 5h1v1h-1zM3 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM6 6h1v1h-1zM10 6h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM12 1h1v1h-1zM12 2h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 4h1v1h-1zM16 5h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM18 0h1v1h-1zM22 0h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM18 6h1v1h-1zM22 6h1v1h-1z"/></svg></a></div><nav class="fleet-navigation" aria-label="Main navigation"><details class="company-nav"><summary>Menu</summary><ul><li><a href="../suprastition/" data-menu-brand="suprastition">SUPRASTITION</a></li><li><a href="../research/" data-menu-brand="research">Research</a></li><li><a href="../theseus/" data-menu-brand="theseus"><span class="menu-wordmark menu-wordmark-theseus">THESEUS</span></a></li><li><a href="../lab/akashk.html" data-menu-brand="akashk"><span class="menu-wordmark menu-wordmark-akashk">AKASHK</span></a></li><li><a href="../lab/alchmy.html" data-menu-brand="alchmy"><span class="menu-wordmark menu-wordmark-alchmy">ALCHMY</span></a></li><li><a href="../" data-menu-brand="plenum">Plenum</a></li><li><a href="../lab/kash.html" aria-current="page" data-menu-brand="kash"><span class="menu-wordmark menu-wordmark-kash">KASH</span></a></li><li><a href="../lab/" data-menu-brand="lab">Lab</a></li><li><a href="../plum/" data-menu-brand="plum">Plum</a></li><li><a href="../baslsk/" data-menu-brand="baslsk">BASLSK</a></li></ul></details></nav></header>
 <!-- masthead:end -->
@@ -127,10 +124,11 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
     <h2 id="kash-wallet-title" class="wallet-sr">Balance</h2>
     <p class="kash-wallet-number">0 <span>KASH</span></p>
     <p class="kash-wallet-note panel-note">Payments and transfers aren’t connected.</p>
+    <p class="kash-preview-balance">Preview balance <strong id="kash-pool-withdrawn">0.000 KASH</strong></p>
   </section>
   <section class="panel kash-pool" aria-labelledby="kash-pool-title">
     <div class="kash-pool-head"><h2 id="kash-pool-title">Universal Compute Income</h2></div>
-    <p class="panel-note">See how donating compute could earn KASH. This simulation uses sample work, not your device’s compute capacity, and does not issue real credits.</p>
+    <p class="panel-note">This preview uses sample work, not your device’s compute. The run counter includes work in progress. Disconnect adds checked earnings to the preview balance; no real KASH is issued.</p>
     <div class="kash-pool-identity">
       <code id="kash-pool-id" aria-describedby="kash-id-hint">Preparing preview ID…</code>
       <button type="button" id="kash-pool-copy" disabled>Copy hash</button>
@@ -140,13 +138,12 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
     <div class="kash-pool-grid">
       <div class="kash-pool-balance">
         <h3>Earned this run</h3>
-        <p class="kash-wallet-number"><span id="kash-pool-earned">0</span> <span>KASH</span></p>
-        <div class="kash-pending"><span>Pending sample KASH</span><strong id="kash-pool-pending">0.000</strong><small id="kash-pool-tokens">0 sample tokens</small></div>
+        <p class="kash-wallet-number"><span id="kash-pool-earned">0.000</span> <span>KASH</span></p>
         <form class="kash-pool-form" id="kash-pool-form">
           <div class="kash-pool-actions"><button type="submit" id="kash-pool-connect" disabled>Connect to pool</button></div>
         </form>
         <p class="panel-note" id="kash-pool-state" role="status">No sample device connected</p>
-        <div class="kash-pool-progress"><progress id="kash-pool-progress" max="3" value="0" aria-label="Verified sample jobs"></progress><small id="kash-pool-checked">0 / 3 jobs checked</small></div>
+        <div class="kash-pool-progress"><progress id="kash-pool-progress" max="3" value="0" aria-label="Verified sample jobs"></progress><small id="kash-pool-checked">0 jobs checked</small></div>
       </div>
       <div class="kash-pool-activity"><h3>Activity</h3><p class="panel-note" id="kash-pool-empty">Checked jobs will appear here.</p><ol id="kash-pool-activity"></ol></div>
     </div>
@@ -165,6 +162,7 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
   </details>
 </section><section class="panel" aria-labelledby="hardware">
     <h2 id="hardware">Hardware</h2>
+    <div class="row"><div class="row-copy"><h3>RYPhone</h3><p id="kash-pool-phone">Sample device · disconnected</p></div><span class="status">Preview</span></div>
     <div class="row"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M12 16v4m-4 0h8"/></svg></span><div class="row-copy"><h3>Calvin</h3><p>ALCHMY local Kompute</p></div><span class="status">Recorded run</span></div>
     <details class="disclosure"><summary>Hardware pairing status</summary><p>Web pairing isn’t connected. Calvin’s completed run does not verify ongoing uptime.</p></details>
   </section></div>
@@ -176,43 +174,25 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
 (() => {
   const byId=id=>document.getElementById('kash-pool-'+id);
   const run=byId('connect'), form=byId('form'), state=byId('state'), earned=byId('earned'), feed=byId('activity'), empty=byId('empty');
-  const meter=byId('progress'), checked=byId('checked'), wallet=byId('id');
-  const pending=byId('pending'), tokenCount=byId('tokens');
-  const SAMPLE_TPS=40, SAMPLE_TOKENS=100, SAMPLE_MS=1000*SAMPLE_TOKENS/SAMPLE_TPS;
-  let pendingFrame=0;
-  function paintPending(tokens){
-    pending.textContent=(tokens/SAMPLE_TOKENS).toFixed(3);
-    tokenCount.textContent=tokens+' / '+SAMPLE_TOKENS+' sample tokens';
-  }
-  function stopPending(){
-    cancelAnimationFrame(pendingFrame);pendingFrame=0;paintPending(0);
-  }
-  function startPending(){
-    cancelAnimationFrame(pendingFrame);
-    const start=performance.now();
-    let shown=-1;
-    function tick(now){
-      const tokens=Math.min(SAMPLE_TOKENS,Math.max(0,Math.floor((now-start)*SAMPLE_TPS/1000)));
-      if(tokens!==shown){shown=tokens;paintPending(tokens);}
-      if(tokens<SAMPLE_TOKENS&&active)pendingFrame=requestAnimationFrame(tick);
-    }
-    tick(start);
-  }
+  const meter=byId('progress'), checked=byId('checked'), wallet=byId('id'), settled=byId('withdrawn'), phone=byId('phone');
   const jobs=[['Arithmetic receipt',24,300],['Batch reconciliation',32,528],['Compute handoff',48,1176]];
-  const key='plenum.kash.device-receipts.v2';
-  let receipts=[], active=false, runId='', walletId='';
+  const key='plenum.kash.preview-ledger.v3:', rate=40, tokensPerCredit=100, jobMs=1000*tokensPerCredit/rate, historyLimit=18;
+  const previousKey='plenum.kash.device-receipts.v2:';
   const hashValid=s=>typeof s==='string' && /^[0-9a-f]{64}$/.test(s);
-  async function digest(value) {
+  let active=false,generation=0,frame=0,timer=0,device='',runId='',verified=0,balance=0,receipts=[];
+  const fmt=n=>n.toFixed(3);
+  function read(k){try{return JSON.parse(localStorage.getItem(k));}catch{return null;}}
+  function save(){try{localStorage.setItem(key+device,JSON.stringify({balance,verified,runId,receipts}));}catch{}}
+  async function digest(value){
     const bytes=new TextEncoder().encode(JSON.stringify(value));
     const result=await crypto.subtle.digest('SHA-256',bytes);
     return Array.from(new Uint8Array(result),byte=>byte.toString(16).padStart(2,'0')).join('');
   }
-  function save() {try {localStorage.setItem(key+':'+walletId,JSON.stringify(receipts));} catch {}}
-  function element(tag,text) {const e=document.createElement(tag);e.textContent=text;return e;}
-  function render() {
-    earned.textContent=String(receipts.length);
-    meter.value=receipts.length;
-    checked.textContent=receipts.length+' / '+jobs.length+' jobs checked';
+  function element(tag,value){const e=document.createElement(tag);e.textContent=value;return e;}
+  function render(){
+    earned.textContent=fmt(verified);
+    settled.textContent=fmt(balance)+' KASH';
+    checked.textContent=verified+' '+(verified===1?'job':'jobs')+' checked';
     empty.hidden=receipts.length>0;
     const open=new Set(Array.from(feed.querySelectorAll('details[open]'),d=>d.dataset.receiptHash));
     const frag=document.createDocumentFragment();
@@ -220,87 +200,89 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
       const row=element('li',''), record=element('details',''), label=element('summary','');
       record.dataset.receiptHash=r.receiptHash;
       record.open=open.has(r.receiptHash);
-      const text=element('span',r.job);
-      text.append(element('small','Target '+r.targetHash.slice(0,10)+'… · Receipt '+r.receiptHash.slice(0,10)+'…'));
-      label.append(text,element('strong','+1 KASH'));
+      const summary=element('span',r.job);
+      summary.append(element('small','Target '+r.targetHash.slice(0,10)+'… · Receipt '+r.receiptHash.slice(0,10)+'…'));
+      label.append(summary,element('strong','+1 KASH'));
       const desc=element('dl','');
       for(const [k,v] of [
-        ['Pool','Universal Compute Income · Simulation'],['Device wallet hash',r.walletId],
-        ['Run ID',r.runId],['Job',r.job],['Compute target','Sum integers 1 to '+r.input.through],
+        ['Pool','Universal Compute Income · Simulation'],['Device hash',r.walletId],
+        ['Job',r.job],['Operation','Sum integers 1 to '+r.input.through],
         ['Compute target hash',r.targetHash],['Expected',r.expected],['Observed',r.observed],['Check','Passed'],
         ['KASH earned','1 (simulation)'],['Completed (UTC)',r.completedAt],['Receipt hash',r.receiptHash]
-      ]){desc.append(element('dt',k),element('dd',String(v)));}
+      ])desc.append(element('dt',k),element('dd',String(v)));
       record.append(label,desc);row.append(record);frag.append(row);
     });
     feed.replaceChildren(frag);
   }
-  function finish(message) {
-    active=false;
-    stopPending();
-    run.disabled=false;
-    run.textContent='Connect to pool';
-    state.textContent=message;
+  function controls(){
+    run.disabled=!device;
+    run.textContent=active?'Disconnect from pool':'Connect to pool';
+    phone.textContent=active?'Sample device · contributing':'Sample device · disconnected';
   }
-  async function step() {
-    const index=receipts.length;
-    if(index>=jobs.length){finish('Contribution complete · +3 KASH in this simulation');return;}
-    const [job,n,expected]=jobs[index];
-    state.textContent='Contributing compute · '+job;
-    try {
-      const input={operation:'sum-inclusive',from:1,through:n};
-      const targetHash=await digest({schema:'kash.sample-target.v1',job,input});
-      startPending();
-      setTimeout(()=>{
-        cancelAnimationFrame(pendingFrame);pendingFrame=0;paintPending(SAMPLE_TOKENS);
-        let observed=0;
-        for(let i=1;i<=n;i++)observed+=i;
-        state.textContent='Checking result · '+job;
-        setTimeout(async()=>{
-          if(observed!==expected){finish('Check failed · no credit for this job');return;}
-          try {
-            const receipt={schema:'kash.compute-receipt.v1',mode:'simulation',walletId,runId,job,input,targetHash,expected,observed,check:'passed',creditKash:1,completedAt:new Date().toISOString()};
-            const receiptHash=await digest(receipt);
-            receipts.push({...receipt,receiptHash});
-            stopPending();
-            save();
-            render();
-            state.textContent='Result checked · +1 KASH earned';
-            setTimeout(step,850);
-          } catch {finish('Could not hash receipt · no credit for this job');}
-        },850);
-      },SAMPLE_MS);
-    } catch {finish('Could not hash compute target · no credit for this job');}
+  function stopClock(){
+    ++generation;active=false;cancelAnimationFrame(frame);clearTimeout(timer);frame=0;timer=0;meter.value=0;
   }
-  render();
-  function ready() {
-    walletId=wallet.dataset.walletId||'';
-    run.disabled=!walletId;
-    if(!walletId){state.textContent='Simulated device hash unavailable';return;}
-    try {
-      const saved=JSON.parse(localStorage.getItem(key+':'+walletId)||'[]');
-      if(Array.isArray(saved)) receipts=saved.slice(0,jobs.length).filter(r=>{
-        if(!r || !r.input || r.mode!=='simulation' || r.creditKash!==1)return false;
-        if(r.walletId!==walletId || !Number.isInteger(r.input.through))return false;
-        return hashValid(r.targetHash)&&hashValid(r.receiptHash);
-      });
-    } catch {}
+  function disconnect(){
+    stopClock();
+    const credited=verified;
+    balance+=credited;verified=0;runId='';
+    save();controls();
+    settled.textContent=fmt(balance)+' KASH';
+    earned.textContent=fmt(credited);
+    state.textContent=credited?'Disconnected · '+fmt(credited)+' KASH added to preview balance':'Disconnected · no checked work to add';
+  }
+  function step(token){
+    if(!active||token!==generation)return;
+    const index=verified,[job,n,expected]=jobs[index%jobs.length];
+    const input={operation:'sum-inclusive',from:1,through:n};
+    const start=performance.now();
+    state.textContent='Contributing sample compute · '+job;
+    function tick(now){
+      if(!active||token!==generation)return;
+      const ticks=Math.min(tokensPerCredit,Math.max(0,Math.floor((now-start)*rate/1000)));
+      earned.textContent=fmt(verified+ticks/tokensPerCredit);
+      meter.value=ticks;
+      if(ticks<tokensPerCredit)frame=requestAnimationFrame(tick);
+    }
+    tick(start);
+    timer=setTimeout(async()=>{
+      if(!active||token!==generation)return;
+      state.textContent='Checking sample result · '+job;
+      try{
+        let observed=0;for(let i=1;i<=n;i++)observed+=i;
+        if(observed!==expected)throw Error('Sample check failed');
+        const targetHash=await digest({schema:'kash.sample-target.v1',job,input});
+        if(!active||token!==generation)return;
+        const receipt={schema:'kash.compute-receipt.v1',mode:'simulation',walletId:device,runId,sequence:index+1,job,input,targetHash,expected,observed,check:'passed',creditKash:1,completedAt:new Date().toISOString()};
+        const receiptHash=await digest(receipt);
+        if(!active||token!==generation)return;
+        receipts.push({...receipt,receiptHash});receipts=receipts.slice(-historyLimit);
+        ++verified;save();render();step(token);
+      }catch{
+        if(!active||token!==generation)return;
+        stopClock();controls();render();state.textContent='Sample check failed · reconnect to resume checked work';
+      }
+    },jobMs);
+  }
+  function ready(){
+    device=wallet.dataset.walletId||'';
+    controls();if(!device){state.textContent='Simulated device hash unavailable';return;}
+    const prior=read(key+device), aged=read(previousKey+device);
+    const validCount=x=>Number.isSafeInteger(x)&&x>=0?x:0;
+    balance=validCount(prior?.balance);verified=validCount(prior?.verified);
+    runId=typeof prior?.runId==='string'?prior.runId:'';
+    receipts=(Array.isArray(prior?.receipts)?prior.receipts:Array.isArray(aged)?aged:[]).slice(-historyLimit).filter(r=>r?.input&&r.mode==='simulation'&&r.walletId===device&&hashValid(r.targetHash)&&hashValid(r.receiptHash));
     render();
-    if(receipts.length)state.textContent='Showing this device’s last simulated run';
+    if(verified)state.textContent='Preview paused · reconnect to resume checked work';
   }
-  wallet.addEventListener('kash-wallet-id-ready',ready);
+  meter.max=tokensPerCredit;
+  render();wallet.addEventListener('kash-wallet-id-ready',ready);
   if(wallet.dataset.walletId)ready();
   form.addEventListener('submit',event=>{
-    event.preventDefault();
-    if(active || !walletId)return;
-    active=true;
-    run.disabled=true;
-    run.textContent='Connected to pool';
-    runId=crypto.randomUUID();
-    receipts=[];
-    save();
-    render();
-    stopPending();
-    step();
+    event.preventDefault();if(!device)return;
+    if(active){disconnect();return;}
+    active=true;runId=runId||crypto.randomUUID();
+    controls();save();step(++generation);
   });
 })();
 </script>
