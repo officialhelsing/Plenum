@@ -140,7 +140,7 @@ ${route === 'index.html' || forms.some(f=>route===f.id+'.html') ? '  <link rel="
   <link rel="stylesheet" href="edition.css${route === 'p-vs-np.html' ? '?v=sections-1' : ''}">
   <script defer src="../scroll.js"></script>
   ${route === 'index.html' ? '<link rel="stylesheet" href="../fleet-intro.css?v=credit-4"><script defer src="../fleet-intro.js?v=terminal-3"></script>\n  ' : ''}<script defer src="journal.js?v=atlas-${route === 'papers.html' ? 'paper-order-2' : route === 'index.html' ? 'thumbs-1' : 'research-1'}"></script>${route === 'index.html' ? '\n' : ''}
-<link rel="stylesheet" href="../company-nav.css?v=fleet-header-202"><script defer src="../company-nav.js?v=2"></script></head>
+<link rel="stylesheet" href="../company-nav.css?v=fleet-division-1"><script defer src="../company-nav.js?v=2"></script></head>
 <body data-route="${route}" data-newest="${escape(latest.published)}">
   ${researchMasthead(route)}
   ${main}
