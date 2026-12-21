@@ -15,7 +15,7 @@ export function companyMenu(page) {
   const menuRoutes = [...routes, ['Research', 'research/']];
   const links = menuRoutes.map(([label, target]) => {
     const active = current === target ? ' aria-current="page"' : '';
-    const title = /^(ALCHMY|AKASHK|KASH)$/.test(label)
+    const title = /^(ALCHMY|AKASHK|KASH|THESEUS)$/.test(label)
       ? `<span class="menu-wordmark menu-wordmark-${label.toLowerCase()}">${label}</span>` : label;
     return `<li><a href="${root}${target}"${active} data-menu-brand="${label.toLowerCase()}">${title}</a></li>`;
   }).join('');
