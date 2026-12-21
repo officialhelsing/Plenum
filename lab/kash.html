@@ -169,15 +169,14 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
 <details class="activity-record" open>
     <summary><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h10a1 1 0 0 1 1 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 0 1 1-1z"/><path d="m9 11 2 2 4-4"/></svg></span><span class="row-copy"><span class="record-title">First Motion</span><time datetime="2026-12-19T16:57:59.0457881Z">Dec 19, 2026 · 16:57 UTC</time></span><span class="status">Result checked</span></summary>
     <div class="receipt-body">
-      <dl><div><dt>Runtime</dt><dd>Qwen3 14B (local)</dd></div><div><dt>Expected sum</dt><dd>237</dd></div><div><dt>Observed sum</dt><dd>237</dd></div><div><dt>KASH issued</dt><dd>0 KASH</dd></div></dl>
+      <dl><div><dt>Runtime</dt><dd>Qwen3 14B (local)</dd></div><div><dt>Hardware</dt><dd>Calvin</dd></div><div><dt>Expected sum</dt><dd>237</dd></div><div><dt>Observed sum</dt><dd>237</dd></div><div><dt>KASH issued</dt><dd>0 KASH</dd></div></dl>
       <p>A separate arithmetic check accepted the result. This receipt does not verify continuous uptime or record a settlement.</p>
       <a class="receipt-link" href="receipts/first-motion.json">Open Kompute receipt</a>
     </div>
   </details>
 </section><section class="panel" aria-labelledby="hardware">
     <h2 id="hardware">Hardware</h2>
-    <div class="row"><div class="row-copy"><h3>RYPhone</h3><p id="kash-pool-phone">Sample device · disconnected</p></div><span class="status">Preview</span></div>
-    <div class="row"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M12 16v4m-4 0h8"/></svg></span><div class="row-copy"><h3>Calvin</h3><p>ALCHMY local Kompute</p></div><span class="status">Recorded run</span></div>
+    <div class="row"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.5h2"/></svg></span><div class="row-copy"><h3>iPhone</h3><p>ALCHMY local compute</p></div><span class="status" id="kash-pool-phone">Preview · disconnected</span></div>
     <details class="disclosure"><summary>Hardware pairing status</summary><p>Web pairing isn’t connected. Calvin’s completed run does not verify ongoing uptime.</p></details>
   </section></div>
   </section>
@@ -238,7 +237,7 @@ main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;w
   function controls(){
     run.disabled=!device;
     run.textContent=active?'Disconnect from pool':'Connect to pool';
-    phone.textContent=active?'Sample device · contributing':'Sample device · disconnected';
+    phone.textContent=active?'Preview · contributing':'Preview · disconnected';
   }
   function stopClock(){
     ++generation;active=false;cancelAnimationFrame(frame);clearTimeout(timer);frame=0;timer=0;meter.value=0;
