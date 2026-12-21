@@ -45,7 +45,7 @@ html body>.mast .product-mark{color:var(--al)}
 .trace-stages summary{display:grid;grid-template-columns:1.1rem minmax(0,1fr) auto;gap:.6rem;min-height:3.7rem;align-items:center;padding:.7rem clamp(.8rem,2.7vw,1.7rem);cursor:pointer;list-style:none;font:600 .98rem/1.3 system-ui,sans-serif}
 .trace-stages summary::-webkit-details-marker{display:none}
 .trace-stages details[open],.trace-stages summary:hover{background:#251a11}
-.trace-glyph{color:var(--trace-amber)}
+.trace-glyph{inline-size:.48rem;block-size:.48rem;border:1px solid var(--trace-amber);border-radius:50%;justify-self:center}
 .trace-meta,.trace-facts dt{color:var(--trace-muted);font:.82rem/1.35 system-ui,sans-serif}
 .trace-stages details>div{padding:0 clamp(.85rem,2.7vw,1.7rem) 1.15rem calc(clamp(.8rem,2.7vw,1.7rem) + 1.7rem)}
 .trace-stages p{margin:0 0 .4rem;max-width:48ch;color:var(--trace-muted);font:400 .92rem/1.5 system-ui,sans-serif}
@@ -189,20 +189,20 @@ body[data-product-page="alchmy"] .trace-stages summary{overflow-wrap:anywhere}
   <header class="trace-bar"><h2 id="trace-title">First Motion</h2><span><i aria-hidden="true"></i> Recorded · independently checked</span></header>
   <div class="trace-body">
     <ol class="trace-stages" aria-label="First Motion stages">
-      <li><details name="first-motion-stage" open><summary><span class="trace-glyph" aria-hidden="true">↳</span><span>Candidate</span><span class="trace-meta">Local run</span></summary>
+      <li><details name="first-motion-stage" open><summary><span class="trace-glyph" aria-hidden="true"></span><span>Candidate</span><span class="trace-meta">Local run</span></summary>
         <div><p>Stock Qwen3 14B proposed a result for a small arithmetic fixture.</p><p class="trace-value">237</p></div>
       </details></li>
-      <li><details name="first-motion-stage"><summary><span class="trace-glyph" aria-hidden="true">✓</span><span>Independent check</span><span class="trace-meta">Passed</span></summary>
+      <li><details name="first-motion-stage"><summary><span class="trace-glyph" aria-hidden="true"></span><span>Independent check</span><span class="trace-meta">Passed</span></summary>
         <div><p>The deterministic checker expected 237, observed 237, and checked the response schema. It did not rely on the model’s confidence.</p></div>
       </details></li>
-      <li><details name="first-motion-stage"><summary><span class="trace-glyph" aria-hidden="true">→</span><span>Receipt</span><span class="trace-meta">Recorded</span></summary>
-        <div><p>The receipt records what ran and what passed. No settlement occurred. This example does not show a successor worker taking over.</p><a href="receipts/first-motion.json">Inspect the source receipt <span aria-hidden="true">↗</span></a></div>
+      <li><details name="first-motion-stage"><summary><span class="trace-glyph" aria-hidden="true"></span><span>Receipt</span><span class="trace-meta">Recorded</span></summary>
+        <div><p>The receipt records what ran and what passed. No settlement occurred. This example does not show a successor worker taking over.</p><a href="receipts/first-motion.json">Inspect the source receipt</a></div>
       </details></li>
     </ol>
     <aside class="trace-facts" aria-labelledby="trace-facts-title">
       <h3 id="trace-facts-title">Run facts</h3>
       <dl><div><dt>Model</dt><dd>Stock Qwen3 14B, local</dd></div><div><dt>Expected</dt><dd>237</dd></div><div><dt>Observed</dt><dd>237</dd></div><div><dt>Settlement</dt><dd>None</dd></div></dl>
-      <a href="kash.html">View the KASH activity record <span aria-hidden="true">↗</span></a>
+      <a href="kash.html">View the KASH activity record</a>
     </aside>
   </div>
 </section>
