@@ -88,7 +88,7 @@ body :is(.company-menu-panel, .company-nav) ul li > a { justify-content:flex-sta
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .company-menu-panel :is(li>a,.company-menu-close):hover { text-decoration:underline;text-underline-offset:.24em; }
+  .company-menu-panel li>a:hover { text-decoration:underline;text-underline-offset:.24em; }
   .company-menu-panel li>a:hover::after { opacity:.52; }
 }
 @media (forced-colors: active) {
@@ -97,9 +97,9 @@ body :is(.company-menu-panel, .company-nav) ul li > a { justify-content:flex-sta
 
 
 /* Preserve the original label metrics and link text, with Lab lettering painted on top. */
-.company-nav summary, .company-menu-close { text-transform:none !important; }
+.company-nav summary, .company-menu-close { text-transform:none !important; text-decoration:none; }
 .company-nav summary:focus-visible, .company-menu-panel .company-menu-close:focus-visible {
-  outline:none; text-decoration:underline; text-underline-offset:.24em;
+  outline:none; text-decoration:none; font-weight:700;
 }
 @supports (mask: url("") center / contain no-repeat) {
   @media (forced-colors: none) {
