@@ -48,13 +48,44 @@ h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:.16em 0 0;line-height:1.13;letter-s
 .wallet-name-fields{display:flex;gap:.5rem}.wallet-name-fields input,.wallet-name-fields button{border:1px solid var(--edge);border-radius:.55rem;min-height:44px;font:inherit}.wallet-name-fields input{min-width:0;flex:1;padding:.42em .6em;background:var(--bg);color:var(--fg)}.wallet-name-fields button{padding:.4em .72em;background:var(--accent);color:var(--bg);cursor:pointer}
 .wallet-name-fields :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style><link rel="stylesheet" href="../company-nav.css?v=fleet-header-202"><script defer src="../company-nav.js?v=fleet-menu-202"></script><link rel="stylesheet" href="../baslsk-sweep.css?v=pass-1">
+<style id="kash-ledger-workspace">
+main.ledger{--ledger-mark:#d3bdf6;--ledger-quiet:#bcb3c8;--ledger-rule:#41384e;width:min(76rem,100% - 2 * clamp(1rem,4.5vw,4.5rem));margin-inline:auto;min-inline-size:0;padding-block:clamp(1rem,3vw,2.6rem) 3rem}
+.ledger .ledger-bar{display:flex;justify-content:space-between;align-items:baseline;gap:.4rem .9rem;flex-wrap:wrap;margin-block-end:1rem}
+.ledger .ledger-bar p{font:650 .82rem/1.35 system-ui,sans-serif;color:var(--ledger-mark);margin:0}
+.ledger .ledger-bar nav{display:flex;gap:.6rem 1.05rem;flex-wrap:wrap}
+.ledger .ledger-bar a,.ledger .ledger-preview a{color:var(--ledger-mark);font-size:.84rem;text-underline-offset:.25em}
+.ledger .ledger-top,.ledger .ledger-streams{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(.7rem,2vw,1.3rem);align-items:start}
+.ledger .ledger-top{margin-block-end:clamp(.8rem,2.2vw,1.65rem)}
+.ledger .ledger-account,.ledger .panel{min-width:0;border:1px solid var(--ledger-rule);border-radius:.85rem;background:#121017}
+.ledger .ledger-account{background:radial-gradient(ellipse at 86% 20%,#2a1d3c 0%,#17111f 43%,#100d15 100%)}
+.ledger .ledger-name{padding:.55rem clamp(.85rem,2.7vw,1.6rem) 0}
+.ledger .ledger-name details{margin:0;max-width:24rem}
+.ledger .ledger-account .balance{margin:0;border:0;padding:clamp(.8rem,2.7vw,1.65rem);min-height:0;background:none}
+.ledger .ledger-account .amount{font-size:clamp(3.5rem,10vw,7.2rem);line-height:1;margin:.25rem 0;letter-spacing:-.085em}
+.ledger .ledger-account .amount span{font-size:.25em;letter-spacing:.025em;color:var(--ledger-mark)}
+.ledger .ledger-section-head,.ledger .ledger-preview summary{display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap}
+.ledger .ledger-section-head h2,.ledger .ledger-preview h2{font-size:1.06rem;margin:0}
+.ledger .ledger-section-head>span,.ledger .ledger-preview summary>span{color:var(--ledger-quiet);font-size:.78rem}
+.ledger .ledger-activity .receipt-body{border-inline-start:1px solid var(--ledger-rule);padding-inline-start:.8rem}
+.ledger .ledger-preview details{border-style:dashed;background:#100d15}
+.ledger .ledger-preview summary{cursor:pointer;list-style:none;min-height:36px}
+.ledger .ledger-preview summary::-webkit-details-marker{display:none}
+.ledger .ledger-preview details[open] summary{margin-bottom:.7rem}
+.ledger .ledger-preview details[open] summary>span{transform:rotate(45deg)}
+.ledger :is(a,summary,select,button,input):focus-visible{outline:2px solid var(--ledger-mark);outline-offset:4px}
+@media(max-width:46rem){.ledger .ledger-top,.ledger .ledger-streams{grid-template-columns:minmax(0,1fr)}}
+@media(forced-colors:active){.ledger :is(a,summary,select,button,input):focus-visible{outline-color:Highlight}}
+</style>
 </head><body data-baslsk-pass="kash">
 <!-- masthead:start -->
 <header class="mast"><div class="identity"><a class="wallet-brand" href="./kash.html" aria-label="KASH wallet"><svg aria-hidden="true" viewBox="0 0 36 7" width="105" height="21" focusable="false"><path data-kash-mark="mint" fill="currentColor" shape-rendering="crispEdges" d="M0 5h11v2H0zM1 2h7v2H1zM5.5 0H11v1H5.5zM8 1h3v3H8z"/><path transform="translate(13 0)" fill="currentColor" shape-rendering="crispEdges" d="M0 0h1v1h-1zM4 0h1v1h-1zM0 1h1v1h-1zM3 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM0 5h1v1h-1zM3 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM6 6h1v1h-1zM10 6h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM12 1h1v1h-1zM12 2h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 4h1v1h-1zM16 5h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM18 0h1v1h-1zM22 0h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM18 6h1v1h-1zM22 6h1v1h-1z"/></svg></a></div><nav class="fleet-navigation" aria-label="Main navigation"><details class="company-nav"><summary>Menu</summary><ul><li><a href="../suprastition/" data-menu-brand="suprastition">SUPRASTITION</a></li><li><a href="../research/" data-menu-brand="research">Research</a></li><li><a href="../theseus/" data-menu-brand="theseus"><span class="menu-wordmark menu-wordmark-theseus">THESEUS</span></a></li><li><a href="../lab/akashk.html" data-menu-brand="akashk"><span class="menu-wordmark menu-wordmark-akashk">AKASHK</span></a></li><li><a href="../lab/alchmy.html" data-menu-brand="alchmy"><span class="menu-wordmark menu-wordmark-alchmy">ALCHMY</span></a></li><li><a href="../" data-menu-brand="plenum">Plenum</a></li><li><a href="../lab/kash.html" aria-current="page" data-menu-brand="kash"><span class="menu-wordmark menu-wordmark-kash">KASH</span></a></li><li><a href="../lab/" data-menu-brand="lab">Lab</a></li><li><a href="../plum/" data-menu-brand="plum">Plum</a></li><li><a href="../baslsk/" data-menu-brand="baslsk">BASLSK</a></li></ul></details></nav></header>
 <!-- masthead:end -->
-<main class="wallet" data-kash-layout="wallet-4">
+<main class="wallet ledger" data-kash-layout="wallet-4">
 <h1 class="wallet-sr">KASH wallet</h1>
-<details class="wallet-name" id="wallet-name" hidden>
+<div class="ledger-bar"><p>The Compute Credit</p><nav aria-label="Wallet shortcuts"><a href="#activity">Checked activity</a><a href="#first-motion-preview">Simulation</a></nav></div>
+<div class="ledger-top">
+<section class="ledger-account" aria-label="Main wallet">
+<div class="ledger-name"><details class="wallet-name" id="wallet-name" hidden>
   <summary><span id="wallet-nickname">Main wallet</span><span class="wallet-name-edit">Edit name</span></summary>
   <form id="wallet-nickname-form">
     <label for="wallet-nickname-input">Wallet display name</label>
@@ -62,23 +93,23 @@ h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:.16em 0 0;line-height:1.13;letter-s
     <p>This name stays in this browser. It doesn’t create an account.</p>
   </form>
 </details>
-<p class="wallet-sr" id="wallet-name-status" role="status"></p>
-
+<p class="wallet-sr" id="wallet-name-status" role="status"></p></div>
 <section class="balance" aria-label="compute credits issued">
-  <div><p class="eyebrow">Credits issued in this pilot</p><p class="amount">0 <span>KASH</span></p><small>No transferable balance or payouts.</small></div>
-  <span class="status">Read-only pilot</span>
+  <div><p class="eyebrow">Actual issuance</p><p class="amount">0 <span>KASH</span></p><small>No transferable balance or payouts.</small></div>
+  <span class="status">Read-only</span>
 </section>
-<section class="panel" id="first-motion-preview" aria-labelledby="first-motion-preview-title">
-<h2 id="first-motion-preview-title">First Motion · Simulation</h2>
-<p><strong>+1 Test KASH</strong> to the verified compute contributor. No founder or treasury allocation.</p>
-<p class="panel-note">Preview only. Not issued, transferable, or redeemable. Actual issuance remains 0 KASH.</p>
-<p><a href="akashk.html?sort=hardest&amp;mode=simulation">Open the AKASHK simulation</a></p>
 </section>
-<nav class="wallet-actions" aria-label="Wallet shortcuts"><a href="#activity">Activity <span aria-hidden="true">↓</span></a><a href="#hardware">Hardware <span aria-hidden="true">↓</span></a></nav>
-<div class="grid wallet-grid">
-<section class="panel" aria-labelledby="activity">
-  <h2 id="activity">Activity</h2><p class="panel-note">Recorded Kompute, not payment history.</p>
-  <details class="activity-record">
+<section class="panel" aria-labelledby="hardware">
+    <h2 id="hardware">Hardware</h2>
+    <div class="row"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M12 16v4m-4 0h8"/></svg></span><div class="row-copy"><h3>Calvin</h3><p>ALCHMY local Kompute</p></div><span class="status">Recorded run</span></div>
+    <details class="disclosure"><summary>Hardware pairing status</summary><p>Web pairing isn’t connected. Calvin’s completed run does not verify ongoing uptime.</p></details>
+  </section>
+</div>
+<div class="ledger-streams">
+<section class="panel ledger-activity" aria-labelledby="activity">
+<div class="ledger-section-head"><h2 id="activity">Checked activity</h2><span>Recorded compute</span></div>
+<p class="panel-note">Independently checked work, not a payment or credit issuance.</p>
+<details class="activity-record" open>
     <summary><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h10a1 1 0 0 1 1 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 0 1 1-1z"/><path d="m9 11 2 2 4-4"/></svg></span><span class="row-copy"><span class="record-title">First Motion</span><time datetime="2026-12-19T16:57:59.0457881Z">Dec 19, 2026 · 16:57 UTC</time></span><span class="status">Result checked</span></summary>
     <div class="receipt-body">
       <dl><div><dt>Runtime</dt><dd>Qwen3 14B (local)</dd></div><div><dt>Expected sum</dt><dd>237</dd></div><div><dt>Observed sum</dt><dd>237</dd></div><div><dt>KASH issued</dt><dd>0 KASH</dd></div></dl>
@@ -87,11 +118,14 @@ h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:.16em 0 0;line-height:1.13;letter-s
     </div>
   </details>
 </section>
-<section class="panel" aria-labelledby="hardware">
-    <h2 id="hardware">Hardware</h2>
-    <div class="row"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M12 16v4m-4 0h8"/></svg></span><div class="row-copy"><h3>Calvin</h3><p>ALCHMY local Kompute</p></div><span class="status">Recorded run</span></div>
-    <details class="disclosure"><summary>Hardware pairing status</summary><p>Web pairing isn’t connected. Calvin’s completed run does not verify ongoing uptime.</p></details>
-  </section>
+<aside class="ledger-preview" aria-labelledby="first-motion-preview-title">
+<details id="first-motion-preview" class="panel">
+<summary><h2 id="first-motion-preview-title">First Motion simulation</h2><span aria-hidden="true">+</span></summary>
+<p><strong>+1 Test KASH</strong> to the verified compute contributor in this scenario. No founder or treasury allocation.</p>
+<p class="panel-note">Preview only. Nothing is issued, transferable, or redeemable. Actual issuance is 0 KASH.</p>
+<p><a href="akashk.html?sort=hardest&amp;mode=simulation">Run the AKASHK simulation <span aria-hidden="true">↗</span></a></p>
+</details>
+</aside>
 </div>
 <footer class="wallet-footer"><span>Knowledge Accounting for Shared Hardware</span><a href="open-problems.html#verified-compute">AKASHK research record ↗</a></footer>
 </main><script>
@@ -118,4 +152,5 @@ h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:.16em 0 0;line-height:1.13;letter-s
   status.textContent=persisted?'Wallet display name updated.':'Wallet display name updated for this visit only.';
  });
 })();
-</script></body></html>
+</script><script>(()=>{const p=document.getElementById('first-motion-preview');if(!p)return;function reveal(){if(location.hash==='#first-motion-preview')p.open=true;}addEventListener('hashchange',reveal);reveal();})();</script>
+</body></html>
