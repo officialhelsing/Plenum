@@ -1,62 +1,28 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#000">
-<meta name="description" content="A public architecture overview of how work moves through Plenum Lab.">
-<title>Schematics</title>
-<link rel="canonical" href="https://officialhelsing.github.io/Plenum/lab/schematics/">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Schematics</title>
 <link rel="stylesheet" href="../../masthead.css?v=cap-height-1">
-<link rel="stylesheet" href="../../company-nav.css?v=universal-mast-2">
+<link rel="stylesheet" href="../../company-nav.css?v=plain-type-1">
 <script defer src="../../company-nav.js?v=schematics-1"></script>
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;background:#000;color:#f4f4f4;font:1rem/1.5 "Helvetica Neue",Arial,sans-serif}
-main{width:min(72rem,calc(100% - clamp(2rem,9vw,8rem)));margin:0 auto 6rem}
-h1{font-size:clamp(2.8rem,9vw,7rem);font-weight:550;letter-spacing:-.075em;line-height:1;margin:clamp(1rem,5vw,4rem) 0 2.7rem}
-figure{margin:0 0 clamp(2.75rem,7vw,6rem);border-top:1px solid #343434;padding-top:1.1rem}
-figcaption{margin-bottom:1rem}
-h2{font-size:clamp(1.35rem,4vw,2.2rem);font-weight:550;letter-spacing:-.045em;margin:.25rem 0}
-.num,.step-label{font:.79rem/1.4 ui-monospace,monospace;color:#b9b9b9}
-.flow{display:grid;grid-template-columns:repeat(var(--steps,3),minmax(0,1fr));gap:1.6rem;list-style:none;padding:0;margin:0}
-.flow li{position:relative;min-width:0;min-height:7.2rem;padding:.85rem;border:1px solid #3a3a3a;background:#0b0b0b}
-.flow li:not(:last-child)::after{content:"→";position:absolute;left:calc(100% + .26rem);top:calc(50% - .75em);color:#aaa}
-.flow strong{display:block;font-size:clamp(1.05rem,2.6vw,1.35rem);overflow-wrap:anywhere}
-.flow p{margin:.25rem 0 0;color:#c9c9c9;font-size:.93rem}
-main a{color:inherit;text-underline-offset:.2em}
-@media(max-width:36rem){.flow{grid-template-columns:1fr;gap:1.3rem}.flow li{min-height:0}.flow li:not(:last-child)::after{content:"↓";left:1rem;top:100%}}
-</style>
-</head>
-<body>
-<header class="mast"><div class="identity"><a class="brand" href="../../" aria-label="Plenum home"><span class="brand-word">Plenum</span></a></div><nav class="fleet-navigation" aria-label="Main navigation"><details class="company-nav"><summary>Menu</summary><ul><li><a href="../../suprastition/" data-menu-brand="suprastition">SUPRASTITION</a></li><li><a href="../../research/" data-menu-brand="research">Research</a></li><li><a href="../../theseus/" data-menu-brand="theseus"><span class="menu-wordmark menu-wordmark-theseus">THESEUS</span></a></li><li><a href="../../lab/akashk.html" data-menu-brand="akashk"><span class="menu-wordmark menu-wordmark-akashk">AKASHK</span></a></li><li><a href="../../lab/alchmy.html" data-menu-brand="alchmy"><span class="menu-wordmark menu-wordmark-alchmy">ALCHMY</span></a></li><li><a href="../../" data-menu-brand="plenum">Plenum</a></li><li><a href="../../lab/kash.html" data-menu-brand="kash"><span class="menu-wordmark menu-wordmark-kash">KASH</span></a></li><li><a href="../../lab/" data-menu-brand="lab">Lab</a></li><li><a href="../../lab/schematics/" aria-current="page" data-menu-brand="schematics">Schematics</a></li><li><a href="../../plum/" data-menu-brand="plum">Plum</a></li></ul></details></nav></header>
-<main>
-<h1>Schematics</h1>
-<figure>
-<figcaption><span class="num">01 / 03</span><h2>From problem to checked result</h2></figcaption>
-<ol class="flow" style="--steps:4">
-<li><span class="step-label">POOL</span><strong><a href="../akashk.html">AKASHK</a></strong><p>Holds the problems and their source links.</p></li>
-<li><span class="step-label">WORK</span><strong><a href="../alchmy.html">ALCHMY</a></strong><p>Produces a candidate answer with evidence.</p></li>
-<li><span class="step-label">CHECK</span><strong>Independent checker</strong><p>Tests the result against the job’s rules.</p></li>
-<li><span class="step-label">RECORD</span><strong><a href="../kash.html">KASH</a></strong><p>Shows receipts and credit status. A test credit is not a payment.</p></li>
-</ol>
-</figure>
-<figure>
-<figcaption><span class="num">02 / 03</span><h2>How work survives a restart</h2></figcaption>
-<ol class="flow">
-<li><span class="step-label">COMPLETE</span><strong>First worker</strong><p>Finishes and independently checks one bounded task.</p></li>
-<li><span class="step-label">SAVE</span><strong>TORCH checkpoint</strong><p>Preserves evidence and what to do next.</p></li>
-<li><span class="step-label">RESUME</span><strong>Next worker</strong><p>Reads the checkpoint instead of repeating verified work.</p></li>
-</ol>
-</figure>
-<figure>
-<figcaption><span class="num">03 / 03</span><h2>What the pilot proved</h2></figcaption>
-<ol class="flow">
-<li><span class="step-label">A</span><strong>13 days</strong><p>Critical path: G → H → J.</p></li>
-<li><span class="step-label">B</span><strong>13 days</strong><p>Critical path: G → I → K.</p></li>
-<li><span class="step-label">REPLAY</span><strong>No duplicate</strong><p>Reopening the completed run added no calls or test credits. The pilot used stock Qwen; automatic wake-up was not tested end to end.</p></li>
-</ol>
-</figure>
-</main>
-</body>
-</html>
+:root{color-scheme:dark;background:#000;color:#f4f4f4;font:1rem/1.5 "Helvetica Neue",Arial,sans-serif}*{box-sizing:border-box}body{margin:0}.schematic-atlas{width:min(calc(100% - 2rem),84rem);margin:auto}.schematic-atlas > header{padding:clamp(2.5rem,8vw,6rem) 0 clamp(1.5rem,4vw,3rem)}h1{font-weight:550;font-size:clamp(2.5rem,7vw,6rem);letter-spacing:-.07em;line-height:1;margin:0 0 .5rem}p{color:#bdbdbd;margin:.75rem 0 0}figure{margin:0 0 clamp(2rem,6vw,5rem);scroll-margin-top:1rem}figcaption{margin-bottom:.7rem}figcaption span{color:#aaa;font: .78rem/1.2 ui-monospace,monospace}h2{font-size:clamp(1rem,2vw,1.45rem);margin:.35rem 0 0;font-weight:550}.sheet,img{display:block;width:100%;height:auto}.sheet:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:5px}dialog{position:fixed;padding:0;border:0;background:#080808;color:inherit;width:calc(100% - 1rem);height:calc(100% - 1rem);max-width:none;max-height:none}dialog::backdrop{background:#000d}.bar{position:sticky;top:0;z-index:1;background:#101010;padding:.45rem;display:flex;gap:.6rem}button{font:inherit;color:inherit;background:#181818;border:1px solid #777;padding:.55rem .8rem;cursor:pointer}.pan{overflow:auto;max-height:calc(100dvh - 4rem)}.pan[data-zoom="true"] img{width:max(165%,1344px);max-width:none}
+main .sheet img,dialog .pan img{filter:grayscale(100%);}.atlas-note{font-size:.86rem;color:#bdbdbd;margin-bottom:3rem}.schematic-atlas > header{padding-top:clamp(.75rem,3vw,2.6rem)}</style></head><body><header class="mast"><div class="identity"><a class="brand" href="../../" aria-label="Plenum home"><span class="brand-word">Plenum</span></a></div><nav class="fleet-navigation" aria-label="Main navigation"><details class="company-nav"><summary>Menu</summary><ul><li><a href="../../suprastition/" data-menu-brand="suprastition">SUPRASTITION</a></li><li><a href="../../research/" data-menu-brand="research">Research</a></li><li><a href="../../theseus/" data-menu-brand="theseus"><span class="menu-wordmark menu-wordmark-theseus">THESEUS</span></a></li><li><a href="../../lab/akashk.html" data-menu-brand="akashk"><span class="menu-wordmark menu-wordmark-akashk">AKASHK</span></a></li><li><a href="../../lab/alchmy.html" data-menu-brand="alchmy"><span class="menu-wordmark menu-wordmark-alchmy">ALCHMY</span></a></li><li><a href="../../" data-menu-brand="plenum">Plenum</a></li><li><a href="../../lab/kash.html" data-menu-brand="kash"><span class="menu-wordmark menu-wordmark-kash">KASH</span></a></li><li><a href="../../lab/" data-menu-brand="lab">Lab</a></li><li><a href="../../lab/schematics/" aria-current="page" data-menu-brand="schematics">Schematics</a></li><li><a href="../../plum/" data-menu-brand="plum">Plum</a></li></ul></details></nav></header><main class="schematic-atlas"><header><h1>Schematics</h1></header><figure id="sheet-01"><figcaption><span>01 / 20</span><h2>System overview</h2></figcaption><a href="sheets/01.webp" aria-label="Enlarge System overview" class="sheet"><img src="sheets/01.webp" width="1344" height="756" alt="System overview" loading="eager" decoding="async"></a></figure>
+<figure id="sheet-02"><figcaption><span>02 / 20</span><h2>Network and trust boundaries</h2></figcaption><a href="sheets/02.webp" aria-label="Enlarge Network and trust boundaries" class="sheet"><img src="sheets/02.webp" width="1344" height="756" alt="Network and trust boundaries" loading="lazy" decoding="async"></a></figure>
+<figure id="sheet-03"><figcaption><span>03 / 20</span><h2>Mailbox and branch boundaries</h2></figcaption><a href="sheets/03.webp" aria-label="Enlarge Mailbox and branch boundaries" class="sheet"><img src="sheets/03.webp" width="1344" height="756" alt="Mailbox and branch boundaries" loading="lazy" decoding="async"></a></figure>
+<figure id="sheet-04"><figcaption><span>04 / 20</span><h2>Orchestration lifecycle</h2></figcaption><a href="sheets/04.webp" aria-label="Enlarge Orchestration lifecycle" class="sheet"><img src="sheets/04.webp" width="1344" height="756" alt="Orchestration lifecycle" loading="lazy" decoding="async"></a></figure>
+<figure id="sheet-05"><figcaption><span>05 / 20</span><h2>External handoff</h2></figcaption><a href="sheets/05.webp" aria-label="Enlarge External handoff" class="sheet"><img src="sheets/05.webp" width="1344" height="756" alt="External handoff" loading="lazy" decoding="async"></a></figure>
+<figure id="sheet-06"><figcaption><span>06 / 20</span><h2>Two-worker execution</h2></figcaption><a href="sheets/06.webp" aria-label="Enlarge Two-worker execution" class="sheet"><img src="sheets/06.webp" width="1344" height="756" alt="Two-worker execution" loading="lazy" decoding="async"></a></figure>
+<figure id="sheet-07"><figcaption><span>07 / 20</span><h2>Relay milestones</h2></figcaption><a href="sheets/07.webp" aria-label="Enlarge Relay milestones" class="sheet"><img src="sheets/07.webp" width="1344" height="756" alt="Relay milestones" loading="lazy" decoding="async"></a></figure>
+<figure id="sheet-08"><figcaption><span>08 / 20</span><h2>Watcher and wake-up behavior</h2></figcaption><a href="sheets/08.webp" aria-label="Enlarge Watcher and wake-up behavior" class="sheet"><img src="sheets/08.webp" width="1344" height="756" alt="Watcher and wake-up behavior" loading="lazy" decoding="async"></a></figure>
+<figure id="sheet-09"><figcaption><span>09 / 20</span><h2>Checkpoint mirroring</h2></figcaption><a href="sheets/09.webp" aria-label="Enlarge Checkpoint mirroring" class="sheet"><img src="sheets/09.webp" width="1344" height="756" alt="Checkpoint mirroring" loading="lazy" decoding="async"></a></figure>
+<figure id="sheet-10"><figcaption><span>10 / 20</span><h2>Replay and deduplication</h2></figcaption><a href="sheets/10.webp" aria-label="Enlarge Replay and deduplication" class="sheet"><img src="sheets/10.webp" width="1344" height="756" alt="Replay and deduplication" loading="lazy" decoding="async"></a></figure>
+<figure id="sheet-11"><figcaption><span>11 / 20</span><h2>Scheduled batch execution</h2></figcaption><a href="sheets/11.webp" aria-label="Enlarge Scheduled batch execution" class="sheet"><img src="sheets/11.webp" width="1344" height="756" alt="Scheduled batch execution" loading="lazy" decoding="async"></a></figure>
+<figure id="sheet-12"><figcaption><span>12 / 20</span><h2>Stop, restart, and parking</h2></figcaption><a href="sheets/12.webp" aria-label="Enlarge Stop, restart, and parking" class="sheet"><img src="sheets/12.webp" width="1344" height="756" alt="Stop, restart, and parking" loading="lazy" decoding="async"></a></figure>
+<figure id="sheet-13"><figcaption><span>13 / 20</span><h2>Model routing</h2></figcaption><a href="sheets/13.webp" aria-label="Enlarge Model routing" class="sheet"><img src="sheets/13.webp" width="1344" height="756" alt="Model routing" loading="lazy" decoding="async"></a></figure>
+<figure id="sheet-14"><figcaption><span>14 / 20</span><h2>Evidence retrieval</h2></figcaption><a href="sheets/14.webp" aria-label="Enlarge Evidence retrieval" class="sheet"><img src="sheets/14.webp" width="1344" height="756" alt="Evidence retrieval" loading="lazy" decoding="async"></a></figure>
+<figure id="sheet-15"><figcaption><span>15 / 20</span><h2>Sandbox and telemetry</h2></figcaption><a href="sheets/15.webp" aria-label="Enlarge Sandbox and telemetry" class="sheet"><img src="sheets/15.webp" width="1344" height="756" alt="Sandbox and telemetry" loading="lazy" decoding="async"></a></figure>
+<figure id="sheet-16"><figcaption><span>16 / 20</span><h2>Budget and credit boundaries</h2></figcaption><a href="sheets/16.webp" aria-label="Enlarge Budget and credit boundaries" class="sheet"><img src="sheets/16.webp" width="1344" height="756" alt="Budget and credit boundaries" loading="lazy" decoding="async"></a></figure>
+<figure id="sheet-17"><figcaption><span>17 / 20</span><h2>Verification harness</h2></figcaption><a href="sheets/17.webp" aria-label="Enlarge Verification harness" class="sheet"><img src="sheets/17.webp" width="1344" height="756" alt="Verification harness" loading="lazy" decoding="async"></a></figure>
+<figure id="sheet-18"><figcaption><span>18 / 20</span><h2>Critical-path verification</h2></figcaption><a href="sheets/18.webp" aria-label="Enlarge Critical-path verification" class="sheet"><img src="sheets/18.webp" width="1344" height="756" alt="Critical-path verification" loading="lazy" decoding="async"></a></figure>
+<figure id="sheet-19"><figcaption><span>19 / 20</span><h2>Failure and recovery</h2></figcaption><a href="sheets/19.webp" aria-label="Enlarge Failure and recovery" class="sheet"><img src="sheets/19.webp" width="1344" height="756" alt="Failure and recovery" loading="lazy" decoding="async"></a></figure>
+<figure id="sheet-20"><figcaption><span>20 / 20</span><h2>Payload and final checks</h2></figcaption><a href="sheets/20.webp" aria-label="Enlarge Payload and final checks" class="sheet"><img src="sheets/20.webp" width="1344" height="756" alt="Payload and final checks" loading="lazy" decoding="async"></a></figure><p class="atlas-note">Architecture diagrams from an experimental pilot, not a live system-status report. Internal operational details are masked in this public copy.</p></main>
+<dialog aria-label="Expanded schematic"><div class="bar"><button type="button" id="magnify" aria-pressed="false">Zoom in</button><button type="button" id="close">Close</button></div><div class="pan"><img alt=""></div></dialog>
+<script>(()=>{const d=document.querySelector('dialog'),p=d.querySelector('.pan'),big=p.querySelector('img'),z=d.querySelector('#magnify');if(typeof d.showModal!=='function')return;function scale(on){p.dataset.zoom=String(on);z.textContent=on?'Zoom out':'Zoom in';z.setAttribute('aria-pressed',String(on));}document.querySelectorAll('a.sheet').forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();big.alt=a.firstElementChild.alt;big.src=a.href;scale(false);d.showModal();p.scrollTo(0,0);}));z.onclick=()=>scale(p.dataset.zoom!=='true');d.querySelector('#close').onclick=()=>d.close();})();</script></body></html>
