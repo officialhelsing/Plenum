@@ -52,6 +52,16 @@ body.supra-home{isolation:isolate}
 @media(prefers-reduced-motion:reduce){.supra-home .field-run,.supra-home .supra-wordfield-belt{animation:none}.supra-home .field-lane:nth-child(even)>.field-run{transform:translateX(-4em)}}
 @media(forced-colors:active){.supra-home>.supra-wordfield{display:none}}
 </style>
+<style id="supra-portrait-style">
+#supra-portrait-trigger{position:fixed;inset:0;z-index:0;border:0;padding:0;background:none;cursor:pointer}
+#supra-portrait-trigger:focus-visible{outline:2px solid var(--ink);outline-offset:-5px}
+body.supra-home main{position:relative;z-index:1;pointer-events:none}
+body.supra-home main a{pointer-events:auto}
+#supra-portrait{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow:hidden}
+#supra-portrait::backdrop{background:transparent}
+#supra-portrait button{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:none;cursor:pointer}
+#supra-portrait canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+</style>
 </head><body data-baslsk-pass="supra" class="supra-home">
 <div class="supra-wordfield" aria-hidden="true">
   <div class="supra-wordfield-belt">
@@ -81,10 +91,79 @@ body.supra-home{isolation:isolate}
   <div class="field-lane"><div class="field-run" style="--field-duration:318s;--field-phase:-159s"><span class="field-group"><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span></span><span class="field-group"><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span></span></div></div>
   </div>
 </div>
+<button id="supra-portrait-trigger" type="button" aria-label="Reveal portrait of Jesus" aria-haspopup="dialog" hidden></button>
+<dialog id="supra-portrait" aria-label="Digital portrait of Jesus"><button type="button" aria-label="Dismiss portrait"><canvas aria-hidden="true"></canvas></button></dialog>
 <main><div class="lockup">
 <h1><a href="../plum/">¿SUPRASTITION?</a></h1>
 <svg class="think-tank-note" viewBox="-35 0 327 44" role="img" aria-labelledby="think-tank-title" xmlns="http://www.w3.org/2000/svg">
 <title id="think-tank-title">a think tank</title>
 <path d="M-11 22q-6-10-14-2-10 12-3 15 8 3 16-10l1-6 3 16 M4 13q13 2 32-3M20 5l3 28 2 6 M38 6q2 16 4 32m-1-15q12-16 17-7 3 5 4 20 M69 13l.6.4m1 7 4 19 M83 22l4 16-1-8q10-17 16-6l5 14 M113 8q4 13 5 31m13-21-12 12 17 8 M150 14q14 1 38-4m-19-4 2 19 4 15 M202 24q-4-9-12-3-9 9-3 14 7 5 16-9l1-5 5 15 M218 21l4 17-1-9q8-13 14-9 4 3 7 16 M248 6l5 32m17-23-17 14 29 7"/>
 </svg>
-</div></main></body></html>
+</div></main><script id="supra-portrait-script">
+(()=>{
+ const trigger=document.getElementById('supra-portrait-trigger'),dialog=document.getElementById('supra-portrait');
+ const close=dialog.querySelector('button'),canvas=dialog.querySelector('canvas'),ctx=canvas.getContext('2d');
+ if(!ctx||typeof dialog.showModal!=='function')return;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)'),sizes=[24,32,48,40,72,96,80,144,192,288,480,720];
+ let image,loading=false,leaving=false,frame=0,timer=0,level=0;
+ function paint(step,opacity){
+  const w=dialog.clientWidth,h=dialog.clientHeight;
+  if(!w||!h)return;
+  const size=sizes[step]??Math.max(image.naturalWidth,image.naturalHeight);
+  const scale=size/(matchMedia('(max-width:48rem), (hover:none) and (pointer:coarse)').matches?Math.max(w,h):Math.min(w,h));
+  canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));
+  ctx.fillStyle='#000';ctx.fillRect(0,0,canvas.width,canvas.height);
+  const x=(canvas.width-size)/2,y=(canvas.height-size)/2;
+  ctx.drawImage(image,x,y,size,size);
+  const strength=1-step/sizes.length;
+  for(let i=0;i<Math.round(7*strength);i++){
+   const band=Math.floor(Math.random()*canvas.height),height=Math.max(1,Math.round(size*.055*Math.random()));
+   const shift=(i%2?1:-1)*Math.ceil(size*(.02+Math.random()*.13));
+   ctx.drawImage(canvas,0,band,canvas.width,height,shift,band,canvas.width,height);
+   ctx.fillStyle=i%2?'rgba(0,220,255,.15)':'rgba(255,55,95,.15)';
+   ctx.fillRect(Math.max(0,shift),band,canvas.width-Math.abs(shift),height);
+  }
+  canvas.style.opacity=String(opacity);
+ }
+ function animate(reverse){
+  cancelAnimationFrame(frame);
+  const started=performance.now(),from=level;
+  function tick(now){
+   const elapsed=(now-started)/40;
+   if(reverse&&(elapsed>from||reduced.matches)){dialog.close();return;}
+   if(!reverse&&(elapsed>=sizes.length||reduced.matches)){
+    level=sizes.length;paint(level,1);timer=setTimeout(dismiss, 1800);return;
+   }
+   level=reverse?Math.max(0,from-Math.floor(elapsed)):Math.floor(elapsed);
+   paint(level,reverse?Math.max(0,1-elapsed/(from+1)):1);
+   frame=requestAnimationFrame(tick);
+  }
+  tick(started);
+ }
+ function dismiss(){
+  if(!dialog.open||leaving)return;
+  clearTimeout(timer);leaving=true;animate(true);
+ }
+ trigger.addEventListener('click',async event=>{
+  if(loading||dialog.open)return;
+  const keyboard=event.detail===0;
+  loading=true;
+  try{
+   if(!image){
+    const next=new Image();next.src=new URL('../research/frontier-portrait.png',document.baseURI).href;
+    await next.decode();image=next;
+   }
+   if(document.querySelector('.company-menu-dialog[open]'))return;
+   leaving=false;level=0;dialog.showModal();animate(false);
+   if(!keyboard)trigger.blur();
+  }catch{ /* Leave the page usable if the portrait cannot load. */ }
+  finally{loading=false;}
+ });
+ close.addEventListener('click',dismiss);
+ dialog.addEventListener('cancel',event=>{event.preventDefault();dismiss();});
+ dialog.addEventListener('close',()=>{cancelAnimationFrame(frame);clearTimeout(timer);if(!trigger.matches(':focus-visible'))trigger.blur();});
+ addEventListener('resize',()=>{if(dialog.open&&!leaving&&level===sizes.length)paint(level,1);});
+ trigger.hidden=false;
+})();
+</script>
+</body></html>
