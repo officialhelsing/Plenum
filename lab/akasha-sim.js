@@ -16,6 +16,7 @@
  let active=false, paused=reduce.matches, rows=[], signature='', seq=0, cursor=0, interval, busy=false, last='';
  const seed='akashk-demo-v2|'+(crypto.randomUUID?.()||Date.now());
  const types=['Job queued','Proof branching','Checking','Sample receipt recorded'];
+ const stageTags=['Queued','Working','Checking','Receipt'];
  const cardSlots=4;
  const elem=(tag,value,cls)=>{const n=document.createElement(tag);if(value!==undefined)n.textContent=value;if(cls)n.className=cls;return n;};
  async function digest(kind,data){const buf=await crypto.subtle.digest(kind,enc.encode(data));return Array.from(new Uint8Array(buf),v=>v.toString(16).padStart(2,'0')).join('');}
@@ -79,16 +80,17 @@
    let view=previews.get(r.id);
    if(!view){
     const count=elem('span',undefined,'agent-count preview-agent-count'), trace=elem('div',undefined,'preview-agent-trace');
-    const working=elem('strong','Working','preview-card-working'), list=elem('ol',undefined,'preview-card-hashes');
+    const head=elem('div',undefined,'preview-card-workhead'), working=elem('strong','Working','preview-card-working'), batchHash=elem('code','Awaiting batch hash','preview-card-batch-hash'), list=elem('ol',undefined,'preview-card-hashes');
+    batchHash.setAttribute('aria-label','Sample batch hash');head.append(working,batchHash);
     list.setAttribute('aria-label','Four sample compute hashes');
     const hashes=Array.from({length:4},()=>elem('code','Awaiting sample hash','preview-card-hash'));
     for(const hash of hashes){const line=elem('li');line.append(hash);list.append(line);}
-    trace.append(working,list);
+    trace.append(head,list);
     count.dataset.cardPreview='';trace.dataset.cardPreview='';
     count.title='Sample count. Hide preview to see the reported count.';
     real.before(count);block.prepend(trace);
     r.card.setAttribute('data-card-sample','');
-    view={card:r.card,count,trace,hashes,jobs:Array(cardSlots).fill(null)};
+    view={card:r.card,count,trace,hashes,batchHash,slots:Array(cardSlots).fill(null),version:0};
     previews.set(r.id,view);
     setCardHashes(r.id,view,0);
    }
@@ -101,14 +103,22 @@
   return ['akashk.sample-compute.v1',seed,id,slot,job].join('|');
  }
  function setCardHashes(id,view,tick){
-  view.hashes.forEach((hash,slot)=>{
+  let changed=false;
+  view.hashes.forEach((_,slot)=>{
    const job=Math.floor((tick+slot*2)/(cardSlots*2));
-   if(view.jobs[slot]===job)return;
-   view.jobs[slot]=job;
-   void digest('SHA-256',cardPayload(id,slot,job)).then(value=>{
-    if(previews.get(id)===view&&view.jobs[slot]===job)hash.textContent='0x'+value;
-   }).catch(()=>{if(view.jobs[slot]===job)hash.textContent='Sample hash unavailable';});
+   if(view.slots[slot]?.job===job)return;
+   changed=true;
+   view.slots[slot]={job,value:digest('SHA-256',cardPayload(id,slot,job)).catch(()=>null)};
   });
+  if(!changed)return;
+  const version=++view.version;
+  void Promise.all(view.slots.map(x=>x.value)).then(async values=>{
+   if(values.some(value=>!value))throw Error('Sample hash unavailable');
+   const batch=await digest('SHA-256',JSON.stringify(['akashk.sample-batch.v1',id,values]));
+   if(previews.get(id)!==view||view.version!==version)return;
+   view.batchHash.textContent='0x'+batch;
+   view.hashes.forEach((hash,i)=>{hash.textContent='0x'+values[i];});
+  }).catch(()=>{if(previews.get(id)===view&&view.version===version&&view.batchHash.textContent==='Awaiting batch hash')view.batchHash.textContent='Sample batch hash unavailable';});
  }
  function drawPulse(hash){
   const node=map.querySelector('[data-map-identity="'+hash+'"] .public-map-point');
@@ -116,7 +126,7 @@
   const pulse=document.createElementNS(svgNS,'circle');
   for(const a of ['cx','cy'])pulse.setAttribute(a,node.getAttribute(a));
   pulse.setAttribute('r','8');pulse.setAttribute('class','sim-map-pulse');pulse.setAttribute('aria-hidden','true');
-  map.append(pulse);
+  node.parentElement.append(pulse);
   setTimeout(()=>pulse.remove(),1200);
  }
  async function tick(force=false){
@@ -129,7 +139,7 @@
     last=r.id;
     currentJob=r;
    }
-   const r=currentJob,n=++seq,type=types[(n-1)%types.length];
+   const r=currentJob,n=++seq,phase=(n-1)%types.length,type=types[phase];
    const [tx,nodeId]=await Promise.all([
     digest('SHA-256',seed+'|transaction|'+r.id+'|'+Math.ceil(n/types.length)),
     points.get(r.id)||digest('SHA-384','plenum.akasha.problem-agent/1\0'+r.id)
@@ -147,9 +157,11 @@
     card.activity.textContent=number.format(current)+' simulated events';
     if(!reduce.matches){const version=(stamp[r.id]||0)+1;stamp[r.id]=version;card.item.classList.add('sim-pulse-card');setTimeout(()=>{if(stamp[r.id]===version)card.item.classList.remove('sim-pulse-card')},950);}
    }
-   const row=elem('li'), title=elem('span',r.title,'sim-event-title'), badge=elem('span','Preview','sim-badge');
+   const row=elem('li'), title=elem('span',r.title,'sim-event-title'), badge=elem('span',stageTags[phase],'sim-badge');
+   badge.title='Sample job stage';
    const hash=elem('code','0x'+tx,'sim-hash');hash.title='Simulated transaction hash: 0x'+tx;
-   const kind=elem('small',type+' · job '+number.format(Math.ceil(n/types.length)));
+   const kind=elem('small','Job '+number.format(Math.ceil(n/types.length)));
+   kind.title=type;
    row.dataset.simEvent='';
    row.append(badge,title,kind,hash);feed.prepend(row);
    const samples=feed.querySelectorAll('[data-sim-event]');
@@ -179,5 +191,5 @@
  new MutationObserver(records=>{if(records.every(record=>record.target.closest?.('[data-card-preview]')))return;if(active){scan();if(!seq)void tick();}else showReportedAgents();}).observe(catalogue,{childList:true,subtree:true});
  document.addEventListener('visibilitychange',()=>{if(active&&!document.hidden){scan();refresh();}});
  const mode=new URL(location.href).searchParams.get('mode');
- if(mode==='simulation'||(verified&&mode!=='verified'))setMode(true,false);else showReportedAgents();
+ if(mode==='simulation')setMode(true,false);else showReportedAgents();
 })();
