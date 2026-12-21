@@ -20,18 +20,441 @@ h1 a{color:var(--ink);text-decoration:none}
 h1 a:focus-visible{outline:2px solid currentColor;outline-offset:.15em}
 .think-tank-note{display:block;width:clamp(8rem,39%,22rem);max-width:100%;height:auto;margin:.25rem 0 0 auto;color:light-dark(#ad0054,#f43c99);transform:rotate(-1.6deg);transform-origin:right center;overflow:visible}
 .think-tank-note path{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-/* A quiet halo around the title, not a card or a full-page texture. */
-:root{--halo-core:rgba(124,89,160,.105);--halo-edge:rgba(103,104,177,.075);--halo-line:rgba(80,55,110,.072)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--halo-core:rgba(139,100,175,.18);--halo-edge:rgba(83,105,156,.115);--halo-line:rgba(207,187,233,.104)}}
-:root[data-theme="dark"]{--halo-core:rgba(139,100,175,.18);--halo-edge:rgba(83,105,156,.115);--halo-line:rgba(207,187,233,.104)}
-main{position:relative;isolation:isolate;overflow:hidden}
-main::before,main::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
-main::before{background:radial-gradient(ellipse min(49vw,44rem) min(34vh,22rem) at 46% 49%,var(--halo-core),transparent 100%),radial-gradient(ellipse min(41vw,32rem) min(30vh,19rem) at 57% 54%,var(--halo-edge),transparent 100%)}
-main::after{background:repeating-radial-gradient(ellipse 72% 105% at 47% 54%,transparent 0 1.7rem,var(--halo-line) 1.72rem 1.77rem,transparent 1.8rem 2.55rem);mask-image:radial-gradient(ellipse min(46vw,41rem) min(30vh,19rem) at 50% 52%,transparent 18%,#000 63%,transparent 100%)}
-@media(max-width:40rem){main::before{background:radial-gradient(ellipse 63vw 13rem at 50% 50%,var(--halo-core),transparent 100%)}main::after{mask-image:radial-gradient(ellipse 66vw 13rem at 50% 51%,transparent 20%,#000 64%,transparent 100%)}}
-@media(forced-colors:active){main::before,main::after{display:none}}
+/* Sparse terminal-green code rain, with a quiet center for the title. */
+:root{--rain-ink:#267249;--rain-alpha:.31}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--rain-ink:#51cc82;--rain-alpha:.24}}
+:root[data-theme="dark"]{--rain-ink:#51cc82;--rain-alpha:.24}
+main{position:relative;isolation:isolate}
+.matrix-rain{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;user-select:none;color:var(--rain-ink);opacity:var(--rain-alpha);mask-image:radial-gradient(ellipse at 50% 50%,transparent 11%,#000 52%,#000 69%,transparent 100%)}
+.matrix-rain span{position:absolute;inset-inline-start:var(--x);inset-block-start:var(--y);font:400 clamp(.54rem,1vw,.77rem)/1.38 ui-monospace,monospace;white-space:pre;text-align:center;mask-image:linear-gradient(transparent 2%,#000 64%);animation:matrix-fall var(--speed) linear var(--phase) infinite}
+.matrix-rain b{color:inherit;font-weight:600}
+@keyframes matrix-fall{0%{transform:translateY(-5rem);opacity:0}16%{opacity:.9}82%{opacity:.9}100%{transform:translateY(12rem);opacity:0}}
+@media(max-width:40rem){.matrix-rain{mask-image:radial-gradient(ellipse at 50% 50%,transparent 10%,#000 52%,#000 76%,transparent 100%)}.matrix-rain span:nth-child(2n){display:none}}
+@media(prefers-reduced-motion:reduce){.matrix-rain span{animation:none}}
+@media(forced-colors:active){.matrix-rain{display:none}}
 </style>
-</head><body><main><div class="lockup">
+</head><body><main><div class="matrix-rain" aria-hidden="true"><span style="--x:1.7%;--y:28%;--phase:-2s;--speed:30s">1
+ケ
+ム
+ア
+カ
+オ
+イ
+1
+カ
+オ
+ス
+ウ
+1
+0
+エ
+<b>ケ</b></span><span style="--x:5.1%;--y:-5%;--phase:-21s;--speed:23s">0
+0
+0
+カ
+0
+エ
+キ
+カ
+0
+1
+<b>1</b></span><span style="--x:7.9%;--y:-13%;--phase:-11s;--speed:29s">オ
+1
+オ
+1
+シ
+1
+オ
+ム
+キ
+1
+0
+0
+ケ
+ク
+ウ
+イ
+<b>テ</b></span><span style="--x:10.4%;--y:65%;--phase:-3s;--speed:29s">0
+1
+0
+0
+シ
+イ
+0
+0
+キ
+ス
+ウ
+1
+ケ
+ク
+<b>キ</b></span><span style="--x:13.0%;--y:69%;--phase:-7s;--speed:29s">0
+エ
+オ
+1
+1
+イ
+テ
+ス
+キ
+ム
+<b>ア</b></span><span style="--x:15.9%;--y:77%;--phase:-11s;--speed:17s">キ
+1
+キ
+0
+ウ
+1
+ア
+ク
+1
+1
+<b>テ</b></span><span style="--x:18.5%;--y:77%;--phase:-19s;--speed:17s">キ
+ム
+テ
+ム
+0
+1
+キ
+ク
+キ
+1
+<b>オ</b></span><span style="--x:20.8%;--y:69%;--phase:-15s;--speed:25s">ウ
+ス
+シ
+1
+0
+ム
+0
+0
+<b>0</b></span><span style="--x:24.1%;--y:35%;--phase:-15s;--speed:17s">ア
+0
+オ
+カ
+キ
+1
+オ
+カ
+0
+コ
+0
+1
+<b>シ</b></span><span style="--x:26.3%;--y:61%;--phase:-15s;--speed:27s">ウ
+コ
+ケ
+1
+ウ
+1
+1
+ク
+0
+ス
+ケ
+1
+<b>ア</b></span><span style="--x:29.4%;--y:55%;--phase:-17s;--speed:17s">1
+ム
+ケ
+1
+ア
+ク
+テ
+ク
+ウ
+1
+ア
+ム
+0
+1
+<b>ア</b></span><span style="--x:31.8%;--y:3%;--phase:-9s;--speed:21s">0
+エ
+0
+コ
+ケ
+コ
+ケ
+ク
+<b>1</b></span><span style="--x:35.3%;--y:65%;--phase:-9s;--speed:19s">1
+カ
+1
+ス
+オ
+エ
+ウ
+1
+ウ
+エ
+シ
+0
+<b>シ</b></span><span style="--x:37.3%;--y:43%;--phase:-7s;--speed:19s">ウ
+ム
+オ
+ク
+0
+1
+キ
+ク
+キ
+コ
+シ
+エ
+ケ
+1
+ウ
+0
+<b>キ</b></span><span style="--x:40.2%;--y:9%;--phase:-3s;--speed:23s">0
+1
+0
+カ
+ウ
+1
+オ
+1
+ウ
+1
+0
+カ
+1
+エ
+ケ
+1
+<b>オ</b></span><span style="--x:42.9%;--y:63%;--phase:-15s;--speed:19s">テ
+ス
+オ
+ク
+オ
+カ
+ケ
+1
+1
+1
+<b>シ</b></span><span style="--x:45.5%;--y:63%;--phase:-23s;--speed:21s">ウ
+1
+テ
+コ
+0
+1
+テ
+コ
+ケ
+1
+ウ
+ス
+キ
+ク
+ア
+ス
+<b>キ</b></span><span style="--x:48.4%;--y:53%;--phase:-17s;--speed:27s">オ
+1
+0
+ス
+ウ
+0
+0
+カ
+<b>0</b></span><span style="--x:51.2%;--y:19%;--phase:-21s;--speed:23s">0
+カ
+ケ
+イ
+キ
+イ
+キ
+イ
+1
+コ
+オ
+コ
+0
+1
+シ
+1
+<b>シ</b></span><span style="--x:53.9%;--y:57%;--phase:-3s;--speed:19s">テ
+ク
+1
+コ
+0
+1
+ウ
+0
+テ
+ク
+<b>オ</b></span><span style="--x:56.9%;--y:-15%;--phase:-5s;--speed:27s">0
+コ
+ア
+1
+シ
+1
+オ
+コ
+テ
+カ
+オ
+0
+キ
+エ
+0
+イ
+<b>ア</b></span><span style="--x:60.0%;--y:63%;--phase:-17s;--speed:27s">1
+イ
+シ
+ス
+シ
+エ
+シ
+1
+ケ
+コ
+キ
+0
+<b>ア</b></span><span style="--x:62.3%;--y:73%;--phase:-9s;--speed:25s">0
+ス
+キ
+コ
+キ
+カ
+ウ
+0
+1
+コ
+キ
+1
+0
+カ
+<b>ア</b></span><span style="--x:65.3%;--y:45%;--phase:-5s;--speed:27s">1
+1
+ウ
+カ
+テ
+イ
+シ
+コ
+オ
+1
+0
+ク
+0
+カ
+シ
+0
+<b>ウ</b></span><span style="--x:67.4%;--y:43%;--phase:-21s;--speed:21s">ア
+ク
+0
+ク
+テ
+コ
+オ
+コ
+<b>オ</b></span><span style="--x:70.4%;--y:65%;--phase:-13s;--speed:21s">ケ
+1
+キ
+ク
+0
+1
+オ
+1
+<b>0</b></span><span style="--x:73.1%;--y:-17%;--phase:-17s;--speed:25s">0
+カ
+1
+イ
+0
+0
+ケ
+1
+0
+1
+<b>テ</b></span><span style="--x:76.1%;--y:-1%;--phase:-21s;--speed:17s">シ
+ス
+テ
+コ
+キ
+1
+0
+ス
+オ
+1
+1
+ス
+ケ
+エ
+<b>ア</b></span><span style="--x:79.0%;--y:35%;--phase:-13s;--speed:23s">テ
+ム
+テ
+1
+0
+1
+0
+イ
+<b>ケ</b></span><span style="--x:81.1%;--y:1%;--phase:-3s;--speed:21s">ウ
+イ
+0
+1
+1
+1
+ア
+エ
+0
+1
+ケ
+イ
+1
+ス
+ア
+エ
+<b>キ</b></span><span style="--x:84.7%;--y:15%;--phase:-5s;--speed:29s">1
+エ
+ア
+カ
+オ
+イ
+テ
+イ
+ア
+0
+1
+ム
+<b>ケ</b></span><span style="--x:87.4%;--y:-7%;--phase:-3s;--speed:23s">シ
+ム
+ア
+カ
+キ
+コ
+0
+イ
+ア
+ム
+シ
+カ
+ア
+1
+<b>シ</b></span><span style="--x:89.6%;--y:29%;--phase:-5s;--speed:27s">1
+エ
+テ
+0
+テ
+1
+オ
+ク
+1
+1
+<b>シ</b></span><span style="--x:92.1%;--y:-3%;--phase:-17s;--speed:21s">ケ
+1
+0
+ク
+シ
+1
+0
+カ
+<b>オ</b></span><span style="--x:94.9%;--y:19%;--phase:-13s;--speed:17s">オ
+ク
+テ
+1
+キ
+コ
+0
+1
+ウ
+ク
+ウ
+ム
+<b>テ</b></span></div><div class="lockup">
 <h1><a href="../plum/">¿SUPRASTITION?</a></h1>
 <svg class="think-tank-note" viewBox="-35 0 327 44" role="img" aria-labelledby="think-tank-title" xmlns="http://www.w3.org/2000/svg">
 <title id="think-tank-title">a think tank</title>
