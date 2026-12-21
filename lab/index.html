@@ -39,7 +39,10 @@ body.frontier-lab .lockup > a.frontier-dual-link,
 body.frontier-lab .lockup > a.frontier-dual-link:is(:link,:visited,:hover,:focus,:active){text-decoration:none!important}
 </style><noscript><style>body.frontier-lab .frontier-hero:not([data-athr="done"]) .lockup{opacity:1;visibility:visible;pointer-events:auto}</style></noscript><style id="lab-faq-style">
 .lab-faq{position:absolute;inset-inline:0;bottom:calc(100% + var(--faq-gap,clamp(12px,3dvh,28px)));z-index:2;color:#eee9e1;pointer-events:none}
-.frontier-hero:not([data-athr="done"]) .lab-faq,.lab-faq[hidden]{display:none}
+.lab-faq[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .frontier-hero[data-athr^="crossfade"] .lab-faq:not([hidden]){animation:lab-wordmark-arrive var(--lab-handoff) var(--lab-handoff-ease) both}
+}
 @media(min-height:380px){
  body.frontier-lab .frontier-hero{--faq-gap:clamp(12px,3dvh,28px);top:calc(50% + 22px + var(--faq-gap));transform:translateX(-50%)}
  body.frontier-lab .frontier-hero .frontier-film{top:calc(-22px - var(--faq-gap))}
@@ -237,14 +240,17 @@ function begin(){
 }
 function sync(){
  const clearance=hero.getBoundingClientRect().top-mast.getBoundingClientRect().bottom;
- wrap.hidden=hero.dataset.athr!=='done'||clearance<74;
+ const state=hero.dataset.athr;
+ const entering=state==='crossfade'||state==='crossfade-fallback';
+ wrap.hidden=(!entering&&state!=='done')||clearance<74;
+ wrap.inert=entering;
  if(wrap.hidden||document.hidden){if(playing)stop();return;}
  const room=Math.floor(piano.getBoundingClientRect().top-mast.getBoundingClientRect().bottom-8);
  wrap.style.setProperty('--faq-room',Math.max(0,room)+'px');
  const correctRoom=Math.floor(piano.getBoundingClientRect().top-mast.getBoundingClientRect().bottom-8);
  if(Math.abs(correctRoom-room)>1)wrap.style.setProperty('--faq-room',Math.max(0,correctRoom)+'px');
  if(reduce.matches){if(playing)stop();staticMode();return;}
- if(!playing){if(trail.dataset.static==='true'){delete trail.dataset.static;follow=false;}playing=true;later(begin,1100);}
+ if(!playing){if(trail.dataset.static==='true'){delete trail.dataset.static;follow=false;}playing=true;if(entering&&index===0&&!seen.has(entries[0].q)){show(entries[0]);}else{later(begin,1100);}}
 }
 wrap.querySelector('.lab-faq-static')?.setAttribute('aria-hidden','true');
 const observer=new ResizeObserver(sync);observer.observe(hero);observer.observe(mast);
