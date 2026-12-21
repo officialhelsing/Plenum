@@ -163,3 +163,31 @@ body .mast .identity > .wallet-brand > svg {
 
 /* Regular menu text has equal emphasis; custom wordmark artwork stays unchanged. */
 html body :is(.company-nav,.company-menu-panel) li > a:not(:has(.menu-wordmark)) { font-weight:700; }
+
+/* Keep all fleet mastheads on the same responsive grid, including Plum. */
+@media screen {
+  html body > header.mast:has(> nav.fleet-navigation) {
+    --universal-mast-inset:clamp(1.25rem,4vw,4.25rem);
+    width:min(calc(100% - 2 * var(--universal-mast-inset)),78rem);
+    margin-inline:auto;
+    min-height:6.8rem;
+    padding-block:0;
+    display:grid;
+    grid-template:"identity nav" auto / minmax(0,1fr) auto;
+    align-items:center;
+    column-gap:clamp(1rem,2.2vw,2rem);
+  }
+  html body > header.mast > .fleet-navigation { margin-inline:0; justify-self:end; }
+}
+@media screen and (max-width:40rem) {
+  html body > header.mast:has(> nav.fleet-navigation) {
+    --universal-mast-inset:clamp(.75rem,4vw,1.5rem);
+    min-height:4rem;
+    column-gap:clamp(.25rem,1.35vw,.65rem);
+  }
+}
+body > .mast .identity > .brand.plum-brand::before { content:none; }
+body > .mast .identity > .brand.plum-brand > .plum-mark {
+  display:block;inline-size:auto;block-size:var(--header-lockup-height);
+  flex:none;color:var(--purple);
+}
