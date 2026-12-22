@@ -273,3 +273,28 @@ body > .mast .brand-word > .brand-division {
 html body :is(.company-nav,.company-menu-panel) li > a,
 html body :is(.company-nav,.company-menu-panel) li > a > .menu-wordmark { text-transform:uppercase !important; }
 html body :is(.company-nav summary,.company-menu-panel .company-menu-close) { text-transform:none !important; }
+
+/* Universal Menu toggle: one intentional glyph, never a native disclosure arrow. */
+html body details.company-nav > summary {
+  display:inline-flex !important;
+  align-items:center;
+  list-style:none !important;
+  list-style-type:none !important;
+  -webkit-appearance:none !important;
+  appearance:none !important;
+}
+html body details.company-nav > summary::-webkit-details-marker { display:none !important; }
+html body details.company-nav > summary::marker { content:"" !important; font-size:0 !important; }
+html body details.company-nav > summary::before,
+html body .company-menu-panel .company-menu-close::before { content:none !important; display:none !important; }
+html body details.company-nav > summary::after {
+  content:"+" !important; content:"+" / "" !important;
+  display:inline-block !important; transform:none !important;
+  background:none !important; border:0 !important;
+}
+html body details.company-nav[open] > summary::after,
+html body .company-menu-panel .company-menu-close::after {
+  content:"−" !important; content:"−" / "" !important;
+  display:inline-block !important; transform:none !important;
+  background:none !important; border:0 !important;
+}
