@@ -104,8 +104,8 @@
  const lockup=hero.querySelector('.lockup');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let finished=false,crossfading=false,timer=0,fadeTimer=0,attempt=0;
- // ATHR preview: 20% faster media timeline; original film remains unchanged.
- const speed=1.2;
+ // ATHR preview: second 20% speed increase (1.44× original); original film remains unchanged.
+ const speed=1.44;
  video.muted=true;video.defaultMuted=true;
  video.defaultPlaybackRate=speed;video.playbackRate=speed;
  hero.style.setProperty('--lab-handoff',`${1450/speed}ms`);
