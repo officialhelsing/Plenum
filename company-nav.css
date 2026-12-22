@@ -268,3 +268,8 @@ body > .mast .brand-word > .brand-division {
   color:light-dark(#565955,#a8aaa6);
 }
 @media(forced-colors:active){body > .mast .brand-word > .brand-division{color:inherit}}
+
+/* Menu entries use uppercase; the Menu control retains its exact casing. */
+html body :is(.company-nav,.company-menu-panel) li > a,
+html body :is(.company-nav,.company-menu-panel) li > a > .menu-wordmark { text-transform:uppercase !important; }
+html body :is(.company-nav summary,.company-menu-panel .company-menu-close) { text-transform:none !important; }
