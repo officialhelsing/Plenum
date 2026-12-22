@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><style id="fleet-prepaint">html[data-fleet-preflight="1"]{background:#000!important}html[data-fleet-preflight="1"] body{visibility:hidden!important}</style><script>(()=>{const r=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)').matches)return;r.dataset.fleetPreflight='1';setTimeout(()=>{if(r.dataset.fleetPreflight==='1')r.dataset.fleetPreflight='expired'},5000)})()</script>
   <meta charset="utf-8">
   <style media="(prefers-reduced-motion: no-preference) and (forced-colors: none)">@view-transition { navigation: auto; }</style>
   <script data-base="../">// Leave all clicks, focus, downloads, scroll restoration and history to the browser.
@@ -20,7 +20,7 @@
     const transition = event.viewTransition;
     if (!transition) return;
     transition.ready.catch(() => {});
-    if (quiet.matches || location.hash === '#frontier' || root.hasAttribute('data-entrance')) {
+    if (quiet.matches || location.hash === '#frontier' || root.hasAttribute('data-entrance') || root.hasAttribute('data-fleet-preflight')) {
       transition.skipTransition();
       return;
     }
@@ -138,7 +138,7 @@
   <link rel="stylesheet" href="../atlas.css?v=caret-1">
   <link rel="stylesheet" href="edition.css">
   <script defer src="../scroll.js"></script>
-  <link rel="stylesheet" href="../fleet-intro.css?v=credit-4"><script defer src="../fleet-intro.js?v=qualifier-4"></script>
+  <link rel="stylesheet" href="../fleet-intro.css?v=prepaint-20"><script defer src="../fleet-intro.js?v=prepaint-20" onerror="document.documentElement.dataset.fleetPreflight='expired'"></script>
   <script defer src="journal.js?v=atlas-thumbs-1"></script>
 
 <link rel="stylesheet" href="../company-nav.css?v=menu-inline-1"><script defer src="../company-nav.js?v=fleet-menu-202"></script><link rel="stylesheet" href="../baslsk-sweep.css?v=pass-1">
