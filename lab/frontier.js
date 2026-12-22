@@ -104,7 +104,11 @@
  const lockup=hero.querySelector('.lockup');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let finished=false,crossfading=false,timer=0,fadeTimer=0,attempt=0;
+ // ATHR preview: 20% faster media timeline; original film remains unchanged.
+ const speed=1.2;
  video.muted=true;video.defaultMuted=true;
+ video.defaultPlaybackRate=speed;video.playbackRate=speed;
+ hero.style.setProperty('--lab-handoff',`${1450/speed}ms`);
  const stopTimer=()=>{clearTimeout(timer);timer=0;};
  const finish=()=>{if(finished)return;finished=true;stopTimer();clearTimeout(fadeTimer);video.pause();hero.dataset.athr='done';};
  const crossfade=(keepPlaying=false)=>{
@@ -129,6 +133,7 @@
   if(crossfading)return;
   if(document.hidden||document.body.dataset.fleetOpening==='1'){++attempt;stopTimer();video.pause();return;}
   if(!video.getAttribute('src'))video.src=video.dataset.src;
+  video.playbackRate=speed;
   guard();
   const thisAttempt=++attempt;
   video.play().catch(error=>{
