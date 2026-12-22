@@ -8,7 +8,7 @@
 }
  const enc=new TextEncoder(), number=new Intl.NumberFormat('en-US'), svgNS='http://www.w3.org/2000/svg';
  const toggle=root.querySelector('[data-sim-toggle]'), panel=root.querySelector('[data-sim-panel]'), pause=root.querySelector('[data-sim-pause]'), step=root.querySelector('[data-sim-step]'), cards=root.querySelector('[data-sim-cards]'), feed=root.querySelector('[data-sim-feed]'), caption=root.querySelector('[data-sim-caption]'), count=root.querySelector('[data-sim-count]');
- const reduce=matchMedia('(prefers-reduced-motion: reduce)'), points=new Map(), incidents=new Map(), cardValues=new Map();
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)'), desktop=matchMedia('(min-width: 52rem)'), points=new Map(), incidents=new Map(), cardValues=new Map();
  const stamp=Object.create(null), previews=new Map();
  const verified=feed.querySelector('[data-verified-event]');
  let sourceSignature='';
@@ -85,7 +85,7 @@
     list.setAttribute('aria-label','Four sample compute hashes');
     const hashes=Array.from({length:4},()=>elem('code','Awaiting sample hash','preview-card-hash'));
     for(const hash of hashes){const line=elem('li');line.append(hash);list.append(line);}
-    trace.append(head,list);trace.title='Sample compute hashes';
+    trace.open=desktop.matches;trace.append(head,list);trace.title='Sample compute hashes';
     count.dataset.cardPreview='';trace.dataset.cardPreview='';
     count.title='Sample count. Hide preview to see the reported count.';
     real.before(count);block.prepend(trace);

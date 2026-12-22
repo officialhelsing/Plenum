@@ -173,7 +173,7 @@
  }
  function replacePage(){
    clearTimeout(delay);controller?.abort();controller=new AbortController();seq++;count=0;next=0;clearRows();liveSignature=null;more.hidden=true;
-   const params=new URLSearchParams(settings());if(new URLSearchParams(location.search).get('mode')==='simulation')params.set('mode','simulation');if(live.checked)params.set('view','live');history.replaceState(history.state,'',location.pathname+(params.size?'?'+params:'')+location.hash);
+   const params=new URLSearchParams(settings());const mode=new URLSearchParams(location.search).get('mode');if(mode==='verified'||mode==='simulation')params.set('mode',mode);if(live.checked)params.set('view','live');history.replaceState(history.state,'',location.pathname+(params.size?'?'+params:'')+location.hash);
    for(const b of document.querySelectorAll('[data-kind]'))b.setAttribute('aria-pressed',String(b.dataset.kind===by('kind').value&&(b.dataset.kind!==''||!live.checked)));
    by('flagship').hidden=['q','field','kind'].some(k=>form.elements.namedItem(k).value.trim());
    if(live.checked){status.textContent='Checking live activity.';livePage();}else page();refreshFlagship();
@@ -188,7 +188,7 @@
  more.addEventListener('click',()=>{if(next!=null)page();});
  by('card-grid').addEventListener('click',e=>{
    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||getSelection()?.toString())return;
-   if(!(e.target instanceof Element)||e.target.closest('a,button,input,select,label'))return;
+   if(!(e.target instanceof Element)||e.target.closest('a,button,input,select,label,details'))return;
    const link=e.target.closest('.row')?.querySelector('h2 a');if(link)location.assign(link.href);
  });
  setInterval(()=>{if(live.checked&&!document.hidden){livePage();refreshFlagship();}},60000);
