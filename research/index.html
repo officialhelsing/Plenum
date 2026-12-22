@@ -141,7 +141,7 @@
   <link rel="stylesheet" href="../fleet-intro.css?v=credit-4"><script defer src="../fleet-intro.js?v=qualifier-4"></script>
   <script defer src="journal.js?v=atlas-thumbs-1"></script>
 
-<link rel="stylesheet" href="../company-nav.css?v=fleet-division-1"><script defer src="../company-nav.js?v=fleet-menu-202"></script><link rel="stylesheet" href="../baslsk-sweep.css?v=pass-1">
+<link rel="stylesheet" href="../company-nav.css?v=menu-toggle-204"><script defer src="../company-nav.js?v=fleet-menu-202"></script><link rel="stylesheet" href="../baslsk-sweep.css?v=pass-1">
 <style id="research-feuran-credit">
 .institution .format .feuran-credit a.feuran-link:is(:link,:visited,:hover,:focus-visible,:active){color:inherit;text-decoration:none;border:0;box-shadow:none;background:none;padding:0}
 .institution .format .feuran-credit a.feuran-link::before,.institution .format .feuran-credit a.feuran-link::after{content:none}
@@ -211,6 +211,23 @@
 }
 @media screen and (prefers-reduced-motion:reduce) {
   .problem-link > span:last-child,.problem-link::after { transition:none; }
+}
+</style>
+<style id="mathinstinct-first-viewport">
+@media screen {
+  /* Match the universal masthead's minimum height, not the earlier atlas value. */
+  body[data-baslsk-pass="research"] > main#main > .institution:has(.form-study) {
+    box-sizing:border-box;
+    min-block-size:calc(100vh - 6.8rem);
+    min-block-size:calc(100dvh - 6.8rem);
+    align-content:center;
+  }
+}
+@media screen and (max-width:40rem) {
+  body[data-baslsk-pass="research"] > main#main > .institution:has(.form-study) {
+    min-block-size:calc(100vh - 4rem);
+    min-block-size:calc(100dvh - 4rem);
+  }
 }
 </style>
 </head>
