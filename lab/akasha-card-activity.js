@@ -80,24 +80,35 @@
    let view=previews.get(r.id);
    if(!view){
     const count=elem('span',undefined,'agent-count preview-agent-count'), trace=elem('details',undefined,'preview-agent-trace');
-    const head=elem('summary',undefined,'preview-card-workhead'), batchHash=elem('code','Awaiting batch hash','preview-card-batch-hash'), list=elem('ol',undefined,'preview-card-hashes');
-    batchHash.setAttribute('aria-label','Sample batch hash');head.append(batchHash);
+    const head=elem('summary',undefined,'preview-card-workhead'), problemHash=elem('code','Awaiting problem hash','preview-card-problem-hash'), list=elem('ol',undefined,'preview-card-hashes');
+    problemHash.setAttribute('aria-label','Stable problem hash');head.append(problemHash);
     list.setAttribute('aria-label','Four sample compute hashes');
     const hashes=Array.from({length:4},()=>elem('code','Awaiting sample hash','preview-card-hash'));
     for(const hash of hashes){const line=elem('li');line.append(hash);list.append(line);}
     trace.open=desktop.matches;trace.append(head,list);trace.title='Sample compute hashes';
     count.dataset.cardPreview='';trace.dataset.cardPreview='';
-    count.title='Sample count. Hide preview to see the reported count.';
+    count.title='Simulated agent count';
     real.before(count);block.prepend(trace);
     r.card.setAttribute('data-card-sample','');
-    view={card:r.card,count,trace,hashes,batchHash,slots:Array(cardSlots).fill(null),version:0};
+    view={card:r.card,count,trace,hashes,problemHash,slots:Array(cardSlots).fill(null),version:0};
     previews.set(r.id,view);
+    const current=view;
+    void problemIdentity(r.id).then(value=>{
+     if(previews.get(r.id)!==current)return;
+     current.problemHash.title='0x'+value;
+     current.problemHash.textContent='0x'+value;
+    }).catch(()=>{if(previews.get(r.id)===current)current.problemHash.textContent='Problem hash unavailable';});
     setCardHashes(r.id,view,0);
    }
    const value='#Agents '+number.format(r.agents);
    if(view.count.textContent!==value&&view.base!==r.agents)view.count.textContent=value;
    view.base=r.agents;
   }
+ }
+ function problemIdentity(id){
+  let hash=points.get(id);
+  if(!hash){hash=digest('SHA-384','plenum.akasha.problem-agent/1\0'+id);points.set(id,hash);}
+  return hash;
  }
  function cardPayload(id,slot,job){
   return ['akashk.sample-compute.v1',seed,id,slot,job].join('|');
@@ -112,13 +123,11 @@
   });
   if(!changed)return;
   const version=++view.version;
-  void Promise.all(view.slots.map(x=>x.value)).then(async values=>{
+  void Promise.all(view.slots.map(x=>x.value)).then(values=>{
    if(values.some(value=>!value))throw Error('Sample hash unavailable');
-   const batch=await digest('SHA-256',JSON.stringify(['akashk.sample-batch.v1',id,values]));
    if(previews.get(id)!==view||view.version!==version)return;
-   view.batchHash.textContent='0x'+batch;
    view.hashes.forEach((hash,i)=>{hash.textContent='0x'+values[i];});
-  }).catch(()=>{if(previews.get(id)===view&&view.version===version&&view.batchHash.textContent==='Awaiting batch hash')view.batchHash.textContent='Sample batch hash unavailable';});
+  }).catch(()=>{if(previews.get(id)===view&&view.version===version)view.hashes.forEach(hash=>{if(hash.textContent==='Awaiting sample hash')hash.textContent='Sample hash unavailable';});});
  }
  function drawPulse(hash){
   const node=map.querySelector('[data-map-identity="'+hash+'"] .public-map-point');
@@ -142,10 +151,9 @@
    const r=currentJob,n=++seq,phase=(n-1)%types.length,type=types[phase];
    const [tx,nodeId]=await Promise.all([
     digest('SHA-256',seed+'|transaction|'+r.id+'|'+Math.ceil(n/types.length)),
-    points.get(r.id)||digest('SHA-384','plenum.akasha.problem-agent/1\0'+r.id)
+    problemIdentity(r.id)
    ]);
    if(!active)return;
-   points.set(r.id,nodeId);
    let rank=0;
    for(const [id,preview] of previews){
     const offset=(Number.parseInt(tx.slice(0,4),16)+rank++*37)%119-59;
