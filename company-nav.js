@@ -1,3 +1,14 @@
+/* Canonical sibling project roots; preserve query and fragment. */
+(() => {
+  for (const a of document.querySelectorAll('a[href]')) {
+    const url = new URL(a.href, document.baseURI);
+    if (url.origin !== location.origin) continue;
+    if (/^\/Plenum\/plum\/?(?:index\.html)?$/i.test(url.pathname)) url.pathname = '/Plum/';
+    else if (/^\/Plenum\/suprastition\/?(?:index\.html)?$/i.test(url.pathname)) url.pathname = '/Suprastition/';
+    else continue;
+    a.href = url.href;
+  }
+})();
 (() => {
   for (const menu of document.querySelectorAll('.company-nav')) {
     const list = menu.querySelector('ul');
