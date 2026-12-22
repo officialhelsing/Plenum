@@ -76,45 +76,20 @@
  if(!section||!catalogue||!svg)return;
  const desc=section.querySelector('[data-public-map-status]'),ns='http://www.w3.org/2000/svg',enc=new TextEncoder();
  const records=new Map(),pending=new Map(),nodes=new Map();let selected='',previous='';
- const colorKey='plenum.akasha.public-problem-colors.v1',side=164,palette=side**3;
- const colors=new Map(),reserved=new Set();let colorSave;
- function reserveSaved(raw){
-  const entries=JSON.parse(raw??'[]');
-  if(!Array.isArray(entries))return;
-  for(const pair of entries){
-   if(!Array.isArray(pair)||pair.length!==2)continue;
-   const [hash,slot]=pair;
-   if(typeof hash!=='string'||!(/^[a-f0-9]{96}$/).test(hash)||!Number.isInteger(slot)||slot<0||slot>=palette||colors.has(hash)||reserved.has(slot))continue;
-   colors.set(hash,slot);reserved.add(slot);
-  }
- }
- try{reserveSaved(sessionStorage.getItem(colorKey));}catch{}
- function flushColors(){
-  clearTimeout(colorSave);colorSave=undefined;
-  try{sessionStorage.setItem(colorKey,JSON.stringify([...colors]));}catch{}
- }
- window.addEventListener('pagehide',()=>{if(colorSave!==undefined)flushColors();});
- const hex=x=>x.toString(16).padStart(2,'0').toUpperCase();
- function rgb(slot){return '#'+hex(72+Math.floor(slot/side**2))+hex(72+Math.floor(slot/side)%side)+hex(72+slot%side);}
- async function colorFor(hash){
-  if(colors.has(hash))return rgb(colors.get(hash));
-  const digest=await crypto.subtle.digest('SHA-384',enc.encode('plenum.akasha.color/problem/1\0'+hash));
-  if(colors.has(hash))return rgb(colors.get(hash));
-  if(reserved.size>=palette)throw new Error('Problem color palette is exhausted.');
-  let slot=new DataView(digest).getUint32(0)%palette;
-  while(reserved.has(slot))slot=(slot+1)%palette;
-  colors.set(hash,slot);reserved.add(slot);
-  if(colorSave===undefined)colorSave=setTimeout(flushColors,100);
-  return rgb(slot);
- }
+ const mapColor='#A8DEED';
+ const mobile=matchMedia('(max-width:51rem)');
  try{previous=sessionStorage.getItem('plenum.akasha.public-selection.v1')||'';}catch{}
  const el=(tag,attrs={})=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));return n;};
  const points=el('g');
- const guide=el('path',{class:'public-map-guide',d:Array.from({length:17},(_,i)=>'M'+(i*70)+' 0V400').join('')+Array.from({length:9},(_,i)=>'M0 '+(i*50)+'H1120').join('')});
+ const guide=el('path',{class:'public-map-guide'});
  svg.prepend(guide,points);
+ function geometry(){return mobile.matches?{w:640,h:500,x:48,y:42}:{w:1120,h:400,x:150,y:46};}
+ function position(hash){const g=geometry();return [g.x+(g.w-2*g.x)*parseInt(hash.slice(0,8),16)/4294967295,g.y+(g.h-2*g.y)*parseInt(hash.slice(8,16),16)/4294967295];}
+ function reposition(){const g=geometry();svg.setAttribute('viewBox','0 0 '+g.w+' '+g.h);guide.setAttribute('d',Array.from({length:17},(_,i)=>'M'+(g.w*i/16)+' 0V'+g.h).join('')+Array.from({length:9},(_,i)=>'M0 '+(g.h*i/8)+'H'+g.w).join(''));for(const node of nodes.values()){const [x,y]=position(node.dataset.mapIdentity);for(const c of node.querySelectorAll('circle')){c.setAttribute('cx',x);c.setAttribute('cy',y);}const hit=node.querySelector('.public-map-hit');if(hit)hit.setAttribute('r',mobile.matches?17:12);}}
+ mobile.addEventListener('change',reposition);reposition();
  function label(){
   if(selected&&records.has(selected)){
-   const r=records.get(selected);desc.textContent=r.title+' · #'+r.hash+' · Problem color '+r.color+' · Public problem identity, not live compute.';
+   const r=records.get(selected);desc.textContent=r.title+' · #'+r.hash+' · Public problem identity, not live compute.';
   }else desc.textContent=records.size+' public problem '+(records.size===1?'identity':'identities')+' mapped';
  }
  function focus(id,scroll=false){
@@ -129,11 +104,11 @@
   const task=(async()=>{
   try{
    const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-384',enc.encode('plenum.akasha.problem-agent/1\0'+id))),v=>v.toString(16).padStart(2,'0')).join('');
-   const color=await colorFor(hash);
-   const x=24+1072*parseInt(hash.slice(0,8),16)/4294967295,y=22+356*parseInt(hash.slice(8,16),16)/4294967295;
-   const n=el('a',{href:'#public-map-status',class:'public-map-node','aria-label':title+' public problem identity, color '+color,'data-map-identity':hash,'data-problem-color':color});
-   const tooltip=el('title');tooltip.textContent=title+' · #'+hash+' · '+color;
-   n.append(tooltip,el('circle',{cx:x,cy:y,r:11,class:'public-map-hit'}),el('circle',{cx:x,cy:y,r:4,class:'public-map-point',fill:color}));
+   const color=mapColor;
+   const [x,y]=position(hash);
+   const n=el('a',{href:'#public-map-status',class:'public-map-node','aria-label':title+' public problem identity','data-map-identity':hash,'data-problem-color':color});
+   const tooltip=el('title');tooltip.textContent=title+' · #'+hash;
+   n.append(tooltip,el('circle',{cx:x,cy:y,r:mobile.matches?17:12,class:'public-map-hit'}),el('circle',{cx:x,cy:y,r:4,class:'public-map-point',fill:color}));
    n.addEventListener('click',e=>{e.preventDefault();focus(id,true);});points.append(n);records.set(id,{hash,title,color});nodes.set(id,n);
    if(previous===id&&!selected)focus(id);else label();
   }finally{pending.delete(id);}
