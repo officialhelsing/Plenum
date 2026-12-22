@@ -1,11 +1,11 @@
-.fleet-intro{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:19px;background:#000;color:#f5f4f1;transition:opacity 900ms ease;pointer-events:none}
+.fleet-intro{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:19px;background:#000;color:#f5f4f1;transition:opacity 750ms ease;pointer-events:none}
 .fleet-intro-title{position:relative;min-height:28px}
 .fleet-intro-measure,.fleet-intro-typed{display:flex;align-items:baseline;gap:.5rem;white-space:pre}
 .fleet-intro-measure{visibility:hidden}
 .fleet-intro-typed{position:absolute;inset:0 auto auto 0;height:100%}
-.fleet-intro-caret{width:.63em;height:.16em;background:currentColor;margin-left:-.35rem;margin-bottom:.14em;align-self:flex-end;animation:fleet-caret 900ms steps(1,end) infinite}
+.fleet-intro-caret{width:.63em;height:.16em;background:currentColor;margin-left:-.35rem;margin-bottom:.14em;align-self:flex-end;animation:fleet-caret 750ms steps(1,end) infinite}
 .fleet-intro-exit{opacity:0}
-body[data-fleet-opening] > :is(header,main,.lab-mark){transition:opacity 900ms ease,transform 900ms cubic-bezier(.22,1,.36,1)}
+body[data-fleet-opening] > :is(header,main,.lab-mark){transition:opacity 750ms ease,transform 750ms cubic-bezier(.22,1,.36,1)}
 body[data-fleet-opening="1"] > :is(header,main,.lab-mark){opacity:0;transform:translateY(-8px)}
 @keyframes fleet-caret{0%,56%{opacity:1}57%,100%{opacity:.18}}
 @media(prefers-reduced-motion:reduce){.fleet-intro{display:none}body[data-fleet-opening="1"] > :is(header,main,.lab-mark){opacity:1;transform:none}}
