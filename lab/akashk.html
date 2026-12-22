@@ -100,6 +100,10 @@ html body.akasha-lab-page > main{box-sizing:border-box;width:min(calc(100% - 2 *
 #compute-explorer a:not(.compute-tile){color:var(--block-ink)}
 @media(max-width:45rem){#compute-explorer .compute-blocks{grid-template-columns:minmax(0,1fr)}}
 @media(forced-colors:active){#compute-explorer .compute-block,#compute-explorer .compute-tile{background:Canvas;border-color:CanvasText}#compute-explorer .compute-tile.receipt{color:LinkText}}
+</style><style id="first-motion-display">
+#first-motion-record{display:none;margin:.85rem 0;padding:clamp(1rem,2.3vw,1.65rem);border:1px solid rgba(168,222,237,.35);border-radius:.55rem;background:#080d10;scroll-margin-top:5rem;overflow-wrap:anywhere}
+#first-motion-record:target{display:block}#first-motion-record header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}#first-motion-record h3{margin:.3rem 0 .8rem;font:600 1.35rem/1.2 system-ui,sans-serif}#first-motion-record small{color:#a8b9bf}#first-motion-record a{color:#a8deed}#first-motion-record .first-motion-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}#first-motion-record .first-motion-facts div,#first-motion-record .first-motion-proof{padding:.75rem;border:1px solid rgba(168,222,237,.2);border-radius:.3rem}#first-motion-record strong,#first-motion-record code{display:block;margin-top:.35rem;color:#a8deed}#first-motion-record code{white-space:normal;line-height:1.6}#first-motion-record p{font-size:.82rem;color:#a8b9bf}#first-motion-record .first-motion-proof{margin-top:.8rem}
+@media(max-width:35rem){#first-motion-record .first-motion-facts div{padding:.45rem}#first-motion-record .first-motion-facts strong{font-size:.9rem}}
 </style></head><body data-baslsk-pass="akashk" class="akasha-lab-page">
 <!-- masthead:start -->
 <header class="mast"><div class="identity"><a class="product-mark" href="./akashk.html" aria-label="AKASHK"><svg aria-hidden="true" viewBox="0 0 35 7" width="105" height="21" focusable="false" shape-rendering="crispEdges"><path fill="currentColor" d="M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM0 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1zM6 0h1v1h-1zM10 0h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM6 6h1v1h-1zM10 6h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM12 1h1v1h-1zM16 1h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM12 4h1v1h-1zM16 4h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM12 6h1v1h-1zM16 6h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM18 1h1v1h-1zM18 2h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 4h1v1h-1zM22 5h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM24 0h1v1h-1zM28 0h1v1h-1zM24 1h1v1h-1zM28 1h1v1h-1zM24 2h1v1h-1zM28 2h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM28 3h1v1h-1zM24 4h1v1h-1zM28 4h1v1h-1zM24 5h1v1h-1zM28 5h1v1h-1zM24 6h1v1h-1zM28 6h1v1h-1zM30 0h1v1h-1zM34 0h1v1h-1zM30 1h1v1h-1zM33 1h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM30 3h1v1h-1zM31 3h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM30 5h1v1h-1zM33 5h1v1h-1zM30 6h1v1h-1zM34 6h1v1h-1z"/></svg></a></div><nav class="fleet-navigation" aria-label="Main navigation"><details class="company-nav"><summary>Menu</summary><ul><li><a href="../suprastition/" data-menu-brand="suprastition">SUPRASTITION</a></li><li><a href="../research/" data-menu-brand="research">Research</a></li><li><a href="../theseus/" data-menu-brand="theseus"><span class="menu-wordmark menu-wordmark-theseus">THESEUS</span></a></li><li><a href="../lab/akashk.html" aria-current="page" data-menu-brand="akashk"><span class="menu-wordmark menu-wordmark-akashk">AKASHK</span></a></li><li><a href="../lab/alchmy.html" data-menu-brand="alchmy"><span class="menu-wordmark menu-wordmark-alchmy">ALCHMY</span></a></li><li><a href="../" data-menu-brand="plenum">Plenum</a></li><li><a href="../lab/kash.html" data-menu-brand="kash"><span class="menu-wordmark menu-wordmark-kash">KASH</span></a></li><li><a href="../lab/" data-menu-brand="lab">Lab</a></li><li><a href="../plum/" data-menu-brand="plum">Plum</a></li><li><a href="../baslsk/" data-menu-brand="baslsk">BASLSK</a></li></ul></details></nav></header>
@@ -130,17 +134,24 @@ html body.akasha-lab-page > main{box-sizing:border-box;width:min(calc(100% - 2 *
 <div class="compute-tiles" aria-label="Empty transaction slots"><span class="compute-tile" aria-hidden="true"></span><span class="compute-tile" aria-hidden="true"></span><span class="compute-tile" aria-hidden="true"></span><span class="compute-tile" aria-hidden="true"></span><span class="compute-tile" aria-hidden="true"></span><span class="compute-tile" aria-hidden="true"></span><span class="compute-tile" aria-hidden="true"></span><span class="compute-tile" aria-hidden="true"></span><span class="compute-tile" aria-hidden="true"></span><span class="compute-tile" aria-hidden="true"></span><span class="compute-tile" aria-hidden="true"></span><span class="compute-tile" aria-hidden="true"></span></div>
 <p>No public pending compute transactions have been published.</p></section>
 <section class="compute-block" aria-labelledby="receipt-heading"><header><h3 id="receipt-heading">Verified compute</h3><small>1 public receipt · 0 KASH issued</small></header>
-<div class="compute-tiles" aria-label="Verified receipt, not a sealed block"><a href="receipts/first-motion.json" class="compute-tile receipt">First<br>Motion</a><span class="compute-tile" aria-hidden="true"></span><span class="compute-tile" aria-hidden="true"></span><span class="compute-tile" aria-hidden="true"></span><span class="compute-tile" aria-hidden="true"></span><span class="compute-tile" aria-hidden="true"></span><span class="compute-tile" aria-hidden="true"></span><span class="compute-tile" aria-hidden="true"></span><span class="compute-tile" aria-hidden="true"></span></div>
-<p>First Motion · exact result independently checked. <a href="receipts/first-motion.json">Open receipt</a>. No public sealed block feed connected.</p></section>
-</div></section>
+<div class="compute-tiles" aria-label="Verified receipt, not a sealed block"><a href="#first-motion-record" class="compute-tile receipt" aria-label="Inspect First Motion receipt">First<br>Motion</a><span class="compute-tile" aria-hidden="true"></span><span class="compute-tile" aria-hidden="true"></span><span class="compute-tile" aria-hidden="true"></span><span class="compute-tile" aria-hidden="true"></span><span class="compute-tile" aria-hidden="true"></span><span class="compute-tile" aria-hidden="true"></span><span class="compute-tile" aria-hidden="true"></span><span class="compute-tile" aria-hidden="true"></span></div>
+<p>First Motion · exact result independently checked. <a href="#first-motion-record">Inspect receipt</a>. No public sealed block feed connected.</p></section>
+</div><section id="first-motion-record" class="first-motion-record" tabindex="-1" aria-labelledby="first-motion-title">
+<header><div><small>PUBLIC RESEARCH RECORD</small><h3 id="first-motion-title">First Motion</h3></div><a href="#compute-explorer" aria-label="Close First Motion receipt">Close ×</a></header>
+<div class="first-motion-facts"><div><small>Verification</small><strong>Passed</strong></div><div><small>Duration</small><strong>10.707 s</strong></div><div><small>KASH issued</small><strong>0</strong></div></div>
+<p>ALCHMY · Qwen3 14B local · 19 December 2026, 16:57:59 UTC</p>
+<div class="first-motion-proof"><small>Independently checked integer sum</small><code>19 + 31 + 7 + 43 + 11 + 29 + 47 + 13 + 37 = 237</code><p>Expected: 237 · Observed: 237 · Exact response schema check passed.</p></div>
+<p><small>FIRST-MOTION-20261219T165748339Z</small></p>
+<p>Recorded work, not a live session, sealed block, or payment. <a href="https://github.com/officialhelsing/Plenum/blob/main/lab/receipts/first-motion.json">View source receipt</a></p>
+</section></section>
 <div class="akasha-status">
 <section class="akasha-card" id="world-nodes" aria-labelledby="world-node-title">
 <h2 id="world-node-title">World nodes</h2><p>No public node feed connected. The site cannot confirm which nodes are online or show live connections.</p>
 </section>
-<section class="akasha-card" id="verified-compute" aria-labelledby="verified-compute-title"><h2 id="verified-compute-title">Verified compute</h2><p><strong>First Motion</strong></p><p>ALCHMY · local Qwen3 14B</p><p><time datetime="2026-12-19T16:57:59.0457881Z">2026-12-19 · 16:57:59 UTC</time> · 10.71 seconds · Exact result verified</p><p>Recorded work, not a live session or payment.</p><p><a href="receipts/first-motion.json">View the compute receipt</a></p></section>
+<section class="akasha-card" id="verified-compute" aria-labelledby="verified-compute-title"><h2 id="verified-compute-title">Verified compute</h2><p><strong>First Motion</strong></p><p>ALCHMY · local Qwen3 14B</p><p><time datetime="2026-12-19T16:57:59.0457881Z">2026-12-19 · 16:57:59 UTC</time> · 10.71 seconds · Exact result verified</p><p>Recorded work, not a live session or payment.</p><p><a href="#first-motion-record">View the compute receipt</a></p></section>
 <section class="akasha-card"><h3 class="plenum-pool-title">Catalogue index</h3><p>Browse problems from Left to Solve.</p><output data-preview-status>Waiting for public catalogue problems.</output><ol data-agent-list aria-label="Open problems in the public catalogue" tabindex="0"></ol></section>
 <section class="akasha-card"><h3 class="plenum-pool-title">Akasha <span>Explorer</span></h3><p>Preview identities are derived from public problem IDs. A hash identifies a problem agent; it is not a proof or a measure of activity.</p><form role="search"><label for="public-agent-hash">Find a previewed identity</label><div><input id="public-agent-hash" name="hash" maxlength="97" placeholder="# or hex prefix"><button type="submit">Find</button></div></form><ol data-agent-match aria-live="polite"></ol><details><summary>Verified private checkpoint</summary><p>100 identities registered and 17 local blocks recorded at the checkpoint. These are historical counts, not network uptime or live sessions.</p></details></section>
-</div></section><section id="catalogue"><div class="intro"><h2>Problems</h2><p id="scope" title="Left to Solve source count; solved entries are excluded from this catalogue view.">Mathematics catalogue · Left to Solve</p></div>
+</div></section><section id="catalogue"><div class="intro"><h2>Problems</h2><p id="scope" title="Left to Solve source count; solved entries are excluded from this catalogue view.">Mathematics catalogue · Left to Solve</p><p class="sim-qualifier">Sample activity illustrates network operation; it is not a live agent or transaction feed.</p></div>
 <form id="filters" role="search"><label class="search"><span class="sr">Search all open problems</span><input id="query" name="q" type="search" placeholder="Search open problems…" autocomplete="off"></label>
 <div class="selectors"><label>Sort<select id="sort" name="sort"><option value="famous">Most famous first</option><option value="hardest" selected>Hardest first</option><option value="easiest">Easiest first</option><option value="prize">Prize first</option><option value="active">Most active first</option></select></label><label>Field<input id="field" name="field" list="fields" placeholder="All fields" autocomplete="off"></label><label>Statement<select id="kind" name="kind"><option value="">All open problems</option><option value="open">Stated in Lean</option><option value="unformalized">Not yet in Lean</option></select></label></div>
 <datalist id="fields"><option value="Computer Science"><option value="Number Theory"><option value="Algebraic Geometry"><option value="Analysis"><option value="Combinatorics"><option value="Graph Theory"><option value="Quantum Theory"></datalist>
@@ -213,4 +224,81 @@ html body.akasha-lab-page > main{box-sizing:border-box;width:min(calc(100% - 2 *
   sync();
 })();
 </script>
-</body></html>
+<script id="akashk-catalogue-activity">;(() => {
+'use strict';
+const catalogue=document.querySelector('#card-grid'), container=document.querySelector('#catalogue');if(!catalogue||!container||!window.crypto?.subtle)return;
+ function allocation(input) {
+ const rows=[...input].sort((a,b)=>Number(b.flagship)-Number(a.flagship) || b.difficulty-a.difficulty || a.id.localeCompare(b.id));
+ return rows.map((r,i)=>({...r,agents:i<3?[80000,60000,50000][i]:i<9?30000-(i-3)*3600:9000+((i*977)%2001)}));
+}
+
+const enc=new TextEncoder(),number=new Intl.NumberFormat('en-US'),points=new Map(),previews=new Map(),cardSlots=4,desktop=matchMedia('(min-width: 52rem)');
+const seed='akashk-demo-v2|'+(crypto.randomUUID?.()||Date.now());let seq=0;
+const elem=(tag,value,cls)=>{const n=document.createElement(tag);if(value!==undefined)n.textContent=value;if(cls)n.className=cls;return n;};
+async function digest(kind,data){const buf=await crypto.subtle.digest(kind,enc.encode(data));return Array.from(new Uint8Array(buf),v=>v.toString(16).padStart(2,'0')).join('');}
+function scan(){const next=new Map();for(const c of catalogue.querySelectorAll('.row:not([hidden])')){const id=c.querySelector('[data-problem]')?.dataset.problem,link=c.querySelector('h2 a');if(!id||!link||!(/^[A-Za-z0-9_.-]{1,500}$/.test(id)))continue;const value=c.querySelector('.rank')?.textContent.match(/(\d+(?:\.\d+)?)\s*\/\s*100/);next.set(id,{id,title:link.textContent.trim()||id,flagship:c.id==='flagship',difficulty:value?+value[1]:0,card:c});if(next.size===100)break;}syncPreviews(allocation([...next.values()]));}
+ function syncPreviews(sorted){
+  for(const [id,item] of previews){
+   if(!sorted.some(r=>r.id===id&&r.card===item.card)){item.card.removeAttribute('data-card-sample');item.count.remove();item.trace.remove();previews.delete(id);}
+  }
+  for(const r of sorted){
+   const real=r.card.querySelector('.agent-count:not(.preview-agent-count)'), block=r.card.querySelector('.trace-block');
+   if(!real||!block)continue;
+   let view=previews.get(r.id);
+   if(!view){
+    const count=elem('span',undefined,'agent-count preview-agent-count'), trace=elem('details',undefined,'preview-agent-trace');
+    const head=elem('summary',undefined,'preview-card-workhead'), problemHash=elem('code','Awaiting problem hash','preview-card-problem-hash'), list=elem('ol',undefined,'preview-card-hashes');
+    problemHash.setAttribute('aria-label','Stable problem hash');head.append(problemHash);head.title='Stable problem identity (not an activity receipt)';
+    list.setAttribute('aria-label','Four sample compute hashes');
+    const hashes=Array.from({length:4},()=>elem('code','Awaiting sample hash','preview-card-hash'));
+    for(const hash of hashes){const line=elem('li');line.append(hash);list.append(line);}
+    trace.open=true;trace.append(head,list);trace.title='Illustrative compute hashes, not live transactions';
+    count.dataset.cardPreview='';trace.dataset.cardPreview='';
+    count.title='Simulated agent count';
+    real.before(count);block.prepend(trace);
+    r.card.setAttribute('data-card-sample','');
+    view={card:r.card,count,trace,hashes,problemHash,slots:Array(cardSlots).fill(null),version:0};
+    previews.set(r.id,view);
+    const current=view;
+    void problemIdentity(r.id).then(value=>{
+     if(previews.get(r.id)!==current)return;
+     current.problemHash.title='0x'+value;
+     current.problemHash.textContent='0x'+value;
+    }).catch(()=>{if(previews.get(r.id)===current)current.problemHash.textContent='Problem hash unavailable';});
+    setCardHashes(r.id,view,0);
+   }
+   const value='#Agents '+number.format(r.agents)+' sample';
+   if(view.count.textContent!==value&&view.base!==r.agents)view.count.textContent=value;
+   view.base=r.agents;
+  }
+ }
+ function problemIdentity(id){
+  let hash=points.get(id);
+  if(!hash){hash=digest('SHA-384','plenum.akasha.problem-agent/1\0'+id);points.set(id,hash);}
+  return hash;
+ }
+ function cardPayload(id,slot,job){
+  return ['akashk.sample-compute.v1',seed,id,slot,job].join('|');
+ }
+ function setCardHashes(id,view,tick){
+  let changed=false;
+  view.hashes.forEach((_,slot)=>{
+   const job=Math.floor((tick+slot*2)/(cardSlots*2));
+   if(view.slots[slot]?.job===job)return;
+   changed=true;
+   view.slots[slot]={job,value:digest('SHA-256',cardPayload(id,slot,job)).catch(()=>null)};
+  });
+  if(!changed)return;
+  const version=++view.version;
+  void Promise.all(view.slots.map(x=>x.value)).then(values=>{
+   if(values.some(value=>!value))throw Error('Sample hash unavailable');
+   if(previews.get(id)!==view||view.version!==version)return;
+   view.hashes.forEach((hash,i)=>{hash.textContent='0x'+values[i];});
+  }).catch(()=>{if(previews.get(id)===view&&view.version===version)view.hashes.forEach(hash=>{if(hash.textContent==='Awaiting sample hash')hash.textContent='Sample hash unavailable';});});
+ }
+
+function tick(){if(document.hidden)return;let rank=0;const n=++seq;for(const [id,view] of previews){const offset=((n*43+rank++*37)%119)-59;view.count.textContent='#Agents '+number.format(view.base+offset)+' sample';setCardHashes(id,view,n+rank);}}
+container.setAttribute('data-catalogue-preview','');
+new MutationObserver(records=>{if(records.every(r=>r.target.closest?.('[data-card-preview]')))return;scan();}).observe(catalogue,{childList:true,subtree:true});
+scan();setInterval(tick,850);
+})();</script></body></html>
