@@ -182,7 +182,7 @@ html body :is(.company-nav,.company-menu-panel) li > a > .menu-wordmark::after {
 @media screen {
   html body > header.mast:has(> nav.fleet-navigation) {
     --universal-mast-inset:clamp(1.25rem,4vw,4.25rem);
-    width:min(calc(100% - 2 * var(--universal-mast-inset)),78rem);
+    width:min(calc(100% - 2 * var(--universal-mast-inset)),89rem);
     margin-inline:auto;
     min-height:6.8rem;
     padding-block:0;
