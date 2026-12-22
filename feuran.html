@@ -96,7 +96,7 @@
 <script type="module" src="feuran.js?v=angel-home-3"></script>
 <script type="module" src="feuran-dust.js?v=3"></script>
 <link rel="stylesheet" href="atlas.css?v=caret-1">
-<link rel="stylesheet" href="./company-nav.css?v=fleet-header-202"><script defer src="./company-nav.js?v=fleet-menu-202"></script><link rel="stylesheet" href="baslsk-sweep.css?v=pass-1">
+<link rel="stylesheet" href="./company-nav.css?v=menu-toggle-204"><script defer src="./company-nav.js?v=fleet-menu-202"></script><link rel="stylesheet" href="baslsk-sweep.css?v=pass-1">
 <style id="feuran-os-title">
 .mast .identity > .feuran-wordmark{margin:0;font:650 clamp(1.28rem,4.9vw,2.25rem)/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.005em}
 body main.torus:has(.feuran) > article{container-type:inline-size;width:100%;min-width:0}
@@ -104,6 +104,31 @@ body main.torus:has(.feuran) h1.feuran-os-title{font:650 min(2.6cqi,1.3rem)/1.15
 @media (forced-colors:none){
  body main.torus:has(.feuran) h1.feuran-os-title{color:#fff;-webkit-text-fill-color:currentColor;background:none;text-shadow:none}
  :root[data-theme="light"] body main.torus:has(.feuran) h1.feuran-os-title{color:#111}
+}
+</style>
+<style id="feuran-viewport-lock">
+@media screen {
+  html:has(> body[data-baslsk-pass="feuran"]) {
+    block-size:100%;
+    overflow:hidden;
+    overscroll-behavior:none;
+    scrollbar-gutter:auto;
+  }
+  body[data-baslsk-pass="feuran"] {
+    display:grid;
+    grid-template-rows:auto minmax(0,1fr);
+    block-size:100vh;
+    block-size:100dvh;
+    overflow:hidden;
+    overscroll-behavior:none;
+  }
+  body[data-baslsk-pass="feuran"] > header.mast {grid-row:1}
+  body[data-baslsk-pass="feuran"] > main#main.torus:has(.feuran) {
+    grid-row:2;
+    min-block-size:0;
+    block-size:100%;
+    align-content:center;
+  }
 }
 </style>
 </head><body data-baslsk-pass="feuran">
