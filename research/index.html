@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><style id="fleet-step-prepaint">html[data-fleet-step="incoming"]{background:#050505!important;color-scheme:dark!important}html[data-fleet-step="incoming"] body{visibility:hidden!important}</style><script>(()=>{try{const u=new URL(location.href);u.searchParams.delete('fleetstep');const m=JSON.parse(sessionStorage.getItem('plenum-fleet-native-v4')||'null'),r=document.documentElement;if(m&&m.to===u.pathname+u.search&&Date.now()-m.at<10000&&!matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)').matches){r.dataset.fleetStep='incoming';setTimeout(()=>{if(r.dataset.fleetStep==='incoming')delete r.dataset.fleetStep},2200)}}catch{}})()</script><script src="/Plenum/fleet-step.js?v=6"></script><script defer src="/Plenum/fleet-brand.js?v=2"></script><style id="fleet-prepaint">html[data-fleet-preflight="1"]{background:#000!important}html[data-fleet-preflight="1"] body{visibility:hidden!important}</style><script>(()=>{const r=document.documentElement;if(r.dataset.fleetStep==="incoming"){r.dataset.fleetPreflight="expired";return}if(r.hasAttribute('data-feuran-route')||new URLSearchParams(location.search).get('from')==='feuran'){r.dataset.fleetPreflight='expired';return}if(matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)').matches)return;r.dataset.fleetPreflight='1';setTimeout(()=>{if(r.dataset.fleetPreflight==='1')r.dataset.fleetPreflight='expired'},5000)})()</script>
+<head><style id="fleet-step-prepaint">html[data-fleet-step="incoming"]{background:#050505!important;color-scheme:dark!important}html[data-fleet-step="incoming"] body{visibility:hidden!important}</style><script>(()=>{try{const u=new URL(location.href);u.searchParams.delete('fleetstep');const m=JSON.parse(sessionStorage.getItem('plenum-fleet-native-v4')||'null'),r=document.documentElement;if(m&&m.to===u.pathname+u.search&&Date.now()-m.at<10000&&!matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)').matches){r.dataset.fleetStep='incoming';setTimeout(()=>{if(r.dataset.fleetStep==='incoming')delete r.dataset.fleetStep},2200)}}catch{}})()</script><script src="/Plenum/fleet-step.js?v=6"></script><script defer src="/Plenum/fleet-brand.js?v=2"></script>
   <meta charset="utf-8">
   <style media="(prefers-reduced-motion: no-preference) and (forced-colors: none)">@view-transition { navigation: none; }</style>
   <script data-base="../">// Leave all clicks, focus, downloads, scroll restoration and history to the browser.
@@ -20,7 +20,7 @@
     const transition = event.viewTransition;
     if (!transition) return;
     transition.ready.catch(() => {});
-    if (root.hasAttribute('data-feuran-route') || quiet.matches || location.hash === '#frontier' || root.hasAttribute('data-entrance') || root.dataset.fleetPreflight === '1') {
+    if (root.hasAttribute('data-feuran-route') || quiet.matches || location.hash === '#frontier' || root.hasAttribute('data-entrance')) {
       transition.skipTransition();
       return;
     }
@@ -139,7 +139,7 @@
   <link rel="stylesheet" href="../atlas.css?v=caret-1">
   <link rel="stylesheet" href="edition.css">
   <script defer src="../scroll.js"></script>
-  <link rel="stylesheet" href="../fleet-intro.css?v=prepaint-20"><script defer src="../fleet-intro.js?v=prepaint-20" onerror="document.documentElement.dataset.fleetPreflight='expired'"></script>
+  
   <script defer src="journal.js?v=atlas-thumbs-1"></script>
 
 <link rel="stylesheet" href="../company-nav.css?v=caret-free-1"><script defer src="../company-nav.js?v=fleet-menu-202"></script><link rel="stylesheet" href="../baslsk-sweep.css?v=pass-1">
