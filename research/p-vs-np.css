@@ -243,3 +243,9 @@
 
 /* Use spacing, not section rules, on the P versus NP reading page. */
 .problem .problem-section,.problem .monographs,.problem .problem-note,.problem .reasoning li,.problem .contents{border-block:0!important}
+
+/* The Meta: separate research arcs, same book dimensions and responsive grid. */
+.monographs .saga-heading{font-size:clamp(1.45rem,2.2vw,2.1rem);line-height:1.2;letter-spacing:-.035em;font-weight:400;color:var(--ink);margin:clamp(1.8rem,3.35vw,3.4rem) 0 0}
+.monographs .saga-next{margin-top:clamp(3.7rem,6vw,6.3rem)}
+.monographs .saga-heading+.series-about{margin-top:.65rem}
+.bcr-volumes li .book{--cloth:#233346;--thread:#d0e5f5}
