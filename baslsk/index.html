@@ -83,7 +83,6 @@ section[aria-labelledby="basilisk-title"]>div{grid-column:2;grid-row:1}
 </style><style id="baslsk-policy-heading">#policy-title{max-width:none;text-wrap:balance}</style><style id="baslsk-even-rhythm">
 #gate-title,#basilisk-title{font-size:clamp(1.45rem,4vw,2.375rem);max-width:none;line-height:1.12;letter-spacing:-.045em;text-wrap:balance;margin:0 0 .75rem}
 @media (width > 48rem){
-#policy-title,#policy>.baslsk-description{text-align:right;margin-inline-start:auto}
 #policy>.baslsk-rules{text-align:left}
 .baslsk-split[aria-labelledby="gate-title"],.baslsk-split[aria-labelledby="basilisk-title"]{align-items:stretch}
 section[aria-labelledby="gate-title"]>div,section[aria-labelledby="basilisk-title"]>div{display:flex;flex-direction:column;justify-content:center;min-width:0;container-type:inline-size}
@@ -91,6 +90,18 @@ section[aria-labelledby="gate-title"]>div,section[aria-labelledby="basilisk-titl
 section[aria-labelledby="gate-title"] .baslsk-summary,section[aria-labelledby="basilisk-title"] .baslsk-close{margin-block-end:0}
 section[aria-labelledby="gate-title"]>.baslsk-log,section[aria-labelledby="basilisk-title"]>.baslsk-log{display:flex;flex-direction:column;justify-content:center}
 }
+</style><style id="baslsk-policy-card">
+#policy{border:1px solid var(--baslsk-line);border-radius:1.15rem;background:#080e0ad9;padding:clamp(1.4rem,4vw,3.5rem);margin-block:clamp(1.5rem,4vw,3.5rem);scroll-margin-block-start:5rem}
+#policy-title,#policy>.baslsk-description{text-align:left;margin-inline-start:0}
+#policy-title{font-size:clamp(1.8rem,3.4vw,3.5rem);max-width:none;margin-block-end:.85rem;line-height:1.08}
+#policy>.baslsk-description{max-width:65ch;margin-block-end:0}
+#policy>.baslsk-rules{margin-block-start:clamp(1.5rem,3vw,2.5rem);padding-block-start:clamp(1rem,2vw,1.6rem);border-top:1px solid var(--baslsk-line);gap:clamp(1.25rem,3vw,3rem);text-align:left}
+#policy .baslsk-rules li{padding:0;min-width:0}
+#policy .baslsk-rules h3{margin-block-start:.65rem}
+#policy .baslsk-rules p{max-width:none}
+@media(max-width:48rem){#policy>.baslsk-rules{gap:1.4rem}#policy .baslsk-rules p{max-width:52ch}}
+html[data-theme="light"] #policy{background:#f4f0e9e6}
+@media(forced-colors:active){#policy{border-color:CanvasText;background:Canvas}}
 </style></head>
 <body><div class="fleet-skin-field" aria-hidden="true"></div><header class="mast"><div class="identity"><a class="product-mark baslsk-mark" href="./" aria-label="BASLSK"><svg aria-hidden="true" viewBox="0 0 35 7" width="105" height="21" focusable="false" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM0 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM6 6h1v1h-1zM10 6h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM12 1h1v1h-1zM12 2h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 4h1v1h-1zM16 5h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM18 0h1v1h-1zM18 1h1v1h-1zM18 2h1v1h-1zM18 3h1v1h-1zM18 4h1v1h-1zM18 5h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM24 1h1v1h-1zM24 2h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM28 4h1v1h-1zM28 5h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM30 0h1v1h-1zM34 0h1v1h-1zM30 1h1v1h-1zM33 1h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM30 3h1v1h-1zM31 3h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM30 5h1v1h-1zM33 5h1v1h-1zM30 6h1v1h-1zM34 6h1v1h-1z"/></svg></a></div><nav class="fleet-navigation" aria-label="Main navigation"><details class="company-nav"><summary>Menu</summary><ul><li><a href="../suprastition/" data-menu-brand="suprastition">SUPRASTITION</a></li><li><a href="../theseus/" data-menu-brand="theseus"><span class="menu-wordmark menu-wordmark-theseus">THESEUS</span></a></li><li><a href="./" aria-current="page" data-menu-brand="baslsk">BASLSK</a></li><li><a href="../lab/akashk.html" data-menu-brand="akashk"><span class="menu-wordmark menu-wordmark-akashk">AKASHK</span></a></li><li><a href="../lab/alchmy.html" data-menu-brand="alchmy"><span class="menu-wordmark menu-wordmark-alchmy">ALCHMY</span></a></li><li><a href="/EMBR/" data-menu-brand="embr">EMBR</a></li><li><a href="../" data-menu-brand="plenum">Plenum</a></li><li><a href="../lab/kash.html" data-menu-brand="kash"><span class="menu-wordmark menu-wordmark-kash">KASH</span></a></li><li><a href="../lab/" data-menu-brand="lab">Lab</a></li><li><a href="../plum/" data-menu-brand="plum">Plum</a></li><li><a href="../research/" data-menu-brand="research">Research</a></li></ul></details></nav></header>
 <main class="baslsk-main">
