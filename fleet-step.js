@@ -14,6 +14,11 @@
  .fleet-step-overlay::before,.fleet-step-overlay::after{content:"";position:absolute;left:0;right:0;height:50.25%;background:#050505;will-change:transform}
  .fleet-step-overlay::before{top:0;box-shadow:0 8px 22px #0002}
  .fleet-step-overlay::after{bottom:0;box-shadow:0 -8px 22px #0002}
+ .fleet-step-overlay .aperture-texture{position:absolute;top:50%;left:0;right:0;pointer-events:none;white-space:nowrap;overflow:hidden;font:500 7px/8px ui-monospace,SFMono-Regular,monospace;letter-spacing:.42em;color:#aeb7b8;opacity:0;height:8px;text-align:center;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+ .fleet-step-overlay[data-phase="out"] .aperture-texture{animation:aperture-text-close 270ms cubic-bezier(.55,.05,.3,1) both}
+ .fleet-step-overlay[data-phase="in"] .aperture-texture{animation:aperture-text-open 310ms cubic-bezier(.16,.72,.24,1) both}
+ @keyframes aperture-text-close{0%{transform:translateY(-50vh);opacity:0}18%{opacity:.3}76%{opacity:.2}100%{transform:translateY(0);opacity:0}}
+ @keyframes aperture-text-open{0%{transform:translateY(0);opacity:0}22%{opacity:.23}76%{opacity:.14}100%{transform:translateY(-50vh);opacity:0}}
  .fleet-step-overlay[data-phase="out"]{animation:fleet-step-out 270ms linear both}
  .fleet-step-overlay[data-phase="out"]::before{animation:aperture-top-close 270ms cubic-bezier(.55,.05,.3,1) both}
  .fleet-step-overlay[data-phase="out"]::after{animation:aperture-bottom-close 270ms cubic-bezier(.55,.05,.3,1) both}
@@ -33,6 +38,7 @@
  function noNative(){if(document.querySelector('#fleet-step-no-native'))return;let s=document.createElement('style');s.id='fleet-step-no-native';s.textContent='@view-transition{navigation:none}';document.head.append(s)}
  function make(phase){
   const o=document.createElement('div');o.className='fleet-step-overlay';o.setAttribute('aria-hidden','true');o.dataset.phase=phase;
+  const e=document.createElement('span');e.className='aperture-texture';e.textContent=('01:0/1.0+10:1.01/0 ').repeat(40);o.append(e);
   if(typeof o.showPopover==='function')o.setAttribute('popover','manual');
   document.body.append(o);try{o.showPopover?.()}catch{document.querySelector('dialog[open].company-menu-dialog')?.close()}
   return o
