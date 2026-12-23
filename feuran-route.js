@@ -114,6 +114,10 @@ void main() {
     edge = mix(edge, 1.-smoothstep(.84,1.,max(abs(gl_Position.x),abs(gl_Position.y))), veil);
   }
   color = density * edge * metal * (grain.y * weight * weight * (1.60 + 1.15*spark + 3.7*pulse));
+  // Smooth exposure through the crossing at the document handoff: no additive white spike.
+  float seamPeak = 1.-smoothstep(.025,.19,abs(flightTime-.5));
+  float seamCore = exp(-dot(gl_Position.xy,gl_Position.xy)*5.);
+  color *= 1.-.46*seamPeak*seamCore;
 }`;
 
 const fragment = `#version 300 es
@@ -133,7 +137,7 @@ const quiet=matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active
 const ease=(a,b,v)=>{const x=Math.max(0,Math.min(1,(v-a)/(b-a)));return x*x*(3-2*x)};
 let running=false, field;
 function marker(){try{const x=JSON.parse(sessionStorage.getItem(key)||'null');return x&&x.to===location.pathname&&Date.now()-x.at<12000?x:null}catch{return null}}
-function clear(){try{sessionStorage.removeItem(key);const u=new URL(location.href);if(u.searchParams.get('from')==='feuran'){u.searchParams.delete('from');history.replaceState(history.state,'',u.href)}}catch{}delete root.dataset.feuranRoute}
+function clear(){document.querySelector('#feuran-route-native-off')?.remove();try{sessionStorage.removeItem(key);const u=new URL(location.href);if(u.searchParams.get('from')==='feuran'){u.searchParams.delete('from');history.replaceState(history.state,'',u.href)}}catch{}delete root.dataset.feuranRoute}
 function setup(){
  const c=document.createElement('canvas');c.className='feuran-route-overlay';c.setAttribute('aria-hidden','true');
  const gl=c.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'low-power'});if(!gl)return null;
@@ -162,7 +166,7 @@ function setup(){
 }
 function targetForPage(){return document.querySelector('main .feuran')||document.querySelector('.feuran-link')}
 function animation(surface,arriving,target,done){
- running=true;const {c,draw}=surface;c.style.opacity=arriving?'1':'0';document.body.append(c);
+ running=true;const {c,draw}=surface;const native=document.createElement('style');native.id='feuran-route-native-off';native.textContent='@view-transition{navigation:none}';document.head.append(native);c.style.opacity=arriving?'1':'0';document.body.append(c);
  root.dataset.feuranRoute=arriving?'playing':'leaving';
  const duration=1740;let previous,elapsed=0,raf,timer,finished=false;
  const finish=()=>{if(finished)return;finished=true;cancelAnimationFrame(raf);clearTimeout(timer);running=false;done();if(arriving)c.remove()};
@@ -176,12 +180,13 @@ function animation(surface,arriving,target,done){
  draw(arriving?.5:0,target);raf=requestAnimationFrame(frame);
  return finish;
 }
+function drawAtPeak(surface){try{surface.draw(.5,targetForPage())}catch{}}
 function launch(link,event){
  if(running||quiet.matches||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey||link.target||link.download)return;
  const url=new URL(link.href);if(url.origin!==location.origin)return;
  let surface;try{surface=setup();if(!surface)return;sessionStorage.setItem(key,'null');sessionStorage.removeItem(key)}catch{return}
  event.preventDefault();event.stopImmediatePropagation();
- const navigate=()=>{try{sessionStorage.setItem(key,JSON.stringify({to:url.pathname,at:Date.now()}))}catch{}location.assign(url.href)};
+ const navigate=()=>{surface.c.style.opacity='1';drawAtPeak(surface);try{sessionStorage.setItem(key,JSON.stringify({to:url.pathname,at:Date.now()}))}catch{}location.assign(url.href)};
  animation(surface,false,targetForPage()||link,navigate);
 }
 document.addEventListener('click',event=>{const link=event.target.closest?.('a.feuran-link,a.feuran-return');if(link)launch(link,event)},true);
