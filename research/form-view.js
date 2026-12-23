@@ -40,15 +40,14 @@ figure.addEventListener('pointermove', event => {
 figure.addEventListener('pointerleave', event => {
   if(event.pointerType==='mouse'&&!gesture)target.x=target.y=0;
 });
-// On the Mathinstinct landing page mouse, touch and pen dragging only rotate the camera.
+// On Mathinstinct and each form study, pointer dragging only rotates the camera.
 // A deliberate tap remains a link; a drag never scrubs or pauses the morph.
 let gesture=null, suppressClickUntil=0;
 const dragPointer=event=>event.pointerType==='mouse'||event.pointerType==='touch'||event.pointerType==='pen';
 const clamp=(v,limit)=>Math.max(-limit,Math.min(limit,v));
 function syncTouchAction(){
-  if(!home)return;
   const active=motion.matches&&!canvas.hidden&&!!draw;
-  figure.draggable=!active;
+  figure.draggable=home&&!active;
   if(active){
     figure.style.touchAction='none';
     figure.style.cursor=gesture?'grabbing':'grab';
@@ -57,7 +56,7 @@ function syncTouchAction(){
     figure.style.removeProperty('cursor');
   }
 }
-if(home){
+{
   figure.addEventListener('pointerdown',event=>{
     suppressClickUntil=0;
     if(!dragPointer(event)||!event.isPrimary||event.button!==0||!motion.matches||canvas.hidden||!draw||gesture)return;
@@ -76,6 +75,7 @@ if(home){
     pressed=false;
     target.x=clamp(gesture.baseX+2.4*dx/gesture.w,Math.PI);
     target.y=clamp(gesture.baseY+2.4*dy/gesture.h,Math.PI/2);
+    if(paused){lean.x=target.x;lean.y=target.y;paint();}
   });
   const endGesture=event=>{
     if(!gesture||event.pointerId!==gesture.id)return;
