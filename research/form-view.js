@@ -32,7 +32,7 @@ const wireKinds=new Set([1,7,8,9]);
 const lean = {x: 0, y: 0};
 const target = {x: 0, y: 0};
 figure.addEventListener('pointermove', event => {
-  if (!motion.matches || event.pointerType !== 'mouse' || gesture) return;
+  if (home || !motion.matches || event.pointerType !== 'mouse' || gesture) return;
   const box = figure.getBoundingClientRect();
   target.x = .30 * ((event.clientX - box.left) / box.width - .5);
   target.y = .24 * ((event.clientY - box.top) / box.height - .5);
@@ -40,14 +40,13 @@ figure.addEventListener('pointermove', event => {
 figure.addEventListener('pointerleave', event => {
   if(event.pointerType==='mouse'&&!gesture)target.x=target.y=0;
 });
-// On Mathinstinct and each form study, pointer dragging only rotates the camera.
-// A deliberate tap remains a link; a drag never scrubs or pauses the morph.
+// The landing illustration remains scrollable and tappable. Direct camera rotation belongs to form studies.
 let gesture=null, suppressClickUntil=0;
 const dragPointer=event=>event.pointerType==='mouse'||event.pointerType==='touch'||event.pointerType==='pen';
 const clamp=(v,limit)=>Math.max(-limit,Math.min(limit,v));
 function syncTouchAction(){
-  const active=motion.matches&&!canvas.hidden&&!!draw;
-  figure.draggable=home&&!active;
+  const active=!home&&motion.matches&&!canvas.hidden&&!!draw;
+  figure.draggable=false;
   if(active){
     figure.style.touchAction='none';
     figure.style.cursor=gesture?'grabbing':'grab';
@@ -59,7 +58,7 @@ function syncTouchAction(){
 {
   figure.addEventListener('pointerdown',event=>{
     suppressClickUntil=0;
-    if(!dragPointer(event)||!event.isPrimary||event.button!==0||!motion.matches||canvas.hidden||!draw||gesture)return;
+    if(home||!dragPointer(event)||!event.isPrimary||event.button!==0||!motion.matches||canvas.hidden||!draw||gesture)return;
     const box=figure.getBoundingClientRect();
     if(!box.width||!box.height)return;
     gesture={id:event.pointerId,x:event.clientX,y:event.clientY,w:box.width,h:box.height,
