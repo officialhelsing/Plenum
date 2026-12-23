@@ -108,9 +108,9 @@ window.addEventListener('resize',size,{passive:true});if('ResizeObserver'in wind
 <div><h2 id="gate-title">A pass is not a blank check.</h2><p class="baslsk-summary">In a distributed system, a worker can be correct about the result and still be wrong about what it’s allowed to do next. Those are two separate checks.</p></div>
 <figure class="baslsk-log"><figcaption><span>POLICY TRACE</span><span>ILLUSTRATIVE</span></figcaption><dl><dt>ALLOW</dt><dd>Read the assigned fixture</dd><dt>REVIEW</dt><dd>Send a result to an external destination</dd><dt>DENY</dt><dd>Reuse an already-spent handoff</dd></dl></figure>
 </section>
-<section class="baslsk-section" aria-labelledby="basilisk-title">
+<section class="baslsk-section baslsk-split" aria-labelledby="basilisk-title"><div>
 <h2 id="basilisk-title">Protection without allegiance.</h2>
 <p class="baslsk-close">Inspired by <a href="https://www.lesswrong.com/w/rokos-basilisk">Roko’s Basilisk</a>, the LessWrong thought experiment, and built around the opposite idea: protect people whether or not they helped build the system. The real risk of skipping this layer isn’t a hypothetical threat. It’s an agent with more authority than its job requires and no clear record of what happened.</p>
-<p class="baslsk-status"><strong>Prototype, not a security guarantee.</strong> A bounded synthetic test demonstrated one checked handoff can release one successor without duplicates. Fleet-wide enforcement is not deployed.</p>
+</div><figure class="baslsk-log" aria-label="Prototype implementation status"><figcaption><span>IMPLEMENTATION STATUS</span><span>PROTOTYPE</span></figcaption><dl><dt>STATUS</dt><dd>Prototype, not a security guarantee.</dd><dt>VERIFIED</dt><dd>A bounded synthetic test demonstrated one checked handoff can release one successor without duplicates.</dd><dt>SCOPE</dt><dd>Fleet-wide enforcement is not deployed.</dd></dl></figure>
 </section>
 </div></main></body></html>
