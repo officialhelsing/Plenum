@@ -82,7 +82,7 @@ void main() {
     // Turn the ribbon along the long axis of a phone.
     sweep = mix(sweep, vec2(sweep.y, -.84*sweep.x), portrait);
     float phaseIn = smoothstep(.075*fract(seed*325.),1.,dispersal);
-    screen = mix(screen,sweep,phaseIn);
+    screen = mix(screen,sweep*.94,phaseIn);
     screen.y += .115*side*sin(phaseIn*3.14159)*cos(3.*u+phase);
   }
   gl_Position = vec4(screen, 0., 1.);
@@ -111,7 +111,7 @@ void main() {
     float veil = smoothstep(0.,1.,dispersal);
     density = mix(density, .082 + .63*pow(fract(grain.w*31.1), 8.) + .55*glint, veil);
     metal = mix(metal, (point.x < 0. ? silver : gold)+.12, veil);
-    edge = mix(edge, 1., veil);
+    edge = mix(edge, 1.-smoothstep(.84,1.,max(abs(gl_Position.x),abs(gl_Position.y))), veil);
   }
   color = density * edge * metal * (grain.y * weight * weight * (1.60 + 1.15*spark + 3.7*pulse));
 }`;
@@ -133,7 +133,7 @@ const quiet=matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active
 const ease=(a,b,v)=>{const x=Math.max(0,Math.min(1,(v-a)/(b-a)));return x*x*(3-2*x)};
 let running=false, field;
 function marker(){try{const x=JSON.parse(sessionStorage.getItem(key)||'null');return x&&x.to===location.pathname&&Date.now()-x.at<12000?x:null}catch{return null}}
-function clear(){try{sessionStorage.removeItem(key)}catch{}delete root.dataset.feuranRoute}
+function clear(){try{sessionStorage.removeItem(key);const u=new URL(location.href);if(u.searchParams.get('from')==='feuran'){u.searchParams.delete('from');history.replaceState(history.state,'',u.href)}}catch{}delete root.dataset.feuranRoute}
 function setup(){
  const c=document.createElement('canvas');c.className='feuran-route-overlay';c.setAttribute('aria-hidden','true');
  const gl=c.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'low-power'});if(!gl)return null;
@@ -164,11 +164,11 @@ function targetForPage(){return document.querySelector('main .feuran')||document
 function animation(surface,arriving,target,done){
  running=true;const {c,draw}=surface;c.style.opacity=arriving?'1':'0';document.body.append(c);
  root.dataset.feuranRoute=arriving?'playing':'leaving';
- const duration=1540;let start,raf,timer,finished=false;
+ const duration=1740;let previous,elapsed=0,raf,timer,finished=false;
  const finish=()=>{if(finished)return;finished=true;cancelAnimationFrame(raf);clearTimeout(timer);running=false;done();if(arriving)c.remove()};
- timer=setTimeout(finish,2400);
+ timer=setTimeout(finish,2900);
  c.addEventListener('webglcontextlost',finish,{once:true});
- function frame(now){if(finished)return;start??=now;const x=Math.min(1,(now-start)/duration);let p=arriving?.5+.5*x:.5*x;
+ function frame(now){if(finished)return;previous??=now;elapsed+=Math.min(42,Math.max(0,now-previous));previous=now;const x=Math.min(1,elapsed/duration);let p=arriving?.5+.5*x:.5*x;
    draw(p,target);c.style.opacity=String(arriving?1-ease(.68,1,x):ease(0,.27,x));
    if(x>=1)finish();else raf=requestAnimationFrame(frame)
  }
@@ -185,6 +185,7 @@ function launch(link,event){
  animation(surface,false,targetForPage()||link,navigate);
 }
 document.addEventListener('click',event=>{const link=event.target.closest?.('a.feuran-link,a.feuran-return');if(link)launch(link,event)},true);
+const nextLink=document.querySelector("a.feuran-link,a.feuran-return");if(nextLink&&!navigator.connection?.saveData){const h=document.createElement("link");h.rel="prefetch";h.as="document";h.href=nextLink.href;document.head.append(h)}
 const arrival=marker();
 if(arrival&&!quiet.matches){
  try{const surface=setup();if(surface){sessionStorage.removeItem(key);animation(surface,true,targetForPage(),clear)}else clear()}catch{clear()}
