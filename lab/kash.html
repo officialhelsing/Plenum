@@ -165,23 +165,24 @@ body[data-baslsk-pass="kash"] > .mast .identity > .wallet-brand{flex:none}
 @media(prefers-reduced-motion:reduce){body[data-baslsk-pass="kash"] .kash-header-income,body[data-baslsk-pass="kash"] #kash-pool-earned[data-kash-money-glitch]{animation:none}}
 </style><style id="kash-wallet-account-summary">
 body[data-baslsk-pass="kash"] .kash-wallet-overview > .kash-balance-lockup{
- display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1.1fr);
- align-items:center;gap:clamp(.8rem,2.8vw,2rem);
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ align-items:center;gap:clamp(.65rem,1.7vw,1.3rem);
 }
 .kash-balance-primary,.kash-summary-stat{min-width:0}
 .kash-summary-label{display:block;color:var(--ledger-quiet);font:500 clamp(.7rem,1.3vw,.86rem)/1.25 system-ui,sans-serif}
 body[data-baslsk-pass="kash"] .kash-balance-primary > .kash-wallet-number.kash-wide-digits{
  justify-content:flex-start;align-items:center;gap:.35em;text-align:left;
- margin:.65rem 0 0;font-size:clamp(1.5rem,3.8vw,3.25rem);white-space:normal;overflow-wrap:anywhere;
+ margin:0;font-size:clamp(1.35rem,3.1vw,2.8rem);white-space:normal;overflow-wrap:anywhere;
 }
 .kash-summary-stat{display:grid;align-content:center;align-self:stretch;border-inline-start:1px solid var(--ledger-edge,#48365c);padding-inline-start:clamp(.8rem,2vw,1.45rem);gap:.3rem}
 .kash-summary-stat strong{font:550 clamp(1.15rem,2.6vw,2.15rem)/1 system-ui,sans-serif;letter-spacing:-.035em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .kash-summary-stat small{color:var(--ledger-mark);font-size:.67rem;letter-spacing:.05em}
 @media(max-width:36rem){
  body[data-baslsk-pass="kash"] .kash-wallet-overview > .kash-balance-lockup{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
- .kash-balance-primary{grid-column:1/-1;padding-bottom:.8rem;border-bottom:1px solid var(--ledger-edge,#48365c)}
+ .kash-balance-primary{grid-column:auto;padding:0;border:0}
  .kash-summary-stat{border-inline-start:0;padding-inline-start:0}
- .kash-summary-stat:last-child{border-inline-start:1px solid var(--ledger-edge,#48365c);padding-inline-start:.8rem}
+ .kash-summary-stat:nth-child(even){border-inline-start:1px solid var(--ledger-edge,#48365c);padding-inline-start:.8rem}
+ .kash-summary-stat:nth-child(n+3){border-block-start:1px solid var(--ledger-edge,#48365c);padding-block-start:.55rem}
 }
 </style>
 </head><body data-baslsk-pass="kash">
@@ -192,7 +193,7 @@ body[data-baslsk-pass="kash"] .kash-balance-primary > .kash-wallet-number.kash-w
   <h1 class="wallet-sr">KASH</h1>
   <section class="panel kash-pool kash-wallet-overview ledger-account" aria-labelledby="kash-pool-title">
     <h2 class="wallet-sr" id="kash-pool-title">Balance</h2>
-    <div class="kash-balance-lockup"><div class="kash-balance-primary"><span class="kash-summary-label">Balance</span><p class="kash-wallet-number kash-wide-digits"><svg class="kash-amount-snake" viewBox="0 0 11 7" aria-hidden="true" focusable="false"><path data-kash-mark="mint" fill="currentColor" shape-rendering="crispEdges" d="M0 5h11v2H0zM1 2h7v2H1zM5.5 0H11v1H5.5zM8 1h3v3H8z"/></svg><strong id="kash-pool-earned">0.00</strong><span class="wallet-sr"> KASH</span></p></div><div class="kash-summary-stat"><span class="kash-summary-label">Total Earned</span><strong id="kash-pool-total-earned">0.00</strong><small>KASH</small></div><div class="kash-summary-stat"><span class="kash-summary-label">Total Spent on Compute</span><strong id="kash-pool-total-spent" title="Spending is not enabled in this simulation">0.00</strong><small>KASH</small></div></div>
+    <div class="kash-balance-lockup"><div class="kash-balance-primary"><p class="kash-wallet-number kash-wide-digits"><svg class="kash-amount-snake" viewBox="0 0 11 7" aria-hidden="true" focusable="false"><path data-kash-mark="mint" fill="currentColor" shape-rendering="crispEdges" d="M0 5h11v2H0zM1 2h7v2H1zM5.5 0H11v1H5.5zM8 1h3v3H8z"/></svg><strong id="kash-pool-earned">0.00</strong><span class="wallet-sr"> KASH</span></p></div><div class="kash-summary-stat"><span class="kash-summary-label">Total Earned</span><strong id="kash-pool-total-earned">0.00</strong><small>KASH</small></div><div class="kash-summary-stat"><span class="kash-summary-label">Total Spent on Compute</span><strong id="kash-pool-total-spent" title="Spending is not enabled in this simulation">0.00</strong><small>KASH</small></div><div class="kash-summary-stat"><span class="kash-summary-label">Verified Receipts</span><strong id="kash-pool-receipt-count" title="Checked sample receipts retained on this device">0</strong><small>RECENT · SAMPLE</small></div></div>
     <div class="kash-balance-actions" aria-label="Wallet controls, not connected">
       <button type="button" data-wallet-action="send" disabled>Send</button>
       <button type="button" data-wallet-action="receive" disabled>Receive</button>
@@ -230,7 +231,7 @@ body[data-baslsk-pass="kash"] .kash-balance-primary > .kash-wallet-number.kash-w
   const byId=id=>document.getElementById('kash-pool-'+id);
   const run=byId('connect'), form=byId('form'), state=byId('state'), earned=byId('earned'), feed=byId('activity'), empty=byId('empty');
   const meter=byId('progress'), checked=byId('checked'), wallet=byId('id'), phone=byId('phone');
-  const totalEarned=byId('total-earned'), totalSpent=byId('total-spent');
+  const totalEarned=byId('total-earned'), totalSpent=byId('total-spent'),receiptCount=byId('receipt-count');
   const jobs=[['Arithmetic receipt',24,300],['Batch reconciliation',32,528],['Compute handoff',48,1176]];
   const key='plenum.kash.preview-ledger.v3:', rate=40, tokensPerCredit=100, jobMs=1000*tokensPerCredit/rate, historyLimit=18;
   const previousKey='plenum.kash.device-receipts.v2:';
@@ -266,6 +267,7 @@ body[data-baslsk-pass="kash"] .kash-balance-primary > .kash-wallet-number.kash-w
     // Include checked pending receipts, never unverified animation ticks.
     totalEarned.textContent=fmtUnits(balanceUnits+verified*tokensPerCredit);
     totalSpent.textContent=fmtUnits(0);
+    receiptCount.textContent=String(receipts.length);
     checked.textContent=verified+' '+(verified===1?'job':'jobs')+' checked';
     empty.hidden=receipts.length>0;
     const open=new Set(Array.from(feed.querySelectorAll('details[open]'),d=>d.dataset.receiptHash));
