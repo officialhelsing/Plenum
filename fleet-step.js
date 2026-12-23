@@ -39,7 +39,7 @@
  }
  document.addEventListener('DOMContentLoaded',incoming,{once:true});
  document.addEventListener('click',event=>{
-  const a=event.target.closest?.('a[href]');if(!a||running||motion.matches||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey||a.target||a.download||a.hasAttribute('data-no-fleet-step'))return;
+  const a=event.target.closest?.('a[href]');if(!a||running||motion.matches||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey||a.target||a.download||a.hasAttribute('data-no-fleet-step')||(a.matches('.lab-wheel-item')&&a.getAttribute('aria-current')!=='true'))return;
   let u;try{u=cleaned(new URL(a.href))}catch{return}const here=cleaned(new URL(location.href)); if(!isPage(u)||u.pathname===here.pathname&&u.search===here.search)return;
   // Never trap a click if storage is unavailable; normal browser navigation is always valid.
   try{sessionStorage.setItem(key,JSON.stringify({to:u.pathname+u.search,at:Date.now()}))}catch{return}
