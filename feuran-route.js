@@ -137,7 +137,7 @@ const quiet=matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active
 const ease=(a,b,v)=>{const x=Math.max(0,Math.min(1,(v-a)/(b-a)));return x*x*(3-2*x)};
 let running=false, field;
 function marker(){try{const x=JSON.parse(sessionStorage.getItem(key)||'null');return x&&x.to===location.pathname&&Date.now()-x.at<12000?x:null}catch{return null}}
-function clear(){document.querySelector('#feuran-route-native-off')?.remove();try{sessionStorage.removeItem(key);const u=new URL(location.href);if(u.searchParams.get('from')==='feuran'){u.searchParams.delete('from');history.replaceState(history.state,'',u.href)}}catch{}delete root.dataset.feuranRoute}
+function clear(){document.querySelector('#feuran-route-native-off')?.remove();try{sessionStorage.removeItem(key);const u=new URL(location.href);if(u.searchParams.get('from')==='feuran'||u.searchParams.get('flight')==='v4'){u.searchParams.delete('from');u.searchParams.delete('flight');history.replaceState(history.state,'',u.href)}}catch{}delete root.dataset.feuranRoute}
 function setup(){
  const c=document.createElement('canvas');c.className='feuran-route-overlay';c.setAttribute('aria-hidden','true');
  const gl=c.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'low-power'});if(!gl)return null;
