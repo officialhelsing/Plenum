@@ -53,12 +53,12 @@
 .preview-agent-trace{display:grid;gap:.2rem;margin-bottom:.28rem;color:#e1b97d}
 .preview-card-workhead{display:flex;align-items:center;gap:.4rem;min-width:0;cursor:pointer}.preview-card-workhead::before{content:'+';flex:none}.preview-agent-trace[open]>.preview-card-workhead::before{content:'−'}
 .preview-card-problem-hash{font:.62rem/1.38 ui-monospace,monospace;display:block;flex:1 1 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.preview-card-hashes{color:#aaa}
-:root[data-theme="light"] .preview-card-hashes{color:#555}
+.preview-card-hashes,.preview-card-problem-hash{color:#808080}
+:root[data-theme="light"] .preview-card-hashes,:root[data-theme="light"] .preview-card-problem-hash{color:#626262}
 .preview-card-hashes{list-style:none;display:grid;gap:.16rem;border-inline-start:2px solid currentColor;margin:.1rem 0 .25rem .15rem;padding:0 0 0 .58rem;min-width:0;container-type:inline-size}
 .preview-agent-trace:not([open])>.preview-card-hashes{display:none}
 .preview-card-hashes li{min-width:0}
-.preview-card-hashes code{display:block;font:clamp(.5rem,2.35cqi,.73rem)/1.38 ui-monospace,monospace;white-space:normal;word-break:break-all}
+.preview-card-hashes code{display:block;font:clamp(.5rem,2.35cqi,.73rem)/1.38 ui-monospace,monospace;white-space:nowrap;word-break:normal;overflow:hidden;text-overflow:ellipsis;min-width:0}
 :root[data-theme="light"] .preview-agent-trace{color:#6b4919}
 </style><style id="akasha-map-motion">
 @keyframes akasha-point-drift{0%,100%{transform:translate(0,0)}30%{transform:translate(8px,-5px)}72%{transform:translate(-6px,7px)}}
@@ -293,7 +293,7 @@ function scan(){const next=new Map();for(const c of catalogue.querySelectorAll('
   void Promise.all(view.slots.map(x=>x.value)).then(values=>{
    if(values.some(value=>!value))throw Error('Sample hash unavailable');
    if(previews.get(id)!==view||view.version!==version)return;
-   view.hashes.forEach((hash,i)=>{hash.textContent='0x'+values[i];});
+   view.hashes.forEach((hash,i)=>{hash.textContent='0x'+values[i];hash.title=hash.textContent;});
   }).catch(()=>{if(previews.get(id)===view&&view.version===version)view.hashes.forEach(hash=>{if(hash.textContent==='Awaiting sample hash')hash.textContent='Sample hash unavailable';});});
  }
 
