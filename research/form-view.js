@@ -37,7 +37,55 @@ figure.addEventListener('pointermove', event => {
   target.x = .30 * ((event.clientX - box.left) / box.width - .5);
   target.y = .24 * ((event.clientY - box.top) / box.height - .5);
 });
-figure.addEventListener('pointerleave', () => { target.x = target.y = 0; });
+figure.addEventListener('pointerleave', event => {
+  if(event.pointerType==='mouse'&&!gesture)target.x=target.y=0;
+});
+// On the Mathinstinct landing page a touch/pen drag only rotates the camera.
+// A deliberate tap remains a link; a drag never scrubs or pauses the morph.
+let gesture=null, suppressClickUntil=0;
+const directPointer=event=>event.pointerType==='touch'||event.pointerType==='pen';
+const clamp=(v,limit)=>Math.max(-limit,Math.min(limit,v));
+function syncTouchAction(){
+  if(home&&motion.matches&&!canvas.hidden&&draw)figure.style.touchAction='none';
+  else figure.style.removeProperty('touch-action');
+}
+if(home){
+  figure.addEventListener('pointerdown',event=>{
+    suppressClickUntil=0;
+    if(!directPointer(event)||!event.isPrimary||!motion.matches||canvas.hidden||!draw||gesture)return;
+    const box=figure.getBoundingClientRect();
+    if(!box.width||!box.height)return;
+    gesture={id:event.pointerId,x:event.clientX,y:event.clientY,w:box.width,h:box.height,
+      baseX:lean.x,baseY:lean.y,moved:false};
+    try{figure.setPointerCapture(event.pointerId)}catch{}
+  });
+  figure.addEventListener('pointermove',event=>{
+    if(!gesture||event.pointerId!==gesture.id)return;
+    const dx=event.clientX-gesture.x,dy=event.clientY-gesture.y;
+    if(!gesture.moved&&Math.hypot(dx,dy)<7)return;
+    gesture.moved=true;
+    pressed=false;
+    target.x=clamp(gesture.baseX+2.4*dx/gesture.w,Math.PI);
+    target.y=clamp(gesture.baseY+2.4*dy/gesture.h,Math.PI/2);
+  });
+  const endGesture=event=>{
+    if(!gesture||event.pointerId!==gesture.id)return;
+    if(gesture.moved)suppressClickUntil=performance.now()+800;
+    gesture=null;
+    pressed=false;
+  };
+  for(const name of ['pointerup','pointercancel','lostpointercapture'])
+    figure.addEventListener(name,endGesture);
+  window.addEventListener('blur',()=>{gesture=null;pressed=false;suppressClickUntil=0;});
+  // Window capture runs before the site's document-level transition listener.
+  window.addEventListener('click',event=>{
+    if(event.detail!==0&&suppressClickUntil>performance.now()&&figure.contains(event.target)){
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      suppressClickUntil=0;
+    }
+  },true);
+}
 
 // Fisher–Yates without replacement. Separate wireframes with at least one
 // surface so that each wire network can unfold into a continuous sheet.
@@ -171,10 +219,12 @@ function sync() {
 function updateMotion() {
   reflectMotion();
   if (!motion.matches) {
+    gesture=null;pressed=false;suppressClickUntil=0;
     order=home?shuffle(current):[current];upcoming=[];
     elapsed = 0;
     lean.x = lean.y = target.x = target.y = 0;
   }
+  syncTouchAction();
   sync();
 }
 
@@ -196,6 +246,7 @@ function send() {
 function show() {
   if (!canvas.hidden) return;
   canvas.hidden = false;
+  syncTouchAction();
   if (motion.matches) canvas.animate([{opacity:0},{opacity:1}], {duration:230,easing:'ease-out'});
 }
 async function localRenderer() {
@@ -217,10 +268,12 @@ function localFallback() {
     canvas.hidden = true;
   }
   draw = null;
+  syncTouchAction();
   canvas.addEventListener('webglcontextlost', event => {
     event.preventDefault();
     draw = null;
     canvas.hidden = true;
+    syncTouchAction();
     sync();
   });
   canvas.addEventListener('webglcontextrestored', localRenderer);
@@ -248,6 +301,7 @@ function start() {
       } else if (data === 'still') {
         draw = null;
         canvas.hidden = true;
+        syncTouchAction();
         sync();
       }
     };
