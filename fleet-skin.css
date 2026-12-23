@@ -18,6 +18,6 @@ body > .baslsk-main{position:relative;isolation:isolate;z-index:0}
 body > .baslsk-main .baslsk-ouroboros{z-index:-1}
 
 /* Opaque dark glyphs prevent the lowest skin from bleeding through wordfields. */
-:root:not([data-theme="light"]) body.plenum-home>.plenum-wordfield,:root:not([data-theme="light"]) body.plum-home>.plum-wordfield{opacity:1;color:#101010}
+:root:not([data-theme="light"]) body.plenum-home>.plenum-wordfield,:root:not([data-theme="light"]) body.plum-home>.plum-wordfield{opacity:1;color:#0b0b0b}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) body.supra-home>.supra-wordfield{opacity:1;color:#101010}}
 :root[data-theme="dark"] body.supra-home>.supra-wordfield{opacity:1;color:#101010}
