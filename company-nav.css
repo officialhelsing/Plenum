@@ -328,3 +328,8 @@ html body .company-menu-panel .company-menu-close::after {
   white-space:nowrap !important;
   pointer-events:none;
 }
+
+/* Non-editable site chrome should never show a text insertion caret. */
+html,body{caret-color:transparent}
+body > :is(header.mast,header.top,.wallet-head,.archive-head),.company-menu-dialog,.company-menu-panel{-webkit-user-select:none;user-select:none;caret-color:transparent}
+body :is(input,textarea,[contenteditable]:not([contenteditable="false"])){caret-color:auto;-webkit-user-select:text;user-select:text}
