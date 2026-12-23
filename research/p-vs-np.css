@@ -197,6 +197,7 @@
 .imprint i {font:italic 1.1em Georgia,serif;letter-spacing:-.04em}
 .numeral {left:auto;right:7%;top:5.2%;font:normal 9cqw/1 Georgia,serif;letter-spacing:-.065em}
 .volumes li:nth-child(4) .book {--cloth:#462330;--thread:#ffcfb8}
+.volumes li:nth-child(5) .book {--cloth:#403622;--thread:#efdb9b}
 .book svg {position:absolute;inset:13% 7% auto auto;width:84%;height:auto;color:var(--thread)}
 .series-name {bottom:6.5%;font:normal 8.4cqw/.99 Georgia,"Times New Roman",serif;letter-spacing:-.055em}
 .volume-text {display:flex;flex-direction:column;flex:1;width:100%;max-width:21rem;align-self:center}
@@ -228,7 +229,7 @@
  .volume h3 {font-size:clamp(1.2rem,1.63vw,1.5rem)}
 }
 @media (min-width:67rem) {
- .volumes {grid-template-columns:repeat(4,minmax(0,clamp(16rem,32.5svh,21rem)))}
+ .volumes {grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(1.15rem,2.35vw,2.9rem)}
 }
 @media (min-width:58rem) and (max-height:800px) {
  .series-about {font-size:1.12rem;margin-top:.85rem;max-width:73ch}
