@@ -32,7 +32,7 @@ const wireKinds=new Set([1,7,8,9]);
 const lean = {x: 0, y: 0};
 const target = {x: 0, y: 0};
 figure.addEventListener('pointermove', event => {
-  if (!motion.matches || event.pointerType !== 'mouse') return;
+  if (!motion.matches || event.pointerType !== 'mouse' || gesture) return;
   const box = figure.getBoundingClientRect();
   target.x = .30 * ((event.clientX - box.left) / box.width - .5);
   target.y = .24 * ((event.clientY - box.top) / box.height - .5);
@@ -40,23 +40,32 @@ figure.addEventListener('pointermove', event => {
 figure.addEventListener('pointerleave', event => {
   if(event.pointerType==='mouse'&&!gesture)target.x=target.y=0;
 });
-// On the Mathinstinct landing page a touch/pen drag only rotates the camera.
+// On the Mathinstinct landing page mouse, touch and pen dragging only rotate the camera.
 // A deliberate tap remains a link; a drag never scrubs or pauses the morph.
 let gesture=null, suppressClickUntil=0;
-const directPointer=event=>event.pointerType==='touch'||event.pointerType==='pen';
+const dragPointer=event=>event.pointerType==='mouse'||event.pointerType==='touch'||event.pointerType==='pen';
 const clamp=(v,limit)=>Math.max(-limit,Math.min(limit,v));
 function syncTouchAction(){
-  if(home&&motion.matches&&!canvas.hidden&&draw)figure.style.touchAction='none';
-  else figure.style.removeProperty('touch-action');
+  if(!home)return;
+  const active=motion.matches&&!canvas.hidden&&!!draw;
+  figure.draggable=!active;
+  if(active){
+    figure.style.touchAction='none';
+    figure.style.cursor=gesture?'grabbing':'grab';
+  }else{
+    figure.style.removeProperty('touch-action');
+    figure.style.removeProperty('cursor');
+  }
 }
 if(home){
   figure.addEventListener('pointerdown',event=>{
     suppressClickUntil=0;
-    if(!directPointer(event)||!event.isPrimary||!motion.matches||canvas.hidden||!draw||gesture)return;
+    if(!dragPointer(event)||!event.isPrimary||event.button!==0||!motion.matches||canvas.hidden||!draw||gesture)return;
     const box=figure.getBoundingClientRect();
     if(!box.width||!box.height)return;
     gesture={id:event.pointerId,x:event.clientX,y:event.clientY,w:box.width,h:box.height,
       baseX:lean.x,baseY:lean.y,moved:false};
+    syncTouchAction();
     try{figure.setPointerCapture(event.pointerId)}catch{}
   });
   figure.addEventListener('pointermove',event=>{
@@ -73,10 +82,12 @@ if(home){
     if(gesture.moved)suppressClickUntil=performance.now()+800;
     gesture=null;
     pressed=false;
+    syncTouchAction();
   };
   for(const name of ['pointerup','pointercancel','lostpointercapture'])
     figure.addEventListener(name,endGesture);
-  window.addEventListener('blur',()=>{gesture=null;pressed=false;suppressClickUntil=0;});
+  figure.addEventListener('dragstart',event=>{if(motion.matches&&!canvas.hidden&&draw)event.preventDefault();});
+  window.addEventListener('blur',()=>{gesture=null;pressed=false;suppressClickUntil=0;syncTouchAction();});
   // Window capture runs before the site's document-level transition listener.
   window.addEventListener('click',event=>{
     if(event.detail!==0&&suppressClickUntil>performance.now()&&figure.contains(event.target)){
