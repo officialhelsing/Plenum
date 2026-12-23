@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="en"><head><style id="feuran-route-style">html[data-feuran-route]{background:#000!important;color-scheme:dark!important}html[data-feuran-route] body{background:#000!important}html[data-feuran-route="arrive"] body{visibility:hidden!important}.feuran-route-overlay{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;z-index:2147483000!important;pointer-events:none;visibility:visible!important;background:#000;display:block}</style><script>(()=>{try{const k='plenum-feuran-route-v1',m=JSON.parse(sessionStorage.getItem(k)||'null'),r=document.documentElement;if(!m||m.to!==location.pathname||Date.now()-m.at>=12000||matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)').matches)return;r.dataset.feuranRoute='arrive';setTimeout(()=>{if(r.dataset.feuranRoute==='arrive'){delete r.dataset.feuranRoute;sessionStorage.removeItem(k)}},4500)}catch{}})()</script><meta charset="utf-8">
+<html lang="en"><head><style id="fleet-step-prepaint">html[data-fleet-step="incoming"]{background:#050505!important;color-scheme:dark!important}html[data-fleet-step="incoming"] body{visibility:hidden!important}</style><script>(()=>{try{const u=new URL(location.href);u.searchParams.delete('fleetstep');const m=JSON.parse(sessionStorage.getItem('plenum-fleet-step-v1')||'null'),r=document.documentElement;if(m&&m.to===u.pathname+u.search&&Date.now()-m.at<10000&&!matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)').matches){r.dataset.fleetStep='incoming';setTimeout(()=>{if(r.dataset.fleetStep==='incoming')delete r.dataset.fleetStep},2200)}}catch{}})()</script><script src="/Plenum/fleet-step.js?v=1"></script><meta charset="utf-8">
 <!-- motion:start -->
-<style media="(prefers-reduced-motion: no-preference) and (forced-colors: none)">@view-transition { navigation: auto; }</style>
+<style media="(prefers-reduced-motion: no-preference) and (forced-colors: none)">@view-transition { navigation: none; }</style>
   <script data-base="./">// Leave all clicks, focus, downloads, scroll restoration and history to the browser.
 (() => {
   const root = document.documentElement;
@@ -132,7 +132,7 @@ body main.torus:has(.feuran) h1.feuran-os-title{font:650 min(2.6cqi,1.3rem)/1.15
   }
 }
 </style>
-<link rel="stylesheet" href="/Plenum/fleet-skin.css?v=5"><script type="module" src="./feuran-route.js?v=4"></script></head><body data-baslsk-pass="feuran"><div class="fleet-skin-field" aria-hidden="true"></div>
+<link rel="stylesheet" href="/Plenum/fleet-skin.css?v=5"></head><body data-baslsk-pass="feuran"><div class="fleet-skin-field" aria-hidden="true"></div>
 <!-- masthead:start -->
 <header class="mast"><div class="identity feuran-masthead"><div class="feuran-name feuran-wordmark">FEURAN</div></div><nav class="fleet-navigation" aria-label="Main navigation"><details class="company-nav"><summary>Menu</summary><ul><li><a href="./suprastition/" data-menu-brand="suprastition">SUPRASTITION</a></li><li><a href="./research/" data-menu-brand="research">Research</a></li><li><a href="./theseus/" data-menu-brand="theseus"><span class="menu-wordmark menu-wordmark-theseus">THESEUS</span></a></li><li><a href="./lab/akashk.html" data-menu-brand="akashk"><span class="menu-wordmark menu-wordmark-akashk">AKASHK</span></a></li><li><a href="./lab/alchmy.html" data-menu-brand="alchmy"><span class="menu-wordmark menu-wordmark-alchmy">ALCHMY</span></a></li><li><a href="/EMBR/" data-menu-brand="embr">EMBR</a></li><li><a href="./" data-menu-brand="plenum">Plenum</a></li><li><a href="./lab/kash.html" data-menu-brand="kash"><span class="menu-wordmark menu-wordmark-kash">KASH</span></a></li><li><a href="./lab/" data-menu-brand="lab">Lab</a></li><li><a href="./plum/" data-menu-brand="plum">Plum</a></li><li><a href="./baslsk/" data-menu-brand="baslsk">BASLSK</a></li></ul></details></nav></header><button class="wing-toggle feuran-flight-action" type="button" aria-label="Let FEURAN fly" aria-haspopup="dialog" disabled><svg aria-hidden="true" width="24" height="22" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
       <ellipse cx="14" cy="5" rx="4" ry="1.65"/>
@@ -148,7 +148,7 @@ body main.torus:has(.feuran) h1.feuran-os-title{font:650 min(2.6cqi,1.3rem)/1.15
     </button>
   </figure>
   <article><h1 class="feuran-os-title">FORMAL ENGINE FOR UNIFIED REASONING ACROSS NETWORKS</h1>
-    <a class="feuran-return" href="research/?from=feuran&amp;flight=v4"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M18 10H2m6-6-6 6 6 6"/></svg>Back to Research</a>
+    <a class="feuran-return" href="research/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M18 10H2m6-6-6 6 6 6"/></svg>Back to Research</a>
   </article>
 </main>
 </body></html>
