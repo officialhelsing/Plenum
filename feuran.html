@@ -165,6 +165,14 @@ body[data-baslsk-pass="feuran"]:has(.company-menu-dialog[open]) .field-run{anima
 :root[data-theme="light"] body[data-baslsk-pass="feuran"]>.plenum-wordfield{color:#f4f4f4;opacity:1}
 @media(prefers-reduced-motion:reduce){body[data-baslsk-pass="feuran"] .field-run,body[data-baslsk-pass="feuran"] .plenum-wordfield-belt{animation:none}body[data-baslsk-pass="feuran"] .field-lane:nth-child(even)>.field-run{transform:translateX(-4em)}}
 @media(forced-colors:active),(scripting:none){body[data-baslsk-pass="feuran"]>.plenum-wordfield{display:none}}
+</style><style id="feuran-wordfield-layer">
+/* Angel particles are drawn on the fixed .feuran-field at z-index -1.
+   The wordfield remains farther back, with a quiet aperture behind the angel. */
+body[data-baslsk-pass="feuran"]>.plenum-wordfield{
+ z-index:-4;mask-image:radial-gradient(ellipse min(24rem,56vw,47svh) min(23rem,53vw,46svh) at 50% 54%,transparent 0 76%,#000 100%);
+ -webkit-mask-image:radial-gradient(ellipse min(24rem,56vw,47svh) min(23rem,53vw,46svh) at 50% 54%,transparent 0 76%,#000 100%);
+}
+body[data-baslsk-pass="feuran"] .feuran-field{z-index:-1}
 </style></head><body data-baslsk-pass="feuran"><div class="plenum-wordfield" aria-hidden="true">
   <div class="plenum-wordfield-belt">
   <div class="field-lane"><div class="field-run" style="--field-duration:235s;--field-phase:-14s"><span class="field-group"><span>Formal Engine Unifying Reasoning Across Networks</span><span>Formal Engine Unifying Reasoning Across Networks</span><span>Formal Engine Unifying Reasoning Across Networks</span><span>Formal Engine Unifying Reasoning Across Networks</span><span>Formal Engine Unifying Reasoning Across Networks</span><span>Formal Engine Unifying Reasoning Across Networks</span><span>Formal Engine Unifying Reasoning Across Networks</span><span>Formal Engine Unifying Reasoning Across Networks</span><span>Formal Engine Unifying Reasoning Across Networks</span><span>Formal Engine Unifying Reasoning Across Networks</span></span><span class="field-group"><span>Formal Engine Unifying Reasoning Across Networks</span><span>Formal Engine Unifying Reasoning Across Networks</span><span>Formal Engine Unifying Reasoning Across Networks</span><span>Formal Engine Unifying Reasoning Across Networks</span><span>Formal Engine Unifying Reasoning Across Networks</span><span>Formal Engine Unifying Reasoning Across Networks</span><span>Formal Engine Unifying Reasoning Across Networks</span><span>Formal Engine Unifying Reasoning Across Networks</span><span>Formal Engine Unifying Reasoning Across Networks</span><span>Formal Engine Unifying Reasoning Across Networks</span></span></div></div>
