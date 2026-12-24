@@ -217,6 +217,20 @@
 </style>
 <style id="mathinstinct-first-viewport">
 @media screen {
+  /* Keep the BASLSK field behind the hero, without an opaque black rectangle. */
+  :root:not([data-theme="light"]) body[data-baslsk-pass="research"] > .fleet-skin-field {
+    opacity:.012;
+  }
+  :root:not([data-theme="light"]) body[data-baslsk-pass="research"] #main > .institution .form-study > .math-form {
+    mix-blend-mode:screen;
+  }
+}
+@media (forced-colors:active) {
+  :root:not([data-theme="light"]) body[data-baslsk-pass="research"] #main > .institution .form-study > .math-form {
+    mix-blend-mode:normal;
+  }
+}
+@media screen {
   /* Match the universal masthead's minimum height, not the earlier atlas value. */
   body[data-baslsk-pass="research"] > main#main > .institution:has(.form-study) {
     box-sizing:border-box;
