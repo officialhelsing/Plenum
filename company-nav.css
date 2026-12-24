@@ -180,7 +180,7 @@ html body :is(.company-nav,.company-menu-panel) li > a > .menu-wordmark::after {
 
 /* Keep all fleet mastheads on the same responsive grid, including Plum. */
 @media screen {
-  html body > header.mast:has(> nav.fleet-navigation) {
+  html body > header.mast:has(> :is(nav.fleet-navigation,nav.fleet-section-navigation)) {
     --universal-mast-inset:clamp(1.25rem,4vw,4.25rem);
     width:min(calc(100% - 2 * var(--universal-mast-inset)),89rem);
     margin-inline:auto;
@@ -191,10 +191,10 @@ html body :is(.company-nav,.company-menu-panel) li > a > .menu-wordmark::after {
     align-items:center;
     column-gap:clamp(1rem,2.2vw,2rem);
   }
-  html body > header.mast > .fleet-navigation { margin-inline:0; justify-self:end; }
+  html body > header.mast > :is(.fleet-navigation,.fleet-section-navigation) { margin-inline:0; justify-self:end; }
 }
 @media screen and (max-width:40rem) {
-  html body > header.mast:has(> nav.fleet-navigation) {
+  html body > header.mast:has(> :is(nav.fleet-navigation,nav.fleet-section-navigation)) {
     --universal-mast-inset:clamp(.75rem,4vw,1.5rem);
     min-height:4rem;
     column-gap:clamp(.25rem,1.35vw,.65rem);
@@ -208,22 +208,22 @@ body > .mast .identity > .brand.plum-brand > .plum-mark {
 
 /* The fleet uses one header grid, one cap height, and one Menu treatment.
    Page-specific marks provide artwork and color, not dimensions. */
-html body > header.mast:has(> nav.fleet-navigation) {
+html body > header.mast:has(> :is(nav.fleet-navigation,nav.fleet-section-navigation)) {
   box-sizing:border-box;
   padding:0;
   text-align:start;
 }
-html body > header.mast:has(> nav.fleet-navigation) > .identity {
+html body > header.mast:has(> :is(nav.fleet-navigation,nav.fleet-section-navigation)) > .identity {
   min-inline-size:0;
   align-items:center;
 }
-html body > header.mast:has(> nav.fleet-navigation) .identity > :is(.product-mark,.wallet-brand) {
+html body > header.mast:has(> :is(nav.fleet-navigation,nav.fleet-section-navigation)) .identity > :is(.product-mark,.wallet-brand) {
   display:inline-flex;
   align-items:center;
   min-block-size:44px;
   max-inline-size:100%;
 }
-html body > header.mast:has(> nav.fleet-navigation) .identity > :is(.product-mark,.wallet-brand) > svg {
+html body > header.mast:has(> :is(nav.fleet-navigation,nav.fleet-section-navigation)) .identity > :is(.product-mark,.wallet-brand) > svg {
   display:block;
   inline-size:auto;
   block-size:var(--header-lockup-height);
@@ -232,13 +232,13 @@ html body > header.mast:has(> nav.fleet-navigation) .identity > :is(.product-mar
   width:auto;
   flex:none;
 }
-html body > header.mast:has(> nav.fleet-navigation) .identity > .brand > .brand-word,
-html body > header.mast:has(> nav.fleet-navigation) .identity > .division-name {
+html body > header.mast:has(> :is(nav.fleet-navigation,nav.fleet-section-navigation)) .identity > .brand > .brand-word,
+html body > header.mast:has(> :is(nav.fleet-navigation,nav.fleet-section-navigation)) .identity > .division-name {
   font:500 var(--header-lockup-font)/1 var(--header-lockup-family);
   letter-spacing:-.036em;
   white-space:nowrap;
 }
-html body > header.mast:has(> nav.fleet-navigation) .identity > .division-name {
+html body > header.mast:has(> :is(nav.fleet-navigation,nav.fleet-section-navigation)) .identity > .division-name {
   font-style:normal;
 }
 html body :is(.company-nav summary,.company-menu-panel .company-menu-close) {
@@ -333,3 +333,8 @@ html body .company-menu-panel .company-menu-close::after {
 html,body{caret-color:transparent}
 body > :is(header.mast,header.top,.wallet-head,.archive-head),.company-menu-dialog,.company-menu-panel{-webkit-user-select:none;user-select:none;caret-color:transparent}
 body :is(input,textarea,[contenteditable]:not([contenteditable="false"])){caret-color:auto;-webkit-user-select:text;user-select:text}
+
+/* Preserve regular Plenum editorial lockups with the new Directory header. */
+html body > header.mast .identity > .plenum-header-brand,
+html body > header.mast .identity > .plenum-header-brand > .brand-word{font-weight:400;column-gap:.24em}
+html body > header.mast .identity > .plenum-header-brand .brand-division{font:400 italic var(--header-lockup-font)/1 "Times New Roman",Times,serif;color:inherit}
