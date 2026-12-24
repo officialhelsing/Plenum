@@ -186,3 +186,12 @@ html body:has(main.landing) > .mast > .fleet-navigation{margin-right:0}
 
 /* Wordmarks stay uppercase; publication labels and prose keep their editorial spelling. */
 .mast .brand .brand-word{text-transform:none}
+
+/* Plenum lockups use the same knot and optical sizing as the directory. */
+body .mast .identity > .plenum-header-brand{display:inline-flex;align-items:center;gap:.24em;font-weight:400}
+body .mast .identity > .plenum-header-brand:has(> .plenum-header-knot)::before{content:none!important;display:none!important}
+body .mast .identity > .plenum-header-brand > .plenum-header-knot{display:block;width:.76em;height:.76em;width:1cap;height:1cap;flex:none;color:currentColor}
+body .mast .identity > .plenum-header-brand > .brand-word{font-weight:400;color:inherit;white-space:nowrap}
+body .mast .identity > .plenum-header-brand > .brand-word > .brand-division{font-family:"Times New Roman",Times,serif;font-weight:400;font-style:italic;color:inherit}
+body .mast .identity > .brand:not(.plum-brand):has(> .brand-word)::before{background-color:currentColor}
+@media(forced-colors:active){body .mast .identity > .brand:not(.plum-brand):has(> .brand-word)::before{background-color:LinkText}}
