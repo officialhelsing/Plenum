@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><title>Plenum Enterprise</title><link rel="icon" href="../plenum-mark.svg"><link rel="canonical" href="https://officialhelsing.github.io/Plenum/enterprise/">
+<script>(()=>{try{const t=localStorage.getItem('plenum-home-theme');document.documentElement.dataset.theme=(t==='dark'||t==='light')?t:(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');}catch{}})()</script>
+<style>
+:root{color-scheme:dark;--paper:#000;--ink:#f7f7f7;--muted:#aaa;--rule:#252525}
+:root[data-theme=light]{color-scheme:light;--paper:#fff;--ink:#111;--muted:#666;--rule:#dedede}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;min-height:100svh}a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+header{max-width:75rem;margin:auto;padding:1.5rem clamp(1.2rem,4vw,3rem);display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.brand{display:inline-flex;align-items:center;gap:.25em;white-space:nowrap;font-size:clamp(1.1rem,2.2vw,1.65rem);font-weight:400;letter-spacing:-.045em}.brand i{font-family:"Times New Roman",Times,serif;font-weight:400}
+.knot{display:inline-block;width:.8em;height:.8em;width:1cap;height:1cap;background:currentColor;mask:url("../plenum-field.svg") center/125.5% no-repeat;-webkit-mask:url("../plenum-field.svg") center/125.5% no-repeat;flex:none}
+header nav{display:flex;align-items:center;gap:1.2rem;font-size:.85rem;color:var(--muted)}header nav a:hover{color:var(--ink)}
+main{max-width:75rem;margin:auto;padding:clamp(3rem,11vh,8rem) clamp(1.2rem,4vw,3rem) 4rem}
+h1{margin:0 0 1.4rem;font-size:clamp(2.4rem,6.6vw,5.5rem);font-weight:400;letter-spacing:-.06em;line-height:1.03;max-width:14ch}
+.lead{font-size:clamp(1rem,2vw,1.3rem);line-height:1.6;max-width:42rem;color:var(--muted);margin:0 0 4rem}
+.domains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule)}.domain{border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);padding:clamp(1.2rem,3vw,2.1rem)}.domain h2{font-weight:400;font-size:clamp(1.2rem,2.4vw,1.8rem);letter-spacing:-.035em;margin:0 0 .55rem}.domain p{margin:0;line-height:1.5;color:var(--muted);font-size:.95rem}.status{margin:1.4rem 0 0;color:var(--muted);font-size:.8rem}
+@media(max-width:42rem){header{align-items:flex-start}header nav{gap:.75rem}.domains{grid-template-columns:1fr}main{padding-top:3rem}}
+@media(forced-colors:active){.knot{background:LinkText;forced-color-adjust:none}}
+</style></head><body>
+<header><a class="brand" href="../" aria-label="Plenum home"><span class="knot" aria-hidden="true"></span><span>Plenum <i>Enterprise</i></span></a><nav aria-label="Plenum"><a href="../research/">Research</a><a href="../lab/">Lab</a></nav></header>
+<main><h1>Intelligence in practice.</h1><p class="lead">Plenum Enterprise explores how research and technology can be applied to the way organizations plan, coordinate, operate, and improve.</p><section class="domains" aria-label="Areas of focus"><article class="domain"><h2>Consulting</h2><p>Identify opportunities for practical, evidence-led improvement.</p></article><article class="domain"><h2>Management</h2><p>Translate strategy into adaptable plans and accountable decisions.</p></article><article class="domain"><h2>Operations</h2><p>Coordinate resources, processes, and execution.</p></article><article class="domain"><h2>Enterprise software</h2><p>Explore tools that turn repeatable work into reliable workflows.</p></article></section><p class="status">An initiative in development.</p></main></body></html>
