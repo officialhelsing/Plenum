@@ -28,17 +28,20 @@
 /* A restrained echo of the furnace: sparks only on major section and discipline headings. */
 .section>h2,.module-copy>h3{position:relative;isolation:isolate;width:fit-content}
 .section>h2::before,.section>h2::after,.module-copy>h3::before,.module-copy>h3::after{
-  content:"";position:absolute;pointer-events:none;z-index:-1;top:-28px;right:5%;width:min(46%,150px);height:28px;
+  content:"";position:absolute;pointer-events:none;z-index:-1;top:-28px;left:0;right:0;width:100%;height:28px;
   background:
-    radial-gradient(circle at 11% 76%,#f5ce8a 0 .8px,transparent 1.6px),
+    radial-gradient(circle at 3% 70%,#f5ce8a 0 .8px,transparent 1.6px),
+    radial-gradient(circle at 16% 84%,#ffbc76 0 .75px,transparent 1.7px),
     radial-gradient(circle at 28% 35%,#c77a49 0 .7px,transparent 1.7px),
     radial-gradient(circle at 40% 86%,#ffcc8f 0 1px,transparent 2.2px),
+    radial-gradient(circle at 51% 25%,#c77a49 0 .65px,transparent 1.7px),
     radial-gradient(circle at 58% 58%,#e5a565 0 .65px,transparent 1.7px),
+    radial-gradient(circle at 67% 87%,#ffc38a 0 .8px,transparent 1.75px),
     radial-gradient(circle at 77% 17%,#d78d54 0 .8px,transparent 1.8px),
     radial-gradient(circle at 94% 66%,#eeba79 0 .7px,transparent 1.8px);
   filter:drop-shadow(0 0 3px #ed9c5466);animation:headingEmbers 4.8s linear infinite;opacity:0
 }
-.section>h2::after,.module-copy>h3::after{right:30%;width:min(34%,105px);top:-20px;animation-duration:6.6s;animation-delay:-2.85s;filter:drop-shadow(0 0 2px #e29a5855)}
+.section>h2::after,.module-copy>h3::after{left:0;right:0;width:100%;top:-20px;animation-duration:6.6s;animation-delay:-2.85s;filter:drop-shadow(0 0 2px #e29a5855);background:radial-gradient(circle at 8% 30%,#e6a665 0 .7px,transparent 1.7px),radial-gradient(circle at 22% 72%,#d8844b 0 .9px,transparent 2px),radial-gradient(circle at 35% 48%,#f9be7c 0 .7px,transparent 1.8px),radial-gradient(circle at 48% 86%,#df9d60 0 .8px,transparent 1.8px),radial-gradient(circle at 64% 30%,#edb47a 0 .65px,transparent 1.6px),radial-gradient(circle at 80% 74%,#f9c58b 0 .85px,transparent 1.9px),radial-gradient(circle at 91% 46%,#c8824d 0 .7px,transparent 1.6px)}
 .module:nth-child(3n+2) .module-copy>h3::before{animation-delay:-1.7s}
 .module:nth-child(3n) .module-copy>h3::before{animation-delay:-3.2s}
 @keyframes headingEmbers{
