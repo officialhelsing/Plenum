@@ -49,9 +49,9 @@ body[data-baslsk-pass="alchmy"] .al-receipt{border-inline-start:2px solid #b9854
 body[data-baslsk-pass="alchmy"] .al-receipt :is(dd,code){overflow-wrap:anywhere}
 body[data-baslsk-pass="alchmy"] .al-section p{text-wrap:pretty}
 /* KASH: balance first, simulation clearly separate, useful numbers aligned. */
-body[data-baslsk-pass="kash"] .wallet .balance{border-block-start:1px solid rgba(200,183,242,.34)}
+body[data-baslsk-pass="kash"] .wallet .balance{border-block-start:1px solid rgba(165,215,179,.34)}
 body[data-baslsk-pass="kash"] .wallet :is(.amount,time,dd){font-variant-numeric:tabular-nums}
-body[data-baslsk-pass="kash"] #first-motion-preview{border-inline-start:2px solid #ae8ed6}
+body[data-baslsk-pass="kash"] #first-motion-preview{border-inline-start:2px solid #a5d7b3}
 body[data-baslsk-pass="kash"] .panel-note{max-inline-size:65ch;text-wrap:pretty}
 body[data-baslsk-pass="kash"] .wallet-actions{gap:.75rem;flex-wrap:wrap}
 /* Theseus: a route through decisions, not matching marketing tiles. */
