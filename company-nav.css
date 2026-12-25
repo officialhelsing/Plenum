@@ -356,3 +356,10 @@ html body > header.mast .identity > .plenum-header-brand .brand-division{font:40
 
 /* Directory home label shares the masthead weight; icon-only links remain unchanged. */
 html body > :is(header,.wallet-head,.archive-head) nav > a[href*="/Suprastition/directory" i] {font-weight:700!important}
+
+/* One fleet home affordance, including pages with inline navigation styling. */
+html body > header.mast .identity .brand-word > .brand-division{color:inherit!important}
+html body > header.mast nav a:has(>.directory-home-symbol),html body > header.top nav a:has(>.directory-home-symbol){display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:40px!important;min-height:44px!important;opacity:1!important}
+.directory-home-symbol{display:block;width:18px;height:24px;color:inherit;flex:none}
+html body > header.mast .identity > .product-mark[aria-label="THESEUS"]{color:#a4b3ff!important}
+html[data-theme="light"] body > header.mast .identity > .product-mark[aria-label="THESEUS"]{color:#394b99!important}
