@@ -353,3 +353,6 @@ html body > header.mast .identity > .plenum-header-brand .brand-division{font:40
 @media screen and (max-width:40rem){
   html body > header.mast:has(> nav > a[href*="/Suprastition/directory" i]){grid-template:"identity nav" auto / minmax(0,1fr) auto !important;align-items:center;min-height:4rem;}
 }
+
+/* Directory home label shares the masthead weight; icon-only links remain unchanged. */
+html body > :is(header,.wallet-head,.archive-head) nav > a[href*="/Suprastition/directory" i] {font-weight:700!important}
