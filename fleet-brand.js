@@ -34,6 +34,17 @@ function run(){
  // Secondary fleet pages retain their real sections, with a direct directory link.
  for(const nav of document.querySelectorAll('nav.fleet-navigation:has(details.company-nav)')){const items=Array.from(document.querySelectorAll('main h2[id]')).filter(h=>!h.closest('[hidden],.sr,.wallet-sr,[aria-hidden="true"]')&&h.textContent.trim().length<=27).slice(0,3);nav.className='fleet-section-navigation';nav.setAttribute('aria-label','Page navigation');nav.replaceChildren();for(const h of items){const a=document.createElement('a');a.href='#'+encodeURIComponent(h.id);a.textContent=h.textContent.trim();nav.append(a)}const directory=document.createElement('a');directory.href='/Suprastition/directory/';directory.textContent='Directory';nav.append(directory);if(!document.getElementById('fleet-section-navigation-style')){const st=document.createElement('style');st.id='fleet-section-navigation-style';st.textContent="\n.fleet-section-navigation{display:flex!important;flex:0 1 auto;min-width:0;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:clamp(.55rem,1.5vw,1.2rem);font:400 .85rem/1.3 \"Helvetica Neue\",Arial,sans-serif;white-space:normal}\n.fleet-section-navigation>a{display:inline-block!important;text-decoration:none!important;color:inherit!important;opacity:.75;min-height:0!important;padding:0!important;white-space:nowrap;border:0!important;font:inherit!important}\n.fleet-section-navigation>a:hover,.fleet-section-navigation>a:focus-visible{opacity:1}\n.fleet-section-navigation>a:last-child{opacity:1}\n.fleet-section-navigation>a:focus-visible{outline:1px solid currentColor;outline-offset:4px}\n@media(max-width:40rem){.fleet-section-navigation{font-size:.73rem;gap:.55rem .75rem}}\n";document.head.append(st)}}
 
+
+// Upgrade older editorial mastheads to the same native Plenum lockup.
+for(const anchor of document.querySelectorAll('header.mast .identity a.brand:has(>.brand-word>.brand-division-research)')){
+ if(anchor.classList.contains('plenum-header-brand'))continue;
+ anchor.classList.add('plenum-header-brand');
+ if(anchor.querySelector('.plenum-header-knot'))continue;
+ const knot=document.createElementNS(ns,'svg');knot.setAttribute('class','plenum-header-knot');knot.setAttribute('viewBox','3.65 3.65 28.7 28.7');knot.setAttribute('aria-hidden','true');knot.setAttribute('focusable','false');
+ const group=document.createElementNS(ns,'g');group.setAttribute('fill','none');group.setAttribute('stroke','currentColor');group.setAttribute('stroke-width','2.55');group.setAttribute('stroke-linecap','round');
+ for(const rot of [0,90,180,270]){const p=document.createElementNS(ns,'path');p.setAttribute('d','M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7');if(rot)p.setAttribute('transform','rotate('+rot+' 18 18)');group.append(p)}knot.append(group);anchor.prepend(knot);
+}
+
 // Canonical masthead home control, including older paper-detail pages.
 for(const link of document.querySelectorAll('header.mast nav a[href],header.top nav a[href]')){
  let u;try{u=new URL(link.href,location.href)}catch{continue}
