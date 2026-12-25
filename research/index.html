@@ -144,61 +144,15 @@
 
 <link rel="stylesheet" href="../company-nav.css?v=caret-free-1"><script defer src="../company-nav.js?v=fleet-menu-202"></script><link rel="stylesheet" href="../baslsk-sweep.css?v=pass-1">
 <style id="research-feuran-credit">
-.institution .format .feuran-credit a.feuran-link:is(:link,:visited,:hover,:focus-visible,:active){color:inherit;text-decoration:none;border:0;box-shadow:none;background:none;padding:0}
+.institution .format .feuran-credit a.feuran-link:is(:link,:visited,:hover,:focus-visible,:active){color:#e0dfda;text-decoration:none;border:0;box-shadow:none;background:none;padding:0}
+:root[data-theme="light"] .institution .format .feuran-credit a.feuran-link{color:#393b3c}
 .institution .format .feuran-credit a.feuran-link::before,.institution .format .feuran-credit a.feuran-link::after{content:none}
 .institution .format .feuran-credit a.feuran-link:focus-visible{outline:1px solid currentColor;outline-offset:.25em}
 .institution .feuran-credit{display:inline-flex;align-items:baseline;gap:.42em;white-space:nowrap;text-decoration:none}
-.institution .feuran-credit .feuran-name{position:relative;width:max-content;color:#e0dfda;font:650 .98em/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.005em}
-.institution .feuran-credit .feuran-name canvas{display:none;pointer-events:none;position:absolute;inset:-.42em;width:calc(100% + .84em);height:calc(100% + .84em)}
-@supports (background-clip: text) or (-webkit-background-clip: text) {
-  @media screen and (forced-colors: none) {
-    .institution .feuran-credit .feuran-name {
-      --ice: #86b9eb;
-      --blue: #badcff;
-      --silver: #f4faff;
-      --pearl: #fff4dd;
-      --gold: #e8ad5c;
-      --amber: #ffda97;
-      background-color: #e0dfda;
-      background-image: linear-gradient(108deg,
-        var(--ice) 4%, var(--blue) 17%, var(--silver) 27%, var(--pearl) 35%,
-        var(--gold) 48%, var(--amber) 56%, var(--pearl) 65%,
-        var(--silver) 73%, var(--blue) 83%, var(--ice) 96%);
-      background-size: 150% 100%;
-      background-repeat: repeat-x;
-      background-position: 0% center;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    :root[data-theme="light"] .institution .feuran-credit .feuran-name {
-      --ice: #2b5989;
-      --blue: #3e6383;
-      --silver: #172737;
-      --pearl: #453829;
-      --gold: #945916;
-      --amber: #85521c;
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .institution .feuran-credit .feuran-name { animation: research-feuran-wave 5.4s linear infinite; }
-    }
-  }
-}
-/* A 150% tile has 50% excess width. Moving by -300% of that excess
-   moves one full tile right, with exactly the same colors at the seam. */
-@keyframes research-feuran-wave {
-  from { background-position: 0% center; }
-  to { background-position: -300% center; }
-}
-
-
-@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none){
- .institution .feuran-credit .feuran-name[data-dust]{background:none;color:transparent;animation:none}
- .institution .feuran-credit .feuran-name[data-dust] canvas{display:block}
-}
-@media(forced-colors:active){.institution .feuran-credit .feuran-name{color:LinkText;background:none}}
+.institution .feuran-credit .feuran-pixel-word{display:inline-block;vertical-align:baseline;height:.73em;height:1cap;width:auto}
+@media(forced-colors:active){.institution .format .feuran-credit a.feuran-link{color:LinkText}}
 </style>
-<script type="module" src="../feuran-dust.js?v=2"></script>
+
 <style id="millennium-card-hover-inset">
 @media screen and (min-width:48.01rem) {
   .problem-link { padding-inline-end:clamp(.9rem,1.35vw,1.5rem); }
@@ -267,7 +221,7 @@
       <div class="institution-copy">
         <h1 id="institution-title">Mathinstinct</h1>
         <p class="company-intro">A machine can check a proof. How does it choose which conjecture to pursue?</p>
-        <div class="actions"><a class="button" href="papers.html">Read the papers <svg class="pointer" width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M1 10h21m-7-7 7 7-7 7"/></svg></a><span class="format"><span class="feuran-credit"><span>Powered by</span> <a class="feuran-link" href="../feuran.html"><strong class="feuran-name">FEURAN</strong></a></span></span></div>
+        <div class="actions"><a class="button" href="papers.html">Read the papers <svg class="pointer" width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M1 10h21m-7-7 7 7-7 7"/></svg></a><span class="format"><span class="feuran-credit"><span>Powered by</span> <a class="feuran-link" href="../feuran.html" aria-label="FEURAN"><svg class="feuran-pixel-word" viewBox="0 0 35 7" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM0 1h1v1h-1zM0 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM6 1h1v1h-1zM6 2h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM12 0h1v1h-1zM16 0h1v1h-1zM12 1h1v1h-1zM16 1h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM12 3h1v1h-1zM16 3h1v1h-1zM12 4h1v1h-1zM16 4h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM18 5h1v1h-1zM21 5h1v1h-1zM18 6h1v1h-1zM22 6h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM24 1h1v1h-1zM28 1h1v1h-1zM24 2h1v1h-1zM28 2h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM28 3h1v1h-1zM24 4h1v1h-1zM28 4h1v1h-1zM24 5h1v1h-1zM28 5h1v1h-1zM24 6h1v1h-1zM28 6h1v1h-1zM30 0h1v1h-1zM34 0h1v1h-1zM30 1h1v1h-1zM31 1h1v1h-1zM34 1h1v1h-1zM30 2h1v1h-1zM31 2h1v1h-1zM34 2h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM34 3h1v1h-1zM30 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM30 5h1v1h-1zM33 5h1v1h-1zM34 5h1v1h-1zM30 6h1v1h-1zM34 6h1v1h-1z" fill="currentColor"/></svg></a></span></span></div>
       </div>
       <div class="form-study">
     <a class="math-form" data-form="hopf" href="hopf.html" aria-label="Learn about Hopf fibration"><noscript><img class="form-still" src="forms/hopf-dark.webp" width="1080" height="900" alt=""></noscript><canvas aria-hidden="true" hidden></canvas></a>
