@@ -430,3 +430,6 @@
   .reader .feature-meta { border-top:1px solid var(--rule); }
   .reasoning li::before { background:none; }
 }
+
+/* Papers catalogue: whitespace alone separates publications and catalogue controls. */
+body[data-route="papers.html"] .archive :is(.archive-bar,.records,.record) { border-block:0 !important; }
