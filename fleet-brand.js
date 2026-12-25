@@ -33,6 +33,22 @@ function run(){
 
  // Secondary fleet pages retain their real sections, with a direct directory link.
  for(const nav of document.querySelectorAll('nav.fleet-navigation:has(details.company-nav)')){const items=Array.from(document.querySelectorAll('main h2[id]')).filter(h=>!h.closest('[hidden],.sr,.wallet-sr,[aria-hidden="true"]')&&h.textContent.trim().length<=27).slice(0,3);nav.className='fleet-section-navigation';nav.setAttribute('aria-label','Page navigation');nav.replaceChildren();for(const h of items){const a=document.createElement('a');a.href='#'+encodeURIComponent(h.id);a.textContent=h.textContent.trim();nav.append(a)}const directory=document.createElement('a');directory.href='/Suprastition/directory/';directory.textContent='Directory';nav.append(directory);if(!document.getElementById('fleet-section-navigation-style')){const st=document.createElement('style');st.id='fleet-section-navigation-style';st.textContent="\n.fleet-section-navigation{display:flex!important;flex:0 1 auto;min-width:0;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:clamp(.55rem,1.5vw,1.2rem);font:400 .85rem/1.3 \"Helvetica Neue\",Arial,sans-serif;white-space:normal}\n.fleet-section-navigation>a{display:inline-block!important;text-decoration:none!important;color:inherit!important;opacity:.75;min-height:0!important;padding:0!important;white-space:nowrap;border:0!important;font:inherit!important}\n.fleet-section-navigation>a:hover,.fleet-section-navigation>a:focus-visible{opacity:1}\n.fleet-section-navigation>a:last-child{opacity:1}\n.fleet-section-navigation>a:focus-visible{outline:1px solid currentColor;outline-offset:4px}\n@media(max-width:40rem){.fleet-section-navigation{font-size:.73rem;gap:.55rem .75rem}}\n";document.head.append(st)}}
+
+// Canonical masthead home control, including older paper-detail pages.
+for(const link of document.querySelectorAll('header.mast nav a[href],header.top nav a[href]')){
+ let u;try{u=new URL(link.href,location.href)}catch{continue}
+ if(u.origin!==location.origin||!/^\/Suprastition\/directory\/?$/i.test(u.pathname))continue;
+ if(link.querySelector('.directory-home-symbol'))continue;
+ if(link.textContent.trim().toLowerCase()!=='directory')continue;
+ link.setAttribute('aria-label','Directory home');link.title='Directory';
+ const tree=document.createElementNS(ns,'svg');tree.setAttribute('class','directory-home-symbol');tree.setAttribute('viewBox','20 0 18 26');tree.setAttribute('aria-hidden','true');tree.setAttribute('focusable','false');tree.setAttribute('fill','none');tree.setAttribute('stroke','currentColor');tree.setAttribute('stroke-width','1.65');tree.setAttribute('stroke-linecap','round');tree.setAttribute('stroke-linejoin','round');
+ const path=document.createElementNS(ns,'path');path.setAttribute('d','M28.5 2 22 12.5h3l-4 6.5h15l-4-6.5h3L28.5 2Zm0 17v4');tree.append(path);link.replaceChildren(tree);
+}
+const mastheadStyle=document.createElement('style');mastheadStyle.id='fleet-masthead-unification';mastheadStyle.textContent=`
+html body > header.mast .identity .brand-word > .brand-division {color:inherit!important}
+html body > header.mast nav a:has(>.directory-home-symbol),html body > header.top nav a:has(>.directory-home-symbol){display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:40px!important;min-height:44px!important;opacity:1!important}
+.directory-home-symbol{display:block;width:18px;height:24px;color:inherit;flex:none}
+`;document.head.append(mastheadStyle);
  const nodes=[];const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  while(walk.nextNode()){const t=walk.currentNode,e=t.parentElement;if(!e||!e.closest('main p,main li,main dd,main figcaption,footer')||e.closest(skip))continue;pattern.lastIndex=0;if(pattern.test(t.nodeValue))nodes.push(t)}
  for(const t of nodes){if(!t.isConnected)continue;const s=t.nodeValue;pattern.lastIndex=0;let m,from=0;const f=document.createDocumentFragment();while((m=pattern.exec(s))){if(m.index>from)f.append(document.createTextNode(s.slice(from,m.index)));f.append(branded(m[0],!!t.parentElement.closest('a[href]')));from=m.index+m[0].length}if(from<s.length)f.append(document.createTextNode(s.slice(from)));t.replaceWith(f)}
