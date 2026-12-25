@@ -10,11 +10,16 @@
 <link rel="icon" href="../plenum-mark.svg">
 <link rel="canonical" href="https://officialhelsing.github.io/Plenum/enterprise/">
 <script>(()=>{try{const t=localStorage.getItem('plenum-home-theme'),r=document.documentElement;if(t==='dark'||t==='light'){r.dataset.theme=t;r.style.colorScheme=t;}else if(matchMedia('(prefers-color-scheme:light)').matches){r.dataset.theme='light';r.style.colorScheme='light';}const m=document.querySelector('meta[name="theme-color"]');if(m&&r.dataset.theme==='light')m.content='#ffffff';}catch{}})()</script>
-<link rel="stylesheet" href="/Plenum/fleet-skin.css?v=5">
+<link rel="stylesheet" href="/Plenum/fleet-skin.css?v=6">
 <link rel="stylesheet" href="/Plenum/masthead.css?v=cap-height-1">
 <link rel="stylesheet" href="/Plenum/company-nav.css?v=caret-free-1">
 <link rel="stylesheet" href="enterprise.css?v=r02">
-<style id="plenum-universal-skin">:root:not([data-theme="light"]) body>.fleet-skin-field{opacity:.012!important}</style><style id="directory-home-symbol-style">.directory-home-symbol{display:block;width:18px;height:24px;color:inherit;flex:none}a:has(>.directory-home-symbol){display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:36px}a:has(>.directory-home-symbol):focus-visible{outline:1px solid currentColor;outline-offset:3px}</style><style id="enterprise-intro-measure">.landing-intro{display:table;width:fit-content;max-width:100%}.landing-intro .landing-title{width:fit-content;max-width:100%}.landing-intro .landing-lead{width:0;min-width:100%;max-width:none;text-align:justify;text-wrap:wrap}@media(max-width:700px){.landing-intro{display:block;width:100%}.landing-intro .landing-lead{width:100%;min-width:0}}</style></head>
+<style id="plenum-universal-skin">:root:not([data-theme="light"]) body>.fleet-skin-field{opacity:.045!important}</style><style id="directory-home-symbol-style">.directory-home-symbol{display:block;width:18px;height:24px;color:inherit;flex:none}a:has(>.directory-home-symbol){display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:36px}a:has(>.directory-home-symbol):focus-visible{outline:1px solid currentColor;outline-offset:3px}</style><style id="enterprise-intro-measure">.landing-intro{display:table;width:fit-content;max-width:100%}.landing-intro .landing-title{width:fit-content;max-width:100%}.landing-intro .landing-lead{width:0;min-width:100%;max-width:none;text-align:justify;text-wrap:wrap}@media(max-width:700px){.landing-intro{display:block;width:100%}.landing-intro .landing-lead{width:100%;min-width:0}}</style><style id="enterprise-offering-layout">
+.enterprise-offerings .quadrant{min-height:clamp(7rem,14vh,10rem)}
+.enterprise-offerings .quadrant h2{min-height:1.3em;display:flex;align-items:center}
+.enterprise-forge-lockup{display:block;width:clamp(6rem,11vw,9.6rem);max-width:100%;height:auto;color:var(--forge)}
+@media(max-width:44rem){.enterprise-offerings{grid-template-columns:repeat(2,minmax(0,1fr))}.enterprise-offerings .quadrant{padding:1.15rem .65rem 1.15rem 0;border-bottom:0!important;min-height:0}.enterprise-offerings .quadrant:nth-child(even){padding-left:1rem;border-left:1px solid var(--rule)!important}}
+</style></head>
 <body class="enterprise-page enterprise-landing">
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="fleet-skin-field" aria-hidden="true"></div>
@@ -42,29 +47,18 @@
     <div class="landing-intro"><h1 class="landing-title">Practical Intelligence</h1>
     <p class="landing-lead">Plenum Enterprise applies deterministic verification, project controls, and bounded software to how technical organizations plan, coordinate, operate, and account for complex work.</p></div>
 
-    <section class="quadrant-grid" aria-label="Plenum Enterprise divisions">
-      <a class="quadrant" id="management" href="management/">
-        <h2>Management</h2>
-        <p>Clear direction and considered judgment.</p>
-        <span class="quadrant-arrow" aria-hidden="true">→</span>
+    <section class="quadrant-grid enterprise-offerings" aria-label="Plenum Enterprise offerings">
+      <a class="quadrant" id="bespoke" href="bespoke/">
+        <h2>Bespoke</h2>
+        <p>Custom workflows and intelligent systems.</p>
       </a>
-
-      <a class="quadrant" id="consulting" href="consulting/">
-        <h2>Consulting</h2>
-        <p>Strategies.</p>
-        <span class="quadrant-arrow" aria-hidden="true">→</span>
-      </a>
-
-      <a class="quadrant" id="operations" href="operations/">
-        <h2>Operations</h2>
-        <p>Purpose into action.</p>
-        <span class="quadrant-arrow" aria-hidden="true">→</span>
-      </a>
-
-      <a class="quadrant" id="enterprise-assurance" href="assurance/">
-        <h2>Assurance</h2>
-        <p>Evidence over assumption.</p>
-        <span class="quadrant-arrow" aria-hidden="true">→</span>
+      <a class="quadrant" id="forge" href="assurance/forge/" aria-label="FORGE — Project controls">
+        <h2><svg class="enterprise-forge-lockup" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 43 7" shape-rendering="crispEdges" role="img" aria-label="FORGE">
+            <title>FORGE</title>
+            <path d="M0 0h9v2H0zM0 2h2v3H0zM3 3h5v1H3zM9 2h2v3H9zM2 5h9v2H2z" fill="currentColor"/>
+            <path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM0 1h1v1h-1zM0 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM12 1h1v1h-1zM16 1h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM12 5h1v1h-1zM15 5h1v1h-1zM12 6h1v1h-1zM16 6h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM24 1h1v1h-1zM24 2h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM24 4h1v1h-1zM24 5h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1z" transform="translate(14 0)" fill="currentColor"/>
+          </svg></h2>
+        <p>Project controls, evidence and assurance.</p>
       </a>
     </section>
 
