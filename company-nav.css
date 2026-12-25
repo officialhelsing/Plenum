@@ -338,3 +338,18 @@ body :is(input,textarea,[contenteditable]:not([contenteditable="false"])){caret-
 html body > header.mast .identity > .plenum-header-brand,
 html body > header.mast .identity > .plenum-header-brand > .brand-word{font-weight:400;column-gap:.24em}
 html body > header.mast .identity > .plenum-header-brand .brand-division{font:400 italic var(--header-lockup-font)/1 "Times New Roman",Times,serif;color:inherit}
+
+/* Universal header: Directory is the sole fleet-level destination. Page sections remain in their content. */
+@media screen {
+  html body > :is(header,.wallet-head,.archive-head) nav:has(> a[href*="/Suprastition/directory" i]) {
+    flex-wrap:nowrap !important; white-space:nowrap !important; justify-content:flex-end !important;
+    justify-self:end; min-inline-size:max-content !important;
+  }
+  html body > :is(header,.wallet-head,.archive-head) nav:has(> a[href*="/Suprastition/directory" i]) > a:not([href*="/Suprastition/directory" i]) {display:none !important}
+  html body > :is(header,.wallet-head,.archive-head) nav > a[href*="/Suprastition/directory" i] {
+    display:inline-flex !important; white-space:nowrap !important; align-items:center; min-block-size:44px !important; flex:none;
+  }
+}
+@media screen and (max-width:40rem){
+  html body > header.mast:has(> nav > a[href*="/Suprastition/directory" i]){grid-template:"identity nav" auto / minmax(0,1fr) auto !important;align-items:center;min-height:4rem;}
+}
