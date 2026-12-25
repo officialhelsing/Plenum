@@ -24,6 +24,30 @@
 .boundary{font:.9rem/1.65 "Helvetica Neue",Arial,sans-serif}
 .foot{font:.82rem/1.5 "Helvetica Neue",Arial,sans-serif}
 @media(max-width:760px){.mast.forge-mast{min-height:60px;padding:8px 20px}.hero{min-height:calc(100svh - 60px);padding:1.4rem 0 3rem;gap:1.7rem}.hero h1{font-size:clamp(2rem,14.2cqi,6rem);margin-bottom:1.15rem}.lead{max-width:46ch;margin-bottom:1.3rem}.hero-actions{margin-bottom:1rem}.native-embr{font-size:.8rem}.native-embr svg{width:85px}.module-visual{max-width:320px}}
+</style><style id="forge-heading-embers">
+/* A restrained echo of the furnace: sparks only on major section and discipline headings. */
+.section>h2,.module-copy>h3{position:relative;isolation:isolate;width:fit-content}
+.section>h2::before,.section>h2::after,.module-copy>h3::before,.module-copy>h3::after{
+  content:"";position:absolute;pointer-events:none;z-index:-1;top:-28px;right:5%;width:min(46%,150px);height:28px;
+  background:
+    radial-gradient(circle at 11% 76%,#f5ce8a 0 .8px,transparent 1.6px),
+    radial-gradient(circle at 28% 35%,#c77a49 0 .7px,transparent 1.7px),
+    radial-gradient(circle at 40% 86%,#ffcc8f 0 1px,transparent 2.2px),
+    radial-gradient(circle at 58% 58%,#e5a565 0 .65px,transparent 1.7px),
+    radial-gradient(circle at 77% 17%,#d78d54 0 .8px,transparent 1.8px),
+    radial-gradient(circle at 94% 66%,#eeba79 0 .7px,transparent 1.8px);
+  filter:drop-shadow(0 0 3px #ed9c5466);animation:headingEmbers 4.8s linear infinite;opacity:0
+}
+.section>h2::after,.module-copy>h3::after{right:30%;width:min(34%,105px);top:-20px;animation-duration:6.6s;animation-delay:-2.85s;filter:drop-shadow(0 0 2px #e29a5855)}
+.module:nth-child(3n+2) .module-copy>h3::before{animation-delay:-1.7s}
+.module:nth-child(3n) .module-copy>h3::before{animation-delay:-3.2s}
+@keyframes headingEmbers{
+  0%{transform:translate(0,7px);opacity:0}
+  19%{opacity:.65}
+  58%{opacity:.38}
+  100%{transform:translate(7px,-17px);opacity:0}
+}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){.section>h2::before,.section>h2::after,.module-copy>h3::before,.module-copy>h3::after{animation:none;opacity:0}}
 </style></head><body><a class="skip" href="#main">Skip to content</a><div class="fleet-skin-field" aria-hidden="true"></div>
 <header class="mast forge-mast"><a class="brand" href="../../" aria-label="FORGE — Plenum Enterprise"><svg class="forge-mast-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 43 7" shape-rendering="crispEdges" role="img" aria-label="FORGE">
             <title>FORGE</title>
