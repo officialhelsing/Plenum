@@ -38,3 +38,15 @@
  .form-detail p {font-size:1rem;line-height:1.4}
  .form-detail h1 {font-size:2rem}
 }
+
+/* Match Mathinstinct’s hero: let the BASLSK field show through the black-backed form. */
+@media screen {
+  :root:not([data-theme="light"]) body[data-baslsk-pass="form"] .form-detail > .math-form {
+    mix-blend-mode:screen;
+  }
+}
+@media (forced-colors:active) {
+  :root:not([data-theme="light"]) body[data-baslsk-pass="form"] .form-detail > .math-form {
+    mix-blend-mode:normal;
+  }
+}
