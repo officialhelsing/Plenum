@@ -14,12 +14,18 @@
 <link rel="stylesheet" href="/Plenum/masthead.css?v=cap-height-1">
 <link rel="stylesheet" href="/Plenum/company-nav.css?v=caret-free-1">
 <link rel="stylesheet" href="enterprise.css?v=r02">
-<style id="plenum-universal-skin">:root:not([data-theme="light"]) body>.fleet-skin-field{opacity:.045!important}</style><style id="directory-home-symbol-style">.directory-home-symbol{display:block;width:18px;height:24px;color:inherit;flex:none}a:has(>.directory-home-symbol){display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:36px}a:has(>.directory-home-symbol):focus-visible{outline:1px solid currentColor;outline-offset:3px}</style><style id="enterprise-intro-measure">.landing-intro{display:table;width:fit-content;max-width:100%}.landing-intro .landing-title{width:fit-content;max-width:100%}.landing-intro .landing-lead{width:0;min-width:100%;max-width:none;text-align:justify;text-wrap:wrap}@media(max-width:700px){.landing-intro{display:block;width:100%}.landing-intro .landing-lead{width:100%;min-width:0}}</style><style id="enterprise-offering-layout">
-.enterprise-offerings .quadrant{min-height:clamp(7rem,14vh,10rem)}
-.enterprise-offerings .quadrant h2{min-height:1.3em;display:flex;align-items:center}
-.enterprise-forge-lockup{display:block;width:clamp(6rem,11vw,9.6rem);max-width:100%;height:auto;color:var(--forge)}
-@media(max-width:44rem){.enterprise-offerings{grid-template-columns:repeat(2,minmax(0,1fr))}.enterprise-offerings .quadrant{padding:1.15rem .65rem 1.15rem 0;border-bottom:0!important;min-height:0}.enterprise-offerings .quadrant:nth-child(even){padding-left:1rem;border-left:1px solid var(--rule)!important}}
-.enterprise-offerings{grid-template-columns:1fr!important;max-width:38rem}.enterprise-offerings .quadrant{padding:1.8rem 0!important;border-left:0!important;min-height:0!important}.enterprise-offerings .quadrant h2{margin-bottom:.7rem}.enterprise-forge-lockup{width:clamp(10rem,18vw,14rem)}
+<style id="plenum-universal-skin">:root:not([data-theme="light"]) body>.fleet-skin-field{opacity:.045!important}</style><style id="directory-home-symbol-style">.directory-home-symbol{display:block;width:18px;height:24px;color:inherit;flex:none}a:has(>.directory-home-symbol){display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:36px}a:has(>.directory-home-symbol):focus-visible{outline:1px solid currentColor;outline-offset:3px}</style><style id="enterprise-forge-landing">
+.ent-landing-shell{width:min(calc(100% - 2 * clamp(24px,5.5vw,95px)),90rem)!important;min-height:calc(100svh - 7rem);display:grid!important;align-items:center!important;padding:clamp(42px,7vw,110px) 0!important;margin-inline:auto}
+.enterprise-hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:clamp(40px,8vw,120px);width:100%}
+.enterprise-principle{min-width:0}.enterprise-principle .landing-title{font:540 clamp(3.6rem,7.5vw,8rem)/.93 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.07em;margin:0 0 1.4rem;width:auto!important;max-width:none!important}
+.enterprise-principle .landing-lead{font:400 clamp(1.05rem,1.65vw,1.38rem)/1.55 "Helvetica Neue",Arial,sans-serif;max-width:33ch;margin:0;text-align:left!important;width:auto!important;min-width:0!important}
+.flagship{display:grid;align-content:center;gap:clamp(16px,2vw,26px);padding:clamp(22px,4vw,55px) 0 clamp(22px,4vw,55px) clamp(22px,5vw,72px);border-left:1px solid var(--rule,#333);color:inherit;text-decoration:none}
+.flagship .enterprise-forge-lockup{display:block;width:clamp(12rem,26vw,25rem);height:auto;max-width:100%;color:var(--forge,#eae1d0);transition:transform .25s ease}
+.flagship:hover .enterprise-forge-lockup{transform:translateX(3px)}.flagship .flagship-label{font:500 .7rem/1.5 ui-monospace,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--forge,#eae1d0);margin:0}
+.flagship .flagship-copy{font:400 clamp(1.05rem,1.7vw,1.4rem)/1.4 "Helvetica Neue",Arial,sans-serif;max-width:29ch;margin:0;color:var(--muted,#999)}
+.flagship .flagship-link{font-size:.9rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;max-width:26rem;border-top:1px solid var(--rule,#333);padding-top:1rem;color:var(--forge,#eae1d0)}.flagship-link svg{width:16px;height:16px;flex:none}.flagship:focus-visible{outline:1px solid currentColor;outline-offset:8px}
+@media(max-width:760px){.ent-landing-shell{min-height:calc(100svh - 6rem);padding:35px 0!important}.enterprise-hero{grid-template-columns:1fr;gap:clamp(32px,7vh,70px)}.enterprise-principle .landing-title{font-size:clamp(3.1rem,12.7vw,5.8rem)}.flagship{border-left:0;border-top:1px solid var(--rule,#333);padding:clamp(27px,5vh,45px) 0 0}.flagship .enterprise-forge-lockup{width:clamp(13rem,62vw,21rem)}}
+@media(prefers-reduced-motion:reduce){.flagship .enterprise-forge-lockup{transition:none}}
 </style></head>
 <body class="enterprise-page enterprise-landing">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -43,23 +49,12 @@
   </nav>
 </header>
 
-<main id="main" class="ent-shell ent-landing-shell">
-  <div class="landing-group">
-    <div class="landing-intro"><h1 class="landing-title">Practical Intelligence</h1>
-    <p class="landing-lead">One platform for the complete project lifecycle. FORGE connects schedule, cost, contracts, field execution and assurance into a single project record.</p></div>
-
-    <section class="quadrant-grid enterprise-offerings" aria-label="Plenum Enterprise offerings">
-      <a class="quadrant" id="forge" href="assurance/forge/" aria-label="FORGE — Project controls">
-        <h2><svg class="enterprise-forge-lockup" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 43 7" shape-rendering="crispEdges" role="img" aria-label="FORGE">
+<main id="main" class="ent-shell ent-landing-shell"><div class="enterprise-hero">
+<section class="enterprise-principle" aria-labelledby="enterprise-title"><h1 id="enterprise-title" class="landing-title">Practical<br>Intelligence.</h1><p class="landing-lead">Make complex work intelligible, accountable and actionable.</p></section>
+<a class="flagship" href="assurance/forge/" aria-label="Explore FORGE, the unified project-controls platform"><p class="flagship-label">Plenum Enterprise / Flagship</p><svg class="enterprise-forge-lockup" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 43 7" shape-rendering="crispEdges" role="img" aria-label="FORGE">
             <title>FORGE</title>
             <path d="M0 0h9v2H0zM0 2h2v3H0zM3 3h5v1H3zM9 2h2v3H9zM2 5h9v2H2z" fill="currentColor"/>
             <path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM0 1h1v1h-1zM0 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM12 1h1v1h-1zM16 1h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM12 5h1v1h-1zM15 5h1v1h-1zM12 6h1v1h-1zM16 6h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM24 1h1v1h-1zM24 2h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM24 4h1v1h-1zM24 5h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1z" transform="translate(14 0)" fill="currentColor"/>
-          </svg></h2>
-        <p>Explore the complete project-controls platform. <span aria-hidden="true">↗&#xfe0e;</span></p>
-      </a>
-    </section>
-
-  </div>
-</main>
+          </svg><p class="flagship-copy">The unified project-controls platform. Schedule, cost, contracts, field execution and assurance in one project record.</p><span class="flagship-link">Explore FORGE <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a></div></main>
 </body>
 </html>
