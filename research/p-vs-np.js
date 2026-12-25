@@ -1,4 +1,4 @@
-() => {
+(() => {
   const slider = document.querySelector('#threshold');
   const chart = document.querySelector('.gap-chart');
   function compare() {
