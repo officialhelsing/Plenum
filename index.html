@@ -125,7 +125,7 @@ body.plenum-home{isolation:isolate}
 @media(prefers-reduced-motion:reduce){.plenum-home .field-run,.plenum-home .plenum-wordfield-belt{animation:none}.plenum-home .field-lane:nth-child(even)>.field-run{transform:translateX(-4em)}}
 @media(forced-colors:active),(scripting:none){.plenum-home>.plenum-wordfield{display:none}}
 </style>
-<style id="plenum-borderless-home">body.plenum-home[data-baslsk-pass] .overview-destination{border:0}body.plenum-home[data-baslsk-pass] .overview-destinations,body.plenum-home[data-baslsk-pass] .overview-statement{border:0}</style>
+<style id="plenum-borderless-home">body.plenum-home[data-baslsk-pass] .overview-destination{border:0;padding-block:.25rem;min-block-size:48px;padding-inline-end:0}body.plenum-home[data-baslsk-pass] .overview-destinations{grid-template-columns:1fr;gap:clamp(.35rem,1vw,.7rem)}body.plenum-home[data-baslsk-pass] .overview-destinations,body.plenum-home[data-baslsk-pass] .overview-statement{border:0}</style>
 <style id="plenum-center-overview">
 body.plenum-home{display:grid;grid-template-rows:auto 1fr;min-block-size:100vh;min-block-size:100svh}
 body.plenum-home .plenum-overview{align-self:stretch;align-items:center;align-content:center;padding-block:clamp(2rem,4vw,4rem)}
