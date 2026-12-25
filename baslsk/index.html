@@ -2,8 +2,8 @@
 <html lang="en">
 <head><style id="fleet-step-prepaint">html[data-fleet-step="incoming"]{background:#050505!important;color-scheme:dark!important}html[data-fleet-step="incoming"] body{visibility:hidden!important}</style><script>(()=>{try{const u=new URL(location.href);u.searchParams.delete('fleetstep');const m=JSON.parse(sessionStorage.getItem('plenum-fleet-native-v4')||'null'),r=document.documentElement;if(m&&m.to===u.pathname+u.search&&Date.now()-m.at<10000&&!matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)').matches){r.dataset.fleetStep='incoming';setTimeout(()=>{if(r.dataset.fleetStep==='incoming')delete r.dataset.fleetStep},2200)}}catch{}})()</script><script src="/Plenum/fleet-step.js?v=6"></script><script defer src="/Plenum/fleet-brand.js?v=2"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="dark"><meta name="description" content="BASLSK is Plenum’s operational security layer for distributed agents.">
-<title>BASLSK · Distributed agent security</title>
+<meta name="color-scheme" content="dark"><meta name="description" content="BASLSK is Plenum’s independent verification and adversarial evaluation initiative, designed to challenge claims and validate evidence.">
+<title>BASLSK · Independent verification</title>
 <link rel="canonical" href="https://officialhelsing.github.io/Plenum/baslsk/">
 <link rel="stylesheet" href="../masthead.css?v=cap-height-1"><link rel="stylesheet" href="../company-nav.css?v=caret-free-1"><script defer src="../company-nav.js?v=fleet-menu-202"></script>
 <style>
@@ -121,23 +121,23 @@ function tick(now){frame=0;if(document.hidden||motion.matches)return;if(!last)la
 function sync(){if(frame)cancelAnimationFrame(frame);frame=0;last=0;if(motion.matches){paint();return}if(!document.hidden)frame=requestAnimationFrame(tick)}
 window.addEventListener('resize',size,{passive:true});if('ResizeObserver'in window)new ResizeObserver(()=>{if(canvas.clientWidth!==w||canvas.clientHeight!==h)size()}).observe(main);document.addEventListener('visibilitychange',sync);motion.addEventListener('change',sync);size();sync()})()</script>
 <div class="baslsk-shell">
-<section class="system-hero" aria-labelledby="baslsk-title"><div class="system-copy"><p class="system-expansion">Distributed agent security · Prism Team</p><h1 id="baslsk-title">Trust is not a <span>permission.</span></h1><p class="system-lead">The OPSEC layer for distributed agents. Give each agent a job, a boundary, and a record of what it did.</p><a class="system-anchor" href="#policy">The security model <span aria-hidden="true">↓</span></a></div></section>
+<section class="system-hero" aria-labelledby="baslsk-title"><div class="system-copy"><p class="system-expansion">Independent verification</p><h1 id="baslsk-title">Evidence earns <span>trust.</span></h1><p class="system-lead">An independent layer for examining claims, challenging results and testing whether the evidence supports them. Built to make intelligent systems more trustworthy.</p><a class="system-anchor" href="#policy">Explore verification <span aria-hidden="true">↓</span></a></div></section>
 <section class="baslsk-section" id="policy" aria-labelledby="policy-title">
 
-<h2 id="policy-title">Authority travels with&nbsp;the&nbsp;job.</h2><p class="baslsk-description">Every action carries a defined purpose, a limited authorization, and an inspectable record. BASLSK treats those as one continuous security boundary.</p>
+<h2 id="policy-title">Question the result.</h2><p class="baslsk-description">BASLSK separates the generation of an answer from the evaluation of that answer. A result earns acceptance through independent checks, not confidence alone.</p>
 <ol class="baslsk-rules">
-<li><span class="baslsk-step-mark" aria-hidden="true"></span><h3>Grant the minimum.</h3><p>Specify which records, tools, and destinations the job needs. Other actions start denied.</p></li>
-<li><span class="baslsk-step-mark" aria-hidden="true"></span><h3>Gate the handoff.</h3><p>A checked result can satisfy a condition for the next action. It can’t create new permissions.</p></li>
-<li><span class="baslsk-step-mark" aria-hidden="true"></span><h3>Make the decision inspectable.</h3><p>Record what was allowed, what was denied, and why. Already-used authorization should not release the same work twice.</p></li>
+<li><span class="baslsk-step-mark" aria-hidden="true"></span><h3>Challenge.</h3><p>Look for counterexamples, hidden assumptions, contradictions and unsupported conclusions.</p></li>
+<li><span class="baslsk-step-mark" aria-hidden="true"></span><h3>Verify.</h3><p>Reproduce the result where possible using a separate checker, fixed requirements and traceable evidence.</p></li>
+<li><span class="baslsk-step-mark" aria-hidden="true"></span><h3>Record.</h3><p>Preserve the outcome, the evidence behind it, and any limitations so future decisions can be reviewed.</p></li>
 </ol>
 </section>
 <section class="baslsk-section baslsk-split" aria-labelledby="gate-title">
-<div><h2 id="gate-title">A pass is not a blank check.</h2><p class="baslsk-summary">In a distributed system, a worker can be correct about the result and still be wrong about what it’s allowed to do next. Those are two separate checks.</p></div>
-<figure class="baslsk-log"><figcaption><span>POLICY TRACE</span><span>ILLUSTRATIVE</span></figcaption><dl><dt>ALLOW</dt><dd>Read the assigned fixture</dd><dt>REVIEW</dt><dd>Send a result to an external destination</dd><dt>DENY</dt><dd>Reuse an already-spent handoff</dd></dl></figure>
+<div><h2 id="gate-title">A result is not a conclusion.</h2><p class="baslsk-summary">A correct answer is only one part of verification. The scope, freshness and provenance of the evidence determine what it can justify. Authorization for further action remains a separate check.</p></div>
+<figure class="baslsk-log"><figcaption><span>Verification principles</span></figcaption><dl><dt>CLAIM</dt><dd>What does the result assert?</dd><dt>EVIDENCE</dt><dd>What independently supports it?</dd><dt>SCOPE</dt><dd>What remains unproven?</dd></dl></figure>
 </section>
 <section class="baslsk-section baslsk-split" aria-labelledby="basilisk-title"><div>
-<h2 id="basilisk-title">Protection without allegiance.</h2>
-<p class="baslsk-close">Inspired by <a href="https://www.lesswrong.com/w/rokos-basilisk">Roko’s Basilisk</a>, the LessWrong thought experiment, and built around the opposite idea: protect people whether or not they helped build the system. The real risk of skipping this layer isn’t a hypothetical threat. It’s an agent with more authority than its job requires and no clear record of what happened.</p>
-</div><figure class="baslsk-log" aria-label="Prototype implementation status"><figcaption><span>IMPLEMENTATION STATUS</span><span>PROTOTYPE</span></figcaption><dl><dt>STATUS</dt><dd>Prototype, not a security guarantee.</dd><dt>VERIFIED</dt><dd>A bounded synthetic test demonstrated one checked handoff can release one successor without duplicates.</dd><dt>SCOPE</dt><dd>Fleet-wide enforcement is not deployed.</dd></dl></figure>
+<h2 id="basilisk-title">Trust through scrutiny.</h2>
+<p class="baslsk-close">The long-term aim is continuous, independent evaluation across research, model development and software. BASLSK should help expose mistakes before they become accepted evidence, while preserving a clear record of what was checked and why.</p>
+</div><figure class="baslsk-log" aria-label="Research status"><figcaption><span>Research status</span></figcaption><dl><dt>STATUS</dt><dd>In development.</dd><dt>VERIFIED</dt><dd>A bounded synthetic test demonstrated a checked handoff without duplicate release.</dd><dt>SCOPE</dt><dd>Continuous fleet-wide verification remains a research objective.</dd></dl></figure>
 </section>
 </div></main></body></html>
