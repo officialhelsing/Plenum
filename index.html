@@ -110,7 +110,7 @@
 
 <style id="plenum-wordfield-style">
 body.plenum-home{isolation:isolate}
-.plenum-home>.plenum-wordfield{position:fixed;inset:0;z-index:-1;display:block;overflow:hidden;overflow:clip;pointer-events:none;user-select:none;color:#0b0b0b;opacity:1;mask-image:none;font:560 clamp(.90rem,min(3.6vw,6.1svh),3.4rem)/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.035em}
+.plenum-home>.plenum-wordfield{position:fixed;inset:0;z-index:-1;display:block;overflow:hidden;overflow:clip;pointer-events:none;user-select:none;color:#060606;opacity:1;mask-image:none;font:560 clamp(.90rem,min(3.6vw,6.1svh),3.4rem)/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.035em}
 .plenum-home .plenum-wordfield-belt{display:grid;block-size:200%;grid-template-rows:repeat(24,minmax(0,1fr));animation:plenum-wordfield-fall 36s linear infinite}
 @keyframes plenum-wordfield-fall{from{transform:translateY(-50%)}to{transform:translateY(0)}}
 .plenum-home:has(.company-menu-dialog[open]) .plenum-wordfield-belt,.plenum-home:focus-within .plenum-wordfield-belt{animation-play-state:paused}
@@ -121,7 +121,7 @@ body.plenum-home{isolation:isolate}
 .plenum-home .field-lane:nth-child(even)>.field-run{animation-direction:reverse}
 .plenum-home:has(.company-menu-dialog[open]) .field-run,.plenum-home:focus-within .field-run{animation-play-state:paused}
 @keyframes plenum-wordfield-drift{to{transform:translate3d(-50%,0,0)}}
-:root[data-theme="light"] .plenum-home>.plenum-wordfield{color:#f4f4f4;opacity:1}
+:root[data-theme="light"] .plenum-home>.plenum-wordfield{color:#f9f9f9;opacity:1}
 @media(prefers-reduced-motion:reduce){.plenum-home .field-run,.plenum-home .plenum-wordfield-belt{animation:none}.plenum-home .field-lane:nth-child(even)>.field-run{transform:translateX(-4em)}}
 @media(forced-colors:active),(scripting:none){.plenum-home>.plenum-wordfield{display:none}}
 </style>
