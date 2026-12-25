@@ -1,32 +1,722 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><title>Plenum Consulting</title><link rel="icon" href="../../plenum-mark.svg"><link rel="canonical" href="https://officialhelsing.github.io/Plenum/enterprise/consulting/">
-<script>(()=>{try{const t=localStorage.getItem('plenum-home-theme');document.documentElement.dataset.theme=(t==='dark'||t==='light')?t:(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');}catch{}})()</script>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#000000">
+<title>Plenum Consulting</title>
+<meta name="description" content="Workflow diagnosis, requirements mapping, and bounded pilots alongside existing schedule conversion toolchains — without replacing established conversion systems.">
+<link rel="icon" href="../../plenum-mark.svg">
+<link rel="canonical" href="https://officialhelsing.github.io/Plenum/enterprise/consulting/">
+<script>(()=>{try{const t=localStorage.getItem('plenum-home-theme'),r=document.documentElement;if(t==='dark'||t==='light'){r.dataset.theme=t;r.style.colorScheme=t;}else if(matchMedia('(prefers-color-scheme:light)').matches){r.dataset.theme='light';r.style.colorScheme='light';}const m=document.querySelector('meta[name="theme-color"]');if(m&&r.dataset.theme==='light')m.content='#ffffff';}catch{}})()</script>
+<link rel="stylesheet" href="/Plenum/fleet-skin.css?v=5">
+<link rel="stylesheet" href="/Plenum/masthead.css?v=cap-height-1">
+<link rel="stylesheet" href="/Plenum/company-nav.css?v=caret-free-1">
+<link rel="stylesheet" href="../enterprise.css?v=r02">
 <style>
-:root{color-scheme:dark;--paper:#000;--ink:#f7f7f7;--muted:#aaa;--rule:#252525}
-:root[data-theme=light]{color-scheme:light;--paper:#fff;--ink:#111;--muted:#666;--rule:#dedede}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;min-height:100svh}a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+.stage-rail {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-bottom: 1px solid var(--rule);
+}
+.stage-tab {
+  appearance: none;
+  border: 0;
+  border-right: 1px solid var(--rule);
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  text-align: left;
+  padding: .95rem 1.05rem .95rem 0;
+  cursor: pointer;
+  min-width: 0;
+  transition: background-color .16s ease, border-color .16s ease;
+}
+.stage-tab:not(:first-child) { padding-left: 1.05rem; }
+.stage-tab:last-child { border-right: 0; padding-right: 0; }
+.stage-tab:hover { background: var(--tint); }
+.stage-tab[aria-selected="true"] {
+  border-bottom-color: var(--ink);
+}
+.stage-tab span {
+  display: block;
+  font: 400 .66rem/1.2 var(--mono);
+  letter-spacing: .1em;
+  color: var(--muted);
+}
+.stage-tab strong {
+  display: block;
+  margin-top: .28rem;
+  font: 500 .88rem/1.3 var(--sans);
+  letter-spacing: -.015em;
+  color: var(--ink);
+}
 
-.brand>.plenum-header-knot{display:block;flex:none;width:1cap;height:1cap;color:currentColor}
-.knot{display:inline-block;width:.8em;height:.8em;width:1cap;height:1cap;background:currentColor;mask:url("../../plenum-field.svg") center/125.5% no-repeat;-webkit-mask:url("../../plenum-field.svg") center/125.5% no-repeat;flex:none}
+.stage-plate {
+  padding: 1.35rem 0 1.5rem;
+}
+.stage-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+  padding-bottom: 1.05rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 1.15rem;
+}
+.stage-summary h2 {
+  margin: .22rem 0 0;
+  font: 400 clamp(1.25rem, 2.2vw, 1.65rem)/1.18 var(--sans);
+  letter-spacing: -.032em;
+}
+.stage-summary p {
+  margin: 0;
+  max-width: 52ch;
+  font-size: .88rem;
+  color: var(--ink-secondary);
+}
 
-main{max-width:75rem;margin:auto;padding:clamp(3rem,11vh,8rem) clamp(1.2rem,4vw,3rem) 4rem}
-h1{margin:0 0 1.4rem;font-size:clamp(1.55rem,5.7vw,5rem);font-weight:400;letter-spacing:-.06em;line-height:1.03;max-width:none;white-space:nowrap}
-.lead{font-size:clamp(1rem,2vw,1.3rem);line-height:1.6;max-width:42rem;color:var(--muted);margin:0 0 4rem}
-.domains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule)}.domain{border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);padding:clamp(1.2rem,3vw,2.1rem)}.domain h2{font-weight:400;font-size:clamp(1.2rem,2.4vw,1.8rem);letter-spacing:-.035em;margin:0 0 .55rem}.domain p{margin:0;line-height:1.5;color:var(--muted);font-size:.95rem}.status{margin:1.4rem 0 0;color:var(--muted);font-size:.8rem}
-@media(max-width:42rem){.domains{grid-template-columns:1fr}main{padding-top:3rem}}
-@media(forced-colors:active){.knot{background:LinkText;forced-color-adjust:none}}
-.domain{position:relative;display:block;padding-right:3.1rem;transition:background .18s}.domain:hover,.domain:focus-visible{background:color-mix(in srgb,var(--ink) 5%,var(--paper))}.domain-arrow{position:absolute;right:clamp(1rem,2vw,1.6rem);top:1.5rem;color:var(--muted);font-size:1.2rem}.domain:hover .domain-arrow,.domain:focus-visible .domain-arrow{color:var(--ink)}@media(max-width:42rem){#management{order:0}#operations{order:1}#consulting{order:2}#software{order:3}}h1{white-space:normal}.back{display:inline-block;margin:0 0 1.5rem;color:var(--muted);font-size:.85rem}.back:hover{color:var(--ink)}.service-list{border-top:1px solid var(--rule);max-width:56rem}.service{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid var(--rule)}.service h2{font-size:1.25rem;font-weight:400;letter-spacing:-.035em;margin:0}.service p{margin:0;line-height:1.55;color:var(--muted)}[aria-current=page]{opacity:1!important}@media(max-width:42rem){.service{grid-template-columns:1fr;gap:.5rem}}</style><style id="fleet-section-navigation-style">
-.fleet-section-navigation{display:flex!important;flex:0 1 auto;min-width:0;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:clamp(.55rem,1.5vw,1.2rem);font:400 .85rem/1.3 "Helvetica Neue",Arial,sans-serif;white-space:normal}
-.fleet-section-navigation>a{display:inline-block!important;text-decoration:none!important;color:inherit!important;opacity:.75;min-height:0!important;padding:0!important;white-space:nowrap;border:0!important;font:inherit!important}
-.fleet-section-navigation>a:hover,.fleet-section-navigation>a:focus-visible{opacity:1}
-.fleet-section-navigation>a:last-child{opacity:1}
-.fleet-section-navigation>a:focus-visible{outline:1px solid currentColor;outline-offset:4px}
-@media(max-width:40rem){.fleet-section-navigation{font-size:.73rem;gap:.55rem .75rem}}
-</style><link rel="stylesheet" href="/Plenum/fleet-skin.css?v=5"><style id="enterprise-subtle-basilisk">:root:not([data-theme="light"]){--paper:#000}:root:not([data-theme="light"]) body > .fleet-skin-field{opacity:.018}</style><link rel="stylesheet" href="/Plenum/masthead.css?v=cap-height-1"><link rel="stylesheet" href="/Plenum/company-nav.css?v=caret-free-1"><style id="enterprise-masthead-fit">html body > header.mast{max-width:none}html body > header.mast .plenum-header-knot{display:block;flex:none;width:1cap;height:1cap;color:currentColor} @media(max-width:40rem){html body > header.mast:has(> nav.fleet-section-navigation){grid-template:"identity" auto "nav" auto / minmax(0,1fr);row-gap:.25rem;padding-bottom:.5rem}html body > header.mast > nav.fleet-section-navigation{justify-self:start;justify-content:flex-start}}</style></head><body><div class="fleet-skin-field" aria-hidden="true"></div>
-<header class="mast"><div class="identity"><a class="brand plenum-header-brand" href="../" aria-label="Plenum Enterprise home"><svg class="plenum-header-knot" xmlns="http://www.w3.org/2000/svg" viewBox="3.65 3.65 28.7 28.7" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.55" stroke-linecap="round">
-<path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7"/>
-<path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7" transform="rotate(90 18 18)"/>
-<path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7" transform="rotate(180 18 18)"/>
-<path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7" transform="rotate(270 18 18)"/>
-</g></svg><span class="brand-word">Plenum <i class="brand-division">Consulting</i></span></a></div><nav class="fleet-section-navigation" aria-label="Page navigation"><a href="../management/">Management</a><a href="../consulting/" aria-current="page">Consulting</a><a href="../operations/">Operations</a><a href="../software/">Software</a><a href="/Suprastition/directory/">Directory</a></nav></header>
-<main><a class="back" href="../">← Enterprise</a><h1>Consulting</h1><p class="lead">Identify opportunities for practical, evidence-led improvement.</p><section class="service-list" aria-label="Consulting areas"><article class="service"><h2>Discovery</h2><p>Understand existing systems, operational constraints, and costly manual work.</p></article><article class="service"><h2>Custom action plans</h2><p>Define a bounded proof of value, acceptance measures, and implementation path.</p></article><article class="service"><h2>Implementation advisory</h2><p>Build on the client's existing workflow and validate improvements before expansion.</p></article></section><p class="status">An initiative in development.</p></main></body></html>
+.spec-cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+.spec-col { min-width: 0; }
+.spec-col h3 {
+  margin: 0 0 .5rem;
+  font: 400 .68rem/1.3 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.spec-col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: .45rem;
+  font-size: .84rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+.spec-col li::before {
+  content: "— ";
+  color: var(--muted);
+}
+.spec-col .gate-note {
+  margin: 0;
+  font-size: .84rem;
+  line-height: 1.52;
+  color: var(--ink);
+}
+
+/* Interactive Toolchain Comparison */
+.compare-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+.compare-bar .tab-strip { border-bottom: 0; }
+
+.lanes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.lane {
+  padding: 1.35rem 1.4rem 1.35rem 0;
+  border-right: 1px solid var(--rule);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+}
+.lane:not(:first-child) { padding-left: 1.4rem; }
+.lane:last-child { border-right: 0; padding-right: 0; }
+.lane-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+.lane h3 {
+  margin: .2rem 0 0;
+  font: 400 1.04rem/1.25 var(--sans);
+  letter-spacing: -.02em;
+}
+.lane p {
+  margin: 0;
+  font-size: .84rem;
+  line-height: 1.54;
+  color: var(--ink-secondary);
+}
+.lane-list {
+  margin: 0;
+  padding: .75rem 0 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+  display: grid;
+  gap: .42rem;
+  font-size: .8rem;
+  color: var(--ink-secondary);
+}
+.lane-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: .65rem;
+  align-items: baseline;
+}
+.lane-list code {
+  font-family: var(--mono);
+  font-size: .74rem;
+  color: var(--ink);
+  text-align: right;
+}
+
+.compare-foot {
+  padding: 1rem 0;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: .9rem 2.25rem;
+  font-size: .82rem;
+  line-height: 1.52;
+  color: var(--ink-secondary);
+}
+.compare-foot strong { color: var(--ink); font-weight: 500; }
+
+.boundaries-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--rule);
+}
+.bound-item {
+  padding: 1.2rem 1.4rem 1.2rem 0;
+  border-bottom: 1px solid var(--rule);
+  min-width: 0;
+}
+.bound-item:last-child { padding-right: 0; }
+.bound-item h3 {
+  margin: .35rem 0 .35rem;
+  font: 400 .98rem/1.3 var(--sans);
+}
+.bound-item p {
+  margin: 0;
+  font-size: .84rem;
+  line-height: 1.52;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 64rem) {
+  .spec-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lanes-grid { grid-template-columns: 1fr; }
+  .lane { border-right: 0; border-bottom: 1px solid var(--rule); padding: 1.15rem 0 !important; }
+  .lane:last-child { border-bottom: 0; }
+  .compare-foot { grid-template-columns: 1fr; }
+  .boundaries-grid { grid-template-columns: 1fr; }
+  .bound-item { padding: 1rem 0; }
+}
+
+@media (max-width: 48rem) {
+  .stage-rail { grid-template-columns: 1fr; }
+  .stage-tab {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+    padding: .75rem 0 !important;
+    display: flex;
+    align-items: baseline;
+    gap: .75rem;
+  }
+  .stage-tab strong { margin-top: 0; }
+  .stage-tab[aria-selected="true"] { border-bottom: 1.5px solid var(--ink); }
+  .spec-cols { grid-template-columns: 1fr; gap: 1rem; }
+  .compare-bar { padding-bottom: .5rem; }
+}
+</style>
+</head>
+<body class="enterprise-page enterprise-subpage">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="fleet-skin-field" aria-hidden="true"></div>
+<header class="mast">
+  <div class="identity">
+    <a class="brand plenum-header-brand" href="../" aria-label="Plenum Consulting · Plenum Enterprise">
+      <svg class="plenum-header-knot" xmlns="http://www.w3.org/2000/svg" viewBox="3.65 3.65 28.7 28.7" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor" stroke-width="2.55" stroke-linecap="round">
+          <path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7"/>
+          <path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7" transform="rotate(90 18 18)"/>
+          <path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7" transform="rotate(180 18 18)"/>
+          <path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7" transform="rotate(270 18 18)"/>
+        </g>
+      </svg>
+      <span class="brand-word">Plenum <i class="brand-division">Consulting</i></span>
+    </a>
+  </div>
+  <nav class="fleet-section-navigation" aria-label="Page navigation">
+    <a href="/Suprastition/directory/">Directory</a>
+  </nav>
+</header>
+
+<main id="main" class="ent-shell div-shell">
+  <p class="breadcrumb"><a href="../">← Enterprise</a> <span aria-hidden="true">/</span> <span>Consulting</span></p>
+  <section class="division-hero" aria-labelledby="cons-title">
+    <h1 id="cons-title">Keep the toolchain.<br>Verify the handoff.</h1>
+    <p class="hero-statement">Workflow diagnosis and bounded evaluation for project controls teams and schedule conversion specialists working alongside existing .XER and .XML conversion pipelines.</p>
+  </section>
+
+  <!-- 5-Stage Engagement Architecture -->
+  <section class="ledger" aria-label="Five-stage consulting process">
+    <div class="ledger-meta">
+      <span><strong>Advisory process model</strong> · measurement methods, not promised ROI</span>
+      <span>5 Gated Stages · Human Sign-Off After Pilot</span>
+    </div>
+
+    <div class="stage-rail" role="tablist" aria-label="Select consulting engagement stage">
+      <button class="stage-tab" type="button" role="tab" data-stage="0" aria-selected="true"><span>01</span><strong>Discovery</strong></button>
+      <button class="stage-tab" type="button" role="tab" data-stage="1" aria-selected="false"><span>02</span><strong>Data &amp; mapping</strong></button>
+      <button class="stage-tab" type="button" role="tab" data-stage="2" aria-selected="false"><span>03</span><strong>Bounded pilot</strong></button>
+      <button class="stage-tab" type="button" role="tab" data-stage="3" aria-selected="false"><span>04</span><strong>Measurement</strong></button>
+      <button class="stage-tab" type="button" role="tab" data-stage="4" aria-selected="false"><span>05</span><strong>Decision</strong></button>
+    </div>
+
+    <div class="stage-plate" aria-live="polite">
+      <div class="stage-summary">
+        <div>
+          <p class="kicker" id="stage-kicker">Stage 01 · Workflow friction audit</p>
+          <h2 id="stage-title">Discovery</h2>
+        </div>
+        <p id="stage-desc"></p>
+      </div>
+      <div class="spec-cols">
+        <div class="spec-col"><h3>Tangible inputs</h3><ul id="stage-inputs"></ul></div>
+        <div class="spec-col"><h3>Deliverables</h3><ul id="stage-deliverables"></ul></div>
+        <div class="spec-col"><h3>Measurement method</h3><ul id="stage-metrics"></ul></div>
+        <div class="spec-col"><h3>Exit / stop gate</h3><p class="gate-note" id="stage-gate"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Toolchain Boundary & Conversion Workflow -->
+  <section class="sec-block" aria-labelledby="wf-title">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Synthetic workflow comparison</p>
+        <h2 id="wf-title">Independent post-conversion QA alongside retained conversion tools.</h2>
+      </div>
+      <p>Inspect how manual post-conversion review compares with pairing existing conversion tooling with local FORGE verification — including open qualification boundaries.</p>
+    </div>
+
+    <div class="ledger">
+      <div class="compare-bar">
+        <div class="tab-strip" role="tablist" aria-label="Select synthetic workflow scenario">
+          <button class="tab-btn" type="button" role="tab" data-wf="manual" aria-selected="false">Current manual handoff</button>
+          <button class="tab-btn" type="button" role="tab" data-wf="forge" aria-selected="true">Retained toolchain + FORGE QA</button>
+          <button class="tab-btn" type="button" role="tab" data-wf="exception" aria-selected="false">Exception &amp; boundary state</button>
+        </div>
+        <span class="status-tag good" id="wf-status">Synthetic model · Local only</span>
+      </div>
+
+      <div class="lanes-grid" id="wf-lanes" aria-live="polite"></div>
+
+      <div class="compare-foot" aria-live="polite">
+        <div><strong>Explicit assumptions:</strong> <span id="wf-assumptions"></span></div>
+        <div><strong>Measurement rubric:</strong> <span id="wf-eval"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-block" aria-labelledby="bound-title">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Operating principles</p>
+        <h2 id="bound-title">Clear boundaries before work starts.</h2>
+      </div>
+    </div>
+    <div class="boundaries-grid">
+      <article class="bound-item">
+        <span class="kicker">01 · Tool neutrality</span>
+        <h3>Preserve established engines</h3>
+        <p>Schedule conversion specialists retain their existing format-translation tools. Advisory scope stays focused on post-conversion QA, identity lineage, and reviewable reporting.</p>
+      </article>
+      <article class="bound-item">
+        <span class="kicker">02 · Honest metrics</span>
+        <h3>Methods, not promised ROI</h3>
+        <p>Evaluation criteria are agreed with controls leadership before any bounded trial. No pre-packaged savings claim or generalized ROI percentage is asserted.</p>
+      </article>
+      <article class="bound-item">
+        <span class="kicker">03 · Known limits first</span>
+        <h3>Sanitized, local evaluation</h3>
+        <p>Current pilot limitations — including an unsupported calendar/constraint diagnostic omission on the SOURCE-BASELINE path exposed in RC8 rehearsal — are disclosed upfront alongside native schedule verification requirements.</p>
+      </article>
+    </div>
+    <p class="disclaimer">Plenum Consulting claims no active client relationship, paid engagement, endorsement, or partnership with any third-party schedule or conversion vendor, and makes no claim of validated interoperability or measured rework reduction or ROI. This page performs no solicitation and contains no data-submitting forms; all comparisons use synthetic fixtures only.</p>
+  </section>
+
+  <footer class="div-footer">
+    <span>Plenum Consulting · Advisory architecture in development</span>
+    <nav aria-label="Related divisions">
+      <a href="../software/#forge">Inspect FORGE pilot scope →</a>
+      <a href="../management/">Management →</a>
+      <a href="../operations/">Operations →</a>
+      <a href="../">← Enterprise</a>
+    </nav>
+  </footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const STAGES = [
+    {
+      kicker: "Stage 01 · Workflow friction audit",
+      title: "Discovery",
+      desc: "Document where schedule conversion specialists and project controls engineers lose time after format conversion — checking dropped relationships, shifted lags, calendar mismatches, and manual report assembly.",
+      inputs: [
+        "Current post-conversion checklist and review steps",
+        "Representative file types (.XER / .XML exports)",
+        "Recurring QA objections observed by reviewers"
+      ],
+      deliverables: [
+        "As-is handoff bottleneck map",
+        "Scope boundary separating retained conversion tools from QA checks",
+        "Written list of disqualifying format or calendar constraints"
+      ],
+      metrics: [
+        "Baseline review minutes per converted schedule (measured during trial)",
+        "Count of manual cross-check steps per submittal cycle",
+        "Catalogue of recurring silent conversion discrepancies"
+      ],
+      gate: "Proceed only if a repeatable post-conversion QA bottleneck exists and sanitized test fixtures are authorized."
+    },
+    {
+      kicker: "Stage 02 · Schema & identity contract",
+      title: "Data & requirements mapping",
+      desc: "Define activity-ID lineage keys, baseline comparison rules, known calendar/constraint coverage boundaries, and report sections required for human reviewer sign-off.",
+      inputs: [
+        "Authorized, sanitized baseline and current schedule pair",
+        "Field mapping rules (activity IDs, WBS, activity codes)",
+        "Target executive and controls report layout"
+      ],
+      deliverables: [
+        "Identity-lineage mapping specification (collision checks)",
+        "Explicit supported vs. unsupported calendar & constraint inventory",
+        "Pre-agreed pilot acceptance criteria"
+      ],
+      metrics: [
+        "Activity identity match rate without manual relabeling",
+        "Detection of duplicate mapped IDs on synthetic collision checks",
+        "Traceability from report finding back to source field delta"
+      ],
+      gate: "Controls lead signs off on field mapping rules and disclosed pilot limitations before running sample data."
+    },
+    {
+      kicker: "Stage 03 · Controlled offline trial",
+      title: "Bounded pilot",
+      desc: "Run the retained conversion toolchain untouched, then pass sanitized outputs into a standalone local FORGE pilot instance to test deterministic reconciliation, review notes, and report formatting.",
+      inputs: [
+        "Sanitized multi-cycle exports from existing conversion tool",
+        "Reviewer dispositions and notes from controls specialist",
+        "Local Windows pilot workstation (offline, CPU-only)"
+      ],
+      deliverables: [
+        "Reconciliation diff ledger (new, carried, changed, reappeared)",
+        "Human-reviewed finding dispositions with verbatim notes",
+        "Sanitized HTML / PDF / CSV / JSON review package"
+      ],
+      metrics: [
+        "Directed relationship & lag discrepancy detection accuracy",
+        "Re-review invalidation behavior when a resolved variance returns",
+        "Zero outbound network calls and zero source-file mutation"
+      ],
+      gate: "Pilot remains offline on authorized test data; native Primavera P6 / MS Project recalculation remains authoritative."
+    },
+    {
+      kicker: "Stage 04 · Side-by-side audit",
+      title: "Measurement",
+      desc: "Compare manual QA effort, caught exceptions, and report clarity against the Stage 02 rubric — recording diagnostic omissions, unsupported calendars, and edge cases candidly.",
+      inputs: [
+        "Timed manual QA baseline vs. assisted review log",
+        "Native Primavera P6 / MS Project sanity-check notes",
+        "Observed diagnostic gaps and unsupported format triggers"
+      ],
+      deliverables: [
+        "Measured pilot scorecard (pass, fail, and open gaps)",
+        "Observed defect & unsupported-calendar inventory",
+        "Qualification gap assessment before any wider use"
+      ],
+      metrics: [
+        "Observed review preparation time on identical synthetic or authorized samples (measurement method only)",
+        "Genuine logic/variance findings surfaced vs. false alarms or omissions",
+        "Reviewer assessment of report clarity and audit traceability"
+      ],
+      gate: "No extrapolated ROI claims; only direct measurements and honest defect logs enter the Stage 05 decision memo."
+    },
+    {
+      kicker: "Stage 05 · Evidence-gated choice",
+      title: "Go / no-go decision",
+      desc: "Controls leadership decides whether to expand targeted workflow tooling, prioritize specific parser/diagnostic fixes, or close the evaluation cleanly.",
+      inputs: [
+        "Stage 04 measured scorecard and caveat ledger",
+        "Engineering effort estimate for unresolved parser/diagnostic gaps",
+        "Internal governance and security requirements"
+      ],
+      deliverables: [
+        "Written decision memo (expand, narrow, or stop)",
+        "Scoped follow-on specification if authorized",
+        "Clean handoff or archival of all pilot artifacts"
+      ],
+      metrics: [
+        "Binary pass/fail against Stage 02 acceptance gates",
+        "Clear engineering scope prior to any production commitment",
+        "Zero surprise dependencies or cloud lock-in"
+      ],
+      gate: "Human executive decision; if value or diagnostic coverage is insufficient, the evaluation closes cleanly."
+    }
+  ];
+
+  const WORKFLOWS = {
+    manual: {
+      status: "Synthetic baseline · Manual QA friction",
+      statusClass: "risk",
+      assumptions: "Existing conversion tooling produces valid .XER/.XML exports; reviewers inspect deltas manually in spreadsheets before assembling a client report.",
+      eval: "Measures manual reconciliation hours, missed directed lag changes, and inconsistent exception documentation across cycles.",
+      lanes: [
+        {
+          kicker: "Step 01 · Retained",
+          title: "Existing conversion engine",
+          tag: "Unchanged",
+          tagClass: "good",
+          body: "Existing schedule-conversion software translates schedules between source and target formats under established operating procedures.",
+          rows: [
+            ["Output format", ".XER / .XML export"],
+            ["Engine changes", "None required"],
+            ["Lineage check", "Manual ID inspection"]
+          ]
+        },
+        {
+          kicker: "Step 02 · Friction point",
+          title: "Manual spreadsheet QA",
+          tag: "Rework risk",
+          tagClass: "risk",
+          body: "Analysts copy tables into ad-hoc sheets to hunt for dropped links, lag shifts, and baseline drift without persistent disposition memory.",
+          rows: [
+            ["Directed link check", "Manual spot check"],
+            ["Prior-cycle notes", "Lost between exports"],
+            ["Calendar mismatches", "Easy to overlook"]
+          ]
+        },
+        {
+          kicker: "Step 03 · Submittal",
+          title: "Ad-hoc review summary",
+          tag: "Detached trace",
+          tagClass: "risk",
+          body: "Findings are manually pasted into slides or memos; tracing a summary number back to exact activity rows is slow.",
+          rows: [
+            ["Evidence trail", "Detached from rows"],
+            ["Change exposure", "Often blended"],
+            ["Audit repeatability", "Varies by reviewer"]
+          ]
+        }
+      ]
+    },
+    forge: {
+      status: "Synthetic pilot model · Retained toolchain + FORGE QA",
+      statusClass: "good",
+      assumptions: "Conversion specialist retains their existing conversion tool untouched; sanitized outputs enter a standalone local Windows FORGE pilot for review.",
+      eval: "Measures directed finding clarity, reviewer disposition persistence, and structured HTML/PDF report readiness while tracking known pilot boundaries.",
+      lanes: [
+        {
+          kicker: "Step 01 · Retained",
+          title: "Existing conversion engine",
+          tag: "100% retained",
+          tagClass: "good",
+          body: "Established conversion tooling stays intact. No disruption to customer intake, licensing, or native conversion workflows.",
+          rows: [
+            ["Output format", ".XER / .XML export"],
+            ["Workflow disruption", "Additive QA step only"],
+            ["Cloud upload", "Zero (stays local)"]
+          ]
+        },
+        {
+          kicker: "Step 02 · Pilot QA layer",
+          title: "Local deterministic review",
+          tag: "Pilot in dev",
+          tagClass: "plan",
+          body: "Local Windows pilot checks directed FS/SS lag diffs, tracks CPI/SPI and separated change orders, and binds reviewer notes to exact synthetic findings.",
+          rows: [
+            ["Directed findings", "ACT-200->ACT-210 FS vs SS"],
+            ["Stale review check", "RE_REVIEW_REQUIRED"],
+            ["Runtime posture", "Offline CPU-only loopback"]
+          ]
+        },
+        {
+          kicker: "Step 03 · Output",
+          title: "Structured review packet",
+          tag: "With caveats",
+          tagClass: "good",
+          body: "Exports clean HTML, PDF, CSV, and JSON summaries preserving verbatim reviewer notes, cross-cycle deltas, and explicit native-verification caveats.",
+          rows: [
+            ["Export formats", "HTML · PDF · CSV · JSON"],
+            ["Client identity", "Sanitized / clean branding"],
+            ["Authoritative calc", "Native P6 / MSP required"]
+          ]
+        }
+      ]
+    },
+    exception: {
+      status: "Synthetic exception & honest pilot boundary",
+      statusClass: "crit",
+      assumptions: "Imported schedule pair contains duplicate mapped IDs or unsupported native calendar/constraint structures across source and baseline inputs.",
+      eval: "Distinguishes behaviors observed in synthetic checks from known RC8 pilot qualification limitations still in development.",
+      lanes: [
+        {
+          kicker: "Step 01 · Input anomaly",
+          title: "Calendar or ID boundary",
+          tag: "Edge case",
+          tagClass: "crit",
+          body: "Exports arrive with non-unique activity ID mappings or unsupported native calendar/constraint blocks inside either the source or baseline schedule.",
+          rows: [
+            ["Lineage clash", "Duplicate mapped ID"],
+            ["Calendar/constraint", "Unsupported native blocks"],
+            ["Dual-input risk", "SOURCE + BASELINE"]
+          ]
+        },
+        {
+          kicker: "Step 02 · Current pilot state",
+          title: "Disclosed RC8 omission",
+          tag: "Open caveat",
+          tagClass: "risk",
+          body: "RC8 pilot rehearsal exposed a SOURCE-BASELINE unsupported calendar/constraint diagnostic omission. Remediation remains in development and has not been independently accepted; fail-closed coverage is NOT claimed across both inputs.",
+          rows: [
+            ["RC8 rehearsal finding", "SOURCE-BASELINE omission"],
+            ["Remediation status", "In development · unaccepted"],
+            ["Dual-input claim", "Explicitly withheld"]
+          ]
+        },
+        {
+          kicker: "Step 03 · Required control",
+          title: "Native confirmation gate",
+          tag: "Human verify",
+          tagClass: "good",
+          body: "Until independent acceptance verifies dual-input diagnostics, reviewers confirm complex calendars and contractual dates directly in native Primavera P6 or MS Project.",
+          rows: [
+            ["Authoritative dates", "Native P6 F9 / MSP"],
+            ["Caveat logging", "Recorded in review packet"],
+            ["Production claim", "None — pilot only"]
+          ]
+        }
+      ]
+    }
+  };
+
+  let stageIdx = 0;
+  let wfKey = "forge";
+  const $ = id => document.getElementById(id);
+
+  function fillList(ul, items) {
+    ul.textContent = "";
+    items.forEach(txt => {
+      const li = document.createElement("li");
+      li.textContent = txt;
+      ul.appendChild(li);
+    });
+  }
+
+  function renderStage() {
+    const s = STAGES[stageIdx];
+    $("stage-kicker").textContent = s.kicker;
+    $("stage-title").textContent = s.title;
+    $("stage-desc").textContent = s.desc;
+    fillList($("stage-inputs"), s.inputs);
+    fillList($("stage-deliverables"), s.deliverables);
+    fillList($("stage-metrics"), s.metrics);
+    $("stage-gate").textContent = s.gate;
+    document.querySelectorAll("[data-stage]").forEach(b => {
+      b.setAttribute("aria-selected", String(Number(b.dataset.stage) === stageIdx));
+    });
+  }
+
+  function renderWorkflow() {
+    const wf = WORKFLOWS[wfKey];
+    const st = $("wf-status");
+    st.textContent = wf.status;
+    st.className = "status-tag " + wf.statusClass;
+    $("wf-assumptions").textContent = wf.assumptions;
+    $("wf-eval").textContent = wf.eval;
+
+    const wrap = $("wf-lanes");
+    wrap.textContent = "";
+    wf.lanes.forEach(l => {
+      const art = document.createElement("article");
+      art.className = "lane";
+
+      const head = document.createElement("div");
+      head.className = "lane-head";
+      const left = document.createElement("div");
+      const k = document.createElement("p"); k.className = "kicker"; k.textContent = l.kicker;
+      const h = document.createElement("h3"); h.textContent = l.title;
+      left.append(k, h);
+      const tag = document.createElement("span");
+      tag.className = "status-tag " + l.tagClass;
+      tag.textContent = l.tag;
+      head.append(left, tag);
+
+      const p = document.createElement("p");
+      p.textContent = l.body;
+
+      const ul = document.createElement("ul");
+      ul.className = "lane-list";
+      l.rows.forEach(([rk, rv]) => {
+        const li = document.createElement("li");
+        const s = document.createElement("span"); s.textContent = rk;
+        const c = document.createElement("code"); c.textContent = rv;
+        li.append(s, c);
+        ul.appendChild(li);
+      });
+
+      art.append(head, p, ul);
+      wrap.appendChild(art);
+    });
+
+    document.querySelectorAll("[data-wf]").forEach(b => {
+      b.setAttribute("aria-selected", String(b.dataset.wf === wfKey));
+    });
+  }
+
+  const stageTabs = [...document.querySelectorAll("[data-stage]")];
+  stageTabs.forEach((b, idx) => {
+    b.addEventListener("click", () => { stageIdx = Number(b.dataset.stage); renderStage(); });
+    b.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        const next = stageTabs[(idx + (e.key === "ArrowRight" ? 1 : stageTabs.length - 1)) % stageTabs.length];
+        stageIdx = Number(next.dataset.stage);
+        renderStage();
+        next.focus();
+      }
+    });
+  });
+
+  const wfTabs = [...document.querySelectorAll("[data-wf]")];
+  wfTabs.forEach((b, idx) => {
+    b.addEventListener("click", () => { wfKey = b.dataset.wf; renderWorkflow(); });
+    b.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        const next = wfTabs[(idx + (e.key === "ArrowRight" ? 1 : wfTabs.length - 1)) % wfTabs.length];
+        wfKey = next.dataset.wf;
+        renderWorkflow();
+        next.focus();
+      }
+    });
+  });
+
+  renderStage();
+  renderWorkflow();
+})();
+</script>
+</body>
+</html>

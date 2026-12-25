@@ -1,0 +1,616 @@
+/* Plenum Enterprise — Page-Scoped OLED Editorial System (R02)
+   Pure #000000 OLED canvas under subtle authentic BASLSK texture (0.012),
+   canonical Research italic gray division typography (page-scoped only),
+   open architectural hairlines, zero slabs, accessible light/reduced-motion/forced-colors. */
+
+:root {
+  color-scheme: dark;
+  --paper: #000000;
+  --ink: #f3f3ef;
+  --ink-secondary: #b4b4b0;
+  --muted: #82837f;
+  --rule: rgba(255, 255, 255, .13);
+  --rule-strong: rgba(255, 255, 255, .28);
+  --tint: rgba(255, 255, 255, .026);
+  --tint-active: rgba(255, 255, 255, .052);
+  --risk: #e6b376;
+  --good: #94bca9;
+  --plan: #9cb7d4;
+  --crit: #e0827a;
+  --forge: #eae1d0;
+  --embr: #f68a62;
+  --sans: "Helvetica Neue", Arial, sans-serif;
+  --serif: "Times New Roman", Times, serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --shell: min(calc(100% - clamp(2.5rem, 8vw, 8.5rem)), 78rem);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --paper: #ffffff;
+  --ink: #141514;
+  --ink-secondary: #484a47;
+  --muted: #646662;
+  --rule: rgba(20, 21, 20, .14);
+  --rule-strong: rgba(20, 21, 20, .34);
+  --tint: rgba(20, 21, 20, .024);
+  --tint-active: rgba(20, 21, 20, .048);
+  --risk: #8c5615;
+  --good: #1f6349;
+  --plan: #2a5882;
+  --crit: #a12f29;
+  --forge: #1d1916;
+  --embr: #ab371a;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --paper: #ffffff;
+    --ink: #141514;
+    --ink-secondary: #484a47;
+    --muted: #646662;
+    --rule: rgba(20, 21, 20, .14);
+    --rule-strong: rgba(20, 21, 20, .34);
+    --tint: rgba(20, 21, 20, .024);
+    --tint-active: rgba(20, 21, 20, .048);
+    --risk: #8c5615;
+    --good: #1f6349;
+    --plan: #2a5882;
+    --crit: #a12f29;
+    --forge: #1d1916;
+    --embr: #ab371a;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
+
+body.enterprise-page {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Research-calibrated near-invisible BASLSK texture on pure #000; hidden in light mode. */
+:root:not([data-theme="light"]) body.enterprise-page > .fleet-skin-field { opacity: .012; }
+:root[data-theme="light"] body.enterprise-page > .fleet-skin-field { display: none; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) body.enterprise-page > .fleet-skin-field { display: none; }
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: .5rem;
+  z-index: 50;
+  padding: .5rem .85rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: .85rem;
+}
+.skip-link:focus { left: .75rem; }
+
+/* Narrow page-scoped masthead alignment (zero edits to shared masthead.css / company-nav.css).
+   Matches canonical Research italic gray division typography exactly (#a8aaa6 dark / #565955 light). */
+html body.enterprise-page > header.mast {
+  width: var(--shell);
+  max-width: none;
+  flex: none;
+  color: var(--ink);
+}
+html body.enterprise-page > header.mast .plenum-header-knot {
+  display: block;
+  flex: none;
+  width: 1cap;
+  height: 1cap;
+  color: currentColor;
+}
+html body.enterprise-page > header.mast .identity > .plenum-header-brand > .brand-word > .brand-division {
+  font-family: "Times New Roman", Times, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--header-lockup-font, 1.25rem);
+  line-height: 1;
+  letter-spacing: -.036em;
+  color: light-dark(#565955, #a8aaa6);
+}
+:root[data-theme="light"] body.enterprise-page > header.mast .identity > .plenum-header-brand > .brand-word > .brand-division {
+  color: #565955;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) body.enterprise-page > header.mast .identity > .plenum-header-brand > .brand-word > .brand-division {
+    color: #565955;
+  }
+}
+
+/* Preserve universal Directory-only header geometry from company-nav.css (single row on desktop and mobile). */
+html body.enterprise-page > header.mast > nav.fleet-section-navigation a::after {
+  display: none !important;
+}
+html body.enterprise-page > header.mast > nav.fleet-section-navigation {
+  display: flex !important;
+  flex: 0 0 auto;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-end;
+  font: 400 .85rem/1.3 var(--sans);
+}
+body.enterprise-page .fleet-section-navigation > a {
+  display: inline-flex !important;
+  align-items: center;
+  text-decoration: none !important;
+  color: inherit !important;
+  opacity: 1;
+  padding: 0 !important;
+  white-space: nowrap;
+  border: 0 !important;
+  font: inherit !important;
+  transition: opacity .18s ease;
+}
+body.enterprise-page .fleet-section-navigation > a:hover,
+body.enterprise-page .fleet-section-navigation > a:focus-visible { opacity: .78; }
+body.enterprise-page .fleet-section-navigation > a:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (max-width: 48rem) {
+  html body.enterprise-page > header.mast .identity > .plenum-header-brand > .brand-word > .brand-division {
+    font-size: var(--header-lockup-font, 1.04rem);
+  }
+}
+
+@media (max-width: 40rem) {
+  :root { --shell: calc(100% - 2 * clamp(.75rem, 4vw, 1.5rem)); }
+  html body.enterprise-page > header.mast {
+    width: auto;
+    margin-inline: clamp(.75rem, 4vw, 1.5rem);
+  }
+  html body.enterprise-page > header.mast > nav.fleet-section-navigation {
+    font-size: .76rem;
+  }
+}
+
+/* ==================== SHARED ARCHITECTURAL SHELL ==================== */
+.ent-shell {
+  width: var(--shell);
+  margin-inline: auto;
+  flex: 1;
+  min-width: 0;
+}
+
+.ent-landing-shell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(1.25rem, 4vh, 3rem) clamp(2rem, 6vh, 4rem);
+}
+
+.landing-group {
+  width: min(100%, 72rem);
+  margin-inline: auto;
+  text-align: left;
+}
+
+.div-shell {
+  padding-block: clamp(1.1rem, 3vh, 2.4rem) clamp(3rem, 7vh, 5rem);
+}
+
+/* ==================== ENTERPRISE LANDING ==================== */
+.landing-title {
+  margin: 0 0 clamp(.9rem, 2vw, 1.3rem);
+  font: 400 clamp(2.25rem, 5.4vw, 4.9rem)/1.02 var(--sans);
+  letter-spacing: -.058em;
+  text-wrap: balance;
+}
+
+.landing-lead {
+  margin: 0 0 clamp(2rem, 5vh, 3.6rem);
+  max-width: 44ch;
+  font: 400 clamp(1rem, 1.65vw, 1.24rem)/1.56 var(--sans);
+  color: var(--ink-secondary);
+  text-wrap: pretty;
+}
+
+/* Balanced 2x2 architectural grid: Management above Operations (left), Consulting above Software (right). */
+.quadrant-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.quadrant {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: clamp(8.75rem, 15vh, 11.4rem);
+  padding: clamp(1.25rem, 2.8vw, 2.15rem) clamp(2.5rem, 3.8vw, 3.25rem) clamp(1.25rem, 2.8vw, 2.15rem) 0;
+  border-bottom: 1px solid var(--rule);
+  background: transparent;
+  min-width: 0;
+  transition: background-color .18s ease;
+}
+
+.quadrant:nth-child(even) {
+  padding-left: clamp(1.35rem, 3vw, 2.5rem);
+  border-left: 1px solid var(--rule);
+}
+
+.quadrant:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+
+.quadrant:hover,
+.quadrant:focus-visible {
+  background: var(--tint);
+}
+
+.quadrant h2 {
+  margin: 0 0 .45rem;
+  font: 400 clamp(1.28rem, 2.15vw, 1.78rem)/1.14 var(--sans);
+  letter-spacing: -.036em;
+}
+
+.quadrant p {
+  margin: 0;
+  max-width: 38ch;
+  color: var(--ink-secondary);
+  font-size: clamp(.88rem, 1.15vw, .96rem);
+  line-height: 1.52;
+  text-wrap: pretty;
+}
+
+.quadrant-arrow {
+  position: absolute;
+  top: clamp(1.3rem, 2.8vw, 2.2rem);
+  right: clamp(.65rem, 1.6vw, 1.25rem);
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: transform .2s ease, color .18s ease;
+}
+
+.quadrant:hover .quadrant-arrow,
+.quadrant:focus-visible .quadrant-arrow {
+  color: var(--ink);
+  transform: translateX(3px);
+}
+
+.landing-colophon {
+  margin: clamp(1.25rem, 2.5vh, 1.75rem) 0 0;
+  color: var(--muted);
+  font: 400 .78rem/1.5 var(--sans);
+}
+
+/* Preserve Management -> Operations and Consulting -> Software vertical pairing on narrow screens. */
+@media (max-width: 44rem) {
+  .quadrant-grid { grid-template-columns: 1fr; }
+  .quadrant {
+    min-height: 0;
+    padding: 1.2rem 2.25rem 1.2rem 0;
+    border-left: 0 !important;
+    border-bottom: 1px solid var(--rule) !important;
+  }
+  .quadrant:nth-child(even) { padding-left: 0; }
+  #management { order: 0; }
+  #operations { order: 1; }
+  #consulting { order: 2; }
+  #enterprise-software { order: 3; border-bottom: 0 !important; }
+}
+
+/* ==================== DIVISION HERO & OPEN EDITORIAL PRIMITIVES ==================== */
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 32px;
+  margin: 0 0 clamp(.55rem, 1.4vw, .95rem);
+  font: 400 .74rem/1.2 var(--mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.breadcrumb a { color: var(--muted); transition: color .16s ease; }
+.breadcrumb a:hover, .breadcrumb a:focus-visible { color: var(--ink); }
+
+.division-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  gap: clamp(1rem, 3.8vw, 4.25rem);
+  align-items: end;
+  padding-bottom: clamp(1.35rem, 3.4vh, 2.25rem);
+}
+
+.division-hero h1 {
+  margin: 0;
+  font: 400 clamp(2.15rem, 5vw, 4.55rem)/.99 var(--sans);
+  letter-spacing: -.056em;
+  text-wrap: balance;
+}
+
+.division-hero .hero-statement {
+  margin: 0 0 .15rem;
+  max-width: 40ch;
+  color: var(--ink-secondary);
+  font: 400 clamp(.96rem, 1.4vw, 1.12rem)/1.56 var(--sans);
+  text-wrap: pretty;
+}
+
+.kicker {
+  margin: 0;
+  font: 400 .68rem/1.35 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Open editorial hairline ledger — replaces boxed nested frames. */
+.ledger {
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule);
+  background: transparent;
+  min-width: 0;
+}
+
+.ledger-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .35rem 1.25rem;
+  padding: .7rem 0;
+  border-bottom: 1px solid var(--rule);
+  font: 400 .72rem/1.4 var(--mono);
+  letter-spacing: .05em;
+  color: var(--muted);
+}
+.ledger-meta strong {
+  color: var(--ink-secondary);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+}
+
+/* Editorial underline tabs (replaces loud solid-fill button clutter). */
+.tab-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.45rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.tab-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid transparent;
+  margin-bottom: -1px;
+  color: var(--muted);
+  padding: .7rem 0;
+  min-height: 40px;
+  font: 400 .82rem/1.25 var(--sans);
+  cursor: pointer;
+  transition: color .15s ease, border-color .15s ease;
+}
+
+.tab-btn:hover { color: var(--ink); }
+
+.tab-btn[aria-selected="true"],
+.tab-btn[aria-pressed="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+  font-weight: 500;
+}
+
+/* Calm typographic status marker (replaces noisy rectangular pill boxes). */
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font: 400 .71rem/1.35 var(--mono);
+  letter-spacing: .04em;
+  color: var(--muted);
+  white-space: normal;
+  max-width: 100%;
+}
+.ent-table .status-tag { white-space: nowrap; }
+.status-tag::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .85;
+  flex: none;
+}
+.status-tag.good { color: var(--good); }
+.status-tag.risk { color: var(--risk); }
+.status-tag.crit { color: var(--crit); }
+.status-tag.plan { color: var(--plan); }
+
+/* Responsive tables that scroll locally without breaking page width */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table.ent-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .83rem;
+  line-height: 1.48;
+  text-align: left;
+}
+
+.ent-table th {
+  padding: .65rem .85rem .65rem 0;
+  border-bottom: 1px solid var(--rule-strong);
+  color: var(--muted);
+  font: 400 .67rem/1.3 var(--mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ent-table td {
+  padding: .7rem .85rem .7rem 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+  color: var(--ink-secondary);
+}
+
+.ent-table tr:last-child td { border-bottom: 0; }
+.ent-table td strong,
+.ent-table td.primary { color: var(--ink); font-weight: 500; }
+.ent-table .num {
+  text-align: right;
+  padding-right: 1.25rem;
+  padding-left: .75rem;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ent-table .num:last-child { padding-right: 0; }
+
+/* Progressive disclosure */
+details.disclosure {
+  border-bottom: 1px solid var(--rule);
+  margin-top: 1.1rem;
+}
+details.disclosure summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  padding: .75rem 0;
+  cursor: pointer;
+  list-style: none;
+  font: 400 .76rem/1.3 var(--mono);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+details.disclosure summary::-webkit-details-marker { display: none; }
+details.disclosure summary::after { content: "+"; font-size: 1rem; color: var(--muted); }
+details.disclosure[open] summary::after { content: "−"; }
+details.disclosure .disclosure-body {
+  padding: 0 0 1.25rem;
+  color: var(--ink-secondary);
+  font-size: .86rem;
+  line-height: 1.62;
+  max-width: 72ch;
+}
+
+.disclaimer {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.55;
+  max-width: 76ch;
+}
+
+/* Division Footer */
+.div-footer {
+  margin-top: clamp(2.75rem, 6.5vh, 4.75rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .85rem 1.75rem;
+  font-size: .82rem;
+  color: var(--muted);
+}
+
+.div-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem 1.35rem;
+}
+
+.div-footer a {
+  color: var(--ink-secondary);
+  transition: color .16s ease;
+}
+.div-footer a:hover, .div-footer a:focus-visible { color: var(--ink); }
+
+.sec-block {
+  margin-top: clamp(2.6rem, 6vh, 4.4rem);
+}
+
+.sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .55rem 1.5rem;
+  margin-bottom: 1.15rem;
+}
+
+.sec-head h2 {
+  margin: .3rem 0 0;
+  font: 400 clamp(1.4rem, 2.6vw, 2.2rem)/1.12 var(--sans);
+  letter-spacing: -.042em;
+}
+
+.sec-head p {
+  margin: 0;
+  max-width: 48ch;
+  color: var(--ink-secondary);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 52rem) {
+  .division-hero {
+    grid-template-columns: 1fr;
+    gap: .85rem;
+    align-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  html body.enterprise-page > header.mast .identity > .plenum-header-brand > .brand-word > .brand-division {
+    color: inherit;
+  }
+  .ledger, .quadrant-grid, .quadrant, .tab-strip { border-color: CanvasText; }
+  .tab-btn[aria-selected="true"], .tab-btn[aria-pressed="true"] {
+    color: Highlight;
+    border-bottom-color: Highlight;
+  }
+}

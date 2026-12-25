@@ -1,69 +1,845 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><title>Plenum Management</title><link rel="icon" href="../../plenum-mark.svg"><link rel="canonical" href="https://officialhelsing.github.io/Plenum/enterprise/management/">
-<script>(()=>{try{const t=localStorage.getItem('plenum-home-theme');document.documentElement.dataset.theme=(t==='dark'||t==='light')?t:(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');}catch{}})()</script>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#000000">
+<title>Plenum Management</title>
+<meta name="description" content="Executive project-intelligence controls connecting baseline schedule variance, earned value, approved and pending change exposure, and evidence-linked decisions.">
+<link rel="icon" href="../../plenum-mark.svg">
+<link rel="canonical" href="https://officialhelsing.github.io/Plenum/enterprise/management/">
+<script>(()=>{try{const t=localStorage.getItem('plenum-home-theme'),r=document.documentElement;if(t==='dark'||t==='light'){r.dataset.theme=t;r.style.colorScheme=t;}else if(matchMedia('(prefers-color-scheme:light)').matches){r.dataset.theme='light';r.style.colorScheme='light';}const m=document.querySelector('meta[name="theme-color"]');if(m&&r.dataset.theme==='light')m.content='#ffffff';}catch{}})()</script>
+<link rel="stylesheet" href="/Plenum/fleet-skin.css?v=5">
+<link rel="stylesheet" href="/Plenum/masthead.css?v=cap-height-1">
+<link rel="stylesheet" href="/Plenum/company-nav.css?v=caret-free-1">
+<link rel="stylesheet" href="../enterprise.css?v=r02">
 <style>
-:root{color-scheme:dark;--paper:#000;--ink:#f7f7f7;--muted:#aaa;--rule:#252525}
-:root[data-theme=light]{color-scheme:light;--paper:#fff;--ink:#111;--muted:#666;--rule:#dedede}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;min-height:100svh}a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+.mgmt-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--rule);
+}
+.proj-btn {
+  appearance: none;
+  border: 0;
+  border-right: 1px solid var(--rule);
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  text-align: left;
+  padding: .95rem 1.25rem .95rem 0;
+  cursor: pointer;
+  min-width: 0;
+  transition: background-color .16s ease, border-color .16s ease;
+}
+.proj-btn:not(:first-child) { padding-left: 1.25rem; }
+.proj-btn:last-child { border-right: 0; padding-right: 0; }
+.proj-btn:hover { background: var(--tint); }
+.proj-btn[aria-pressed="true"] {
+  border-bottom-color: var(--ink);
+}
+.proj-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+.proj-btn strong {
+  font: 500 .94rem/1.3 var(--sans);
+  letter-spacing: -.015em;
+  color: var(--ink);
+}
+.proj-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem;
+  margin-top: .28rem;
+  font-size: .76rem;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+.proj-var { font-family: var(--mono); font-size: .76rem; font-variant-numeric: tabular-nums; }
+.proj-var.risk { color: var(--risk); }
+.proj-var.good { color: var(--good); }
 
-.brand>.plenum-header-knot{display:block;flex:none;width:1cap;height:1cap;color:currentColor}
-.knot{display:inline-block;width:.8em;height:.8em;width:1cap;height:1cap;background:currentColor;mask:url("../../plenum-field.svg") center/125.5% no-repeat;-webkit-mask:url("../../plenum-field.svg") center/125.5% no-repeat;flex:none}
+.kpi-bar {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-bottom: 1px solid var(--rule);
+}
+.kpi-cell {
+  padding: 1rem 1.15rem 1rem 0;
+  border-right: 1px solid var(--rule);
+  min-width: 0;
+}
+.kpi-cell:not(:first-child) { padding-left: 1.15rem; }
+.kpi-cell:last-child { border-right: 0; padding-right: 0; }
+.kpi-cell small {
+  display: block;
+  font: 400 .66rem/1.3 var(--mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: .35rem;
+}
+.kpi-cell strong {
+  display: block;
+  font: 400 clamp(1.18rem, 2vw, 1.55rem)/1.1 var(--sans);
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.kpi-cell strong.risk { color: var(--risk); }
+.kpi-cell strong.good { color: var(--good); }
+.kpi-cell span {
+  display: block;
+  margin-top: .25rem;
+  font-size: .72rem;
+  color: var(--muted);
+}
 
-main{max-width:75rem;margin:auto;padding:clamp(3rem,11vh,8rem) clamp(1.2rem,4vw,3rem) 4rem}
-h1{margin:0 0 1.4rem;font-size:clamp(1.55rem,5.7vw,5rem);font-weight:400;letter-spacing:-.06em;line-height:1.03;max-width:none;white-space:nowrap}
-.lead{font-size:clamp(1rem,2vw,1.3rem);line-height:1.6;max-width:42rem;color:var(--muted);margin:0 0 4rem}
-.domains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule)}.domain{border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);padding:clamp(1.2rem,3vw,2.1rem)}.domain h2{font-weight:400;font-size:clamp(1.2rem,2.4vw,1.8rem);letter-spacing:-.035em;margin:0 0 .55rem}.domain p{margin:0;line-height:1.5;color:var(--muted);font-size:.95rem}.status{margin:1.4rem 0 0;color:var(--muted);font-size:.8rem}
-@media(max-width:42rem){.domains{grid-template-columns:1fr}main{padding-top:3rem}}
-@media(forced-colors:active){.knot{background:LinkText;forced-color-adjust:none}}
-.domain{position:relative;display:block;padding-right:3.1rem;transition:background .18s}.domain:hover,.domain:focus-visible{background:color-mix(in srgb,var(--ink) 5%,var(--paper))}.domain-arrow{position:absolute;right:clamp(1rem,2vw,1.6rem);top:1.5rem;color:var(--muted);font-size:1.2rem}.domain:hover .domain-arrow,.domain:focus-visible .domain-arrow{color:var(--ink)}@media(max-width:42rem){#management{order:0}#operations{order:1}#consulting{order:2}#software{order:3}}h1{white-space:normal}.back{display:inline-block;margin:0 0 1.5rem;color:var(--muted);font-size:.85rem}.back:hover{color:var(--ink)}.service-list{border-top:1px solid var(--rule);max-width:56rem}.service{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid var(--rule)}.service h2{font-size:1.25rem;font-weight:400;letter-spacing:-.035em;margin:0}.service p{margin:0;line-height:1.55;color:var(--muted)}[aria-current=page]{opacity:1!important}@media(max-width:42rem){.service{grid-template-columns:1fr;gap:.5rem}}</style><style id="fleet-section-navigation-style">
-.fleet-section-navigation{display:flex!important;flex:0 1 auto;min-width:0;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:clamp(.55rem,1.5vw,1.2rem);font:400 .85rem/1.3 "Helvetica Neue",Arial,sans-serif;white-space:normal}
-.fleet-section-navigation>a{display:inline-block!important;text-decoration:none!important;color:inherit!important;opacity:.75;min-height:0!important;padding:0!important;white-space:nowrap;border:0!important;font:inherit!important}
-.fleet-section-navigation>a:hover,.fleet-section-navigation>a:focus-visible{opacity:1}
-.fleet-section-navigation>a:last-child{opacity:1}
-.fleet-section-navigation>a:focus-visible{outline:1px solid currentColor;outline-offset:4px}
-@media(max-width:40rem){.fleet-section-navigation{font-size:.73rem;gap:.55rem .75rem}}
+.mgmt-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+}
+.mgmt-primary {
+  padding: 1rem 1.75rem 1.5rem 0;
+  border-right: 1px solid var(--rule);
+  min-width: 0;
+}
+.mgmt-aside {
+  padding: 1.25rem 0 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.35rem;
+  min-width: 0;
+}
+
+.chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .75rem;
+  flex-wrap: wrap;
+  margin: 1.15rem 0 .2rem;
+}
+.chart-head h2 {
+  margin: 0;
+  font: 400 1.12rem/1.2 var(--sans);
+  letter-spacing: -.028em;
+}
+.chart-head span {
+  font: 400 .7rem/1.3 var(--mono);
+  color: var(--muted);
+}
+.chart-sub {
+  margin: 0 0 .9rem;
+  font-size: .78rem;
+  color: var(--muted);
+}
+
+.bar-stage {
+  height: 148px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(6px, 1.2vw, 14px);
+  padding: .6rem .35rem 0;
+  border-bottom: 1px solid var(--rule);
+  background: repeating-linear-gradient(
+    to top,
+    transparent 0,
+    transparent calc(25% - 1px),
+    var(--rule) calc(25% - 1px),
+    var(--rule) 25%
+  );
+}
+.cycle-col {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+}
+.bar-seg {
+  flex: 0 1 16px;
+  height: var(--h);
+  min-height: 2px;
+  background: var(--muted);
+  transition: height .28s ease;
+}
+.bar-seg.risk { background: var(--risk); }
+.bar-seg.good { background: var(--good); }
+.bar-seg.plan { background: var(--plan); opacity: .72; }
+
+.axis-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  padding-top: .45rem;
+  font: 400 .68rem/1.2 var(--mono);
+  color: var(--muted);
+  text-align: center;
+}
+.legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem 1.2rem;
+  margin-top: .7rem;
+  font-size: .72rem;
+  color: var(--muted);
+}
+.legend-row span { display: inline-flex; align-items: center; gap: .38rem; }
+.legend-row i { display: inline-block; width: 7px; height: 7px; background: var(--sw); }
+
+.detail-wrap {
+  margin-top: 1.35rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--rule);
+}
+.detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem;
+  margin-bottom: .5rem;
+  flex-wrap: wrap;
+}
+.detail-head h3 {
+  margin: 0;
+  font: 400 .95rem/1.3 var(--sans);
+  letter-spacing: -.015em;
+}
+
+.focus-num {
+  margin: .4rem 0 .4rem;
+  font: 400 clamp(2.15rem, 3.6vw, 3.45rem)/1 var(--sans);
+  letter-spacing: -.065em;
+  font-variant-numeric: tabular-nums;
+  color: var(--risk);
+}
+.focus-num.good { color: var(--good); }
+.mgmt-aside h3 {
+  margin: .3rem 0 .45rem;
+  font: 400 1.04rem/1.3 var(--sans);
+  letter-spacing: -.02em;
+}
+.mgmt-aside p {
+  margin: 0;
+  font-size: .84rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.opt-box {
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+}
+.opt-detail {
+  padding-top: .85rem;
+  font-size: .82rem;
+  line-height: 1.52;
+  color: var(--ink-secondary);
+}
+.opt-detail dl {
+  margin: .65rem 0 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .3rem .85rem;
+  font-size: .75rem;
+}
+.opt-detail dt { font-family: var(--mono); color: var(--muted); }
+.opt-detail dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+
+.method-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--rule);
+}
+.method-step {
+  padding: 1.2rem 1.25rem 1.2rem 0;
+  border-bottom: 1px solid var(--rule);
+  min-width: 0;
+}
+.method-step h3 {
+  margin: .4rem 0 .35rem;
+  font: 400 1rem/1.3 var(--sans);
+  letter-spacing: -.02em;
+}
+.method-step p {
+  margin: 0;
+  font-size: .84rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 56rem) {
+  .kpi-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi-cell { border-bottom: 1px solid var(--rule); padding: .85rem .9rem .85rem 0; }
+  .kpi-cell:not(:first-child) { padding-left: 0; }
+  .kpi-cell:nth-child(even) { border-right: 0; padding-left: 1rem; padding-right: 0; }
+  .kpi-cell:last-child { grid-column: 1 / -1; border-right: 0; border-bottom: 0; padding-left: 0; }
+  .mgmt-body { grid-template-columns: 1fr; }
+  .mgmt-primary { border-right: 0; border-bottom: 1px solid var(--rule); padding: .85rem 0 1.25rem; }
+  .mgmt-aside { padding: 1.25rem 0; }
+  .method-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 42rem) {
+  .mgmt-strip { grid-template-columns: 1fr; }
+  .proj-btn { border-right: 0; border-bottom: 1px solid var(--rule); padding: .8rem 0 !important; }
+  .proj-btn:last-child { border-bottom: 0; }
+  .proj-btn[aria-pressed="true"] { border-bottom: 1.5px solid var(--ink); }
+  .bar-stage { height: 124px; }
+  .method-grid { grid-template-columns: 1fr; }
+  .method-step { padding: 1rem 0; }
+}
 </style>
-<style id="management-experience">
-:root{--panel:#0a0a0a;--panel2:#111;--soft:#181818;--risk:#e8b477;--good:#9abcae;--blue:#b0c7e0}
-:root[data-theme=light]{--panel:#fafafa;--panel2:#f4f4f4;--soft:#eaeaea;--risk:#96601f;--good:#2b6550;--blue:#315e85}
-main.management{max-width:86rem;padding:clamp(3rem,7vh,6rem) clamp(1.2rem,4vw,3rem) 5rem}
+</head>
+<body class="enterprise-page enterprise-subpage">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="fleet-skin-field" aria-hidden="true"></div>
+<header class="mast">
+  <div class="identity">
+    <a class="brand plenum-header-brand" href="../" aria-label="Plenum Management · Plenum Enterprise">
+      <svg class="plenum-header-knot" xmlns="http://www.w3.org/2000/svg" viewBox="3.65 3.65 28.7 28.7" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor" stroke-width="2.55" stroke-linecap="round">
+          <path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7"/>
+          <path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7" transform="rotate(90 18 18)"/>
+          <path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7" transform="rotate(180 18 18)"/>
+          <path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7" transform="rotate(270 18 18)"/>
+        </g>
+      </svg>
+      <span class="brand-word">Plenum <i class="brand-division">Management</i></span>
+    </a>
+  </div>
+  <nav class="fleet-section-navigation" aria-label="Page navigation">
+    <a href="/Suprastition/directory/">Directory</a>
+  </nav>
+</header>
 
-.mast{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(2rem,5vw,5rem);align-items:end;margin-bottom:3rem}
-.mast .eyebrow,.eyebrow{margin:0 0 1.2rem;color:var(--muted);font:400 .7rem/1.3 "Helvetica Neue",Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase}
-.mast h1{font-size:clamp(2.7rem,6.6vw,6.6rem);line-height:.96;letter-spacing:-.073em;white-space:normal;margin:0;font-weight:400}
-.mast .statement{margin:0 0 .3rem;max-width:30rem;color:var(--muted);font-size:clamp(1.05rem,1.7vw,1.3rem);line-height:1.55}
-.command{border:1px solid var(--rule);background:var(--panel);border-radius:2px;overflow:hidden}
-.command-head{display:flex;justify-content:space-between;align-items:center;padding:1.05rem 1.4rem;border-bottom:1px solid var(--rule);gap:.7rem;flex-wrap:wrap}
-.command-head strong{font:400 1rem/1.3 Arial,sans-serif;letter-spacing:-.015em}.badge{font-size:.67rem;letter-spacing:.12em;color:var(--muted);display:flex;gap:.4rem;align-items:center}.badge:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--good);box-shadow:0 0 0 3px color-mix(in srgb,var(--good) 15%,transparent)}
-.project-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--rule)}
-.project{appearance:none;border:0;background:transparent;color:var(--ink);text-align:left;padding:1.15rem 1.4rem;cursor:pointer;border-right:1px solid var(--rule);border-bottom:2px solid transparent;min-width:0;font:inherit}
-.project:last-child{border-right:0}.project:hover,.project[aria-pressed=true]{background:var(--panel2)}.project[aria-pressed=true]{border-bottom-color:var(--ink)}.project strong{display:block;font-weight:400;font-size:.92rem;margin-bottom:.55rem}.project span{display:inline-block;font-size:.75rem;color:var(--muted)}.project .delay{float:right;color:var(--risk)}.project .ontrack{float:right;color:var(--good)}
-.command-body{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);min-height:335px}.view{padding:1.45rem;min-width:0;border-right:1px solid var(--rule)}.insight{padding:1.45rem;display:flex;flex-direction:column;justify-content:space-between;gap:1rem}
-.mode-switch{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.1rem}.mode-switch button{appearance:none;background:transparent;border:1px solid var(--rule);padding:.48rem .8rem;color:var(--muted);font:inherit;font-size:.72rem;cursor:pointer;border-radius:2px}.mode-switch button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.chart-header{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}.chart-header h2{font-weight:400;font-size:1.23rem;letter-spacing:-.035em;margin:.25rem 0 .35rem}.chart-header span{color:var(--muted);font-size:.68rem;white-space:nowrap}.chart-note{color:var(--muted);font-size:.78rem;margin:.25rem 0 .7rem}
-.graph{height:165px;display:flex;align-items:stretch;gap:10px;border-bottom:1px solid var(--rule);background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),var(--rule) calc(25% - 1px),var(--rule) 25%);padding:0 .5rem;position:relative}
-.graph .bar-wrap{flex:1;display:flex;gap:4px;align-items:flex-end;justify-content:center;position:relative;min-width:0}.bar{width:24%;height:var(--h);min-height:1px;background:var(--muted);transform-origin:bottom;animation:grow .65s ease-out both;animation-delay:var(--d)}.bar.actual{background:var(--risk)}.bar.good{background:var(--good)}.bar.plan{background:var(--blue);opacity:.6}.bar.open{background:var(--risk)}.bar.closed{background:var(--good)}@keyframes grow{from{transform:scaleY(.06);opacity:.12}to{transform:scaleY(1);opacity:1}}
-.axis{display:grid;grid-template-columns:repeat(6,1fr);font-size:.65rem;text-align:center;color:var(--muted);padding:.45rem 0 0}.legend{display:flex;gap:1.1rem;flex-wrap:wrap;margin:.75rem 0 0;font-size:.68rem;color:var(--muted)}.legend span:before{content:"";display:inline-block;width:6px;height:6px;background:var(--sw);margin-right:.36rem;vertical-align:1px}
-.kicker{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.big{font-weight:400;font-size:clamp(2.6rem,4.4vw,4.7rem);letter-spacing:-.075em;line-height:1;margin:.5rem 0;color:var(--risk)}.big.good{color:var(--good)}.insight h3{font-weight:400;font-size:1.03rem;margin:.5rem 0;letter-spacing:-.025em}.insight p{color:var(--muted);line-height:1.5;font-size:.83rem;margin:.3rem 0}
-.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule)}.metric{padding:1.15rem 1.4rem;border-right:1px solid var(--rule)}.metric:last-child{border-right:0}.metric small{font-size:.68rem;color:var(--muted);display:block;margin-bottom:.6rem}.metric strong{font-weight:400;font-size:1.65rem;letter-spacing:-.055em}.metric p{font-size:.72rem;color:var(--muted);margin:.3rem 0}
-.caption{margin:.85rem 0 0;font-size:.7rem;color:var(--muted);line-height:1.5}.method{margin:clamp(4rem,9vw,8rem) 0 2.5rem;display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem;align-items:start}.method h2{font-weight:400;font-size:clamp(2.1rem,4vw,4rem);letter-spacing:-.06em;line-height:1.04;margin:0 0 1.2rem}.method p{font-size:1.05rem;color:var(--muted);line-height:1.6;max-width:29rem}.flow{border-top:1px solid var(--rule)}.flow article{padding:1.3rem 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:3rem 1fr;gap:1rem}.flow .num{font:400 .75rem/1.5 monospace;color:var(--muted);letter-spacing:.06em}.flow h3{font-size:1.1rem;font-weight:400;margin:0 0 .4rem}.flow p{font-size:.85rem;margin:0}.flow .num:after{content:"";display:block;margin:.6rem 0 0 7px;height:1.2rem;width:1px;background:var(--rule)}.flow article:last-child .num:after{display:none}
-footer.management-footer{border-top:1px solid var(--rule);padding-top:1.5rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:var(--muted);font-size:.8rem}footer a{color:var(--ink)}
-button:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
-@media(max-width:760px){main.management{padding-top:3rem}.mast,.method{grid-template-columns:1fr;gap:1.5rem}.mast{margin-bottom:2rem}.command-body{grid-template-columns:1fr;min-height:0}.view{border-right:0;border-bottom:1px solid var(--rule)}.project{padding:.9rem .7rem}.project strong{font-size:.77rem}.project span{font-size:.65rem}.project .delay,.project .ontrack{float:none;display:block;margin-top:.15rem}.metric{padding:.9rem .7rem}.metric strong{font-size:1.25rem}.metric small,.metric p{font-size:.65rem}.command-head{padding:.85rem}.view,.insight{padding:1rem}.graph{height:125px}.chart-header{align-items:flex-start;flex-wrap:wrap}.method{margin-top:3.5rem}.mast h1{font-size:clamp(2.7rem,9vw,5rem)}}
-@media(prefers-reduced-motion:reduce){.bar{animation:none}}
-</style><link rel="stylesheet" href="/Plenum/fleet-skin.css?v=5"><style id="enterprise-subtle-basilisk">:root:not([data-theme="light"]){--paper:#000}:root:not([data-theme="light"]) body > .fleet-skin-field{opacity:.018}</style><link rel="stylesheet" href="/Plenum/masthead.css?v=cap-height-1"><link rel="stylesheet" href="/Plenum/company-nav.css?v=caret-free-1"><style id="enterprise-masthead-fit">html body > header.mast{max-width:none}html body > header.mast .plenum-header-knot{display:block;flex:none;width:1cap;height:1cap;color:currentColor} @media(max-width:40rem){html body > header.mast:has(> nav.fleet-section-navigation){grid-template:"identity" auto "nav" auto / minmax(0,1fr);row-gap:.25rem;padding-bottom:.5rem}html body > header.mast > nav.fleet-section-navigation{justify-self:start;justify-content:flex-start}}</style></head><body><div class="fleet-skin-field" aria-hidden="true"></div>
-<header class="mast"><div class="identity"><a class="brand plenum-header-brand" href="../" aria-label="Plenum Enterprise home"><svg class="plenum-header-knot" xmlns="http://www.w3.org/2000/svg" viewBox="3.65 3.65 28.7 28.7" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.55" stroke-linecap="round">
-<path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7"/>
-<path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7" transform="rotate(90 18 18)"/>
-<path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7" transform="rotate(180 18 18)"/>
-<path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7" transform="rotate(270 18 18)"/>
-</g></svg><span class="brand-word">Plenum <i class="brand-division">Management</i></span></a></div><nav class="fleet-section-navigation" aria-label="Page navigation"><a href="../management/" aria-current="page">Management</a><a href="../consulting/">Consulting</a><a href="../operations/">Operations</a><a href="../software/">Software</a><a href="/Suprastition/directory/">Directory</a></nav></header>
-<main class="management"><div class="mast"><div><p class="eyebrow"><a href="../">Enterprise</a> / Management</p><h1>Clarity in<br>complexity.</h1></div><p class="statement">Bring schedule, performance, cost and change into one decision framework. Know what matters, who owns it and what happens next.</p></div>
-<section class="command" aria-label="Interactive illustrative management dashboard"><div class="command-head"><strong>Project intelligence</strong><span class="badge">ILLUSTRATIVE PORTFOLIO · SYNTHETIC DATA</span></div>
-<div class="project-strip" aria-label="Choose project"><button class="project" type="button" data-project="0" aria-pressed="true"><strong>Meridian Process Plant</strong><span>Mechanical &amp; process</span><span class="delay">+22 wd</span></button><button class="project" type="button" data-project="1" aria-pressed="false"><strong>Cascadia Logistics Hub</strong><span>Distribution</span><span class="delay">+18 wd</span></button><button class="project" type="button" data-project="2" aria-pressed="false"><strong>Northwind Cleanroom</strong><span>Advanced facilities</span><span class="ontrack">On baseline</span></button></div>
-<div class="command-body"><div class="view"><div class="mode-switch" aria-label="Choose management perspective"><button type="button" data-mode="schedule" aria-pressed="true">Schedule</button><button type="button" data-mode="cost" aria-pressed="false">Cost &amp; value</button><button type="button" data-mode="decisions" aria-pressed="false">Decisions</button></div><div class="chart-header"><h2 id="chart-title">Milestone variance</h2><span id="chart-unit">Working days</span></div><p class="chart-note" id="chart-note">Six illustrative reporting cycles</p><div class="graph" id="chart" role="img" aria-label="Synthetic six-cycle milestone variance graph"></div><div class="axis" id="axis"><span>C1</span><span>C2</span><span>C3</span><span>C4</span><span>C5</span><span>C6</span></div><div class="legend" id="legend"></div></div>
-<aside class="insight" aria-live="polite"><div><div class="kicker" id="focus-label">Delivery exposure</div><div class="big" id="focus-number">+22 wd</div><h3 id="focus-title">Handover needs intervention</h3><p id="focus-text">Prioritize the driving equipment delivery and verify the schedule logic before accepting a recovery forecast.</p></div><div><div class="kicker">Management action</div><p id="focus-action">Assign the project controls lead to review the recovery plan.</p></div></aside></div>
-<div class="metrics"><div class="metric"><small>Milestone exposure</small><strong id="metric-delay">+22 days</strong><p>Working days vs. baseline</p></div><div class="metric"><small>Cost performance</small><strong id="metric-cpi">0.92 CPI</strong><p>Earned value / actual cost</p></div><div class="metric"><small>Schedule performance</small><strong id="metric-spi">0.81 SPI</strong><p>Earned value / planned value</p></div></div></section>
-<p class="caption">Interactive demonstration of the management concept. Values are synthetic, not live customer data. Schedule dates and cost indices are distinct; contractual or native schedule verification is required where applicable.</p>
-<section class="method"><div><p class="eyebrow">From information to action</p><h2>One model.<br>Multiple levels of control.</h2><p>Management connects operational evidence to executive decisions. It translates detailed project controls into a clear view of exposure, accountability and next action.</p></div><div class="flow"><article><span class="num">01</span><div><h3>Establish the baseline</h3><p>Define the agreed scope, schedule, budget and assumptions.</p></div></article><article><span class="num">02</span><div><h3>Measure performance</h3><p>Compare actual progress and cost with the plan; trace exceptions to their source.</p></div></article><article><span class="num">03</span><div><h3>Evaluate alternatives</h3><p>Review effects on delivery, commitments and risk before changing course.</p></div></article><article><span class="num">04</span><div><h3>Act with accountability</h3><p>Assign responsibility, capture human approvals and preserve the evidence.</p></div></article></div></section>
-<footer class="management-footer"><span>Plenum Management · Initiative in development</span><a href="../software/">Explore Enterprise software →</a><a href="../">← Enterprise</a></footer></main><script>const DATA=[{"name":"Meridian Process Plant","delay":[0,4,10,14,18,22],"pv":[134,365,521,775,990,1235.5],"ev":[134,300,489,650,840,1001],"ac":[130,328,536,730,916,1088],"open":[2,4,7,9,11,12],"closed":[1,2,3,4,6,8],"scheduleTitle":"Handover needs intervention","scheduleText":"Prioritize the driving equipment delivery and verify schedule logic before accepting a recovery forecast.","scheduleAction":"Assign the project controls lead to review the recovery plan.","costTitle":"Cost efficiency is below plan","costText":"Earned value trails actual expenditure. Review mobilization, fabrication, and expediting evidence.","costAction":"Reconcile cost vouchers and separate pending change exposure from approved budget.","decisionTitle":"Open decisions require owners","decisionText":"A growing exception register creates uncertainty unless the team resolves, assigns, or escalates each item.","decisionAction":"Route material exceptions to the accountable discipline leads."},{"name":"Cascadia Logistics Hub","delay":[0,3,6,12,15,18],"pv":[180,330,510,720,870,1050],"ev":[172,310,459,610,740,880],"ac":[176,325,482,650,790,940],"open":[1,2,4,4,6,7],"closed":[0,1,2,4,5,6],"scheduleTitle":"Delivery risk is increasing","scheduleText":"Review the latest warehouse envelope and utility handoff dependencies.","scheduleAction":"Request a sequenced recovery plan and evidence of crew capacity.","costTitle":"Monitor productivity and spending","costText":"The synthetic physical progress ledger shows less earned value than planned and incurred cost.","costAction":"Review production rates and pending procurement commitments.","decisionTitle":"Seven unresolved decisions","decisionText":"Review the remaining items by owner and impact before the next reporting cycle.","decisionAction":"Set decision dates for the logistics and field leads."},{"name":"Northwind Cleanroom","delay":[0,0,0,1,0,0],"pv":[90,190,320,470,610,760],"ev":[90,198,330,472,625,760],"ac":[86,185,309,456,587,730],"open":[1,2,1,2,1,1],"closed":[1,2,4,5,7,9],"scheduleTitle":"Handover remains on plan","scheduleText":"The illustrative milestone remains on baseline. Keep critical interfaces and handoff assumptions under review.","scheduleAction":"Continue monitoring the current baseline and close the remaining exception.","costTitle":"Cost efficiency is above plan","costText":"Earned value is greater than actual cost within this illustrative period; confirm physical progress evidence.","costAction":"Maintain cost discipline and verify progress at the next cycle.","decisionTitle":"One item remains open","decisionText":"Most decisions have been resolved. Preserve evidence and confirm that closed items remain current.","decisionAction":"Assign the remaining item and verify closure evidence."}];(function runtime(){let i=0,mode="schedule";const $=id=>document.getElementById(id);const last=a=>a[a.length-1];const money=v=>"$"+v.toLocaleString("en-US",{maximumFractionDigits:1})+"k";const fmt=v=>v===0?"On baseline":"+"+v+" wd";function render(){const p=DATA[i],d=last(p.delay),cpi=last(p.ev)/last(p.ac),spi=last(p.ev)/last(p.pv);$("metric-delay").textContent=d===0?"On baseline":"+"+d+" days";$("metric-cpi").textContent=cpi.toFixed(2)+" CPI";$("metric-spi").textContent=spi.toFixed(2)+" SPI";let series,labels,colors,title,unit,n,good,focusLabel; if(mode==="schedule"){series=[p.delay];labels=["Milestone delay"];colors=["actual"];title="Milestone variance";unit="Working days";n=fmt(d);good=d===0;focusLabel="Delivery exposure"}else if(mode==="cost"){series=[p.pv,p.ev,p.ac];labels=["Planned value","Earned value","Actual cost"];colors=["plan","good","actual"];title="Cumulative cost and value";unit="USD thousands";n=cpi.toFixed(2);good=cpi>=1;focusLabel="Cost performance index"}else{series=[p.open,p.closed];labels=["Open","Closed"];colors=["open","closed"];title="Decision register";unit="Items";n=String(last(p.open));good=last(p.open)<=1;focusLabel="Open decisions"}$("chart-title").textContent=title;$("chart-unit").textContent=unit;$("chart-note").textContent=p.name+" · Six illustrative reporting cycles";$("focus-label").textContent=focusLabel;$("focus-number").textContent=n;$("focus-number").classList.toggle("good",good);$("focus-title").textContent=p[mode==="decisions"?"decisionTitle":mode+"Title"];$("focus-text").textContent=p[mode==="decisions"?"decisionText":mode+"Text"];$("focus-action").textContent=p[mode==="decisions"?"decisionAction":mode+"Action"];let max=Math.max(1,...series.flat());const graph=$("chart");graph.textContent="";let desc=[]; for(let j=0;j<6;j++){let wrap=document.createElement("div");wrap.className="bar-wrap";series.forEach((a,k)=>{const bar=document.createElement("div");bar.className="bar "+colors[k];bar.style.setProperty("--h",100*a[j]/max+"%");bar.style.setProperty("--d",(j*40+k*20)+"ms");const val=mode==="cost"?money(a[j]):a[j]+(mode==="schedule"?" wd":"");bar.title="Cycle "+(j+1)+" · "+labels[k]+": "+val;bar.setAttribute("aria-hidden","true");wrap.appendChild(bar);desc.push(bar.title)});graph.appendChild(wrap)}graph.setAttribute("aria-label",title+"; "+desc.join("; "));const legend=$("legend");legend.textContent="";labels.forEach((l,k)=>{const e=document.createElement("span");e.textContent=l;e.style.setProperty("--sw",colors[k]==="plan"?"var(--blue)":colors[k]==="good"||colors[k]==="closed"?"var(--good)":"var(--risk)");legend.appendChild(e)});document.querySelectorAll("[data-project]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.project)===i)));document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)))}document.querySelectorAll("[data-project]").forEach(b=>b.addEventListener("click",()=>{i=Number(b.dataset.project);render()}));document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;render()}));render()})();</script></body></html>
+<main id="main" class="ent-shell div-shell">
+  <p class="breadcrumb"><a href="../">← Enterprise</a> <span aria-hidden="true">/</span> <span>Management</span></p>
+  <section class="division-hero" aria-labelledby="mgmt-title">
+    <h1 id="mgmt-title">Clarity in<br>complexity.</h1>
+    <p class="hero-statement">Executive decision and control connecting baseline variance, earned value, and separated change exposure to traceable schedule evidence.</p>
+  </section>
+
+  <section class="ledger" aria-label="Synthetic executive project-intelligence controls">
+    <div class="ledger-meta">
+      <span><strong>Synthetic portfolio illustration</strong> · not live client data</span>
+      <span id="data-date-label">Data Date: 2026-12-18 (Cycle 6 · Synthetic)</span>
+    </div>
+
+    <div class="mgmt-strip" role="group" aria-label="Select synthetic portfolio project">
+      <button class="proj-btn" type="button" data-project="0" aria-pressed="true">
+        <div class="proj-top"><strong>Meridian Process Plant</strong><span class="proj-var risk">+22 wd</span></div>
+        <div class="proj-meta"><span>Mechanical &amp; process</span><span class="mono">CPI 0.92 · SPI 0.81</span></div>
+      </button>
+      <button class="proj-btn" type="button" data-project="1" aria-pressed="false">
+        <div class="proj-top"><strong>Cascadia Logistics Hub</strong><span class="proj-var risk">+18 wd</span></div>
+        <div class="proj-meta"><span>Distribution</span><span class="mono">CPI 0.94 · SPI 0.84</span></div>
+      </button>
+      <button class="proj-btn" type="button" data-project="2" aria-pressed="false">
+        <div class="proj-top"><strong>Northwind Cleanroom</strong><span class="proj-var good">On baseline</span></div>
+        <div class="proj-meta"><span>Advanced facilities</span><span class="mono">CPI 1.04 · SPI 1.00</span></div>
+      </button>
+    </div>
+
+    <div class="kpi-bar" aria-live="polite">
+      <div class="kpi-cell"><small>Baseline variance</small><strong id="kpi-delay" class="risk">+22 wd</strong><span id="kpi-delay-sub">Working days vs. baseline</span></div>
+      <div class="kpi-cell"><small>Cost performance</small><strong id="kpi-cpi">0.92 CPI</strong><span id="kpi-cpi-sub">EV $1,001.0k / AC $1,088.0k</span></div>
+      <div class="kpi-cell"><small>Schedule performance</small><strong id="kpi-spi">0.81 SPI</strong><span id="kpi-spi-sub">EV $1,001.0k / PV $1,235.5k</span></div>
+      <div class="kpi-cell"><small>Approved COs</small><strong id="kpi-co-app" class="good">+$42.0k</strong><span id="kpi-co-app-sub">2 executed baseline changes</span></div>
+      <div class="kpi-cell"><small>Pending CO exposure</small><strong id="kpi-co-pend" class="risk">+$96.5k</strong><span id="kpi-co-pend-sub">3 unapproved · excluded from budget</span></div>
+    </div>
+
+    <div class="mgmt-body">
+      <div class="mgmt-primary">
+        <div class="tab-strip" role="tablist" aria-label="Control perspective">
+          <button class="tab-btn" type="button" role="tab" data-mode="schedule" aria-selected="true">Schedule &amp; critical path</button>
+          <button class="tab-btn" type="button" role="tab" data-mode="cost" aria-selected="false">Earned value &amp; change orders</button>
+          <button class="tab-btn" type="button" role="tab" data-mode="decisions" aria-selected="false">Decisions &amp; evidence</button>
+        </div>
+
+        <div class="chart-head">
+          <h2 id="chart-title">Milestone variance</h2>
+          <span id="chart-unit">Working days · Cycles C1–C6</span>
+        </div>
+        <p class="chart-sub" id="chart-note">Meridian Process Plant · Synthetic six-cycle reporting history through 2026-12-18</p>
+
+        <div class="bar-stage" id="chart" role="img" aria-label="Synthetic six-cycle performance graph"></div>
+        <div class="axis-row" aria-hidden="true"><span>C1</span><span>C2</span><span>C3</span><span>C4</span><span>C5</span><span>C6</span></div>
+        <div class="legend-row" id="legend"></div>
+
+        <div class="detail-wrap">
+          <div class="detail-head">
+            <h3 id="detail-title">Critical activity dependencies</h3>
+            <span class="kicker" id="detail-kicker">Synthetic schedule trace</span>
+          </div>
+          <div class="table-scroll" id="detail-table"></div>
+        </div>
+      </div>
+
+      <aside class="mgmt-aside" aria-live="polite">
+        <div>
+          <p class="kicker" id="focus-label">Delivery exposure</p>
+          <div class="focus-num" id="focus-number">+22 wd</div>
+          <h3 id="focus-title">Handover needs intervention</h3>
+          <p id="focus-text">Prioritize the driving equipment delivery and verify schedule logic before accepting a recovery forecast.</p>
+        </div>
+
+        <div class="opt-box">
+          <p class="kicker">Executive decision options</p>
+          <div class="tab-strip" role="group" aria-label="Compare decision options" style="margin-top:.25rem">
+            <button class="tab-btn" type="button" data-option="0" aria-pressed="true" id="opt-btn-0">Option A</button>
+            <button class="tab-btn" type="button" data-option="1" aria-pressed="false" id="opt-btn-1">Option B</button>
+          </div>
+          <div class="opt-detail" id="opt-panel"></div>
+        </div>
+
+        <div style="border-top:1px solid var(--rule);padding-top:1rem">
+          <p class="kicker">Accountable next step</p>
+          <p id="focus-action" style="margin-top:.35rem"></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <details class="disclosure">
+    <summary>Technical basis, formulas &amp; synthetic data disclosure</summary>
+    <div class="disclosure-body">
+      <p><strong>Synthetic baseline notice:</strong> All portfolio names, activity IDs, change orders, dates, and dollar figures on this page are deterministic synthetic fixtures illustrating executive controls structure. They are not live client telemetry or proof of an existing engagement.</p>
+      <p style="margin-top:.55rem"><strong>Formulas at Data Date 2026-12-18 (Cycle 6):</strong> Cost Performance Index <code>CPI = EV / AC</code>; Schedule Performance Index <code>SPI = EV / PV</code>. Approved change orders enter baseline control totals; pending change orders remain strictly separated as unapproved exposure. Contractual schedule certification always requires native Primavera P6 F9 or MS Project confirmation.</p>
+    </div>
+  </details>
+
+  <section class="sec-block" aria-labelledby="method-title">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Control discipline</p>
+        <h2 id="method-title">One evidence chain from field to executive review.</h2>
+      </div>
+      <p>Management ties executive exposure figures directly to underlying schedule logic, cost vouchers, and separated change orders.</p>
+    </div>
+    <div class="method-grid">
+      <article class="method-step"><span class="kicker">01</span><h3>Establish baseline</h3><p>Lock scope, baseline dates, budget, and explicit assumptions at a dated freeze point.</p></article>
+      <article class="method-step"><span class="kicker">02</span><h3>Measure variance</h3><p>Compare actual progress and cost against plan; trace driving critical-path links to source records.</p></article>
+      <article class="method-step"><span class="kicker">03</span><h3>Separate exposure</h3><p>Keep approved baseline changes distinct from pending change orders so forecasts never mask risk.</p></article>
+      <article class="method-step"><span class="kicker">04</span><h3>Decide with evidence</h3><p>Compare concrete options, assign human accountability, and retain the decision receipt.</p></article>
+    </div>
+  </section>
+
+  <footer class="div-footer">
+    <span>Plenum Management · Synthetic executive controls illustration</span>
+    <nav aria-label="Related divisions">
+      <a href="../consulting/">Consulting →</a>
+      <a href="../operations/">Operations →</a>
+      <a href="../software/#forge">Software &amp; FORGE →</a>
+      <a href="../">← Enterprise</a>
+    </nav>
+  </footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const DATA = [
+    {
+      name: "Meridian Process Plant",
+      dataDate: "2026-12-18 (Cycle 6 · Synthetic)",
+      delay: [0, 4, 10, 14, 18, 22],
+      pv: [134, 365, 521, 775, 990, 1235.5],
+      ev: [134, 300, 489, 650, 840, 1001],
+      ac: [130, 328, 536, 730, 916, 1088],
+      open: [2, 4, 7, 9, 11, 12],
+      closed: [1, 2, 3, 4, 6, 8],
+      coApprovedAmt: 42.0, coApprovedCnt: 2,
+      coPendingAmt: 96.5, coPendingCnt: 3,
+      scheduleTitle: "Handover needs intervention",
+      scheduleText: "Prioritize the driving equipment delivery and verify schedule logic before accepting a recovery forecast.",
+      scheduleAction: "Assign the project controls lead to validate critical-path lag assumptions and confirm rigging readiness.",
+      costTitle: "Cost efficiency is below plan",
+      costText: "Earned value ($1,001.0k) trails actual expenditure ($1,088.0k). Keep $96.5k pending change exposure strictly outside authorized baseline budget.",
+      costAction: "Reconcile field vouchers against physical percent complete before releasing pending change order reserves.",
+      decisionTitle: "Twelve open decisions require owners",
+      decisionText: "Unresolved schedule and vendor exceptions compound float erosion unless each item carries an explicit disposition and date.",
+      decisionAction: "Route the three critical-path exceptions to mechanical and electrical discipline leads prior to Cycle 7.",
+      criticalDeps: [
+        { id: "ACT-200 -> ACT-210", link: "FS +12d", float: "-22 wd", driver: "Main switchgear rigging delayed by vendor submittal revision (CO-014 pending)", status: "risk" },
+        { id: "ACT-210 -> ACT-245", link: "SS +4d", float: "-22 wd", driver: "Compressor skid tie-in blocked until switchgear slab clears", status: "risk" },
+        { id: "ACT-245 -> MS-500", link: "FS +0d", float: "-22 wd", driver: "Mechanical completion milestone absorbs full upstream lag", status: "crit" }
+      ],
+      changeOrders: [
+        { id: "CO-009", scope: "Pipe rack structural gusset reinforcement", state: "Approved", amt: "+$28.0k", ref: "SYN-APP-009" },
+        { id: "CO-011", scope: "Secondary containment curb extension", state: "Approved", amt: "+$14.0k", ref: "SYN-APP-011" },
+        { id: "CO-014", scope: "Switchgear expedited crane & rigging shift", state: "Pending", amt: "+$54.0k", ref: "SYN-PND-014" },
+        { id: "CO-016", scope: "Hydrotest manifold temporary bypass", state: "Pending", amt: "+$26.5k", ref: "SYN-PND-016" },
+        { id: "CO-017", scope: "Weekend I&C loop-check overtime", state: "Pending", amt: "+$16.0k", ref: "SYN-PND-017" }
+      ],
+      decisions: [
+        { id: "DEC-104", item: "Authorize parallel rigging shift on ACT-210", owner: "Electrical Lead", state: "Open", ref: "FND-200-FS" },
+        { id: "DEC-109", item: "Hold CO-014 pending vendor submittal sign-off", owner: "Controls Lead", state: "Open", ref: "SYN-PND-014" },
+        { id: "DEC-098", item: "Approve structural gusset reinforcement CO-009", owner: "Project Director", state: "Closed", ref: "SYN-APP-009" }
+      ],
+      options: [
+        {
+          label: "Option A · Sequence recovery",
+          summary: "Split ACT-210 rigging into two zones and verify logic in the native schedule engine prior to committing overtime.",
+          impact: "Recovers ~10 wd (illustrative); +$54.0k pending CO-014 review",
+          owner: "Project Controls + Electrical Lead",
+          evidence: "SYN-FND-200-FS · Directed lag check & crew EL-02 capacity log"
+        },
+        {
+          label: "Option B · Hold baseline",
+          summary: "Maintain single-shift productivity without expediting premium; formally document +22 wd handover variance.",
+          impact: "+22 wd variance retained; avoids $54.0k unverified premium",
+          owner: "Project Director",
+          evidence: "SYN-EV-C6 · CPI 0.92 voucher reconciliation & CO-014 hold memo"
+        }
+      ]
+    },
+    {
+      name: "Cascadia Logistics Hub",
+      dataDate: "2026-12-18 (Cycle 6 · Synthetic)",
+      delay: [0, 3, 6, 12, 15, 18],
+      pv: [180, 330, 510, 720, 870, 1050],
+      ev: [172, 310, 459, 610, 740, 880],
+      ac: [176, 325, 482, 650, 790, 940],
+      open: [1, 2, 4, 4, 6, 7],
+      closed: [0, 1, 2, 4, 5, 6],
+      coApprovedAmt: 18.5, coApprovedCnt: 1,
+      coPendingAmt: 64.0, coPendingCnt: 2,
+      scheduleTitle: "Delivery risk is increasing",
+      scheduleText: "Warehouse envelope closure and utility tie-in handoffs have pushed milestone exposure from +12 wd to +18 wd over two cycles.",
+      scheduleAction: "Request a sequenced envelope recovery plan backed by verified crew production rates.",
+      costTitle: "Monitor productivity and spending",
+      costText: "Earned value ($880.0k) lags both planned value ($1,050.0k) and actual cost ($940.0k), with $64.0k in pending change exposure.",
+      costAction: "Verify dock-leveler fabrication lead times and reconcile subcontractor billing against installed quantities.",
+      decisionTitle: "Seven unresolved decisions",
+      decisionText: "Review the remaining seven items by accountable owner and float impact before locking the Cycle 7 look-ahead.",
+      decisionAction: "Set binding decision dates for logistics utility and envelope trade leads.",
+      criticalDeps: [
+        { id: "ENV-112 -> UTL-140", link: "FS +6d", float: "-18 wd", driver: "Roof deck weather-tightness lag delays interior power ductbank", status: "risk" },
+        { id: "UTL-140 -> DOC-185", link: "FS +0d", float: "-18 wd", driver: "Dock automation power energization waits on utility feed", status: "risk" },
+        { id: "DOC-185 -> MS-400", link: "FS +2d", float: "-18 wd", driver: "Substantial completion gate tracks energization turnover", status: "crit" }
+      ],
+      changeOrders: [
+        { id: "CO-203", scope: "Stormwater retention basin baffle adjustment", state: "Approved", amt: "+$18.5k", ref: "SYN-APP-203" },
+        { id: "CO-208", scope: "Temporary dehumidification for slab curing", state: "Pending", amt: "+$39.0k", ref: "SYN-PND-208" },
+        { id: "CO-211", scope: "Utility transformer pad re-grading", state: "Pending", amt: "+$25.0k", ref: "SYN-PND-211" }
+      ],
+      decisions: [
+        { id: "DEC-212", item: "Approve temporary dry-in for Bay 3 utility work", owner: "Site Superintendent", state: "Open", ref: "SYN-PND-208" },
+        { id: "DEC-215", item: "Confirm utility provider shutdown window", owner: "Utilities Coordinator", state: "Open", ref: "FND-140-UTL" },
+        { id: "DEC-201", item: "Execute retention basin CO-203", owner: "Commercial Lead", state: "Closed", ref: "SYN-APP-203" }
+      ],
+      options: [
+        {
+          label: "Option A · Temporary dry-in",
+          summary: "Deploy staged dry-in containment on Bay 3 so utility ductbank starts ahead of full roof completion.",
+          impact: "Targets ~8 wd reduction (illustrative); +$39.0k pending CO-208",
+          owner: "Site Superintendent",
+          evidence: "SYN-PND-208 · Envelope weather-tightness log & crew capacity"
+        },
+        {
+          label: "Option B · Preserve dry sequence",
+          summary: "Keep utility rough-in strictly after permanent roof closure to eliminate moisture rework risk.",
+          impact: "+18 wd variance held; avoids $39.0k temporary works cost",
+          owner: "Project Director",
+          evidence: "SYN-QA-C6 · Moisture inspection criteria & SPI 0.84 trend"
+        }
+      ]
+    },
+    {
+      name: "Northwind Cleanroom",
+      dataDate: "2026-12-18 (Cycle 6 · Synthetic)",
+      delay: [0, 0, 0, 1, 0, 0],
+      pv: [90, 190, 320, 470, 610, 760],
+      ev: [90, 198, 330, 472, 625, 760],
+      ac: [86, 185, 309, 456, 587, 730],
+      open: [1, 2, 1, 2, 1, 1],
+      closed: [1, 2, 4, 5, 7, 9],
+      coApprovedAmt: 11.0, coApprovedCnt: 1,
+      coPendingAmt: 0.0, coPendingCnt: 0,
+      scheduleTitle: "Handover remains on plan",
+      scheduleText: "Critical milestone stands at 0 wd variance after Cycle 4's 1-day slip was recovered cleanly. Maintain commissioning interface discipline.",
+      scheduleAction: "Close the single open HEPA filter certification item and retain baseline verification evidence.",
+      costTitle: "Cost efficiency is above plan",
+      costText: "Earned value ($760.0k) exceeds actual cost ($730.0k, CPI 1.04) with zero pending change orders outstanding.",
+      costAction: "Confirm physical progress sign-off on cleanroom plenum balancing at Cycle 7 cutoff.",
+      decisionTitle: "One item remains open",
+      decisionText: "Nine of ten recorded decisions are closed with archived evidence; one commissioning verification item remains.",
+      decisionAction: "Assign final HEPA balancing witness date and archive closure receipt.",
+      criticalDeps: [
+        { id: "CLN-305 -> CLN-320", link: "FS +0d", float: "+4 wd", driver: "Plenum pressure test complete; ready for HEPA installation", status: "good" },
+        { id: "CLN-320 -> CLN-340", link: "FS +2d", float: "+4 wd", driver: "Particle-count certification scheduled within baseline buffer", status: "good" },
+        { id: "CLN-340 -> MS-600", link: "FS +0d", float: "+4 wd", driver: "Turnover package on baseline with 4 wd positive float", status: "good" }
+      ],
+      changeOrders: [
+        { id: "CO-302", scope: "Additional differential pressure sensor ports", state: "Approved", amt: "+$11.0k", ref: "SYN-APP-302" }
+      ],
+      decisions: [
+        { id: "DEC-310", item: "Lock third-party HEPA particle witness date", owner: "Commissioning Lead", state: "Open", ref: "SYN-COM-310" },
+        { id: "DEC-304", item: "Approve pressure sensor addition CO-302", owner: "Project Director", state: "Closed", ref: "SYN-APP-302" }
+      ],
+      options: [
+        {
+          label: "Option A · Hold +4 wd buffer",
+          summary: "Retain the 4-day float buffer ahead of certification to absorb any re-test cycle without touching handover.",
+          impact: "0 wd variance; $0 additional spend",
+          owner: "Commissioning Lead",
+          evidence: "SYN-COM-310 · Plenum pressure log & baseline float check"
+        },
+        {
+          label: "Option B · Pull witness forward",
+          summary: "Advance particle witness by 2 days only if all balancing sheets pass independent pre-check.",
+          impact: "Potential -2 wd early turnover; requires witness availability",
+          owner: "Project Director",
+          evidence: "SYN-EV-C6 · CPI 1.04 / SPI 1.00 baseline status"
+        }
+      ]
+    }
+  ];
+
+  let projIdx = 0;
+  let mode = "schedule";
+  let optIdx = 0;
+
+  const $ = id => document.getElementById(id);
+  const last = arr => arr[arr.length - 1];
+  const moneyK = v => "$" + v.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "k";
+
+  function buildTable(headers, rows) {
+    const table = document.createElement("table");
+    table.className = "ent-table";
+    const thead = document.createElement("thead");
+    const trH = document.createElement("tr");
+    headers.forEach(h => {
+      const th = document.createElement("th");
+      th.textContent = h.label;
+      if (h.num) th.className = "num";
+      trH.appendChild(th);
+    });
+    thead.appendChild(trH);
+    const tbody = document.createElement("tbody");
+    rows.forEach(r => {
+      const tr = document.createElement("tr");
+      r.forEach((cell, idx) => {
+        const td = document.createElement("td");
+        if (headers[idx].num) td.className = "num";
+        if (cell && typeof cell === "object" && cell.tag) {
+          const span = document.createElement("span");
+          span.className = "status-tag " + cell.tag;
+          span.textContent = cell.text;
+          td.appendChild(span);
+        } else if (cell && typeof cell === "object" && cell.primary) {
+          td.className = (td.className ? td.className + " " : "") + "primary mono";
+          td.textContent = cell.primary;
+        } else {
+          td.textContent = String(cell);
+        }
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    table.append(thead, tbody);
+    return table;
+  }
+
+  function renderOption() {
+    const p = DATA[projIdx];
+    const opt = p.options[optIdx] || p.options[0];
+    $("opt-btn-0").textContent = p.options[0].label;
+    $("opt-btn-1").textContent = p.options[1].label;
+    document.querySelectorAll("[data-option]").forEach(b => {
+      b.setAttribute("aria-pressed", String(Number(b.dataset.option) === optIdx));
+    });
+    const box = $("opt-panel");
+    box.textContent = "";
+    const sum = document.createElement("p");
+    sum.textContent = opt.summary;
+    const dl = document.createElement("dl");
+    [
+      ["Impact", opt.impact],
+      ["Owner", opt.owner],
+      ["Evidence", opt.evidence]
+    ].forEach(([k, v]) => {
+      const dt = document.createElement("dt"); dt.textContent = k;
+      const dd = document.createElement("dd"); dd.textContent = v;
+      dl.append(dt, dd);
+    });
+    box.append(sum, dl);
+  }
+
+  function render() {
+    const p = DATA[projIdx];
+    const d = last(p.delay);
+    const pv = last(p.pv), ev = last(p.ev), ac = last(p.ac);
+    const cpi = ev / ac, spi = ev / pv;
+
+    $("data-date-label").textContent = "Data Date: " + p.dataDate;
+
+    $("kpi-delay").textContent = d === 0 ? "0 wd" : "+" + d + " wd";
+    $("kpi-delay").className = d === 0 ? "good" : "risk";
+    $("kpi-delay-sub").textContent = d === 0 ? "On baseline schedule" : "Working days vs. baseline";
+
+    $("kpi-cpi").textContent = cpi.toFixed(2) + " CPI";
+    $("kpi-cpi").className = cpi >= 1 ? "good" : "risk";
+    $("kpi-cpi-sub").textContent = "EV " + moneyK(ev) + " / AC " + moneyK(ac);
+
+    $("kpi-spi").textContent = spi.toFixed(2) + " SPI";
+    $("kpi-spi").className = spi >= 1 ? "good" : "risk";
+    $("kpi-spi-sub").textContent = "EV " + moneyK(ev) + " / PV " + moneyK(pv);
+
+    $("kpi-co-app").textContent = "+$" + p.coApprovedAmt.toFixed(1) + "k";
+    $("kpi-co-app-sub").textContent = p.coApprovedCnt + (p.coApprovedCnt === 1 ? " executed baseline change" : " executed baseline changes");
+
+    $("kpi-co-pend").textContent = p.coPendingAmt > 0 ? "+$" + p.coPendingAmt.toFixed(1) + "k" : "$0.0k";
+    $("kpi-co-pend").className = p.coPendingAmt > 0 ? "risk" : "good";
+    $("kpi-co-pend-sub").textContent = p.coPendingCnt > 0
+      ? p.coPendingCnt + " unapproved · excluded from budget"
+      : "No pending exposure";
+
+    let series, labels, classes, title, unit, numText, isGood, focusLabel;
+    if (mode === "schedule") {
+      series = [p.delay];
+      labels = ["Milestone delay (wd)"];
+      classes = [d === 0 ? "good" : "risk"];
+      title = "Milestone variance";
+      unit = "Working days · Cycles C1–C6";
+      numText = d === 0 ? "On baseline" : "+" + d + " wd";
+      isGood = d === 0;
+      focusLabel = "Delivery exposure";
+    } else if (mode === "cost") {
+      series = [p.pv, p.ev, p.ac];
+      labels = ["Planned value (PV)", "Earned value (EV)", "Actual cost (AC)"];
+      classes = ["plan", "good", "risk"];
+      title = "Cumulative earned value & cost";
+      unit = "USD thousands · Cycles C1–C6";
+      numText = cpi.toFixed(2) + " CPI";
+      isGood = cpi >= 1;
+      focusLabel = "Cost performance index";
+    } else {
+      series = [p.open, p.closed];
+      labels = ["Open decisions", "Closed decisions"];
+      classes = ["risk", "good"];
+      title = "Decision & exception register";
+      unit = "Items · Cycles C1–C6";
+      numText = String(last(p.open)) + " open";
+      isGood = last(p.open) <= 1;
+      focusLabel = "Unresolved items";
+    }
+
+    $("chart-title").textContent = title;
+    $("chart-unit").textContent = unit;
+    $("chart-note").textContent = p.name + " · Synthetic six-cycle reporting history through 2026-12-18";
+    $("focus-label").textContent = focusLabel;
+    $("focus-number").textContent = numText;
+    $("focus-number").classList.toggle("good", isGood);
+    $("focus-title").textContent = p[mode === "decisions" ? "decisionTitle" : mode + "Title"];
+    $("focus-text").textContent = p[mode === "decisions" ? "decisionText" : mode + "Text"];
+    $("focus-action").textContent = p[mode === "decisions" ? "decisionAction" : mode + "Action"];
+
+    const max = Math.max(1, ...series.flat());
+    const chart = $("chart");
+    chart.textContent = "";
+    const ariaParts = [];
+    for (let c = 0; c < 6; c++) {
+      const col = document.createElement("div");
+      col.className = "cycle-col";
+      series.forEach((arr, sIdx) => {
+        const bar = document.createElement("div");
+        bar.className = "bar-seg " + classes[sIdx];
+        const pct = Math.max(2, (100 * arr[c]) / max);
+        bar.style.setProperty("--h", pct.toFixed(1) + "%");
+        const formatted = mode === "cost" ? moneyK(arr[c]) : arr[c] + (mode === "schedule" ? " wd" : "");
+        bar.title = "C" + (c + 1) + " · " + labels[sIdx] + ": " + formatted;
+        ariaParts.push(bar.title);
+        col.appendChild(bar);
+      });
+      chart.appendChild(col);
+    }
+    chart.setAttribute("aria-label", title + " — " + ariaParts.join("; "));
+
+    const leg = $("legend");
+    leg.textContent = "";
+    labels.forEach((lbl, idx) => {
+      const sp = document.createElement("span");
+      const sw = document.createElement("i");
+      sw.style.setProperty("--sw", classes[idx] === "plan" ? "var(--plan)" : classes[idx] === "good" ? "var(--good)" : "var(--risk)");
+      sp.append(sw, document.createTextNode(lbl));
+      leg.appendChild(sp);
+    });
+
+    const detailWrap = $("detail-table");
+    detailWrap.textContent = "";
+    if (mode === "schedule") {
+      $("detail-title").textContent = "Critical activity dependencies";
+      $("detail-kicker").textContent = "Driving logic trace · Synthetic";
+      detailWrap.appendChild(buildTable(
+        [{ label: "Dependency" }, { label: "Link / Lag" }, { label: "Float", num: true }, { label: "Driving evidence" }],
+        p.criticalDeps.map(r => [{ primary: r.id }, r.link, { tag: r.status, text: r.float }, r.driver])
+      ));
+    } else if (mode === "cost") {
+      $("detail-title").textContent = "Change order register (approved vs. pending)";
+      $("detail-kicker").textContent = "Pending excluded from authorized budget";
+      detailWrap.appendChild(buildTable(
+        [{ label: "CO ID" }, { label: "Scope" }, { label: "Status" }, { label: "Exposure", num: true }, { label: "Ref" }],
+        p.changeOrders.map(r => [
+          { primary: r.id },
+          r.scope,
+          { tag: r.state === "Approved" ? "good" : "risk", text: r.state },
+          r.amt,
+          { primary: r.ref }
+        ])
+      ));
+    } else {
+      $("detail-title").textContent = "Decision & exception log";
+      $("detail-kicker").textContent = "Owner & source evidence";
+      detailWrap.appendChild(buildTable(
+        [{ label: "ID" }, { label: "Decision item" }, { label: "Owner" }, { label: "State" }, { label: "Source ref" }],
+        p.decisions.map(r => [
+          { primary: r.id },
+          r.item,
+          r.owner,
+          { tag: r.state === "Closed" ? "good" : "risk", text: r.state },
+          { primary: r.ref }
+        ])
+      ));
+    }
+
+    document.querySelectorAll("[data-project]").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.project) === projIdx)));
+    document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.mode === mode)));
+    renderOption();
+  }
+
+  document.querySelectorAll("[data-project]").forEach(b => b.addEventListener("click", () => {
+    projIdx = Number(b.dataset.project);
+    optIdx = 0;
+    render();
+  }));
+  const tabs = [...document.querySelectorAll("[data-mode]")];
+  tabs.forEach((b, idx) => {
+    b.addEventListener("click", () => { mode = b.dataset.mode; render(); });
+    b.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        const next = tabs[(idx + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        mode = next.dataset.mode;
+        render();
+        next.focus();
+      }
+    });
+  });
+  document.querySelectorAll("[data-option]").forEach(b => b.addEventListener("click", () => {
+    optIdx = Number(b.dataset.option);
+    renderOption();
+  }));
+
+  render();
+})();
+</script>
+</body>
+</html>
