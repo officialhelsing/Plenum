@@ -2,6 +2,40 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "common-miss-conjecture",
+      "title": "The Common-Miss Conjecture",
+      "area": "Research",
+      "kind": "Paper",
+      "url": "paper-common-miss-conjecture.html",
+      "summary": "At arbitrarily large lengths, can we choose one public labeling rule and one hidden polynomial that defeat every allowed pair of sampling and recovery programs? This open conjecture would imply P ≠ NP. The paper proves a finite obstruction for one-state programs and explains why the same examples eventually admit recovery.",
+      "artifacts": [
+        {
+          "url": "papers/common-miss-conjecture.pdf",
+          "role": "publication",
+          "bytes": 492576,
+          "sha256": "4fe1172185161608964160032269b5d612ef30ca5453daa0e6dc61d80ee97663"
+        },
+        {
+          "url": "proofs/common-miss-conjecture/Barrier.lean",
+          "role": "supplementary-file",
+          "bytes": 6579,
+          "sha256": "51a6cbaaa77859673dd25d22fbde8e42fd369e574307c275e2fdf3baa3e1eb92"
+        },
+        {
+          "url": "proofs/common-miss-conjecture/OneState.lean",
+          "role": "supplementary-file",
+          "bytes": 6293,
+          "sha256": "97cf8909e21405f24d471411047be711bfc06f0c0e1c789cc2936f92d113b954"
+        },
+        {
+          "url": "proofs/common-miss-conjecture/proof.zip",
+          "role": "supplementary-file",
+          "bytes": 11225,
+          "sha256": "a488055b87d352b8b7b3ec0b643ba66c9893e70b3ce86bdf9e642f4748601b57"
+        }
+      ]
+    },
+    {
       "id": "finite-determination",
       "title": "Finite determination of avoidance counts for two forbidden words",
       "area": "Research",

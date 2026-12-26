@@ -602,5 +602,19 @@
       "Windows.lean",
       "proof.zip"
     ]
+  },
+  {
+    "id": "common-miss-conjecture",
+    "title": "The Common-Miss Conjecture",
+    "published": "2026-12-25T21:22:38-05:00",
+    "pdf": "papers/common-miss-conjecture.pdf",
+    "pages": 14,
+    "result": "At arbitrarily large lengths, can we choose one public labeling rule and one hidden polynomial that defeat every allowed pair of sampling and recovery programs? This open conjecture would imply P ≠ NP. The paper proves a finite obstruction for one-state programs and explains why the same examples eventually admit recovery.",
+    "evidence": "The sampling and conditional search arguments build on Robust Witness Magnification IV (pp. 20–21 and 33). Lean checks the one-state trace obstruction. The implication for P versus NP and the limits of the finite examples have written proofs. The ZIP includes both Lean modules, a certificate checker and replay instructions. The replay omits the full-scale certificate check. The editable manuscript is attached to the PDF.",
+    "files": [
+      "Barrier.lean",
+      "OneState.lean",
+      "proof.zip"
+    ]
   }
 ]
