@@ -2,6 +2,478 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "branching-programs-for-large-circuit-size",
+      "title": "Branching Programs for Large Circuit Size",
+      "area": "Research",
+      "kind": "Paper",
+      "url": "https://officialhelsing.github.io/Plenum/research/paper-branching-programs-for-large-circuit-size.html",
+      "summary": "A branching program reads a truth table to decide whether the function requires a large circuit. When each path to acceptance repeats few positions, unrestricted guessing halves the leading exponent of the minimum vertex count. The edge exponent stays the same. The paper gives the exact tradeoff for every limit on the number of choices per guess.",
+      "artifacts": [
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/papers/branching-programs-for-large-circuit-size.pdf",
+          "role": "publication",
+          "bytes": 651522,
+          "sha256": "489422788179e9c5020ede9ac95ab3424beeba9bb3d76a1529d9e1d0f1384d97"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/SizeRange.lean",
+          "role": "supplementary-file",
+          "bytes": 3140,
+          "sha256": "ee2bce8a8cff485fb3adce8247d0fa26969f33c365f00c290b706be3f69a6410"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/DeterministicRange.lean",
+          "role": "supplementary-file",
+          "bytes": 2364,
+          "sha256": "b1d5addf641b92c34a715aebeec65485638ec1645dca7eca83dabf2840d4409a"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Partial.lean",
+          "role": "supplementary-file",
+          "bytes": 3640,
+          "sha256": "98d5631cded8ea2d82748186de6cb233c4072f61cd3ed735f86374e5030e7079"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Advice.lean",
+          "role": "supplementary-file",
+          "bytes": 3107,
+          "sha256": "52dd692bd7f5f60b5f370b90e3599288eb5824cf0da16d3fc1775de176ebbd47"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/AllRows.lean",
+          "role": "supplementary-file",
+          "bytes": 3849,
+          "sha256": "d34de5ed7b41cc5e00acad5fe5810576238d124873f501da3545fc1c910a0158"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/BinaryLog.lean",
+          "role": "supplementary-file",
+          "bytes": 2729,
+          "sha256": "92f1db270bfc938a5ff8a13e368a7f7fcc1f8efa4c981012469b0a3aa5eeed63"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/BitPrice.lean",
+          "role": "supplementary-file",
+          "bytes": 2391,
+          "sha256": "7c619c11b7bfd42f555f5d0f310d16e7b9138f49eb20f2ca3eaab26ce9e37cec"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/BooleanNet.lean",
+          "role": "supplementary-file",
+          "bytes": 3686,
+          "sha256": "e8f6dcb13a9bfc97f792be937ff1d6ec213b5bf509afb8e768bbe26b1f777ab9"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/BudgetRange.lean",
+          "role": "supplementary-file",
+          "bytes": 2616,
+          "sha256": "36b33ab23ff8397420b4d703ed590ad950790dc5d78f168e31bd67f875f69135"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Build.lean",
+          "role": "supplementary-file",
+          "bytes": 2854,
+          "sha256": "b254af1ae6af4e4dd6a9b6e57dc0ca5e6532db697fdac8f7a70d2e05fde86ba0"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Capacity.lean",
+          "role": "supplementary-file",
+          "bytes": 2793,
+          "sha256": "ac6fc947900cbd11f86652898d849ef06035da0e3bf87ce97b5bea85a203413f"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Classes.lean",
+          "role": "supplementary-file",
+          "bytes": 4824,
+          "sha256": "eb4be831c6e84fb20c765c09435e292c9ecc92e7edd861826f5212cac9925a32"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/ColumnBook.lean",
+          "role": "supplementary-file",
+          "bytes": 3506,
+          "sha256": "324e1d0ee3b2cfe39d0b678bb7bc202ef9921290b970d30caf3c14a590290926"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Columns.lean",
+          "role": "supplementary-file",
+          "bytes": 3344,
+          "sha256": "1ce3c0f13b89c23223c399886623f0255bccc1c95f03ef18d2be59c0e60d117c"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Cost.lean",
+          "role": "supplementary-file",
+          "bytes": 2638,
+          "sha256": "07c4f88bff0e51ab61bf728171538c33c8bec76d28ff1b50d8fa351ab3e7c315"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/CountNets.lean",
+          "role": "supplementary-file",
+          "bytes": 2553,
+          "sha256": "469acda607bef94684251c8fe1726a5cf50fb809ad3365f9e820beb61c4d9bd1"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Crossing.lean",
+          "role": "supplementary-file",
+          "bytes": 3248,
+          "sha256": "7c43b2a010e2bcdc4829a4787ddef3c1b02c4234b0d16f6e5899c7c5073200f3"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Decode.lean",
+          "role": "supplementary-file",
+          "bytes": 3362,
+          "sha256": "429fb7862dd62e9590065ebd5a7f21f44f75b4969230e182f8957db652064478"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Diagonals.lean",
+          "role": "supplementary-file",
+          "bytes": 3719,
+          "sha256": "cadd5aaba1759d6fec03f396f030a75d559f66f5b7d43e0900238fe1acbe1e3f"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Dual.lean",
+          "role": "supplementary-file",
+          "bytes": 1714,
+          "sha256": "6779340f464f0d553c6b562b5e319f30ad288f83cde86e6459a07b92e950af4c"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/EdgeCode.lean",
+          "role": "supplementary-file",
+          "bytes": 3887,
+          "sha256": "219d1aed81086b736405ffbcc1e664b9579eaa84ce1c4bc6e086400a19ec9d73"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Factor.lean",
+          "role": "supplementary-file",
+          "bytes": 1871,
+          "sha256": "214c543cf18d48a2390f587794f1ff2e69cdf3b0ad561e57e1f4627184561399"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Fibers.lean",
+          "role": "supplementary-file",
+          "bytes": 3177,
+          "sha256": "43e5247274c28b6f1d24880e0ff6f682a3e648c11e62f49cc495fc458ed4f45b"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/FiniteEdges.lean",
+          "role": "supplementary-file",
+          "bytes": 2266,
+          "sha256": "e650b8f33b6f78c6eca49f14ccee0f7c69817a4bf60b14e2189dd034dc6f743c"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/GateBounds.lean",
+          "role": "supplementary-file",
+          "bytes": 1992,
+          "sha256": "0f04eaca863efd91b1d82dadbe2def1164926f5a7a424d24bde843cdceb5bc48"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/GateEncoding.lean",
+          "role": "supplementary-file",
+          "bytes": 3650,
+          "sha256": "e1b5c27662a4d977f9c701942ec7a2a62849b0f0391265d55ba09c67b6b66f4e"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/GraphBound.lean",
+          "role": "supplementary-file",
+          "bytes": 3273,
+          "sha256": "9313ce8e835b86893e4ed7c1c68a051c34e264617dc81665a31ee68c3bee695d"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/GraphPrice.lean",
+          "role": "supplementary-file",
+          "bytes": 2108,
+          "sha256": "572d53bc3de82fcf12820d22d8321f3488c1e642440257ff03b5cb0681967bc2"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/LookupBound.lean",
+          "role": "supplementary-file",
+          "bytes": 1330,
+          "sha256": "9bdc7fce56d2f424c538ec04c899244619bdfa9ee03b06f3eae74f97a4801c19"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/LowerRange.lean",
+          "role": "supplementary-file",
+          "bytes": 3184,
+          "sha256": "66a55090ed8eaaabe08bb88f98b18350a7073cd3a549306634f1360f506c8ae2"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Mass.lean",
+          "role": "supplementary-file",
+          "bytes": 4167,
+          "sha256": "4dd42822d1614600536c8e531407add420aebdec0889e0cbb83c0ba6b9f44d18"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/MovingRadius.lean",
+          "role": "supplementary-file",
+          "bytes": 2250,
+          "sha256": "8b794007bf6b4c4360a1792cb23a27d527cb9dc49ad5f008a594395b771e9f72"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/NatBus.lean",
+          "role": "supplementary-file",
+          "bytes": 4071,
+          "sha256": "a0090c5c13835b79e7b89ef4459bd83e8de8e9f9029a3d539125c6bdfda8525f"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/NodeBudget.lean",
+          "role": "supplementary-file",
+          "bytes": 4464,
+          "sha256": "533a825fd92e6524e2122706e9f237373cc710dba15254ff491f1d7083109e1d"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/OneInput.lean",
+          "role": "supplementary-file",
+          "bytes": 3222,
+          "sha256": "2fc10c33be2e30a37298a188b20823e215322689d901ded17311ffa7d62317ce"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/OrbitScore.lean",
+          "role": "supplementary-file",
+          "bytes": 3369,
+          "sha256": "b0bc5263a1a256805ab770d7e1b8165709c0469544c3db9eec2641d5fe073359"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Ordered.lean",
+          "role": "supplementary-file",
+          "bytes": 4143,
+          "sha256": "5752304392c459a6c210660ef85cbce250d9c3a94318f972133e2cb95bb2d15f"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Packed.lean",
+          "role": "supplementary-file",
+          "bytes": 3203,
+          "sha256": "d940ad2f1edd432607e0b01d467e2ea12fbafc48c9d1a296fa2693cfc4b3f639"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Packing.lean",
+          "role": "supplementary-file",
+          "bytes": 2594,
+          "sha256": "0f6a6383bb442836192519148fec6db73a63d49464ac508ca6a8e7c3fc72efbd"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/PieceRows.lean",
+          "role": "supplementary-file",
+          "bytes": 3738,
+          "sha256": "f967eebac109e39fd285b62aeca04f417c6e046882fad558c94dbe4ae91586e9"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Pins.lean",
+          "role": "supplementary-file",
+          "bytes": 5703,
+          "sha256": "41a9b166a7161df453869388e73f6c7660cf73093538ff4effd47b558faa3a80"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Postfix.lean",
+          "role": "supplementary-file",
+          "bytes": 3699,
+          "sha256": "92591299ae9c8ba19838ef6223d1d86f8da4e2b534e4eae0131d787137684a4c"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Predict.lean",
+          "role": "supplementary-file",
+          "bytes": 4302,
+          "sha256": "f66d070ae691c0cd1b07b80328b6a5e62929bf11cfe5095daf19efef3cd6ab02"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Prefix.lean",
+          "role": "supplementary-file",
+          "bytes": 4915,
+          "sha256": "07c102936dccfb8e1ba8837a1beeab2d0779cd6b69f5b78f94c0ab2b29c29246"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/RangeSequences.lean",
+          "role": "supplementary-file",
+          "bytes": 3691,
+          "sha256": "6f375f50ce4cad252dd47eff6098c53f73463f22280d8c03780dcb4bc0b49610"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/ReaderBound.lean",
+          "role": "supplementary-file",
+          "bytes": 3749,
+          "sha256": "632a845e8b1a64fdc4ad2efc1cb3d7f544e53bef04862c81f2cd338db241f321"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Reflection.lean",
+          "role": "supplementary-file",
+          "bytes": 4457,
+          "sha256": "b1d9e3b87c01e9346ff94a3dfc8beef5edb06270b4f2350b04512c15097fec12"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/ResidualWalk.lean",
+          "role": "supplementary-file",
+          "bytes": 2484,
+          "sha256": "79d568f84487c82d487cdb1d8ecab56be29de39c92d30ad086bd01de654d4d71"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Ripple.lean",
+          "role": "supplementary-file",
+          "bytes": 4464,
+          "sha256": "fb56825ff1244e78b9d651f4bc17ebf80080dde827f6dae62b674b615f7e50d2"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Room.lean",
+          "role": "supplementary-file",
+          "bytes": 2454,
+          "sha256": "c922ff9dae0deea691f49045d1c013370233531cc0f7e5840232565a8570440f"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Routing.lean",
+          "role": "supplementary-file",
+          "bytes": 3884,
+          "sha256": "2a20813a0cfa170db21c391c657d1ad27a7c98745544f54163b66692a8da196c"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Runs.lean",
+          "role": "supplementary-file",
+          "bytes": 5041,
+          "sha256": "60e37fc6992a06dbc8e260e83c0c54e1675647b6ce2d170fd882d8f1c846547f"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Savings.lean",
+          "role": "supplementary-file",
+          "bytes": 3206,
+          "sha256": "c09d76e122aa39135f8b8cd487201c8de0d32598efc8180305682656723599d5"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Separator.lean",
+          "role": "supplementary-file",
+          "bytes": 3592,
+          "sha256": "d8922943052b5c89f9315de2c0fd7bcc2d4ac701d71172a187f3de997a84a91a"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Shared.lean",
+          "role": "supplementary-file",
+          "bytes": 4674,
+          "sha256": "8bf6951fb4d687e48194336528ee8dc0bb43890936fe9a64edad6518bb541108"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/SliceLength.lean",
+          "role": "supplementary-file",
+          "bytes": 5179,
+          "sha256": "6ded84a9ea1a166837e3198948bd2eac8e8c0fe3d2c586014c163f56e9d44dd9"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/SliceNet.lean",
+          "role": "supplementary-file",
+          "bytes": 3069,
+          "sha256": "13d88aa64f9ad129cddef19d13cddc2bb9d9f70cfbd2396f2aa9b14bc6194f9a"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/SparseChoices.lean",
+          "role": "supplementary-file",
+          "bytes": 3525,
+          "sha256": "8188c4fb82620fd1e683b270685f8632cc33f4e02e981fc54decc462467137ec"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/SuffixChoice.lean",
+          "role": "supplementary-file",
+          "bytes": 3457,
+          "sha256": "46d8c7fac014db32eefa651de8e0092d9967e9de689075df873b0105d276ed3a"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/SwitchNet.lean",
+          "role": "supplementary-file",
+          "bytes": 3103,
+          "sha256": "a487cdd3a2b211b0a5f3b0feab38c1ec8b0e8285f4f368ae15daa9f31b5f0a69"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/TableBound.lean",
+          "role": "supplementary-file",
+          "bytes": 2921,
+          "sha256": "b30ce4bb95662ae15436882e827afa0f69c46449937bad81ea138e646757b036"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/TerminalChoice.lean",
+          "role": "supplementary-file",
+          "bytes": 2802,
+          "sha256": "44cb6f03ca37292f3a1f988e08b825d9af4893bb5d68ccb8fc46bedf27d07256"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/ThinEdges.lean",
+          "role": "supplementary-file",
+          "bytes": 2468,
+          "sha256": "96e85a077485ab2920634a020000eb1fdcb9e7d2ef057365be2ab52880b82877"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Tier.lean",
+          "role": "supplementary-file",
+          "bytes": 2160,
+          "sha256": "554b797cdf185e7b56b47c72d62e851bbcf6d4a0b0cbd2500c45cd800b801f4b"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/TiltPair.lean",
+          "role": "supplementary-file",
+          "bytes": 4477,
+          "sha256": "54e96a50987e7021f5f0b96f3af48702c40b4adc9dfafc25087c22ccfcf1bd09"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/Trie.lean",
+          "role": "supplementary-file",
+          "bytes": 5381,
+          "sha256": "798c2723d6c38b28032d5267a0ea4e482de60345ddd77b1664de122838866572"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/TrieCorrect.lean",
+          "role": "supplementary-file",
+          "bytes": 2623,
+          "sha256": "42fdbedb14655678a71d4b94c790bdef4b4b9564206061d3ec884329f83543ab"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/TrieLegal.lean",
+          "role": "supplementary-file",
+          "bytes": 1925,
+          "sha256": "668f9dd16de08af143d58bc4ec9211e80e957426c06f43ba2a6e0c4daa79d82f"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/TrieTail.lean",
+          "role": "supplementary-file",
+          "bytes": 2169,
+          "sha256": "9745caf2b04cc7ede6d8fdec9784ae80c7116b5e1a9f26efd1c4cb3fe8da6aa7"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/UniformCut.lean",
+          "role": "supplementary-file",
+          "bytes": 3017,
+          "sha256": "b3d45a7d41a76089e6ed108554b551efbfbd5618769141b98b0a3d906968f968"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/UpperRange.lean",
+          "role": "supplementary-file",
+          "bytes": 2965,
+          "sha256": "307ca1cb9eb513d7839c7b83f812bbb702fba5ccb3bdb9c0cdae16979dfe9470"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/VanishingLoss.lean",
+          "role": "supplementary-file",
+          "bytes": 2754,
+          "sha256": "2d2846764f82c9aa1368124e02e0672cb3e8a807e0239cb5bdba3a89443028df"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/WalkGraph.lean",
+          "role": "supplementary-file",
+          "bytes": 2182,
+          "sha256": "35102c410c8376cc50eb4599783516a32f75629544a726388e94e7212364607f"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/WireAddress.lean",
+          "role": "supplementary-file",
+          "bytes": 3819,
+          "sha256": "3acab3d10eca75cc9486d4c3c5036809db99e57a9e6a1fe84a6307e8afa35660"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/WordBudget.lean",
+          "role": "supplementary-file",
+          "bytes": 3261,
+          "sha256": "d95f286a2799a4eee1ef70226ffbc6e07115b8069e63a5a8342f8dabced691b8"
+        },
+        {
+          "url": "https://officialhelsing.github.io/Plenum/research/proofs/branching-programs-for-large-circuit-size/proof.zip",
+          "role": "supplementary-file",
+          "bytes": 126595,
+          "sha256": "c308b26ba7c414b5d7f44d4a5c75fe0a2500059c744d1fb18e23d4801d8c3582"
+        }
+      ]
+    },
+    {
       "id": "common-miss-conjecture",
       "title": "The Common-Miss Conjecture",
       "area": "Research",
