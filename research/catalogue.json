@@ -703,5 +703,19 @@
       "WordBudget.lean",
       "proof.zip"
     ]
+  },
+  {
+    "id": "flat-bias-conjecture",
+    "title": "The Flat Bias Conjecture",
+    "published": "2026-12-28T02:02:16-05:00",
+    "pdf": "papers/flat-bias-conjecture.pdf",
+    "pages": 11,
+    "result": "Can one color occupy more than three quarters of a flat of dimension a + 1 in a binary space of dimension 2a + 1 if every nonzero translation changes at least half the colors? We conjecture that it cannot. Examples attain three quarters in every such dimension.",
+    "evidence": "The conjecture is open. The paper proves the bound in dimensions three and five and for a restricted Walsh spectrum. It also constructs colorings with prescribed positive entries. Lean checks the sum-of-squares obstruction, two spectral inequalities and parts of the construction. The ZIP includes both Lean modules and replay instructions. The editable article is attached to the PDF.",
+    "files": [
+      "Completion.lean",
+      "Spectrum.lean",
+      "proof.zip"
+    ]
   }
 ]

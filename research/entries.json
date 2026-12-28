@@ -2,6 +2,40 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "flat-bias-conjecture",
+      "title": "The Flat Bias Conjecture",
+      "area": "Research",
+      "kind": "Paper",
+      "url": "paper-flat-bias-conjecture.html",
+      "summary": "Can one color occupy more than three quarters of a flat of dimension a + 1 in a binary space of dimension 2a + 1 if every nonzero translation changes at least half the colors? We conjecture that it cannot. Examples attain three quarters in every such dimension.",
+      "artifacts": [
+        {
+          "url": "papers/flat-bias-conjecture.pdf",
+          "role": "publication",
+          "bytes": 434189,
+          "sha256": "13f21ccf80ebca67a6266defa1aa5890e846b41bb4341f2e6abd50b1f73c6804"
+        },
+        {
+          "url": "proofs/flat-bias-conjecture/Completion.lean",
+          "role": "supplementary-file",
+          "bytes": 5115,
+          "sha256": "481f4cf1b0ac5d311ad3e4820858923bcd056749851c9683daa1edc31888a12f"
+        },
+        {
+          "url": "proofs/flat-bias-conjecture/Spectrum.lean",
+          "role": "supplementary-file",
+          "bytes": 1082,
+          "sha256": "02e3db9383e405ce34d7218d748efb4f1dc368cda89cfeede0acc5e3f39dc232"
+        },
+        {
+          "url": "proofs/flat-bias-conjecture/proof.zip",
+          "role": "supplementary-file",
+          "bytes": 6366,
+          "sha256": "9c3172a9cd316af7398135c61d18a9b3c861d8953bbd559ee1a6e6066d4d360e"
+        }
+      ]
+    },
+    {
       "id": "branching-programs-for-large-circuit-size",
       "title": "Branching Programs for Large Circuit Size",
       "area": "Research",
