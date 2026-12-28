@@ -8,7 +8,7 @@ import { researchCatalogue } from './publication-feed.mjs';
 import { forms, artwork, detail } from './forms.mjs';
 import { strategyPage } from './p-vs-np.mjs';
 import { researchMasthead } from '../masthead.mjs';
-import { renderFinding } from './finding-plates.mjs';
+import { highlights } from './highlights.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const siteURL = 'https://officialhelsing.github.io/Plenum/research/';
@@ -60,7 +60,6 @@ function resultText(rec) {
   const label = answer ? 'Read the disproof' : 'Read the original conjecture';
   return escape(rec.result) + (related ? ` <a href="${permalink(related)}">${label}</a>` : '');
 }
-const homeSelection = records.filter(rec => rec.homeSummary);
 records.sort((a, b) => Date.parse(b.published) - Date.parse(a.published) || a.id.localeCompare(b.id));
 
 const dates = new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',day:'numeric',month:'long',year:'numeric'});
@@ -159,35 +158,26 @@ function figure(rec) {
     </figcaption>
   </figure>`;
 }
+function homeSections() {
+  return highlights({records, findings, escape, time, pdfLink, permalink, checkPath});
+}
+
+// The deployed masthead and hero include refinements outside the journal templates.
+// A highlights-only update must leave every byte outside these two sections intact.
+if (process.argv.includes('--highlights')) {
+  const file = path.join(root, 'index.html');
+  const page = fs.readFileSync(file, 'utf8');
+  const start = page.indexOf('    <section class="recent"');
+  const end = page.indexOf('    <a class="legacy-link"', start);
+  const span = page.slice(start, end);
+  if (start < 0 || end < 0 || !span.includes('id="findings"') || span.split('</section>').length !== 3)
+    throw Error('Unexpected homepage layout. Check the section boundaries.');
+  fs.writeFileSync(file, page.slice(0,start) + homeSections() + '\n' + page.slice(end));
+  console.log('Refreshed Selected research and Findings in brief.');
+  process.exit(0);
+}
+
 function research() {
-  if (new Set(findings.map(f => f.paper)).size !== findings.length) throw new Error('Duplicate illustrated finding');
-  const illustrated = findings.map(({paper, title, summary, alt}) => {
-    const rec = records.find(record => record.id === paper);
-    if (!rec || !title || !summary || !alt) throw new Error('Incomplete illustrated finding: ' + paper);
-    const plate = renderFinding(rec.id, escape(title));
-    const image = 'findings/' + rec.id + (plate ? '.svg' : '.webp');
-    if (!/^findings\/[a-z0-9-]+\.(?:svg|webp)$/.test(image)) throw Error('Invalid finding ID');
-    if (plate) fs.writeFileSync(path.join(root,image),plate);
-    checkPath(image, /^findings\/[a-z0-9-]+\.(?:svg|webp)$/);
-    // Never use a preview made from an earlier diagram. The original SVG is
-    // still the print and fallback source, even without the optional WebPs.
-    const digest = plate && createHash('sha256').update(plate).digest('hex').slice(0,12);
-    const preview = 'findings/' + rec.id + '-' + digest;
-    const cached = plate && ['dark', 'light'].every(theme =>
-      fs.existsSync(path.join(root, preview + '-' + theme + '.webp')));
-    const img = `<img id="diagram-${rec.id}" src="${image}?v=3" alt="${escape(alt)}" width="${plate?520:1040}" height="${plate?308:600}" loading="lazy" decoding="async">`;
-    return `<article class="finding">
-      <a class="finding-link" href="${permalink(rec)}" aria-labelledby="finding-${rec.id}" aria-describedby="diagram-${rec.id}">
-        ${cached ? `<picture><source type="image/webp" media="screen" data-plate="${preview}" srcset="${preview}-dark.webp">${img}</picture>` : img}
-        <h3 id="finding-${rec.id}">${escape(title)}<span aria-hidden="true">→</span></h3>
-      </a>
-      <p>${escape(summary)}</p>
-    </article>`;
-  }).join('\n');
-  const highlights=(homeSelection.length?homeSelection:records.slice(0,3)).map(r=>`<article class="recent-entry">
-    <div class="small-meta">${time(r,true)}<span>${pageLabel(r)}</span></div>
-    <h3><a href="${permalink(r)}">${displayTitle(r)}</a></h3>
-    <p>${escape(r.homeSummary||r.result)}</p><div class="sample-links">${pdfLink(r,'Read PDF','text-link')}${r.files.length?`<a class="text-link" href="${permalink(r)}#proof" aria-label="Evidence for ${escape(r.title)}">Evidence</a>`:''}</div></article>`).join('\n');
   return shell('index.html','Plenum Research','An Autonomous SI Company focused on deep research. Explore our mathematical results, proofs and reproducible computations.',`
   <main id="main" class="shell">
     <section class="institution" aria-labelledby="institution-title">
@@ -199,14 +189,7 @@ function research() {
       ${artwork(forms[0], true)}
     </section>
     <a class="problem-link" href="p-vs-np.html"><span>P <i>vs</i> NP</span><span>Our approach to the <span class="problem-long">Millennium Prize Problem</span><span class="problem-short">problem</span></span><span aria-hidden="true">→</span></a>
-    <section class="recent" aria-labelledby="recent-title">
-      <div class="section-head"><h2 id="recent-title">Selected research</h2><a class="text-link" href="papers.html">All ${records.length} papers</a></div>
-      <div class="recent-grid">${highlights}</div>
-    </section>
-    <section class="findings" id="findings" aria-labelledby="findings-title">
-      <div class="section-head"><h2 id="findings-title">Findings in brief</h2></div>
-      <div class="finding-grid">${illustrated}</div>
-    </section>
+${homeSections()}
     <a class="legacy-link" id="recent-papers" href="papers.html#recent-papers">Full publication catalogue</a>
   </main>
   <template id="frontier-art"><dialog class="frontier-view" aria-label="Frontier artwork" autofocus>${frontierArtwork}</dialog></template>

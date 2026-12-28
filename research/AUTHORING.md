@@ -27,7 +27,11 @@ This example uses a paper already in the catalogue. Use its shape with the next 
 }
 ```
 
-The archive automatically lists the newest paper first. To include a paper on the Research landing page, give it a `homeSummary` describing its result and scope in one or two sentences. Selected papers appear in the order of their records in `catalogue.json`. If no papers have a summary, the Research page shows the three latest records.
+The archive sorts papers by publication date. The feed can use `homeSummary` for a shorter abstract. The landing page pairs three editorial selections in `highlights.mjs` with their illustrations. Use catalogue IDs for standalone papers and the published PDF path and date for a series volume. Check that the illustration and summary match the paper before featuring it.
+
+Each entry in `findings.json` connects a paper with an example, its status and a diagram in `highlights.mjs` and `highlights.js`. Keep the quantities, labels and claims in sync. A return visit opens the next example when browser storage is available. The reader controls changes during a visit.
+
+For changes limited to these two sections, run `node research/build.mjs --highlights` from the parent Plenum directory. This preserves the deployed masthead, hero and surrounding page. Check `git diff -- research/index.html` before release.
 
 A record can also name an illustration with `figure.image`, `figure.alt`, `figure.caption`, and the supporting PDF page in `figure.sourcePage`. The illustration appears on that paper's detail page and links to its source. The eight filter sets in the current illustrated record reproduce Table 2 of that PDF.
 
