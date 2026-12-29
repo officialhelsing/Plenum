@@ -717,5 +717,33 @@
       "Spectrum.lean",
       "proof.zip"
     ]
+  },
+  {
+    "id": "reciprocal-branching",
+    "title": "A Sharp Reciprocal Branching Bound",
+    "published": "2026-12-29T04:19:04Z",
+    "pdf": "papers/reciprocal-branching.pdf",
+    "pages": 11,
+    "result": "On a rooted tree, a row chooses one binary test and keeps it along its path. We bound the total weight of the rows in terms of the dimension of the test space. The bound is sharp in dimension one for every arity, height and integer threshold.",
+    "evidence": "The paper proves the bound and gives an example where changing the test along a path breaks it. Lean checks six supporting results. The ZIP includes finite tests and replay instructions. The editable manuscript is attached to the PDF.",
+    "files": [
+      "Branch.lean",
+      "proof.zip"
+    ],
+    "issueTimeZone": "UTC"
+  },
+  {
+    "id": "halfway-conjecture",
+    "title": "The Halfway Conjecture",
+    "published": "2026-12-29T04:19:04Z",
+    "pdf": "papers/halfway-conjecture.pdf",
+    "pages": 17,
+    "result": "A polynomial has K free coefficients. After prescribing its values at up to K/2 points, can we still choose one for which every allowed predictor gets almost exactly half the coefficient bits right? A proof would imply Common-Miss and P ≠ NP.",
+    "evidence": "The conjecture is open. Every larger fixed fraction fails at infinitely many lengths. For prediction lists fixed within each prescribed class, the paper proves a smaller positive fraction works. Lean checks seven supporting results. The ZIP includes replay instructions and finite checks. The editable manuscript is attached to the PDF.",
+    "files": [
+      "Halfway.lean",
+      "proof.zip"
+    ],
+    "issueTimeZone": "UTC"
   }
 ]

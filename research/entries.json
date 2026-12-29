@@ -2,6 +2,62 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "halfway-conjecture",
+      "title": "The Halfway Conjecture",
+      "area": "Research",
+      "kind": "Paper",
+      "url": "paper-halfway-conjecture.html",
+      "summary": "A polynomial has K free coefficients. After prescribing its values at up to K/2 points, can we still choose one for which every allowed predictor gets almost exactly half the coefficient bits right? A proof would imply Common-Miss and P ≠ NP.",
+      "artifacts": [
+        {
+          "url": "papers/halfway-conjecture.pdf",
+          "role": "publication",
+          "bytes": 643909,
+          "sha256": "b9dcaefcc130e635b1328e7f2b1fada27c7c6ccc859a657b15ab2dba8dd7f413"
+        },
+        {
+          "url": "proofs/halfway-conjecture/Halfway.lean",
+          "role": "supplementary-file",
+          "bytes": 5736,
+          "sha256": "557e8d51b83e8f045da5a798f3728d3da4a4881a5136a2d3a0554f44ea1592d8"
+        },
+        {
+          "url": "proofs/halfway-conjecture/proof.zip",
+          "role": "supplementary-file",
+          "bytes": 10750,
+          "sha256": "bd0adc3b2c61fa021fd3887811e3b613f8f334fd389d94df610d76be4af9af69"
+        }
+      ]
+    },
+    {
+      "id": "reciprocal-branching",
+      "title": "A Sharp Reciprocal Branching Bound",
+      "area": "Research",
+      "kind": "Paper",
+      "url": "paper-reciprocal-branching.html",
+      "summary": "On a rooted tree, a row chooses one binary test and keeps it along its path. We bound the total weight of the rows in terms of the dimension of the test space. The bound is sharp in dimension one for every arity, height and integer threshold.",
+      "artifacts": [
+        {
+          "url": "papers/reciprocal-branching.pdf",
+          "role": "publication",
+          "bytes": 454735,
+          "sha256": "fe759d0b09364ed4a775e0a588bc67fbce5aa5f242b52caa92bfa35400d3a19d"
+        },
+        {
+          "url": "proofs/reciprocal-branching/Branch.lean",
+          "role": "supplementary-file",
+          "bytes": 4236,
+          "sha256": "35ea92e0b0031e9d8c5951a5bd114828278150bafeb875a5b6e4a3d299f468b6"
+        },
+        {
+          "url": "proofs/reciprocal-branching/proof.zip",
+          "role": "supplementary-file",
+          "bytes": 8296,
+          "sha256": "768650ba1a04a573080093c0075b0a3dc7f76b48a30f25860a3fdcd15cd3005f"
+        }
+      ]
+    },
+    {
       "id": "flat-bias-conjecture",
       "title": "The Flat Bias Conjecture",
       "area": "Research",

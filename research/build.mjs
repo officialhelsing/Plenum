@@ -17,7 +17,7 @@ const findings = JSON.parse(fs.readFileSync(path.join(root, 'findings.json'), 'u
 const cofactorSupplement = JSON.parse(fs.readFileSync(path.join(root,'cofactor-supplement.json'),'utf8'));
 const ids = new Set();
 const pdfs = new Set();
-const publicFields = new Set(['id','title','published','pdf','pages','model','result','evidence','files','homeSummary','figure','anchorDigest','archivePdf','supplementFor','disproves']);
+const publicFields = new Set(['id','title','published','issueTimeZone','pdf','pages','model','result','evidence','files','homeSummary','figure','anchorDigest','archivePdf','supplementFor','disproves']);
 function escape(value) {
   return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 }
@@ -25,6 +25,7 @@ function checkPath(relative, pattern) {
   if (!pattern.test(relative) || !fs.statSync(path.join(root, relative)).isFile()) throw new Error('Missing or invalid publication file: ' + relative);
 }
 for (const rec of [...records,cofactorSupplement]) {
+  if (rec.issueTimeZone !== undefined && rec.issueTimeZone !== 'UTC') throw new Error('Invalid issue time zone: ' + rec.id);
   if (Object.keys(rec).some(key => !publicFields.has(key))) throw new Error('Unexpected public catalogue field: ' + rec.id);
   if (rec.figure && Object.keys(rec.figure).some(key => !['image','caption','alt','sourcePage','filters'].includes(key))) throw new Error('Unexpected public figure field: ' + rec.id);
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(rec.id) || ids.has(rec.id) || pdfs.has(rec.pdf)) throw new Error('Duplicate or invalid record: ' + rec.id);
@@ -62,12 +63,22 @@ function resultText(rec) {
 }
 records.sort((a, b) => Date.parse(b.published) - Date.parse(a.published) || a.id.localeCompare(b.id));
 
-const dates = new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',day:'numeric',month:'long',year:'numeric'});
-const shortDates = new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',day:'numeric',month:'short',year:'numeric'});
-const times = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',second:'2-digit',timeZoneName:'short'});
-const localDay = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
-const d = rec => new Date(rec.published);
-const time = (rec, short=false) => `<time datetime="${escape(rec.published)}">${(short?shortDates:dates).format(d(rec))}</time>`;
+// Use the journal issue clock for both printed dates and citation metadata.
+function issueCalendar(timeZone) {
+  const long = {timeZone,day:'numeric',month:'long',year:'numeric'};
+  return {
+    dates: new Intl.DateTimeFormat('en-GB',long),
+    shortDates: new Intl.DateTimeFormat('en-GB',{...long,month:'short'}),
+    times: new Intl.DateTimeFormat('en-US',{timeZone,hour:'numeric',minute:'2-digit',second:'2-digit',timeZoneName:'short'}),
+    day: new Intl.DateTimeFormat('sv-SE',{timeZone,year:'numeric',month:'2-digit',day:'2-digit'})
+  };
+}
+const eastern = issueCalendar('America/New_York');
+const utc = issueCalendar('UTC');
+const calendar = rec => rec.issueTimeZone === 'UTC' ? utc : eastern;
+const issueDay = rec => calendar(rec).day.format(new Date(rec.published));
+const issueTime = rec => calendar(rec).times.format(new Date(rec.published));
+const time = (rec, short=false) => `<time datetime="${escape(rec.published)}">${calendar(rec)[short?'shortDates':'dates'].format(new Date(rec.published))}</time>`;
 const paperId = rec => 'paper-' + rec.id;
 const permalink = rec => paperId(rec) + '.html';
 const displayTitle = rec => escape(rec.title).replaceAll('Erdős-Straus','<span class="equation-name">Erdős-Straus</span>');
@@ -115,7 +126,7 @@ ${route==='index.html' ? `    // Choose once before the browser can download a d
   <meta name="description" content="${escape(description)}">
   <meta property="og:type" content="${publication?'article':'website'}">
   ${publication?`<meta name="citation_title" content="${escape(publication.title)}">
-  <meta name="citation_publication_date" content="${localDay.format(d(publication)).replaceAll('-','/')}">
+  <meta name="citation_publication_date" content="${issueDay(publication).replaceAll('-','/')}">
   <meta name="citation_pdf_url" content="${siteURL}${escape(publication.pdf)}">`:''}
   <meta property="og:site_name" content="Plenum Research">
   <meta property="og:title" content="${escape(title)}">
@@ -229,7 +240,7 @@ function proofAndReplay(rec) {
 function record(rec,dayAnchor) {
   const old = 'paper-'+(rec.anchorDigest || rec.digest);
   return `<article class="record" id="${paperId(rec)}" data-published="${escape(rec.published)}">
-    <div class="record-meta">${dayAnchor?`<span class="anchor" id="day-${localDay.format(d(rec))}"></span>`:''}${time(rec,true)}<span>${pageLabel(rec)}</span></div>
+    <div class="record-meta">${dayAnchor?`<span class="anchor" id="day-${issueDay(rec)}"></span>`:''}${time(rec,true)}<span>${pageLabel(rec)}</span></div>
     <div class="record-main">
       <h2 id="${old}"><a href="${permalink(rec)}">${displayTitle(rec)}</a></h2>
       <p class="result" id="${old}-summary">${resultText(rec)}</p>
@@ -239,7 +250,7 @@ function record(rec,dayAnchor) {
           <summary>${rec.files.length?'Proof &amp; replay':'Publication details'}</summary>
           <div class="evidence">
             ${proofAndReplay(rec)}
-            <div class="credits"><time datetime="${escape(rec.published)}" id="${old}-time">${times.format(d(rec))}</time>${rec.model?`<span id="${old}-model">${escape(rec.model)}</span>`:''}</div>
+            <div class="credits"><time datetime="${escape(rec.published)}" id="${old}-time">${issueTime(rec)}</time>${rec.model?`<span id="${old}-model">${escape(rec.model)}</span>`:''}</div>
           </div>
         </details>
       </div>
@@ -249,7 +260,7 @@ function record(rec,dayAnchor) {
 function archive() {
   let previous='';
   const items=records.map(rec=>{
-    const day=localDay.format(d(rec)), first=day!==previous;
+    const day=issueDay(rec), first=day!==previous;
     previous=day;
     return record(rec,first);
   }).join('\n');
@@ -311,7 +322,7 @@ function paper(rec) {
       <h1>${displayTitle(rec)}</h1><p class="lead">${resultText(rec)}</p>
       ${rec.evidence || rec.files.length?`<section class="paper-proof" id="proof"><h2>Proof &amp; replay</h2>
         ${proofAndReplay(rec)}</section>`:''}
-      <div class="credits">${time(rec)}<span>${times.format(d(rec))}</span>${rec.model?`<span>${escape(rec.model)}</span>`:''}</div>
+      <div class="credits">${time(rec)}<span>${issueTime(rec)}</span>${rec.model?`<span>${escape(rec.model)}</span>`:''}</div>
       ${rec===cofactorSupplement?`<p>Companion papers</p><ul>${cofactorSupplement.supplementFor.map(id=>{
         const note=records.find(r=>r.id===id);
         return `<li><a href="${permalink(note)}">${displayTitle(note)}</a></li>`;
