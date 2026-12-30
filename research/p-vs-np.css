@@ -161,8 +161,24 @@
 .volumes li:nth-child(3) .book {--cloth:#15352f;--thread:#b2ebd8}
 .book:after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0003,#fff1 .7%,#0001 2%,#0002 3%,#fff1 4.1%,transparent 5.4%);pointer-events:none}
 .imprint,.numeral,.series-name {position:absolute;left:9%;font-weight:400}
-.imprint {top:6.7%;font-size:4.15cqw;letter-spacing:-.048em}
-.imprint i {font:italic 1.1em Georgia,serif;letter-spacing:-.04em}
+.book .imprint {
+  top:6.1%;
+  font:500 clamp(8px,6.25cqw,21px)/1 var(--header-lockup-family,"Helvetica Neue",Arial,sans-serif);
+  letter-spacing:-.036em;
+  white-space:nowrap;
+}
+/* The masthead crops the field's 36-unit viewBox to the central 28.7 units. */
+.book .imprint::before {
+  content:"";
+  display:inline-block;
+  width:1cap;
+  height:1cap;
+  margin-right:.24em;
+  background:currentColor;
+  -webkit-mask:url("../plenum-field.svg") center/125.44% no-repeat;
+  mask:url("../plenum-field.svg") center/125.44% no-repeat;
+}
+.book .imprint i {font:italic 400 1em/1 "Times New Roman",Times,serif}
 .numeral {left:auto;right:7%;top:5.2%;font:normal 9cqw/1 Georgia,serif;letter-spacing:-.065em}
 .volumes li:nth-child(4) .book {--cloth:#462330;--thread:#ffcfb8}
 .volumes li:nth-child(5) .book {--cloth:#403622;--thread:#efdb9b}
@@ -217,9 +233,9 @@
 .monographs .saga-next{margin-top:clamp(3.7rem,6vw,6.3rem)}
 .monographs .saga-heading+.series-about{margin-top:.65rem}
 
-/* Boolean Complexity Rigidity runs from copper to cobalt. */
-.bcr-volumes li:nth-child(1) .book {--cloth:#943a0c;--thread:#ffdf95}
-.bcr-volumes li:nth-child(2) .book {--cloth:#a01935;--thread:#ffd0a1}
-.bcr-volumes li:nth-child(3) .book {--cloth:#811156;--thread:#ffc4e7}
-.bcr-volumes li:nth-child(4) .book {--cloth:#502598;--thread:#e7cdff}
-.bcr-volumes li:nth-child(5) .book {--cloth:#133eae;--thread:#a8ebff}
+/* Boolean Complexity Rigidity, from clay to slate. */
+.bcr-volumes li:nth-child(1) .book {--cloth:#4b362a;--thread:#ecd0af}
+.bcr-volumes li:nth-child(2) .book {--cloth:#54312c;--thread:#f1c4ac}
+.bcr-volumes li:nth-child(3) .book {--cloth:#492d3a;--thread:#ebc3cf}
+.bcr-volumes li:nth-child(4) .book {--cloth:#393047;--thread:#d9c9ec}
+.bcr-volumes li:nth-child(5) .book {--cloth:#273b4d;--thread:#bfd9e6}
