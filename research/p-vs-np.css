@@ -216,4 +216,10 @@
 .monographs .saga-heading{font-size:clamp(1.45rem,2.2vw,2.1rem);line-height:1.2;letter-spacing:-.035em;font-weight:400;color:var(--ink);margin:clamp(1.8rem,3.35vw,3.4rem) 0 0}
 .monographs .saga-next{margin-top:clamp(3.7rem,6vw,6.3rem)}
 .monographs .saga-heading+.series-about{margin-top:.65rem}
-.bcr-volumes li .book{--cloth:#233346;--thread:#d0e5f5}
+
+/* Boolean Complexity Rigidity runs from copper to cobalt. */
+.bcr-volumes li:nth-child(1) .book {--cloth:#943a0c;--thread:#ffdf95}
+.bcr-volumes li:nth-child(2) .book {--cloth:#a01935;--thread:#ffd0a1}
+.bcr-volumes li:nth-child(3) .book {--cloth:#811156;--thread:#ffc4e7}
+.bcr-volumes li:nth-child(4) .book {--cloth:#502598;--thread:#e7cdff}
+.bcr-volumes li:nth-child(5) .book {--cloth:#133eae;--thread:#a8ebff}
