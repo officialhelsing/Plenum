@@ -160,10 +160,19 @@
 .volumes li:nth-child(2) .book {--cloth:#26243c;--thread:#ded0ff}
 .volumes li:nth-child(3) .book {--cloth:#15352f;--thread:#b2ebd8}
 .book:after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0003,#fff1 .7%,#0001 2%,#0002 3%,#fff1 4.1%,transparent 5.4%);pointer-events:none}
-.imprint,.numeral,.series-name {position:absolute;left:9%;font-weight:400}
+/* Modern covers share a cream title band and use the cloth color for ink. */
+.book::before {
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:23%;
+  background:linear-gradient(120deg,#faf7ee,#e8e5dd);
+  border-bottom:1px solid #0003;
+}
+.book .imprint,.book .numeral,.book .series-name {position:absolute;left:9%;z-index:1}
 .book .imprint {
-  top:6.1%;
-  font:500 clamp(8px,6.25cqw,21px)/1 var(--header-lockup-family,"Helvetica Neue",Arial,sans-serif);
+  bottom:5.3%;
+  font:500 clamp(8px,6.8cqw,23px)/1 var(--header-lockup-family,"Helvetica Neue",Arial,sans-serif);
   letter-spacing:-.036em;
   white-space:nowrap;
 }
@@ -179,11 +188,11 @@
   mask:url("../plenum-field.svg") center/125.44% no-repeat;
 }
 .book .imprint i {font:italic 400 1em/1 "Times New Roman",Times,serif}
-.numeral {left:auto;right:7%;top:5.2%;font:normal 9cqw/1 Georgia,serif;letter-spacing:-.065em}
+.book .numeral {left:auto;right:7%;top:5.1%;font:500 8.2cqw/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.08em;color:var(--cloth)}
 .volumes li:nth-child(4) .book {--cloth:#462330;--thread:#ffcfb8}
 .volumes li:nth-child(5) .book {--cloth:#403622;--thread:#efdb9b}
-.book svg {position:absolute;inset:13% 7% auto auto;width:84%;height:auto;color:var(--thread)}
-.series-name {bottom:6.5%;font:normal 8.4cqw/.99 Georgia,"Times New Roman",serif;letter-spacing:-.055em}
+.book svg {position:absolute;inset:24.2% 9% auto auto;width:80%;height:auto;color:var(--thread);stroke-opacity:.81}
+.book .series-name {top:5.6%;font:700 7.15cqw/.99 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.052em;color:var(--cloth)}
 .volume-text {display:flex;flex-direction:column;flex:1;width:100%;max-width:21rem;align-self:center}
 .volume h3 {font-size:clamp(1.25rem,1.7vw,1.7rem);line-height:1.16;font-weight:400;letter-spacing:-.037em;margin:1.35rem 0 1rem;text-wrap:pretty}
 .volume-meta {display:flex;justify-content:space-between;gap:.5rem;align-items:baseline;margin-top:auto;color:var(--muted);font-size:clamp(.84rem,1.04vw,1rem);letter-spacing:-.01em}
