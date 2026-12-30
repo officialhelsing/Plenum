@@ -77,13 +77,10 @@ export function highlights({records, findings, escape, time, pdfLink, permalink,
   });
 
   return `    <section class="recent" aria-labelledby="recent-title">
-      <link rel="stylesheet" href="highlights.css?v=1">
+      <link rel="stylesheet" href="highlights.css?v=2">
       <div class="section-head">
         <h2 id="recent-title">Selected research</h2>
-        <div class="selection-tools">
-          <button type="button" data-art-motion hidden>Pause illustrations</button>
-          <a class="text-link" href="papers.html">All ${records.length} papers</a>
-        </div>
+        <a class="text-link" href="papers.html">All ${records.length} papers</a>
       </div>
       <div class="selected-papers">
         ${selected.join('\n        ')}
@@ -97,6 +94,6 @@ export function highlights({records, findings, escape, time, pdfLink, permalink,
       <div class="brief-stories" aria-live="polite">
         ${stories.join('\n        ')}
       </div>
-      <script defer src="highlights.js?v=1"></script>
+      <script defer src="highlights.js?v=2"></script>
     </section>`;
 }

@@ -27,25 +27,16 @@
   font:400 clamp(1rem,1.14vw,1.07rem)/1.55 var(--sans); text-wrap:pretty; color:var(--secondary);
 }
 .selected-paper .sample-links { padding-top:.85rem; }
-.recent .selection-tools, #findings .brief-controls {
+#findings .brief-controls {
   display:flex; align-items:center; flex-wrap:wrap; gap:0 clamp(1rem,1.65vw,1.6rem);
 }
-.recent [data-art-motion] { min-width:44px; }
-.recent [data-art-motion]::before {
-  content:""; width:10px; height:13px; box-sizing:border-box;
-  border-inline:3px solid currentColor;
-}
-.recent [data-art-motion].stopped::before {
-  width:0; height:0; border:7px solid transparent;
-  border-left:11px solid currentColor; border-right:0;
-}
-.recent [data-art-motion], #findings button {
+#findings button {
   display:inline-flex; align-items:center; justify-content:center; gap:.5rem; min-height:44px;
   background:none; border:0; padding:0; color:var(--muted); cursor:pointer;
   font:400 .95rem/1.3 var(--sans);
 }
 #findings button[data-next-finding], #findings button[aria-pressed=true] { color:var(--ink); }
-#findings button[aria-pressed=true], #findings button:hover, .recent [data-art-motion]:hover {
+#findings button[aria-pressed=true], #findings button:hover {
   text-decoration:underline; text-underline-offset:.35em; color:var(--ink);
 }
 #findings .section-head, .recent .section-head { align-items:center; gap:.5rem 1rem; }
@@ -79,8 +70,6 @@
   .recent .highlight-meta { font-size:.78rem; }
 }
 @media(max-width:48rem) {
-  .recent .selection-tools { gap:0; }
-  .recent [data-art-motion] { font-size:0; gap:0; }
   .recent .selected-papers, #findings .brief-story { grid-template-columns:100%; }
   .recent .selected-papers { gap:2.75rem; }
   .recent .selected-paper canvas { max-width:26rem; margin:0 auto 1rem; }
@@ -94,6 +83,6 @@
   #findings [data-next-finding] svg { width:1.1rem; }
 }
 @media print {
-  .recent [data-art-motion], #findings .brief-controls, #findings [data-next-finding] { display:none; }
+  #findings .brief-controls, #findings [data-next-finding] { display:none; }
   #findings .brief-story { break-inside:avoid; }
 }

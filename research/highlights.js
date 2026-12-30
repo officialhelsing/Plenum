@@ -5,7 +5,6 @@
   const findings = document.querySelector('#findings');
   const articles = [...findings.querySelectorAll('[data-finding]')];
   const art = [...selected.querySelectorAll('[data-illustration] canvas')];
-  const toggle = selected.querySelector('[data-art-motion]');
   const next = findings.querySelector('[data-next-finding]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const inside = new Set();
@@ -13,7 +12,6 @@
   const tau = 2 * Math.PI;
   const clamp = x => Math.min(1, Math.max(0, x));
   let current = 0;
-  let paused = false;
   let elapsed = 0;
   let playback = null;
   let lastFrame = 0;
@@ -239,7 +237,7 @@
     });
   }
   function playingArt() {
-    return !paused && !reduced.matches && art.some(canvas=>inside.has(canvas));
+    return !reduced.matches && art.some(canvas=>inside.has(canvas));
   }
   function tick(now) {
     frameId = null;
@@ -285,14 +283,7 @@
   findings.classList.add('is-ready');
   findings.querySelector('.brief-stories').classList.add('is-active');
   next.hidden = articles.length<2;
-  toggle.hidden = reduced.matches;
   next.addEventListener('click',()=>select((current+1)%articles.length));
-  toggle.addEventListener('click',()=>{
-    paused = !paused;
-    toggle.classList.toggle('stopped',paused);
-    toggle.textContent = paused ? 'Play illustrations':'Pause illustrations';
-    wake();
-  });
   findings.addEventListener('click',event=>{
     const button = event.target.closest('button');
     if (!button || button===next) return;
@@ -322,7 +313,6 @@
     sizes.forEach((_,canvas)=>paint(canvas));
   }).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   reduced.addEventListener('change',()=>{
-    toggle.hidden = reduced.matches;
     if (reduced.matches && playback!==null) {
       playback = null;
       if (articles[current].dataset.finding==='words') showBits(11);
