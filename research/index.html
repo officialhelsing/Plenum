@@ -149,6 +149,10 @@
       #main .recent .selected-papers > .selected-paper > .sample-links { margin-top:auto; }
       #main #findings { margin-top:0; padding-top:clamp(2.35rem,3.6vw,4.25rem); }
     }
+    /* Justify body copy only; headings, metadata and links retain their alignment. */
+    #main .recent .selected-paper p, #main #findings .brief-copy p {
+      text-align:justify; text-align-last:start;
+    }
     /* Keep the existing interactive diagrams and automatic rotation, without Replay. */
     #main #findings [data-replay] { display:none; }
     #main #findings .brief-controls:has(button[data-replay]):not(:has(button:not([data-replay]))) { display:none; }
