@@ -183,10 +183,7 @@
     #main { --hero-strip:var(--strip); }
     /* The final viewport already has intentional internal padding. Prevent
        legacy journal padding from creating a third partial scrolling strip. */
-    @media(min-width:60.01rem) {
-      #main.shell {padding-bottom:0;}
-      #main #research-screen #findings {inset-block-start:clamp(8px,.95svh,14px);}
-    }
+    @media(min-width:60.01rem) { #main.shell {padding-bottom:0;} }
     #main .institution:has(.form-study) { min-height:max(0px,calc(100svh - var(--mast) - var(--hero-strip))); }
     #main .problem-link { min-block-size:var(--hero-strip); }
     #main #research-screen {
@@ -321,6 +318,16 @@
     }
     @media(max-width:48rem) {
       #main {--hero-strip:3.5rem;}
+    }
+    @media(min-width:60.01rem) and (prefers-reduced-motion:no-preference) {
+      /* Equalize the page-top and inter-section space using the same
+         flex distribution; the final viewport retains its precise scroll end. */
+      #main #research-screen {
+        padding-block-start:var(--screen-gap);
+        padding-block-end:0;
+        gap:var(--screen-gap);
+        justify-content:space-evenly;
+      }
     }
     @media(prefers-reduced-motion:reduce) {
       #main #research-screen {justify-content:start;}
