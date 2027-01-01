@@ -172,16 +172,27 @@
       #main .recent .selected-papers.turning { opacity:0; transition:opacity .46s ease-in-out; }
     }
     @media (min-width:60.01rem) and (hover:hover) and (pointer:fine) {
-      #main .recent .selected-papers > .selected-paper {
-        transition:transform .28s cubic-bezier(.22,.68,.12,1), filter .28s ease;
+      #main .recent .selected-papers > .selected-paper,
+      #main #findings .brief-story {
+        transition:transform .42s cubic-bezier(.22,.68,.12,1), filter .42s ease;
       }
-      #main .recent .selected-papers > .selected-paper:is(:hover,:focus-within) {
-        transform:translateY(-.4rem);filter:brightness(1.12);
+      #main .recent .selected-papers > .selected-paper canvas,
+      #main #findings .brief-story canvas {
+        transition:transform .8s cubic-bezier(.17,.68,.22,1),filter .5s ease;
       }
+      #main .recent .selected-papers > .selected-paper:is(:hover,:focus-within),
+      #main #findings .brief-story:is(:hover,:focus-within) {
+        transform:translateY(-.4rem);filter:brightness(1.1);
+      }
+      #main .recent .selected-papers > .selected-paper:is(:hover,:focus-within) canvas,
+      #main #findings .brief-story:is(:hover,:focus-within) canvas {transform:scale(1.055);}
       #main .recent .selected-papers > .selected-paper h3 a:hover {text-decoration:none;}
     }
     @media (prefers-reduced-motion:reduce) {
-      #main .recent .selected-papers > .selected-paper:is(:hover,:focus-within) {transform:none;transition:none;}
+      #main .recent .selected-papers > .selected-paper:is(:hover,:focus-within),
+      #main #findings .brief-story:is(:hover,:focus-within),
+      #main .recent .selected-papers > .selected-paper:is(:hover,:focus-within) canvas,
+      #main #findings .brief-story:is(:hover,:focus-within) canvas {transform:none;transition:none;}
     }
     /* Justify body copy only; headings, metadata and links retain their alignment. */
     #main .recent .selected-paper p, #main #findings .brief-copy p {
