@@ -347,10 +347,15 @@
       /* Equalize the page-top and inter-section space using the same
          flex distribution; the final viewport retains its precise scroll end. */
       #main #research-screen {
-        padding-block-start:var(--screen-gap);
-        padding-block-end:0;
+        padding-block:var(--screen-gap);
         gap:var(--screen-gap);
         justify-content:space-evenly;
+      }
+      /* Each visible finding occupies the same measured box; bottom-align
+         its copy and diagram so the footer is never stranded above the margin. */
+      #main #research-screen #findings .brief-stories > .brief-story:not([hidden]) {
+        min-block-size:calc(var(--story-block,0px) + 1px);
+        align-items:end;
       }
     }
     @media(max-width:60rem) and (prefers-reduced-motion:reduce) {
