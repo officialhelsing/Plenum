@@ -80,7 +80,23 @@
       return i<0 ? null : papers.get(pending.splice(i,1)[0]);
     };
   }
-  const drawCard=deck(chosen);
+  // A deliberate editorial selection: two ordered groups of three, not a shuffle.
+  const featuredIds=[...chosen,'two-forbidden-words','sparse-audit-disproof','finite-determination'];
+  const narrowSelection=matchMedia('(max-width:60rem)');
+  const selectedGrid=selected.querySelector('.selected-papers');
+  let featuredOffset=0;
+  function selectionIds(){
+    return featuredIds.every(id=>papers.has(id))?featuredIds:chosen;
+  }
+  function renderSelection(offset=featuredOffset,animateArt=false){
+    const ids=selectionIds();
+    const single=narrowSelection.matches&&!reduced.matches;
+    featuredOffset=single?offset%ids.length:Math.floor(offset/3)*3%ids.length;
+    cards.forEach((card,index)=>{
+      renderCard(card,papers.get(ids[(featuredOffset+index)%ids.length]));
+      if(animateArt)paint(card.querySelector('canvas'));
+    });
+  }
   // Lead with an interactive example. On return, start with another one
   // before working through the rest of the catalogue in its own order.
   const examples=articles.map(byStory);
@@ -183,7 +199,7 @@
       const a=el.cloneNode(true);a.hidden=false;return a;
     });
     for(const p of papers.values()){
-      if(!mobile.matches){const c=cards[0].cloneNode(true);renderCard(c,p);shots.push(c)}
+      if(!mobile.matches&&featuredIds.includes(p.id)){const c=cards[0].cloneNode(true);renderCard(c,p);shots.push(c)}
       if(special.has(p.href))continue;
       const a=extra.cloneNode(true);a.hidden=false;renderStory(a,p);briefs.push(a);
     }
@@ -204,14 +220,10 @@
       // A timeout must not turn the two mobile galleries into static cards.
       for(const id of papers.keys())if(!chosen.includes(id))papers.delete(id);
     } finally {clearTimeout(timeout)}
-    const first=new Set();
-    cards.forEach((card,index)=>{
-      // A narrow viewport shows one paper. Keep the other two in the queue.
-      const p=index && matchMedia('(max-width:60rem) and (prefers-reduced-motion:no-preference)').matches
-        ? papers.get(chosen[index]) : drawCard(first,true);
-      first.add(p.id);renderCard(card,p);
-    });
-    showStory(drawStory(first,true));
+    renderSelection(0);
+    const first=new Set(featuredIds);
+    const firstFinding=drawStory(first,true);
+    if(firstFinding)showStory(firstFinding);
     selected.dataset.poolSize=papers.size;
     attachRotations();
     selected.dispatchEvent(new CustomEvent('research-index',{detail:[...papers.values()]}));
@@ -544,34 +556,31 @@
       lastFrame = 0;
     } else wake();
   });
-  // Give each visible item its own reading time. A stationary pointer over
-  // whitespace or the illustration must never pin an entire section.
+  // The selected collection advances as a single editorial group; Findings has
+  // its own independent timer and excludes the six featured paper IDs.
   function attachRotations() {
     const dwell=9250, briefDwell=5000, fade=480;
-    const panels=[...cards,gallery];
+    const panels=[selectedGrid,gallery];
     const states=new Map();
-    const current=el=>el===gallery?el.dataset.paper:el.dataset.illustration;
-    const visibleIds=()=>new Set(panels.filter(el=>states.get(el).visible).map(current));
     function rememberExample(){
       if(!reduced.matches && examples.includes(gallery.dataset.paper)){
         try{sessionStorage.setItem(lastExample,gallery.dataset.paper)}catch{}
       }
     }
-    function swap(el,avoid) {
-      const p=(el===gallery?drawStory:drawCard)(avoid);
-      if(!p)return;
-      if(el===gallery){showStory(p);rememberExample()}
-      else {
-        const follow=mobile.matches && !reduced.matches && states.get(gallery).visible;
+    function swap(el) {
+      if(el===gallery){
+        const avoid=new Set([...featuredIds,gallery.dataset.paper]);
+        const p=drawStory(avoid);
+        if(p){showStory(p);rememberExample()}
+      } else {
+        const follow=narrowSelection.matches&&!reduced.matches&&states.get(gallery).visible;
         const before=follow?findings.getBoundingClientRect().top:0;
-        renderCard(el,p);
-        paint(el.querySelector('canvas'));
+        renderSelection(featuredOffset+(narrowSelection.matches?1:3),true);
         if(follow){
           const shift=before-findings.getBoundingClientRect().top;
           if(shift)findings.animate([{transform:'translateY('+shift+'px)'},{transform:'none'}],{duration:400,easing:'ease-out'});
         }
       }
-      avoid.add(p.id);
     }
     function reset(el,now=performance.now()) {
       const s=states.get(el);
@@ -579,12 +588,8 @@
       el.classList.remove('turning');
     }
     function held(el,s) {
-      const selection=getSelection();
-      // A tapped Replay button stays focused on some phones. Only hold
-      // for keyboard focus or active pointer interaction after a tap.
-      const focus=document.activeElement;
-      const keyboard=focus && el.contains(focus) && focus.matches(':focus-visible');
-      return s.pressed || keyboard ||
+      const selection=getSelection(), focus=document.activeElement;
+      return s.pressed || (focus && el.contains(focus) && focus.matches(':focus-visible')) ||
         (matchMedia('(hover:hover)').matches && !!el.querySelector('a:hover,button:hover')) ||
         (selection && !selection.isCollapsed && selection.containsNode?.(el,true));
     }
@@ -592,54 +597,38 @@
     function active() {return !document.hidden && !document.querySelector("#find-papers[open]") && !reduced.matches}
     function check() {
       if(!active())return;
-      const now=performance.now(), avoid=visibleIds();
+      const now=performance.now();
       for(const [el,s] of states) {
         if(!s.visible)continue;
-        // Once the title has scrolled away, keep the article above the
-        // reader still while Findings continues its own rotation.
-        const past=mobile.matches && el!==gallery && el.querySelector('h3').getBoundingClientRect().bottom<=0;
+        const past=narrowSelection.matches&&el===selectedGrid&&cards[0].querySelector('h3').getBoundingClientRect().bottom<=0;
         if(past||held(el,s)){reset(el,now);continue;}
-        if(s.fading && now-s.start>=fade) {
-          try { swap(el,avoid) } finally { reset(el,now) }
-        } else if(!s.fading && now-s.start>=(el===gallery?briefDwell:dwell)) {
-          el.classList.add('turning');
-          s.start=now;s.fading=true;
+        if(s.fading&&now-s.start>=fade){
+          try{swap(el)}finally{reset(el,now)}
+        }else if(!s.fading&&now-s.start>=(el===gallery?briefDwell:dwell)){
+          el.classList.add('turning');s.start=now;s.fading=true;
         }
       }
     }
-    function run() {
+    function run(){
       clearInterval(timer);
-      if(active() && [...states.values()].some(s=>s.visible))timer=setInterval(check,85);
+      if(active()&&[...states.values()].some(s=>s.visible))timer=setInterval(check,85);
     }
-    function restart() {
+    function restart(){
       for(const el of panels)reset(el);
       run();
     }
     function expose(entries){
       let changed=false;
-      for(const {target,isIntersecting} of entries) {
+      for(const {target,isIntersecting} of entries){
         const s=states.get(target);
         if(isIntersecting===s.visible)continue;
-        changed=true;
-        // An independently rotating surface could have picked the same paper
-        // while this one was out of frame. Resolve it on entry, before dwelling.
-        const live=visibleIds();
-        if(isIntersecting && live.has(current(target))) {
-          if(!held(target,s))swap(target,live);
-          else {
-            const other=panels.find(x=>states.get(x).visible && current(x)===current(target));
-            if(other && !held(other,states.get(other)))swap(other,live);
-          }
-        }
-        s.visible=isIntersecting;
-        if(isIntersecting && target===gallery)rememberExample();
+        changed=true;s.visible=isIntersecting;
+        if(isIntersecting&&target===gallery)rememberExample();
         reset(target);
       }
       if(changed)run();
     }
     const exposure=new IntersectionObserver(expose);
-    // Recheck the viewport after page restoration and touch scrolling.
-    // Some mobile engines keep an old intersection after the toolbar moves.
     let pending=0;
     function reconcile(){
       if(pending)return;
@@ -651,29 +640,25 @@
         }));
       });
     }
-    for(const el of panels) {
-      const s={pressed:false,visible:false};
-      states.set(el,s);
+    for(const el of panels){
+      const s={pressed:false,visible:false};states.set(el,s);
       exposure.observe(el);
-      el.addEventListener('pointerdown',e=>{
-        if(!e.isPrimary)return;
-        s.pressed=true;
-        if(e.target.closest('a,button'))reset(el);
-      });
+      el.addEventListener('pointerdown',e=>{if(e.isPrimary){s.pressed=true;if(e.target.closest('a,button'))reset(el)}});
       el.addEventListener('pointerover',e=>{if(e.target.closest('a,button'))reset(el)});
       el.addEventListener('focusin',()=>reset(el));
       el.addEventListener('click',()=>reset(el));
     }
-    function release() {
+    function release(){
       for(const [el,s] of states)if(s.pressed){s.pressed=false;reset(el)}
     }
     for(const event of ['pointerup','pointercancel','touchend','touchcancel','blur'])window.addEventListener(event,release,{capture:true,passive:true});
     for(const event of ['scroll','resize','pageshow'])window.addEventListener(event,reconcile,{passive:true});
     window.addEventListener('pageshow',()=>{release();restart()});
+    narrowSelection.addEventListener('change',()=>{renderSelection(featuredOffset,true);restart();reconcile()});
     reconcile();
     document.addEventListener('visibilitychange',restart);
     document.addEventListener('research-search',restart);
-    reduced.addEventListener('change',restart);
+    reduced.addEventListener('change',()=>{renderSelection(featuredOffset,true);restart();reconcile()});
   }
 
   articles.forEach(a=>a.querySelector('.brief-controls').hidden=false);
