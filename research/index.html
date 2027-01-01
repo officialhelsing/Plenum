@@ -147,6 +147,22 @@
       #main .recent .selected-papers { align-items:stretch; }
       #main .recent .selected-papers > .selected-paper { min-block-size:calc(var(--card-block,0px) + 1px); }
       #main .recent .selected-papers > .selected-paper > .sample-links { margin-top:auto; }
+      /* Reserve the same text rectangles for every displayed or measured card.
+         CSS clipping preserves full accessible titles and the linked papers. */
+      #main .recent .selected-paper .highlight-meta {
+        min-block-size:2lh; flex:none; align-content:start;
+      }
+      #main .recent .selected-paper h3,
+      #main .recent .selected-paper p {
+        display:-webkit-box; -webkit-box-orient:vertical; overflow:hidden;
+        flex:none; text-overflow:ellipsis;
+      }
+      #main .recent .selected-paper h3 {
+        block-size:3lh; -webkit-line-clamp:3; min-block-size:3lh;
+      }
+      #main .recent .selected-paper p {
+        block-size:7lh; -webkit-line-clamp:7; min-block-size:7lh;
+      }
       #main #findings { margin-top:0; padding-top:clamp(2.35rem,3.6vw,4.25rem); }
     }
     /* Justify body copy only; headings, metadata and links retain their alignment. */
