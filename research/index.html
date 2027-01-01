@@ -140,6 +140,16 @@
   <link rel="stylesheet" href="highlights.css?v=studio1">
   <link rel="stylesheet" href="/Plenum/fleet-skin.css?v=5">
   <link rel="stylesheet" href="research-home.css?v=spacing-5">
+  <style id="research-gallery-spacing">
+    /* Match the selected-research header gap without reserving blank space for unseen cards. */
+    @media (min-width:60.01rem) {
+      #main .recent .selected-papers > .selected-paper { min-block-size:0; }
+      #main #findings { margin-top:0; padding-top:clamp(2.35rem,3.6vw,4.25rem); }
+    }
+    /* Keep the existing interactive diagrams and automatic rotation, without Replay. */
+    #main #findings [data-replay] { display:none; }
+    #main #findings .brief-controls:has(button[data-replay]):not(:has(button:not([data-replay]))) { display:none; }
+  </style>
   <script defer src="../scroll.js"></script>
   <script defer src="../company-nav.js?v=fleet-menu-202"></script>
   <script defer src="journal.js?v=atlas-thumbs-1"></script>
