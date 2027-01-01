@@ -226,6 +226,46 @@
         height:clamp(4.6rem,13.5svh,9rem); aspect-ratio:auto;
       }
     }
+    /* Tall desktop displays need an editorial composition, not a small
+       layout centered inside a larger screen. Scale the illustrations and
+       reading areas with viewport height; leave real breathing room below P vs NP. */
+    @media(min-width:60.01rem) and (min-height:1050px) {
+      #main { --hero-end-gap:clamp(2.4rem,5.6svh,5.25rem); }
+      #main .institution:has(.form-study) {
+        min-height:max(0px,calc(100svh - var(--mast) - var(--hero-strip) - var(--hero-end-gap)));
+      }
+      #main .institution-copy {transform:translateY(-2.7svh);}
+      #main .form-study .math-form {top:calc(50% - 2.7svh);}
+      #main .problem-link {margin-bottom:var(--hero-end-gap);}
+      #main #research-screen {--screen-gap:clamp(1.4rem,2.6svh,2.6rem);}
+      #main #research-screen .section-head h2 {font-size:clamp(2.25rem,3.6svh,3.1rem);}
+      #main #research-screen .recent .selected-paper canvas {
+        height:clamp(9rem,18.7svh,16rem); margin:0 0 .75rem;
+      }
+      #main #research-screen .selected-paper .highlight-meta {font-size:clamp(.85rem,1.33svh,1.05rem);min-block-size:1.4lh;}
+      #main #research-screen .selected-paper h3 {
+        font-size:clamp(1.4rem,2.05svh,1.85rem);line-height:1.13;
+        margin:.45rem 0 .55rem;block-size:2lh;min-block-size:2lh;-webkit-line-clamp:2;
+      }
+      #main #research-screen .selected-paper p, #main #research-screen .brief-copy p {
+        font-size:clamp(1rem,1.44svh,1.2rem);line-height:1.46;
+      }
+      #main #research-screen .selected-paper p {block-size:7lh;min-block-size:7lh;}
+      #main #research-screen .selected-paper .sample-links {padding-top:.5rem;}
+      #main #research-screen #findings .brief-story {
+        min-block-size:clamp(16rem,25svh,23rem);align-items:center;column-gap:5%;
+      }
+      #main #research-screen #findings .brief-story h3 {font-size:clamp(2rem,3svh,2.8rem);}
+      #main #research-screen #findings .brief-copy p {margin:.8rem 0;}
+      #main #research-screen #findings figure canvas, #main #research-screen #findings .count-field canvas {
+        height:clamp(10rem,23.5svh,19.5rem);
+      }
+      #main #research-screen #findings .count-field strong {font-size:clamp(2.4rem,4.2svh,4rem);}
+    }
+    @media(min-width:60.01rem) and (min-height:1050px) and (max-height:1199px) {
+      #main #research-screen #findings .brief-story {min-block-size:22svh;}
+      #main #research-screen #findings figure canvas, #main #research-screen #findings .count-field canvas {height:21svh;}
+    }
     /* Compact laptop displays retain both sections in one viewport. */
     @media(min-width:60.01rem) and (max-height:780px) {
       #main #research-screen {--screen-gap:clamp(.8rem,1.8svh,1.25rem);padding-block:1rem;}
