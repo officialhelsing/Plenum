@@ -30,6 +30,7 @@
   }
   const special = new Map(articles.map(a=>[a.querySelector('a').getAttribute('href'),a]));
   const papers = new Map();
+  const starterCardDetails={"boolean-complexity-rigidity-iii":"Volume III, Recovering Short Descriptions from Binary Samples, examines the problem of recovering a hidden polynomial from noisy binary observations under the stated short-seed generation condition. The 18-page volume is part of the Boolean Complexity Rigidity sequence, following the space-cost analysis of one-pass circuit recognition and preceding the rank criterion for simultaneous failure. It is a restricted recovery result, not a resolution of the open Common-Miss conjecture.","branching-programs-for-large-circuit-size":"Lean checks the matching size bounds, the deterministic result for both answer conventions and a lower bound for partial recognition. The order of queries can depend on the path. The repeat limit applies even to paths with contradictory answers. These results concern graph size and leave unrestricted running time open. The ZIP includes all 75 Lean modules, dependency versions and replay instructions. The editable manuscript is attached to the PDF.","flat-bias-conjecture":"The conjecture is open. The paper proves the bound in dimensions three and five and for a restricted Walsh spectrum. It constructs colorings attaining the three-quarters bound and studies prescribed positive entries. Lean checks the sum-of-squares obstruction, two spectral inequalities and parts of the construction. The accompanying replay bundle includes Lean modules and verification instructions."};
   function read(source,id,featured) {
     const link=source.querySelector(featured?'h3 a':'h2 a');
     const time=source.querySelector('time');
@@ -46,7 +47,10 @@
       evidence:monograph?'p-vs-np.html#monographs':href+'#proof',
       catalogue:monograph?null:'papers.html#paper-'+id};
     if(!papers.has(id))papers.set(id,paper);
-    return papers.get(id);
+    const existing=papers.get(id);
+    const detail=featured ? starterCardDetails[id] : source.querySelector('.evidence > p')?.textContent.trim();
+    if(detail)existing.cardDetail=detail;
+    return existing;
   }
   const chosen=['boolean-complexity-rigidity-iii','branching-programs-for-large-circuit-size','flat-bias-conjecture'];
   cards.forEach((card,i)=>read(card,chosen[i],true));
@@ -121,7 +125,14 @@
     heading.textContent=p.title;heading.href=p.href;
     date.textContent=p.date;date.dateTime=p.published;
     card.querySelector('.highlight-meta span').textContent=p.label;
-    summary(card.querySelector('p'),p);
+    const excerpt=card.querySelector('p');
+    summary(excerpt,p);
+    if(p.cardDetail){
+      const detail=document.createElement('span');
+      detail.className='desktop-card-detail';
+      detail.textContent=' '+p.cardDetail;
+      excerpt.append(detail);
+    }
     const actions=card.querySelector('.sample-links');
     actions.replaceChildren(link(p.pdf,'Read PDF',p.title),link(p.evidence,p.catalogue?'Evidence':'Series',p.title));
     if(p.catalogue)actions.append(link(p.catalogue,'Catalogue',p.title));
