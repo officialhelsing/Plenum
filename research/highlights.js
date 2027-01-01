@@ -153,8 +153,9 @@
     story.querySelectorAll('canvas').forEach(fit);
     wake();
   }
-  // Measure actual, unabridged copy once per new column width. No animated
-  // resize and no reflow of the next section during a paper change.
+  // Wide layouts reserve the tallest article. A single mobile card uses
+  // its natural height so the next heading follows its last row of links.
+  const mobile=matchMedia('(max-width:48rem)');
   let measured='';
   function reserve() {
     const key=cards[0].clientWidth+':'+gallery.clientWidth+':'+innerWidth;
@@ -171,11 +172,11 @@
       const a=el.cloneNode(true);a.hidden=false;return a;
     });
     for(const p of papers.values()){
-      const c=cards[0].cloneNode(true);renderCard(c,p);shots.push(c);
+      if(!mobile.matches){const c=cards[0].cloneNode(true);renderCard(c,p);shots.push(c)}
       if(special.has(p.href))continue;
       const a=extra.cloneNode(true);a.hidden=false;renderStory(a,p);briefs.push(a);
     }
-    selected.style.setProperty('--card-block',tallest(selected,cards[0].clientWidth,shots)+'px');
+    if(shots.length)selected.style.setProperty('--card-block',tallest(selected,cards[0].clientWidth,shots)+'px');
     gallery.style.setProperty('--story-block',tallest(gallery,gallery.clientWidth,briefs)+'px');
   }
   async function loadPapers() {
@@ -206,7 +207,8 @@
     reserve();
     // Recheck the reserved heights if the first pass used a fallback font.
     if(document.fonts.status==="loading")document.fonts.ready.then(()=>{measured="";reserve()});
-    new ResizeObserver(reserve).observe(selected.querySelector('.selected-papers'));
+    // Measure after the width change so the height update is outside the observer delivery.
+    new ResizeObserver(()=>requestAnimationFrame(reserve)).observe(selected.querySelector('.selected-papers'));
   }
   // Custom properties can contain light-dark(), which needs a resolved color on canvas.
   function readColors() {
@@ -500,7 +502,9 @@
     }
     story.querySelectorAll('canvas').forEach(paint);
   });
-  const resize = new ResizeObserver(entries=>entries.forEach(({target})=>fit(target)));
+  const resize = new ResizeObserver(entries=>{
+    requestAnimationFrame(()=>entries.forEach(({target})=>fit(target)));
+  });
   const visibility = new IntersectionObserver(entries=>{
     for (const {target,isIntersecting} of entries) {
       if (isIntersecting) inside.add(target);
@@ -532,7 +536,7 @@
   // Give each visible item its own reading time. A stationary pointer over
   // whitespace or the illustration must never pin an entire section.
   function attachRotations() {
-    const dwell=9250, briefDwell=7800, fade=480;
+    const dwell=9250, briefDwell=5000, fade=480;
     const panels=[...cards,gallery];
     const states=new Map();
     const current=el=>el===gallery?el.dataset.paper:el.dataset.illustration;
@@ -547,8 +551,14 @@
       if(!p)return;
       if(el===gallery){showStory(p);rememberExample()}
       else {
+        const follow=mobile.matches && !reduced.matches && states.get(gallery).visible;
+        const before=follow?findings.getBoundingClientRect().top:0;
         renderCard(el,p);
         paint(el.querySelector('canvas'));
+        if(follow){
+          const shift=before-findings.getBoundingClientRect().top;
+          if(shift)findings.animate([{transform:'translateY('+shift+'px)'},{transform:'none'}],{duration:400,easing:'ease-out'});
+        }
       }
       avoid.add(p.id);
     }
@@ -574,7 +584,10 @@
       const now=performance.now(), avoid=visibleIds();
       for(const [el,s] of states) {
         if(!s.visible)continue;
-        if(held(el,s)){reset(el,now);continue;}
+        // Once the title has scrolled away, keep the article above the
+        // reader still while Findings continues its own rotation.
+        const past=mobile.matches && el!==gallery && el.querySelector('h3').getBoundingClientRect().bottom<=0;
+        if(past||held(el,s)){reset(el,now);continue;}
         if(s.fading && now-s.start>=fade) {
           try { swap(el,avoid) } finally { reset(el,now) }
         } else if(!s.fading && now-s.start>=(el===gallery?briefDwell:dwell)) {
