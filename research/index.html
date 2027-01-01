@@ -171,6 +171,18 @@
       #main .recent .selected-papers { transition:opacity .68s ease-out; }
       #main .recent .selected-papers.turning { opacity:0; transition:opacity .46s ease-in-out; }
     }
+    @media (min-width:60.01rem) and (hover:hover) and (pointer:fine) {
+      #main .recent .selected-papers > .selected-paper {
+        transition:transform .28s cubic-bezier(.22,.68,.12,1), filter .28s ease;
+      }
+      #main .recent .selected-papers > .selected-paper:is(:hover,:focus-within) {
+        transform:translateY(-.4rem);filter:brightness(1.12);
+      }
+      #main .recent .selected-papers > .selected-paper h3 a:hover {text-decoration:none;}
+    }
+    @media (prefers-reduced-motion:reduce) {
+      #main .recent .selected-papers > .selected-paper:is(:hover,:focus-within) {transform:none;transition:none;}
+    }
     /* Justify body copy only; headings, metadata and links retain their alignment. */
     #main .recent .selected-paper p, #main #findings .brief-copy p {
       text-align:justify; text-align-last:start;
