@@ -357,6 +357,13 @@
         min-block-size:calc(var(--story-block,0px) + 1px);
         align-items:end;
       }
+      #main #research-screen #findings .brief-stories > .brief-story:not([hidden]) > .brief-copy {
+        display:flex;flex-direction:column;align-self:stretch;
+      }
+      #main #research-screen #findings .brief-stories > .brief-story:not([hidden]) > .brief-copy > .text-link,
+      #main #research-screen #findings .brief-stories > .brief-story:not([hidden]) > .brief-copy > .sample-links {
+        margin-top:auto;align-self:flex-start;
+      }
     }
     @media(max-width:60rem) and (prefers-reduced-motion:reduce) {
       #main #research-screen {justify-content:start;}
