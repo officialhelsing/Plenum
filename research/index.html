@@ -294,6 +294,49 @@
   }
   @media(max-width:60rem) and (pointer:coarse) and (min-height:761px) and (max-height:820px){#main #research-screen .recent .selected-paper canvas{height:3.5rem;}}
   @media(prefers-reduced-motion:reduce) {html:has(#research-screen){scroll-snap-type:none;}}
+
+  /* Mobile-first viewport composition. The three screens share one rhythm. */
+  @media(max-width:48rem) and (pointer:coarse) {
+    :root {--mast:4rem;}
+    #main .institution:has(.form-study) {
+      min-height:max(0px,calc(100dvh - var(--mast) - var(--hero-strip)));
+      box-sizing:border-box;grid-template-rows:auto minmax(8rem,1fr);
+      padding-block:clamp(1.1rem,4.6dvh,2.5rem) 0;align-content:stretch;
+    }
+    #main .institution-copy {align-self:start;}
+    #main .institution .company-intro {margin-top:clamp(.75rem,2.3dvh,1.18rem);}
+    #main .institution .actions {margin-top:clamp(.65rem,1.8dvh,1.1rem);}
+    #main .form-study {height:auto;min-height:8rem;container-type:size;}
+    #main .form-study .math-form {width:min(108vw,62dvh,42rem);}
+    @supports (width:1cqh) {
+      #main .form-study .math-form {width:min(108vw,119cqh,42rem);}
+    }
+    #main #research-screen .recent .selected-paper canvas {
+      flex:1 1 auto;min-height:2.5rem;max-height:clamp(3.6rem,11dvh,6rem);
+    }
+    #main #research-screen .selected-paper .sample-links {padding-top:.15rem;}
+    #main #mathematics-motion {--motion-gap:clamp(.65rem,1.75dvh,1.05rem);}
+    #main #mathematics-motion .motion-head {min-height:34px;align-items:flex-start;}
+    #main #mathematics-motion .motion-exhibit {grid-template-rows:minmax(140px,1fr) auto;}
+    #main #mathematics-motion .motion-stage canvas {height:100%;min-height:140px;max-height:46dvh;}
+    #main #mathematics-motion .motion-copy {min-height:var(--motion-copy-min,0);grid-template-rows:auto 1fr;align-items:stretch;align-content:stretch;gap:.65rem;}
+    #main #mathematics-motion .motion-copy>div:last-child {display:flex;flex-direction:column;justify-content:space-between;}
+    #main #mathematics-motion .motion-title {font-size:clamp(1.42rem,5.5vw,2.2rem);}
+    #main #mathematics-motion .motion-description {font-size:clamp(.81rem,3.4vw,1rem);line-height:1.48;}
+    #main #mathematics-motion .motion-links a {min-height:44px;display:inline-flex;align-items:center;}
+  }
+  @media(max-width:48rem) and (pointer:coarse) and (max-height:720px) {
+    #main #mathematics-motion .motion-stage canvas {max-height:39dvh;}
+    #main #mathematics-motion .motion-copy {gap:.45rem;}
+    #main #mathematics-motion .motion-description {font-size:clamp(.76rem,3.2vw,.88rem);line-height:1.42;margin-bottom:.25rem;}
+    #main #mathematics-motion .motion-title {font-size:clamp(1.3rem,5.05vw,1.8rem);}
+    #main #research-screen .recent .selected-paper canvas {max-height:clamp(2.5rem,8dvh,3.6rem);}
+  }
+  @media(max-width:48rem) and (pointer:coarse) and (max-height:600px) {
+    html:has(#research-screen){scroll-snap-type:none;}
+    #main #research-screen .recent .selected-paper canvas {flex:none;}
+    #main #mathematics-motion .motion-head h2 {font-size:clamp(1rem,4.2vw,1.5rem);}
+  }
   </style>
   <script defer src="../scroll.js"></script>
   <script defer src="../company-nav.js?v=fleet-menu-202"></script>
@@ -392,7 +435,7 @@
         </figcaption>
       </figure>
     </section>
-    <script type="module" src="mathematics-motion.js?v=1"></script>
+    <script type="module" src="mathematics-motion-v2.js?v=1"></script>
     <a class="legacy-link" id="recent-papers" href="papers.html#recent-papers">Full publication catalogue</a>
   </main>
 
