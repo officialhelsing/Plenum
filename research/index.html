@@ -140,233 +140,129 @@
   <link rel="stylesheet" href="highlights.css?v=studio1">
   <link rel="stylesheet" href="/Plenum/fleet-skin.css?v=5">
   <link rel="stylesheet" href="research-home.css?v=spacing-5">
-  <style id="research-gallery-spacing">
-    /* Keep the measured corpus-wide card height and line up all card footers.
-       The Findings heading stays stationary while research rotates. */
-    @media (min-width:60.01rem) {
-      #main .recent .selected-papers { align-items:stretch; }
-      #main .recent .selected-papers > .selected-paper { min-block-size:calc(var(--card-block,0px) + 1px); }
-      #main .recent .selected-papers > .selected-paper > .sample-links { margin-top:auto; }
-      /* Reserve the same text rectangles for every displayed or measured card.
-         CSS clipping preserves full accessible titles and the linked papers. */
-      #main .recent .selected-paper .highlight-meta {
-        min-block-size:2lh; flex:none; align-content:start;
-      }
-      #main .recent .selected-paper h3,
-      #main .recent .selected-paper p {
-        display:-webkit-box; -webkit-box-orient:vertical; overflow:hidden;
-        flex:none; text-overflow:ellipsis;
-      }
-      #main .recent .selected-paper h3 {
-        block-size:3lh; -webkit-line-clamp:3; min-block-size:3lh;
-      }
-      #main .recent .selected-paper p {
-        block-size:7lh; -webkit-line-clamp:7; min-block-size:7lh;
-      }
-      #main #findings { margin-top:0; padding-top:clamp(2.35rem,3.6vw,4.25rem); }
-    }
-    /* The compact mobile card retains its original concise copy. */
-    @media (max-width:60rem) { #main .recent .desktop-card-detail { display:none; } }
-    @media (prefers-reduced-motion:no-preference) {
-      #main .recent .selected-papers { transition:opacity .68s ease-out; }
-      #main .recent .selected-papers.turning { opacity:0; transition:opacity .46s ease-in-out; }
-    }
-    @media (min-width:60.01rem) and (hover:hover) and (pointer:fine) {
-      #main .recent .selected-papers > .selected-paper,
-      #main #findings .brief-story {
-        cursor:pointer;
-        transition:transform .42s cubic-bezier(.22,.68,.12,1), filter .42s ease;
-      }
-      #main .recent .selected-papers > .selected-paper canvas,
-      #main #findings .brief-story canvas {
-        transition:transform .8s cubic-bezier(.17,.68,.22,1),filter .5s ease;
-      }
-      #main .recent .selected-papers > .selected-paper:is(:hover,:focus-within),
-      #main #findings .brief-story:is(:hover,:focus-within) {
-        transform:translateY(-.4rem);filter:brightness(1.1);
-      }
-      #main .recent .selected-papers > .selected-paper:is(:hover,:focus-within) canvas,
-      #main #findings .brief-story:is(:hover,:focus-within) canvas {transform:scale(1.055);}
-      #main .recent .selected-papers > .selected-paper h3 a:hover {text-decoration:none;}
-    }
-    @media (prefers-reduced-motion:reduce) {
-      #main .recent .selected-papers > .selected-paper:is(:hover,:focus-within),
-      #main #findings .brief-story:is(:hover,:focus-within),
-      #main .recent .selected-papers > .selected-paper:is(:hover,:focus-within) canvas,
-      #main #findings .brief-story:is(:hover,:focus-within) canvas {transform:none;transition:none;}
-    }
-    /* Justify body copy only; headings, metadata and links retain their alignment. */
-    #main .recent .selected-paper p, #main #findings .brief-copy p {
-      text-align:justify; text-align-last:start;
-    }
-    /* Keep the existing interactive diagrams and automatic rotation, without Replay. */
-    #main #findings [data-replay] { display:none; }
-    #main #findings .brief-controls:has(button[data-replay]):not(:has(button:not([data-replay]))) { display:none; }
-  </style>
-  <style id="two-screen-research">
-    #main { --hero-strip:var(--strip); }
-    /* The final viewport already has intentional internal padding. Prevent
-       legacy journal padding from creating a third partial scrolling strip. */
-    @media(min-width:60.01rem) { #main.shell {padding-bottom:0;} }
-    #main .institution:has(.form-study) { min-height:max(0px,calc(100svh - var(--mast) - var(--hero-strip))); }
-    #main .problem-link { min-block-size:var(--hero-strip); }
-    #main #research-screen {
-      --screen-gap:clamp(1rem,2.4svh,2rem);
-      box-sizing:border-box; min-block-size:100svh; padding-block:clamp(1rem,2.7svh,2rem);
-      display:flex; flex-direction:column; justify-content:center; gap:var(--screen-gap);
-      scroll-margin-top:0;
-    }
-    #main #research-screen .recent, #main #research-screen #findings {margin:0; padding:0;}
-    #main #research-screen .section-head {padding:0 0 var(--screen-gap);}
-    #main #research-screen .section-head h2 {font-size:clamp(1.45rem,3.45svh,2.6rem);}
-    #main #research-screen .selected-paper p, #main #research-screen .brief-copy p {
-      line-height:1.45;
-    }
-    #main #research-screen #findings .brief-story h3 {
-      display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden;
-      font-size:clamp(1.4rem,2.6svh,2.25rem); line-height:1.1;
-    }
-    #main #research-screen #findings .brief-copy p {
-      display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:5; overflow:hidden; margin:.5rem 0;
-    }
-    #main #research-screen #findings .brief-controls {margin:.35rem 0; gap:.65rem;}
-    #main #research-screen #findings .brief-copy>.text-link {min-height:38px; font-size:.9rem;}
-    #main #research-screen #findings .count-field strong {font-size:clamp(1.55rem,3.5svh,2.8rem);}
-    #main #research-screen #findings figcaption {margin-top:.3rem;}
-    @media(min-width:60.01rem) {
-      #main #research-screen .recent .selected-paper canvas {
-        height:clamp(4.8rem,12.8svh,8rem); aspect-ratio:auto; margin:0 0 .55rem;
-      }
-      #main #research-screen .selected-paper .highlight-meta {font-size:clamp(.72rem,1.29svh,.9rem);min-block-size:2lh;}
-      #main #research-screen .selected-paper h3 {
-        font-size:clamp(1.08rem,2.15svh,1.55rem); line-height:1.15;
-        margin:.3rem 0 .45rem; block-size:3lh; min-block-size:3lh;
-      }
-      #main #research-screen .selected-paper p, #main #research-screen .brief-copy p {
-        font-size:clamp(.8rem,1.65svh,1.06rem);
-      }
-      #main #research-screen .selected-paper p {block-size:7lh;min-block-size:7lh;}
-      #main #research-screen .selected-paper .sample-links {padding-top:.38rem;}
-      #main #research-screen .selected-paper .sample-links .text-link {min-height:36px;padding-block:.15rem;}
-      #main #research-screen #findings .brief-story {grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:5%;}
-      #main #research-screen #findings figure canvas, #main #research-screen #findings .count-field canvas {
-        height:clamp(4.6rem,13.5svh,9rem); aspect-ratio:auto;
-      }
-    }
-    /* Tall desktop displays need an editorial composition, not a small
-       layout centered inside a larger screen. Scale the illustrations and
-       reading areas with viewport height; leave real breathing room below P vs NP. */
-    @media(min-width:60.01rem) and (min-height:1050px) {
-      #main { --hero-end-gap:clamp(2.4rem,5.6svh,5.25rem); }
-      #main .institution:has(.form-study) {
-        min-height:max(0px,calc(100svh - var(--mast) - var(--hero-strip) - var(--hero-end-gap)));
-      }
+  <style id="six-card-research">
+    #main {--hero-strip:var(--strip);}
+    #main.shell {padding-bottom:0;}
+    #main .institution:has(.form-study) {min-height:max(0px,calc(100svh - var(--mast) - var(--hero-strip)));}
+    #main .problem-link {min-block-size:var(--hero-strip);}
+    @media(max-width:48rem){#main{--hero-strip:3.5rem;}}
+    /* Keep the approved tall-desktop hero composition unchanged. */
+    @media(min-width:60.01rem) and (min-height:1050px){
+      #main {--hero-end-gap:clamp(2.4rem,5.6svh,5.25rem);}
+      #main .institution:has(.form-study){min-height:max(0px,calc(100svh - var(--mast) - var(--hero-strip) - var(--hero-end-gap)));}
       #main .institution-copy {transform:translateY(-2.7svh);}
       #main .form-study .math-form {top:calc(50% - 2.7svh);}
       #main .problem-link {margin-bottom:var(--hero-end-gap);}
-      #main #research-screen {--screen-gap:clamp(1.4rem,2.6svh,2.6rem);}
+    }
+    /* One complete editorial screen. The same interval separates top, heading,
+       rows, and bottom. Taller content is allowed to scroll, never clipped. */
+    #main #research-screen {
+      --screen-gap:clamp(1rem,2.5svh,2.6rem);
+      box-sizing:border-box;min-block-size:100svh;padding-block:var(--screen-gap);
+      display:flex;flex-direction:column;scroll-margin-top:0;
+    }
+    #main #research-screen .recent {flex:1;display:flex;flex-direction:column;margin:0;padding:0;min-block-size:0;}
+    #main #research-screen .section-head {
+      align-items:flex-start;flex-wrap:nowrap;padding:0 0 var(--screen-gap);
+    }
+    #main #research-screen .section-head h2 {font-size:clamp(1.45rem,3.45svh,2.85rem);}
+    #main #research-screen .section-head .text-link {align-self:center;}
+    #main #research-screen .recent .selected-papers {
+      flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+      grid-template-rows:repeat(2,minmax(calc(var(--card-block,0px) + 1px),1fr));
+      column-gap:clamp(1.4rem,3.6vw,4rem);row-gap:var(--screen-gap);
+      align-items:stretch;min-block-size:0;
+    }
+    #main #research-screen .recent .selected-paper {
+      display:flex;flex-direction:column;min-width:0;min-block-size:0;position:relative;
+    }
+    #main #research-screen .recent .selected-paper canvas {
+      width:100%;height:clamp(4.1rem,12.4svh,8.15rem);aspect-ratio:auto;
+      margin:0 0 .55rem;max-width:none;
+    }
+    #main #research-screen .selected-paper .highlight-meta {
+      font-size:clamp(.72rem,1.29svh,.91rem);min-block-size:2lh;flex:none;align-content:start;
+    }
+    #main #research-screen .selected-paper h3,
+    #main #research-screen .selected-paper p {
+      display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;flex:none;text-overflow:ellipsis;
+    }
+    #main #research-screen .selected-paper h3 {
+      font-size:clamp(1.06rem,2.15svh,1.48rem);line-height:1.15;margin:.25rem 0 .4rem;
+      block-size:2lh;min-block-size:2lh;-webkit-line-clamp:2;
+    }
+    #main #research-screen .selected-paper p {
+      font-size:clamp(.8rem,1.62svh,1.06rem);line-height:1.43;
+      text-align:justify;text-align-last:start;block-size:5lh;min-block-size:5lh;-webkit-line-clamp:5;
+    }
+    #main #research-screen .selected-papers > .selected-paper > .sample-links {
+      margin-top:auto;padding-top:.35rem;
+    }
+    #main #research-screen .selected-paper .sample-links .text-link {min-height:36px;padding-block:.15rem;}
+    @media(min-width:60.01rem) and (min-height:1050px){
       #main #research-screen .section-head h2 {font-size:clamp(2.25rem,3.6svh,3.1rem);}
-      #main #research-screen .recent .selected-paper canvas {
-        height:clamp(9rem,18.7svh,16rem); margin:0 0 .75rem;
-      }
+      #main #research-screen .recent .selected-paper canvas {height:clamp(8rem,17svh,14.2rem);margin-bottom:.65rem;}
       #main #research-screen .selected-paper .highlight-meta {font-size:clamp(.85rem,1.33svh,1.05rem);min-block-size:1.4lh;}
-      #main #research-screen .selected-paper h3 {
-        font-size:clamp(1.4rem,2.05svh,1.85rem);line-height:1.13;
-        margin:.45rem 0 .55rem;block-size:2lh;min-block-size:2lh;-webkit-line-clamp:2;
+      #main #research-screen .selected-paper h3 {font-size:clamp(1.3rem,2.03svh,1.8rem);margin:.35rem 0 .5rem;}
+      #main #research-screen .selected-paper p {
+        font-size:clamp(1rem,1.4svh,1.16rem);line-height:1.43;
+        block-size:6lh;min-block-size:6lh;-webkit-line-clamp:6;
       }
-      #main #research-screen .selected-paper p, #main #research-screen .brief-copy p {
-        font-size:clamp(1rem,1.44svh,1.2rem);line-height:1.46;
-      }
-      #main #research-screen .selected-paper p {block-size:7lh;min-block-size:7lh;}
-      #main #research-screen .selected-paper .sample-links {padding-top:.5rem;}
-      #main #research-screen #findings .brief-story {
-        min-block-size:clamp(16rem,25svh,23rem);align-items:center;column-gap:5%;
-      }
-      #main #research-screen #findings .brief-story h3 {font-size:clamp(2rem,3svh,2.8rem);}
-      #main #research-screen #findings .brief-copy p {margin:.8rem 0;}
-      #main #research-screen #findings figure canvas, #main #research-screen #findings .count-field canvas {
-        height:clamp(10rem,23.5svh,19.5rem);
-      }
-      #main #research-screen #findings .count-field strong {font-size:clamp(2.4rem,4.2svh,4rem);}
     }
-    @media(min-width:60.01rem) and (min-height:1050px) and (max-height:1199px) {
-      #main #research-screen #findings .brief-story {min-block-size:22svh;}
-      #main #research-screen #findings figure canvas, #main #research-screen #findings .count-field canvas {height:21svh;}
+    @media(min-width:60.01rem) and (min-height:1050px) and (max-height:1199px){
+      #main #research-screen .recent .selected-paper canvas {height:15svh;}
     }
-    /* Compact laptop displays retain both sections in one viewport. */
-    @media(min-width:60.01rem) and (max-height:780px) {
-      #main #research-screen {--screen-gap:clamp(.8rem,1.8svh,1.25rem);padding-block:1rem;}
-      #main #research-screen .recent .selected-paper canvas {height:clamp(4rem,10svh,6rem);}
-      #main #research-screen .selected-paper p {block-size:5lh;min-block-size:5lh;-webkit-line-clamp:5;}
-      #main #research-screen #findings .brief-copy p {-webkit-line-clamp:4;}
-      #main #research-screen #findings figure canvas, #main #research-screen #findings .count-field canvas {height:clamp(4rem,11svh,7rem);}
+    @media(min-width:60.01rem) and (max-height:780px){
+      #main #research-screen {--screen-gap:clamp(.8rem,1.9svh,1.25rem);}
+      #main #research-screen .recent .selected-paper canvas {height:clamp(3.5rem,10svh,6rem);}
+      #main #research-screen .selected-paper p {block-size:4lh;min-block-size:4lh;-webkit-line-clamp:4;}
     }
-    @media(max-width:60rem) {
-      #main #research-screen {--screen-gap:clamp(.75rem,2svh,1.3rem);}
+    @media(max-width:60rem){
+      #main #research-screen {--screen-gap:clamp(.65rem,1.7svh,1.15rem);}
       #main #research-screen .section-head h2 {font-size:clamp(1.1rem,4.67vw,2.15rem);}
-      #main #research-screen .recent .selected-papers {gap:1.25rem;}
-      #main #research-screen .recent .selected-papers>.selected-paper:first-child {
-        display:grid; min-block-size:0; grid-template-columns:minmax(70px,.36fr) minmax(0,1fr);
-        grid-template-rows:auto auto auto auto; column-gap:.7rem; row-gap:.15rem; align-items:start;
-      }
-      #main #research-screen .recent .selected-paper:first-child canvas {
-        grid-column:1;grid-row:1/3;align-self:center; width:100%;height:clamp(3.8rem,12svh,6.6rem);aspect-ratio:auto; margin:0;
-      }
-      #main #research-screen .recent .selected-paper:first-child .highlight-meta {grid-column:2;grid-row:1;font-size:.72rem;min-block-size:2lh;align-content:start;}
-      #main #research-screen .recent .selected-paper:first-child h3 {
-        grid-column:2;grid-row:2;font-size:clamp(1.05rem,4.2vw,1.5rem);line-height:1.15;margin:.2rem 0;
-        display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;block-size:3lh;min-block-size:3lh;
-      }
-      #main #research-screen .recent .selected-paper:first-child p {
-        grid-column:1/-1;grid-row:3;margin:.35rem 0;max-width:none; font-size:clamp(.79rem,3.5vw,1rem);
-        display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;
-        block-size:4lh;
-      }
-      #main #research-screen .recent .selected-paper:first-child .sample-links {grid-column:1/-1;grid-row:4;padding-top:0;margin-top:0;}
-      #main #research-screen .recent .sample-links .text-link {min-height:44px;padding-block:0;}
-      #main #research-screen #findings .brief-story, #main #research-screen #findings .paper-brief {
-        grid-template-columns:minmax(0,1fr) minmax(80px,.55fr); column-gap:.7rem;
-      }
-      #main #research-screen #findings .brief-copy {grid-column:1;grid-row:1;margin:0;min-width:0;}
-      #main #research-screen #findings .brief-story h3 {font-size:clamp(1.1rem,4.5vw,1.7rem);}
-      #main #research-screen #findings .brief-copy p {font-size:clamp(.75rem,3.3vw,1rem);-webkit-line-clamp:5;}
-      #main #research-screen #findings .word-fields, #main #research-screen #findings figure {
-        grid-column:2;grid-row:1;width:100%;margin:0;align-self:center;min-width:0;
-      }
-      #main #research-screen #findings figure canvas, #main #research-screen #findings .count-field canvas {
-        height:clamp(2.8rem,9svh,5rem);aspect-ratio:auto;
-      }
-      #main #research-screen #findings .count-field strong {font-size:clamp(1rem,4vw,1.65rem);}
-      #main #research-screen #findings .count-field span {font-size:.62rem;overflow-wrap:anywhere;}
-      #main #research-screen #findings .brief-controls button {min-height:44px;font-size:.8rem;}
-    }
-    @media(max-width:48rem) {
-      #main {--hero-strip:3.5rem;}
-    }
-    @media(min-width:60.01rem) {
-      /* Equalize the page-top and inter-section space using the same
-         flex distribution; the final viewport retains its precise scroll end. */
-      #main #research-screen {
-        padding-block:var(--screen-gap);
+      #main #research-screen .section-head .text-link {font-size:clamp(.72rem,2.9vw,.95rem);}
+      #main #research-screen .recent .selected-papers {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        grid-template-rows:repeat(3,minmax(calc(var(--card-block,0px) + 1px),1fr));
         gap:var(--screen-gap);
-        justify-content:space-evenly;
       }
-      /* Each visible finding occupies the same measured box; bottom-align
-         its copy and diagram so the footer is never stranded above the margin. */
-      #main #research-screen #findings .brief-stories > .brief-story:not([hidden]) {
-        min-block-size:calc(var(--story-block,0px) + 1px);
-        align-items:end;
+      #main #research-screen .recent[data-pool-size] .selected-papers > .selected-paper:nth-child(n) {display:flex;}
+      #main #research-screen .recent .selected-paper canvas {height:clamp(3.5rem,9svh,6rem);margin:0 0 .25rem;}
+      #main #research-screen .selected-paper .highlight-meta {font-size:clamp(.62rem,2.55vw,.81rem);min-block-size:2lh;}
+      #main #research-screen .selected-paper h3 {
+        font-size:clamp(.88rem,3.9vw,1.38rem);line-height:1.15;margin:.15rem 0 .25rem;
+        block-size:3lh;min-block-size:3lh;-webkit-line-clamp:3;
       }
-      #main #research-screen #findings .brief-stories > .brief-story:not([hidden]) > .brief-copy {
-        display:flex;flex-direction:column;align-self:stretch;
-      }
-      #main #research-screen #findings .brief-stories > .brief-story:not([hidden]) > .brief-copy > .text-link,
-      #main #research-screen #findings .brief-stories > .brief-story:not([hidden]) > .brief-copy > .sample-links {
-        margin-top:auto;align-self:flex-start;
-      }
+      #main #research-screen .selected-paper p {font-size:clamp(.72rem,3vw,.92rem);block-size:3lh;min-block-size:3lh;-webkit-line-clamp:3;}
+      #main #research-screen .selected-paper .sample-links {font-size:.76rem;padding:0;}
+      #main #research-screen .selected-paper .sample-links .text-link {min-height:44px;padding:0;}
+      #main #research-screen .selected-paper .sample-links .text-link:nth-child(n+2) {display:none;}
     }
-    @media(max-width:60rem) and (prefers-reduced-motion:reduce) {
-      #main #research-screen {justify-content:start;}
+    @media(max-width:48rem){
+      #main #research-screen .desktop-card-detail {display:none;}
+      #main #research-screen .recent .selected-paper canvas {height:clamp(3rem,7svh,5rem);}
+      #main #research-screen .selected-paper h3 {block-size:2lh;min-block-size:2lh;-webkit-line-clamp:2;}
+    }
+    @media(max-width:60rem) and (max-height:760px){
+      #main #research-screen .recent .selected-paper canvas {height:clamp(2.2rem,5.5svh,3.6rem);}
+      #main #research-screen .selected-paper .highlight-meta {min-block-size:1lh;block-size:1lh;flex-wrap:nowrap;white-space:nowrap;overflow:hidden;}
+      #main #research-screen .selected-paper h3 {block-size:2lh;min-block-size:2lh;-webkit-line-clamp:2;}
+      #main #research-screen .selected-paper p {block-size:2lh;min-block-size:2lh;-webkit-line-clamp:2;}
+    }
+    @media (prefers-reduced-motion:no-preference){
+      #main #research-screen .selected-papers {transition:opacity .68s ease-out;}
+      #main #research-screen .selected-papers.turning {opacity:0;transition:opacity .46s ease-in-out;}
+    }
+    @media(min-width:60.01rem) and (hover:hover) and (pointer:fine){
+      #main #research-screen .selected-papers > .selected-paper {cursor:pointer;transition:transform .42s cubic-bezier(.22,.68,.12,1),filter .42s ease;}
+      #main #research-screen .selected-papers > .selected-paper canvas {transition:transform .8s cubic-bezier(.17,.68,.22,1),filter .5s ease;}
+      #main #research-screen .selected-papers > .selected-paper:is(:hover,:focus-within){transform:translateY(-.4rem);filter:brightness(1.1);}
+      #main #research-screen .selected-papers > .selected-paper:is(:hover,:focus-within) canvas{transform:scale(1.055);}
+      #main #research-screen .selected-papers > .selected-paper h3 a:hover{text-decoration:none;}
+    }
+    @media(prefers-reduced-motion:reduce){
+      #main #research-screen .selected-papers > .selected-paper:is(:hover,:focus-within),
+      #main #research-screen .selected-papers > .selected-paper:is(:hover,:focus-within) canvas {transform:none;transition:none;}
     }
   </style>
   <script defer src="../scroll.js"></script>
@@ -383,7 +279,7 @@
 <path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7" transform="rotate(90 18 18)"/>
 <path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7" transform="rotate(180 18 18)"/>
 <path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7" transform="rotate(270 18 18)"/>
-</g></svg><span class="brand-word">Plenum <i class="brand-division brand-division-research">Research</i></span></a></div><nav class="fleet-section-navigation" aria-label="Page navigation"><a href="#recent-title">Selected research</a><a href="#findings">Findings</a><button class="find-toggle" hidden type="button" aria-label="Search the research catalogue" aria-haspopup="dialog" aria-controls="find-papers" aria-keyshortcuts="Control+k Meta+k"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="10" r="7.8"/><path d="m16 16 6 6"/></svg></button><a href="/Suprastition/directory/" aria-label="Directory home" title="Directory"><svg class="directory-home-symbol" viewBox="20 0 18 26" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M28.5 2 22 12.5h3l-4 6.5h15l-4-6.5h3L28.5 2Zm0 17v4"/></svg></a></nav></header>
+</g></svg><span class="brand-word">Plenum <i class="brand-division brand-division-research">Research</i></span></a></div><nav class="fleet-section-navigation" aria-label="Page navigation"><a href="#recent-title">Selected research</a><button class="find-toggle" hidden type="button" aria-label="Search the research catalogue" aria-haspopup="dialog" aria-controls="find-papers" aria-keyshortcuts="Control+k Meta+k"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="10" r="7.8"/><path d="m16 16 6 6"/></svg></button><a href="/Suprastition/directory/" aria-label="Directory home" title="Directory"><svg class="directory-home-symbol" viewBox="20 0 18 26" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M28.5 2 22 12.5h3l-4 6.5h15l-4-6.5h3L28.5 2Zm0 17v4"/></svg></a></nav></header>
 
   <main id="main" class="shell">
     <section class="institution" aria-labelledby="institution-title">
@@ -431,61 +327,30 @@
           <p>Every nonzero shift must change at least half the colors. Can one color still cover more than three quarters of a flat?</p>
           <div class="sample-links"><a class="text-link" href="papers/flat-bias-conjecture.pdf" aria-label="Read PDF: The Flat Bias Conjecture">Read PDF</a><a class="text-link" href="paper-flat-bias-conjecture.html#proof" aria-label="Evidence for The Flat Bias Conjecture">Evidence</a></div>
         </article>
+        <article class="selected-paper" data-illustration="two-forbidden-words">
+          <canvas aria-hidden="true"></canvas>
+          <div class="highlight-meta"><time datetime="2026-12-15T01:12:58+00:00">14 Dec 2026</time> <span>Open conjecture</span></div>
+          <h3><a href="paper-two-forbidden-words.html">The last possible discrepancy for two forbidden words</a></h3>
+          <p>Flagship conjecture (open). Fix two distinct binary words of length m ≥ 4. Does the number of binary strings of length 4m − 5 that avoid both words determine the counts at every length? Every earlier observation can fail. We prove that the full list through 4m − 4 suffices and give sharp bounds for several families.</p>
+          <div class="sample-links"><a class="text-link" href="papers/two-forbidden-words.pdf">Read PDF</a><a class="text-link" href="paper-two-forbidden-words.html#proof">Evidence</a><a class="text-link" href="papers.html#paper-two-forbidden-words">Catalogue</a></div>
+        </article>
+        <article class="selected-paper" data-illustration="sparse-audit-disproof">
+          <canvas aria-hidden="true"></canvas>
+          <div class="highlight-meta"><time datetime="2026-12-13T19:20:38+00:00">13 Dec 2026</time> <span>Counterexample</span></div>
+          <h3><a href="paper-sparse-audit-disproof.html">A counterexample to the Sparse Audit Conjecture</a></h3>
+          <p>In a table of Q² bits, a reversible edit must flip any one of Q observed bits, keep the other observations fixed and preserve the probability law. With at most Q changes per edit, the minimum entropy is Q^(1 + o(1)) bits as Q grows through powers of two. This disproves the Sparse Audit Conjecture. <a href="paper-sparse-audit-conjecture.html">Read the original conjecture</a></p>
+          <div class="sample-links"><a class="text-link" href="papers/sparse-audit-disproof.pdf">Read PDF</a><a class="text-link" href="paper-sparse-audit-disproof.html#proof">Evidence</a><a class="text-link" href="papers.html#paper-sparse-audit-disproof">Catalogue</a></div>
+        </article>
+        <article class="selected-paper" data-illustration="finite-determination">
+          <canvas aria-hidden="true"></canvas>
+          <div class="highlight-meta"><time datetime="2026-12-20T02:16:57-05:00">20 Dec 2026</time> <span>Research</span></div>
+          <h3><a href="paper-finite-determination.html">Finite determination of avoidance counts for two forbidden words</a></h3>
+          <p>How many binary strings avoid two forbidden words of length m? For m ≥ 4, matching counts through length 4m − 5 leave at most two possible sequences. If two occur, the next counts differ by one. The paper also proves a sharp limit for comparing counts using consecutive occurrences. Both conjectures in The last possible discrepancy for two forbidden words remain open.</p>
+          <div class="sample-links"><a class="text-link" href="papers/finite-determination.pdf">Read PDF</a><a class="text-link" href="paper-finite-determination.html#proof">Evidence</a><a class="text-link" href="papers.html#paper-finite-determination">Catalogue</a></div>
+        </article>
       </div>
     </section>
-    <section class="findings" id="findings" aria-labelledby="findings-title">
-      <div class="section-head">
-        <h2 id="findings-title">Findings in brief</h2>
-        
-      </div>
-      <div class="brief-stories" aria-live="off">
-        <article class="brief-story" data-finding="words">
-          <div class="brief-copy">
-            <div class="highlight-meta">Counting example</div>
-            <h3>The eleventh letter</h3>
-            <p>Each pair of forbidden patterns leaves 354 binary strings of length ten. Add one bit and the counts split, with 608 strings in one group and 609 in the other.</p>
-            <div class="brief-controls" hidden><button type="button" data-bits="10" aria-pressed="false">10 bits</button>
-              <button type="button" data-bits="11" aria-pressed="true">11 bits</button>
-              <button type="button" data-replay><span aria-hidden="true">↻</span> Replay</button>
-            </div>
-            <a class="text-link" href="paper-two-forbidden-words.html" aria-label="View paper: The last possible discrepancy for two forbidden words">View paper <svg class="pointer" width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M1 10h21m-7-7 7 7-7 7"/></svg></a>
-          </div>
-          <div class="word-fields"><div class="count-field">
-            <canvas aria-hidden="true" data-population="0"></canvas>
-            <strong>608</strong><span>Avoid 0010, 1011</span>
-          </div>
-          <div class="count-field">
-            <canvas aria-hidden="true" data-population="1"></canvas>
-            <strong>609</strong><span>Avoid 0001, 1100</span>
-          </div></div>
-        </article>
-        <article class="brief-story" data-finding="simplex">
-          <div class="brief-copy">
-            <div class="highlight-meta">Proved result</div>
-            <h3>Eight requests, fourteen columns</h3>
-            <p>Ask for 001 eight times. Two columns serve it directly. Six disjoint pairs each add up to 001 in binary arithmetic without carries.</p>
-            <div class="brief-controls" hidden>
-              <button type="button" data-replay><span aria-hidden="true">↻</span> Replay</button>
-            </div>
-            <a class="text-link" href="paper-projective-simplex.html" aria-label="View paper: Optimal functional batch codes from the doubled projective simplex">View paper <svg class="pointer" width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M1 10h21m-7-7 7 7-7 7"/></svg></a>
-          </div>
-          <figure><canvas aria-hidden="true" data-diagram="simplex"></canvas><figcaption>2 singles + 6 pairs</figcaption></figure>
-        </article>
-        <article class="brief-story" data-finding="bias">
-          <div class="brief-copy">
-            <div class="highlight-meta">Open conjecture</div>
-            <h3>Room for a thirteenth?</h3>
-            <p>In seven dimensions, every nonzero shift must change at least 64 of 128 colors. Twelve points of a 16-point flat can share a color. Can thirteen?</p>
-            <div class="brief-controls" hidden>
-              <button type="button" data-replay><span aria-hidden="true">↻</span> Replay</button>
-            </div>
-            <a class="text-link" href="paper-flat-bias-conjecture.html" aria-label="View paper: The Flat Bias Conjecture">View paper <svg class="pointer" width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M1 10h21m-7-7 7 7-7 7"/></svg></a>
-          </div>
-          <figure><canvas aria-hidden="true" data-diagram="bias"></canvas><figcaption>12 of 16 &nbsp;·&nbsp; 13 remains open</figcaption></figure>
-        </article>
-      </div>
-      <script type="module" src="highlights.js?v=curated-six-2"></script>
-    </section>
+    <script type="module" src="highlights-six.js?v=1"></script>
     </div>
     <a class="legacy-link" id="recent-papers" href="papers.html#recent-papers">Full publication catalogue</a>
   </main>
