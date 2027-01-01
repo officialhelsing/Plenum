@@ -342,6 +342,13 @@
   /* Landing form has one visible character layer, with no raster showing through. */
   #main .math-form[data-character-study] img.form-still {visibility:hidden!important;}
   #main .math-form[data-character-study]:has(canvas:not([hidden]):not(.printed)) canvas.printed {visibility:hidden!important;}
+  @media(max-width:60rem) {
+    #main #mathematics-motion .motion-copy .motion-description {
+      align-self:stretch;inline-size:100%;text-align:justify!important;
+      text-align-last:start;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;
+      text-wrap:wrap;
+    }
+  }
   </style>
   <script defer src="../scroll.js"></script>
   <script defer src="../company-nav.js?v=fleet-menu-202"></script>
