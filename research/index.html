@@ -165,6 +165,12 @@
       }
       #main #findings { margin-top:0; padding-top:clamp(2.35rem,3.6vw,4.25rem); }
     }
+    /* The compact mobile card retains its original concise copy. */
+    @media (max-width:60rem) { #main .recent .desktop-card-detail { display:none; } }
+    @media (prefers-reduced-motion:no-preference) {
+      #main .recent .selected-papers { transition:opacity .68s ease-out; }
+      #main .recent .selected-papers.turning { opacity:0; transition:opacity .46s ease-in-out; }
+    }
     /* Justify body copy only; headings, metadata and links retain their alignment. */
     #main .recent .selected-paper p, #main #findings .brief-copy p {
       text-align:justify; text-align-last:start;
@@ -287,7 +293,7 @@
           <figure><canvas aria-hidden="true" data-diagram="bias"></canvas><figcaption>12 of 16 &nbsp;·&nbsp; 13 remains open</figcaption></figure>
         </article>
       </div>
-      <script type="module" src="highlights.js?v=spacing-5"></script>
+      <script type="module" src="highlights.js?v=curated-six-1"></script>
     </section>
     <a class="legacy-link" id="recent-papers" href="papers.html#recent-papers">Full publication catalogue</a>
   </main>
