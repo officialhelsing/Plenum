@@ -12,22 +12,17 @@ const letters={
  P:['##### ','##  ##','##  ##','##### ','##    ','##    ','##    '],
  V:['##  ##','##  ##','##  ##','##  ##','##  ##',' #### ','  ##  '],
 };
-const slim={
- A:'0e11111f111111',B:'1e11111e11111e',C:'0f10101010100f',D:'1e11111111111e',E:'1f10101e10101f',
- F:'1f10101e101010',G:'0f10101711110f',H:'1111111f111111',I:'1f04040404041f',L:'1010101010101f',
- M:'111b1515111111',N:'11191515131111',O:'0e11111111110e',P:'1e11111e101010',R:'1e11111e141211',
- S:'0f10100e01011e',T:'1f040404040404',U:'1111111111110e',V:'11111111110a04',' ':'00000000000000'
-};
-function rowsFor(text,small){
-  const pieces=[...text].map(letter=>small?slim[letter].match(/../g).map(v=>parseInt(v,16).toString(2).padStart(5,'0').replaceAll('0',' ').replaceAll('1','#')):letters[letter]);
-  return Array.from({length:7},(_,j)=>pieces.map(a=>a[j]).join(small?' ':'  '));
+function rowsFor(text){
+  const pieces=[...text].map(letter=>letters[letter]);
+  return Array.from({length:7},(_,j)=>pieces.map(a=>a[j]).join('  '));
 }
 const day=()=>document.documentElement.dataset.theme==='light';
-function block(host,text,small=false){
-  const grid=rowsFor(text,small),cols=grid[0].length;
+function block(host,text){
+  const grid=rowsFor(text),cols=grid[0].length;
   const sheet=document.createElement('canvas');sheet.className='block-print';sheet.setAttribute('aria-hidden','true');
   const ctx=sheet.getContext('2d');
-  const overlap=small?0:.93;
+  if(!ctx)return ()=>{};
+  const overlap=.93;
   const has=(x,y)=>grid[y]?.[x]==='#';
   host.classList.add('lettered');host.append(sheet);
   const data=grid.map((s,y)=>s.replaceAll('#','█')).join('\n');
@@ -47,7 +42,7 @@ function block(host,text,small=false){
     function bar(x,y,u,v){
       ctx.fillRect(X(x),Y(y),X(x+u)-X(x),Y(y+v)-Y(y));
     }
-    if(!small){
+    {
       // Double-line box drawing on the two exposed edges.
       ctx.fillStyle=light?'#4f5149':'#9a9e94';
       for(let y=0;y<7;y++)for(let x=0;x<cols;x++){
@@ -65,7 +60,7 @@ function block(host,text,small=false){
       if(!has(x,y))continue;
       const f=step-x-y*.49;
       ctx.fillStyle=ink;
-      if(small||f<0||f>11){
+      if(f<0||f>11){
         bar(x,y,1,1);
       }else{
         const mask=f>2.5&&f<8.5?3:5;
@@ -82,9 +77,6 @@ function block(host,text,small=false){
 }
 const title=document.querySelector('#institution-title');
 const strike=block(title,'MATHINSTINCT');
-block(document.querySelector('#recent-title'),'SELECTED RESEARCH',true);
-block(document.querySelector('#findings-title'),'FINDINGS IN BRIEF',true);
-block(document.querySelector('.pnp-title'),'P VS NP',true);
 const intro=document.querySelector('.company-intro');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const captions=[

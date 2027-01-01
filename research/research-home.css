@@ -70,8 +70,6 @@ html body > header.mast:has(>nav.fleet-section-navigation) {
   min-height:var(--strip);isolation:isolate;overflow:hidden;
   scroll-margin-block:2rem;
 }
-.pnp-title {font:400 clamp(2.6rem,4.3vw,5rem)/1 var(--mono);letter-spacing:-.07em;white-space:nowrap}
-.pnp-title i {font-size:.79em;color:var(--honey);letter-spacing:-.06em}
 .pnp-deck {font:400 clamp(.96rem,1.2vw,1.32rem)/1.38 var(--base);letter-spacing:-.025em}
 .pnp-hint {margin-left:auto;display:flex;align-items:center;gap:2.2vw;white-space:nowrap;font:400 .93rem/1.3 var(--base)}
 .pnp-hint span {display:flex;align-items:center;gap:.62rem}
@@ -82,7 +80,6 @@ html body > header.mast:has(>nav.fleet-section-navigation) {
 #recent-title,#findings-title,#findings {scroll-margin-top:4rem}
 .recent {padding-top:clamp(5rem,8vw,9rem)}
 #main .section-head {align-items:baseline;flex-wrap:nowrap;padding:0 0 clamp(2.35rem,3.6vw,4.25rem)}
-#main .section-head h2 {font:400 clamp(3rem,5.1vw,6.2rem)/1.02 var(--mono);letter-spacing:-.065em}
 #main .section-head .text-link {font:400 clamp(1rem,1.25vw,1.325rem)/1.4 var(--base);letter-spacing:-.024em;display:inline-flex;gap:1rem;align-items:center;white-space:nowrap}
 #main .section-head .text-link:hover {color:var(--honey)}
 .recent .selected-papers {gap:clamp(1.75rem,4vw,4.75rem)}
@@ -127,7 +124,6 @@ html body > header.mast:has(>nav.fleet-section-navigation) {
   .institution h1#institution-title {font-size:min(15.2vw,6rem)}
   .company-intro {font-size:clamp(.98rem,3.8vw,1.25rem);margin-top:1.18rem;max-width:27em}
   .institution .actions {margin-top:1.1rem;gap:1.9rem;font-size:1rem}
-  .pnp-title {font-size:clamp(1.7rem,6.85vw,2.5rem)}
   .pnp-hint span {display:none}
   .problem-link {gap:clamp(.6rem,3vw,1.6rem);justify-content:space-between}
   .pnp-hint {margin:0}
@@ -136,7 +132,6 @@ html body > header.mast:has(>nav.fleet-section-navigation) {
   .branching {display:none}
   .recent {padding-top:4.5rem}
   #main .section-head {padding-bottom:2.1rem;align-items:center}
-  #main .section-head h2 {font-size:clamp(1.92rem,7.65vw,3.6rem)}
   #main .section-head .text-link {font-size:clamp(.83rem,3.5vw,1rem);gap:.48rem}
   .section-head .turn-arrow {width:1.2em}
   .recent .selected-papers {gap:3.5rem}
@@ -151,14 +146,12 @@ html body > header.mast:has(>nav.fleet-section-navigation) {
 @media(max-width:23rem){
   :root {--margin:17px}
   .institution .actions {font-size:.9rem;gap:1.3rem}
-  #main .section-head h2 {font-size:1.75rem}
   #main .section-head .text-link {gap:.25rem;font-size:.8rem}
   .section-head .turn-arrow {width:1rem}
 }
 @media(max-width:25rem){
   .problem-link {gap:2.1vw}
   .problem-link .turn-arrow {width:1rem}
-  .pnp-title {font-size:6.33vw}
   .pnp-deck {letter-spacing:-.033em}
 }
 @media(max-width:22rem){
@@ -262,8 +255,6 @@ html:has(#find-papers[open]) {overflow:hidden}
 .institution h1#institution-title.lettered {width:94%;height:auto;aspect-ratio:6.75;margin:0}
 #main .section-head {align-items:center}
 #institution-title.lettered>span {display:none}
-#main .section-head h2.lettered {font-size:0;width:min(66%,36rem);aspect-ratio:16.2}
-#main .problem-link .pnp-title.lettered {font-size:0;width:clamp(7rem,11vw,12rem);aspect-ratio:6/1;flex:none}
 .math-form .form-still {filter:grayscale(1)}
 .math-form:has(.printed.ready) img,.math-form:has(canvas:not([hidden]):not(.printed)) .printed {visibility:hidden}
 .math-form .printed {pointer-events:none;opacity:1}
@@ -315,9 +306,7 @@ html:has(#find-papers[open]) {overflow:hidden}
 }
 @media(max-width:48rem){
   .institution .actions {gap:1.6rem;font-size:.92rem}
-  #main .section-head h2.lettered {width:62%;aspect-ratio:13.65}
   #main .section-head .text-link {gap:.3rem;font-size:clamp(.72rem,2.95vw,.97rem)}
-  #main .problem-link .pnp-title.lettered {width:20vw;aspect-ratio:5.2}
   .pnp-deck {font-family:Arial,sans-serif;font-size:clamp(.64rem,2.94vw,1rem);letter-spacing:-.034em}
   .problem-link {gap:1.5vw}
   .institution h1#institution-title.lettered {aspect-ratio:6.05;width:100%}
@@ -327,7 +316,6 @@ html:has(#find-papers[open]) {overflow:hidden}
   #findings .brief-story h3 {font-size:1.65rem}
 }
 @media(max-width:23rem){
-  #main .section-head h2.lettered {width:60%}
   .institution .actions {gap:.86rem;font-size:.82rem}
   .find-summary {font-size:.71rem}
   #main .sample-links {font-size:.79rem}
@@ -344,5 +332,33 @@ html:has(#find-papers[open]) {overflow:hidden}
 @media(forced-colors:active){
   .block-print {display:none}
   #institution-title.lettered>span {display:inline}
-  #main .section-head h2.lettered,#main .problem-link .pnp-title.lettered {font-size:1.15rem;aspect-ratio:auto}
 }
+
+/* Same cell alphabet as the animated title, typeset directly in the page. */
+@font-face{font-family:"Plenum Cells";font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff;base64,d09GRgABAAAAAASUAAoAAAAADawAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABZAAAADAAAABgSGtFsmNtYXAAAAGkAAAAQwAAAEwA6ADLZ2x5ZgAAAhQAAAGFAAAJiH9YgY9oZWFkAAAA9AAAADYAAAA2MBAdbWhoZWEAAAEsAAAAIAAAACQF6ALmaG10eAAAAZQAAAANAAAALAKyAABsb2NhAAAB6AAAACwAAAAsFg0Yhm1heHAAAAFMAAAAGAAAACAAJgBCbmFtZQAAA5wAAADEAAABqjh4j5Jwb3N0AAAEYAAAADMAAABMAbsBzwABAAAAAQAAAh9W418PPPUAAwPoAAAAAOddbJEAAAAA511skQAAAAACPwNrAAAAAwACAAAAAAAAeJxjYGRgYF7+fz8DA9MmBgaGYiZ7BqAICmAEAGhRA9R4nGNgZGBgEGVwYBBgAAEmBjQAAApIAGl4nGNgZtrEOIGBlYGFgTBgRObYAwGQUmAIY17+fz8DA/NyBkeELHM2WI4BAAABBqZ4nGPaxEA0AAAeagC1AAAAeJxjYGBgYmBgYAZiESDJCKZZGCyANBcDB1COiUGBwZMhgCHs/3+gmAKDI4MPQ9D///8f/j/4f///fWAdUAAAQU4NqgAAAAAAAAAATACSALwBCAEyAVsBmgHrAhUCPQKeAv8DTAODA80D+gQiBHQExHicxVU7bsMwDH2Oh6I/tEUQdOhQGELRoUMROICHDj5HzpBRc8/jc3T3OXSLGpVsy3ZokVaSoUIIKoLBz3vUE+5g16pMD0hxhVs8YI1nvOAVCu/4wCewzjaZyjfqzVrmvT3b0rPe62TfVFrrpNa62Xm/Kn9/6Fnn08M3XbCVyHXhKVQBc5bUNGez485m1cDmD9cyILMllttz3SUY11FwROAe7JDzTJecD3Yq9uqraY3sO2710LL7P7Z6RkxrNOZkToAbEb0ZLwUzwVOOjJtaQ3CqAjgB94vc5bY3gSn25jBsnXR3FhHPAxOrehbNOK8mmsVAPM/o9AKQeI8RKBb4QhnGsuiN7iVcjSXZGCdOpv05FMddNL7/20FN65500HcX3cG56i/Mdlj9GV+5j4M6dC1UJmq/N17zj7QkGgcpp2OOYsTn7/hK9q5/4QWMenXcS5P1e6JoDlqXZCb3p6uD12Mzvc5jvMv0UJqlyNdsYZou12zm9ipBs2ltLel08ob6/gCT7nEmAAAAeJx1jzEKwjAUQF+1KqK4KOqYSURoaS/g4uQmDk4uHYIIsYXWXsBDeA6P4yk8g1/9oBVNlpeXl4QAXc54PIYnjHKNlqxeXGdEX9lnwEy5QYe5clOKpZSe3xYzZqtco8dRuU7ISdlnykW5wZCrcpMJt5WzaXkwC+tcsba70iX5Sz1NoMrEYfRZGvUbmxf7LH1vV06xwmFJKTlgWAg7mQVroZ1YR0K1ejfBV2WI5U/R3zvNV7+RVS5+Tyb1r9N/37oDgPdKkXicfcOJDUAwAADACzN0g9IWCdX49l+MCVxyOv/CtxcNRklWTGaL1abaNYfT5fa8QMADiwA=) format("woff")}
+#main .section-head h2, #main .pnp-title {
+  font:400 min(4.94vw,3.07rem)/1.1 "Plenum Cells",var(--mono);
+  text-transform:uppercase;letter-spacing:normal;white-space:nowrap;
+}
+#main .pnp-title {font-size:clamp(1.45rem,2.3vw,2.55rem);flex:none}
+#main .pnp-title i {font:inherit}
+#main .problem-link {
+  min-height:var(--strip);height:auto;padding:0;border:0;outline:0;
+  background:none;box-shadow:none;-webkit-tap-highlight-color:transparent;
+}
+#main .problem-link:focus-visible .pnp-deck {
+  text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.28em;
+}
+@media(max-width:48rem){
+  #main .section-head {gap:.55rem}
+  #main .section-head h2 {font-size:min(4.67vw,2.3rem)}
+  #main .problem-link {min-height:3.5rem;overflow:visible}
+  #main .pnp-title {font-size:4.12vw}
+  #main .pnp-deck {font-size:min(2.89vw,1rem);white-space:nowrap}
+  #main .recent {padding-top:3.25rem}
+}
+@supports not (color:light-dark(black,white)){
+  :root {--ink:#f5f5f0;--paper:#000;--secondary:#c6c8c3;--muted:#a1a39f;--wash:#080908}
+  :root[data-theme=light] {--ink:#111211;--paper:#f7f7f3;--secondary:#393d38;--muted:#5f625d;--wash:#efefea}
+}
+#main canvas.no-graphic {display:none}

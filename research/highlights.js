@@ -1,8 +1,8 @@
-import {screen,layer} from './character-screen.js';
-import { engrave, pigments } from './plates.js';
 (() => {
   'use strict';
 
+  // The paper list and its timer do not require a graphics context.
+  let screen,layer,engrave,pigments={},artUnavailable=false;
   const selected = document.querySelector('.recent');
   const findings = document.querySelector('#findings');
   const articles = [...findings.querySelectorAll('[data-finding]')];
@@ -87,9 +87,21 @@ import { engrave, pigments } from './plates.js';
       if(previous>=0)examples.push(...examples.splice(0,previous+1));
     }catch{}
   }
-  const drawStory=deck(examples);
+  const paperStory=deck(examples);
+  // The three diagrams and the featured papers are part of the HTML.
+  // They remain usable even if the full catalogue cannot be reached.
+  let nextExample=0;
+  function drawStory(avoid,initial){
+    if(papers.size>chosen.length)return paperStory(avoid,initial);
+    for(let i=0;i<examples.length;i++){
+      const id=examples[nextExample++%examples.length];
+      if(!avoid.has(id))return {id,href:'paper-'+id+'.html'};
+    }
+    return null;
+  }
   function setArt(host,p) {
     host.dataset.illustration=p.id;
+    if(artUnavailable)host.querySelector('canvas').classList.toggle('no-graphic',!images[p.id]);
     host.style.setProperty('--tint','var(--'+(pigments[p.id]||'ice')+')');
     host.querySelector('canvas').setAttribute('aria-hidden','true');
   }
@@ -167,12 +179,19 @@ import { engrave, pigments } from './plates.js';
     gallery.style.setProperty('--story-block',tallest(gallery,gallery.clientWidth,briefs)+'px');
   }
   async function loadPapers() {
-    const response=await fetch('papers.html',{credentials:'same-origin'});
-    if(!response.ok)throw Error('Catalogue '+response.status);
-    const page=new DOMParser().parseFromString(await response.text(),'text/html');
-    const records=page.querySelectorAll('.records .record');
-    if(!records.length)throw Error('No published records');
-    for(const el of records)read(el,el.id.replace(/^paper-/,''),false);
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),7000);
+    try {
+      const response=await fetch('papers.html',{credentials:'same-origin',signal:controller.signal});
+      if(!response.ok)throw Error('Catalogue '+response.status);
+      const page=new DOMParser().parseFromString(await response.text(),'text/html');
+      const records=page.querySelectorAll('.records .record');
+      if(!records.length)throw Error('No published records');
+      for(const el of records)read(el,el.id.replace(/^paper-/,''),false);
+    } catch {
+      // A timeout must not turn the two mobile galleries into static cards.
+      for(const id of papers.keys())if(!chosen.includes(id))papers.delete(id);
+    } finally {clearTimeout(timeout)}
     const first=new Set();
     cards.forEach((card,index)=>{
       // A narrow viewport shows one paper. Keep the other two in the queue.
@@ -182,12 +201,12 @@ import { engrave, pigments } from './plates.js';
     });
     showStory(drawStory(first,true));
     selected.dataset.poolSize=papers.size;
+    attachRotations();
     selected.dispatchEvent(new CustomEvent('research-index',{detail:[...papers.values()]}));
     reserve();
     // Recheck the reserved heights if the first pass used a fallback font.
     if(document.fonts.status==="loading")document.fonts.ready.then(()=>{measured="";reserve()});
     new ResizeObserver(reserve).observe(selected.querySelector('.selected-papers'));
-    attachRotations();
   }
   // Custom properties can contain light-dark(), which needs a resolved color on canvas.
   function readColors() {
@@ -366,6 +385,16 @@ import { engrave, pigments } from './plates.js';
   const diagrams = {simplex,bias};
   function paint(canvas) {
     if (!sizes.has(canvas)) return;
+    try { paintFrame(canvas) } catch {
+      // A mobile browser may deny pixel readback. Keep the drawing and
+      // the publication usable even if character shading is unavailable.
+      const item=sizes.get(canvas);
+      if(item.print){fitDirect(canvas);return}
+      sizes.delete(canvas);inside.delete(canvas);
+      canvas.classList.add('no-graphic');
+    }
+  }
+  function paintFrame(canvas) {
     const {ctx,w,h,print} = sizes.get(canvas);
     ctx.clearRect(0,0,w,h);
     ctx.save();
@@ -374,7 +403,8 @@ import { engrave, pigments } from './plates.js';
     if (image) {
       center(ctx,w,h,330,182);
       if(images[image])images[image](ctx,elapsed);
-      else engrave(ctx,image,colors,elapsed);
+      else if(engrave)engrave(ctx,image,colors,elapsed);
+      else {ctx.restore();if(artUnavailable)canvas.classList.add('no-graphic');return}
     } else if (canvas.hasAttribute('data-population')) {
       words(ctx,w,h,Number(canvas.dataset.population),seconds);
     } else {
@@ -384,14 +414,30 @@ import { engrave, pigments } from './plates.js';
     if(print)print(ctx.canvas,w,h,devicePixelRatio||1,document.documentElement.dataset.theme==='light');
   }
   function fit(canvas) {
+    try { initialize(canvas,false) } catch {fitDirect(canvas)}
+  }
+  function fitDirect(canvas) {
+    try { initialize(canvas,true) } catch {
+      sizes.delete(canvas);inside.delete(canvas);
+      canvas.classList.add('no-graphic');
+    }
+  }
+  function initialize(canvas,direct) {
     const {width:w,height:h} = canvas.getBoundingClientRect();
     if (!w || !h) return;
     const ratio = Math.min(devicePixelRatio || 1,2);
-    const art=!!canvas.parentElement.dataset.illustration;
+    const image=canvas.parentElement.dataset.illustration;
+    if(image&&!images[image]&&!engrave){
+      if(artUnavailable)canvas.classList.add('no-graphic');
+      return;
+    }
+    canvas.classList.remove('no-graphic');
+    const art=image&&!direct&&!!layer;
     const source=art?layer():canvas;
     source.width = Math.round(w*ratio);
     source.height = Math.round(h*ratio);
     const ctx = source.getContext('2d');
+    if(!ctx)throw Error('No drawing surface');
     ctx.scale(ratio,ratio);
     sizes.set(canvas,{ctx,w,h,print:art?screen(canvas,'line'):null});
     paint(canvas);
@@ -516,10 +562,10 @@ import { engrave, pigments } from './plates.js';
       // A tapped Replay button stays focused on some phones. Only hold
       // for keyboard focus or active pointer interaction after a tap.
       const focus=document.activeElement;
-      const pointerButton=el===gallery && focus?.matches('button:not(:focus-visible)');
-      return s.pressed || (!pointerButton && el.contains(focus)) ||
+      const keyboard=focus && el.contains(focus) && focus.matches(':focus-visible');
+      return s.pressed || keyboard ||
         (matchMedia('(hover:hover)').matches && !!el.querySelector('a:hover,button:hover')) ||
-        (selection && !selection.isCollapsed && selection.containsNode(el,true));
+        (selection && !selection.isCollapsed && selection.containsNode?.(el,true));
     }
     let timer;
     function active() {return !document.hidden && !document.querySelector("#find-papers[open]") && !reduced.matches}
@@ -530,8 +576,7 @@ import { engrave, pigments } from './plates.js';
         if(!s.visible)continue;
         if(held(el,s)){reset(el,now);continue;}
         if(s.fading && now-s.start>=fade) {
-          swap(el,avoid);
-          reset(el,now);
+          try { swap(el,avoid) } finally { reset(el,now) }
         } else if(!s.fading && now-s.start>=(el===gallery?briefDwell:dwell)) {
           el.classList.add('turning');
           s.start=now;s.fading=true;
@@ -546,10 +591,12 @@ import { engrave, pigments } from './plates.js';
       for(const el of panels)reset(el);
       run();
     }
-    const exposure=new IntersectionObserver(entries=>{
+    function expose(entries){
+      let changed=false;
       for(const {target,isIntersecting} of entries) {
         const s=states.get(target);
         if(isIntersecting===s.visible)continue;
+        changed=true;
         // An independently rotating surface could have picked the same paper
         // while this one was out of frame. Resolve it on entry, before dwelling.
         const live=visibleIds();
@@ -564,13 +611,31 @@ import { engrave, pigments } from './plates.js';
         if(isIntersecting && target===gallery)rememberExample();
         reset(target);
       }
-      run();
-    });
+      if(changed)run();
+    }
+    const exposure=new IntersectionObserver(expose);
+    // Recheck the viewport after page restoration and touch scrolling.
+    // Some mobile engines keep an old intersection after the toolbar moves.
+    let pending=0;
+    function reconcile(){
+      if(pending)return;
+      pending=requestAnimationFrame(()=>{
+        pending=0;
+        expose(panels.map(target=>{
+          const box=target.getBoundingClientRect();
+          return {target,isIntersecting:box.width>0&&box.height>0&&box.bottom>0&&box.top<innerHeight};
+        }));
+      });
+    }
     for(const el of panels) {
       const s={pressed:false,visible:false};
       states.set(el,s);
       exposure.observe(el);
-      el.addEventListener('pointerdown',()=>{s.pressed=true;reset(el)});
+      el.addEventListener('pointerdown',e=>{
+        if(!e.isPrimary)return;
+        s.pressed=true;
+        if(e.target.closest('a,button'))reset(el);
+      });
       el.addEventListener('pointerover',e=>{if(e.target.closest('a,button'))reset(el)});
       el.addEventListener('focusin',()=>reset(el));
       el.addEventListener('click',()=>reset(el));
@@ -578,7 +643,10 @@ import { engrave, pigments } from './plates.js';
     function release() {
       for(const [el,s] of states)if(s.pressed){s.pressed=false;reset(el)}
     }
-    for(const event of ['pointerup','pointercancel','blur'])window.addEventListener(event,release,true);
+    for(const event of ['pointerup','pointercancel','touchend','touchcancel','blur'])window.addEventListener(event,release,{capture:true,passive:true});
+    for(const event of ['scroll','resize','pageshow'])window.addEventListener(event,reconcile,{passive:true});
+    window.addEventListener('pageshow',()=>{release();restart()});
+    reconcile();
     document.addEventListener('visibilitychange',restart);
     document.addEventListener('research-search',restart);
     reduced.addEventListener('change',restart);
@@ -587,4 +655,12 @@ import { engrave, pigments } from './plates.js';
   articles.forEach(a=>a.querySelector('.brief-controls').hidden=false);
   showStory(papers.get(byStory(story))||{id:byStory(story),href:story.querySelector('a').getAttribute('href')});
   loadPapers().catch(error=>console.warn('Showing the original research selection.',error));
+  // Load optional shading separately from navigation and card changes.
+  Promise.all([import('./character-screen.js'),import('./plates.js')]).then(([glyphs,artwork])=>{
+    ({screen,layer}=glyphs);({engrave,pigments}=artwork);
+    art.forEach(canvas=>fit(canvas));wake();
+  }).catch(()=>{
+    artUnavailable=true;
+    art.forEach(fit);
+  });
 })();
