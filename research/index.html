@@ -179,6 +179,107 @@
     #main #findings [data-replay] { display:none; }
     #main #findings .brief-controls:has(button[data-replay]):not(:has(button:not([data-replay]))) { display:none; }
   </style>
+  <style id="two-screen-research">
+    #main { --hero-strip:var(--strip); }
+    #main .institution:has(.form-study) { min-height:max(0px,calc(100svh - var(--mast) - var(--hero-strip))); }
+    #main .problem-link { min-block-size:var(--hero-strip); }
+    #main #research-screen {
+      --screen-gap:clamp(1rem,2.4svh,2rem);
+      box-sizing:border-box; min-block-size:100svh; padding-block:clamp(1rem,2.7svh,2rem);
+      display:flex; flex-direction:column; justify-content:center; gap:var(--screen-gap);
+      scroll-margin-top:0;
+    }
+    #main #research-screen .recent, #main #research-screen #findings {margin:0; padding:0;}
+    #main #research-screen .section-head {padding:0 0 var(--screen-gap);}
+    #main #research-screen .section-head h2 {font-size:clamp(1.45rem,3.45svh,2.6rem);}
+    #main #research-screen .selected-paper p, #main #research-screen .brief-copy p {
+      line-height:1.45;
+    }
+    #main #research-screen #findings .brief-story h3 {
+      display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden;
+      font-size:clamp(1.4rem,2.6svh,2.25rem); line-height:1.1;
+    }
+    #main #research-screen #findings .brief-copy p {
+      display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:5; overflow:hidden; margin:.5rem 0;
+    }
+    #main #research-screen #findings .brief-controls {margin:.35rem 0; gap:.65rem;}
+    #main #research-screen #findings .brief-copy>.text-link {min-height:38px; font-size:.9rem;}
+    #main #research-screen #findings .count-field strong {font-size:clamp(1.55rem,3.5svh,2.8rem);}
+    #main #research-screen #findings figcaption {margin-top:.3rem;}
+    @media(min-width:60.01rem) {
+      #main #research-screen .recent .selected-paper canvas {
+        height:clamp(4.8rem,12.8svh,8rem); aspect-ratio:auto; margin:0 0 .55rem;
+      }
+      #main #research-screen .selected-paper .highlight-meta {font-size:clamp(.72rem,1.29svh,.9rem);min-block-size:2lh;}
+      #main #research-screen .selected-paper h3 {
+        font-size:clamp(1.08rem,2.15svh,1.55rem); line-height:1.15;
+        margin:.3rem 0 .45rem; block-size:3lh; min-block-size:3lh;
+      }
+      #main #research-screen .selected-paper p, #main #research-screen .brief-copy p {
+        font-size:clamp(.8rem,1.65svh,1.06rem);
+      }
+      #main #research-screen .selected-paper p {block-size:7lh;min-block-size:7lh;}
+      #main #research-screen .selected-paper .sample-links {padding-top:.38rem;}
+      #main #research-screen .selected-paper .sample-links .text-link {min-height:36px;padding-block:.15rem;}
+      #main #research-screen #findings .brief-story {grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:5%;}
+      #main #research-screen #findings figure canvas, #main #research-screen #findings .count-field canvas {
+        height:clamp(4.6rem,13.5svh,9rem); aspect-ratio:auto;
+      }
+    }
+    /* Compact laptop displays retain both sections in one viewport. */
+    @media(min-width:60.01rem) and (max-height:780px) {
+      #main #research-screen {--screen-gap:clamp(.8rem,1.8svh,1.25rem);padding-block:1rem;}
+      #main #research-screen .recent .selected-paper canvas {height:clamp(4rem,10svh,6rem);}
+      #main #research-screen .selected-paper p {block-size:5lh;min-block-size:5lh;-webkit-line-clamp:5;}
+      #main #research-screen #findings .brief-copy p {-webkit-line-clamp:4;}
+      #main #research-screen #findings figure canvas, #main #research-screen #findings .count-field canvas {height:clamp(4rem,11svh,7rem);}
+    }
+    @media(max-width:60rem) {
+      #main #research-screen {--screen-gap:clamp(.75rem,2svh,1.3rem);}
+      #main #research-screen .section-head h2 {font-size:clamp(1.1rem,4.67vw,2.15rem);}
+      #main #research-screen .recent .selected-papers {gap:1.25rem;}
+      #main #research-screen .recent .selected-papers>.selected-paper:first-child {
+        display:grid; min-block-size:0; grid-template-columns:minmax(70px,.36fr) minmax(0,1fr);
+        grid-template-rows:auto auto auto auto; column-gap:.7rem; row-gap:.15rem; align-items:start;
+      }
+      #main #research-screen .recent .selected-paper:first-child canvas {
+        grid-column:1;grid-row:1/3;align-self:center; width:100%;height:clamp(3.8rem,12svh,6.6rem);aspect-ratio:auto; margin:0;
+      }
+      #main #research-screen .recent .selected-paper:first-child .highlight-meta {grid-column:2;grid-row:1;font-size:.72rem;min-block-size:2lh;align-content:start;}
+      #main #research-screen .recent .selected-paper:first-child h3 {
+        grid-column:2;grid-row:2;font-size:clamp(1.05rem,4.2vw,1.5rem);line-height:1.15;margin:.2rem 0;
+        display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;block-size:3lh;min-block-size:3lh;
+      }
+      #main #research-screen .recent .selected-paper:first-child p {
+        grid-column:1/-1;grid-row:3;margin:.35rem 0;max-width:none; font-size:clamp(.79rem,3.5vw,1rem);
+        display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;
+        block-size:4lh;
+      }
+      #main #research-screen .recent .selected-paper:first-child .sample-links {grid-column:1/-1;grid-row:4;padding-top:0;margin-top:0;}
+      #main #research-screen .recent .sample-links .text-link {min-height:44px;padding-block:0;}
+      #main #research-screen #findings .brief-story, #main #research-screen #findings .paper-brief {
+        grid-template-columns:minmax(0,1fr) minmax(80px,.55fr); column-gap:.7rem;
+      }
+      #main #research-screen #findings .brief-copy {grid-column:1;grid-row:1;margin:0;min-width:0;}
+      #main #research-screen #findings .brief-story h3 {font-size:clamp(1.1rem,4.5vw,1.7rem);}
+      #main #research-screen #findings .brief-copy p {font-size:clamp(.75rem,3.3vw,1rem);-webkit-line-clamp:5;}
+      #main #research-screen #findings .word-fields, #main #research-screen #findings figure {
+        grid-column:2;grid-row:1;width:100%;margin:0;align-self:center;min-width:0;
+      }
+      #main #research-screen #findings figure canvas, #main #research-screen #findings .count-field canvas {
+        height:clamp(2.8rem,9svh,5rem);aspect-ratio:auto;
+      }
+      #main #research-screen #findings .count-field strong {font-size:clamp(1rem,4vw,1.65rem);}
+      #main #research-screen #findings .count-field span {font-size:.62rem;overflow-wrap:anywhere;}
+      #main #research-screen #findings .brief-controls button {min-height:44px;font-size:.8rem;}
+    }
+    @media(max-width:48rem) {
+      #main {--hero-strip:3.5rem;}
+    }
+    @media(prefers-reduced-motion:reduce) {
+      #main #research-screen {justify-content:start;}
+    }
+  </style>
   <script defer src="../scroll.js"></script>
   <script defer src="../company-nav.js?v=fleet-menu-202"></script>
   <script defer src="journal.js?v=atlas-thumbs-1"></script>
@@ -200,7 +301,7 @@
       <div class="institution-copy">
         <h1 id="institution-title" aria-label="Mathinstinct"><span class="math-cycle" aria-hidden="true">Math</span><span class="instinct-cycle" aria-hidden="true">instinct</span></h1>
         <p class="company-intro">A machine can check a proof. How does it choose which conjecture to pursue?</p>
-        <div class="actions"><span class="format"><span class="feuran-credit"><span>Powered by</span> <a class="feuran-link" href="../feuran.html" aria-label="FEURAN"><svg class="feuran-pixel-word" viewBox="0 0 35 7" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM0 1h1v1h-1zM0 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM6 1h1v1h-1zM6 2h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM12 0h1v1h-1zM16 0h1v1h-1zM12 1h1v1h-1zM16 1h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM12 3h1v1h-1zM16 3h1v1h-1zM12 4h1v1h-1zM16 4h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM18 5h1v1h-1zM21 5h1v1h-1zM18 6h1v1h-1zM22 6h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM24 1h1v1h-1zM28 1h1v1h-1zM24 2h1v1h-1zM28 2h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM28 3h1v1h-1zM24 4h1v1h-1zM28 4h1v1h-1zM24 5h1v1h-1zM28 5h1v1h-1zM24 6h1v1h-1zM28 6h1v1h-1zM30 0h1v1h-1zM34 0h1v1h-1zM30 1h1v1h-1zM31 1h1v1h-1zM34 1h1v1h-1zM30 2h1v1h-1zM31 2h1v1h-1zM34 2h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM34 3h1v1h-1zM30 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM30 5h1v1h-1zM33 5h1v1h-1zM34 5h1v1h-1zM30 6h1v1h-1zM34 6h1v1h-1z" fill="currentColor"/></svg></a></span></span><a class="research-explore" href="#research-next" aria-label="Explore research; scroll to next section">Explore <svg class="feuran-down-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.75v10.5m-4-4 4 4 4-4"/></svg></a></div>
+        <div class="actions"><span class="format"><span class="feuran-credit"><span>Powered by</span> <a class="feuran-link" href="../feuran.html" aria-label="FEURAN"><svg class="feuran-pixel-word" viewBox="0 0 35 7" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM0 1h1v1h-1zM0 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM6 1h1v1h-1zM6 2h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM12 0h1v1h-1zM16 0h1v1h-1zM12 1h1v1h-1zM16 1h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM12 3h1v1h-1zM16 3h1v1h-1zM12 4h1v1h-1zM16 4h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM18 5h1v1h-1zM21 5h1v1h-1zM18 6h1v1h-1zM22 6h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM24 1h1v1h-1zM28 1h1v1h-1zM24 2h1v1h-1zM28 2h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM28 3h1v1h-1zM24 4h1v1h-1zM28 4h1v1h-1zM24 5h1v1h-1zM28 5h1v1h-1zM24 6h1v1h-1zM28 6h1v1h-1zM30 0h1v1h-1zM34 0h1v1h-1zM30 1h1v1h-1zM31 1h1v1h-1zM34 1h1v1h-1zM30 2h1v1h-1zM31 2h1v1h-1zM34 2h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM34 3h1v1h-1zM30 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM30 5h1v1h-1zM33 5h1v1h-1zM34 5h1v1h-1zM30 6h1v1h-1zM34 6h1v1h-1z" fill="currentColor"/></svg></a></span></span><a class="research-explore" href="#research-screen" aria-label="Explore research; scroll to next section">Explore <svg class="feuran-down-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.75v10.5m-4-4 4 4 4-4"/></svg></a></div>
       </div>
       <div class="form-study">
     <a class="math-form" data-character-study data-form="hopf" href="hopf.html" aria-label="Learn about Hopf fibration"><noscript><img class="form-still" src="forms/hopf-dark.webp" width="1080" height="900" alt=""></noscript><canvas aria-hidden="true" hidden></canvas></a>
@@ -213,6 +314,7 @@
       <canvas class="branching" aria-hidden="true"></canvas>
       <span class="pnp-hint"><span>Open problem</span><svg class="turn-arrow" aria-hidden="true" viewBox="0 0 26 18" width="26" height="18" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M0 9h24m-8-8 8 8-8 8"/></svg></span>
     </a>
+    <div id="research-screen" class="research-screen" aria-label="Research and findings">
     <section class="recent" aria-labelledby="recent-title">
       <div class="section-head">
         <h2 id="recent-title">Selected research</h2>
@@ -295,6 +397,7 @@
       </div>
       <script type="module" src="highlights.js?v=curated-six-1"></script>
     </section>
+    </div>
     <a class="legacy-link" id="recent-papers" href="papers.html#recent-papers">Full publication catalogue</a>
   </main>
 
