@@ -2,6 +2,124 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "two-readers-on-short-paths",
+      "title": "Two Readers on Short Paths",
+      "area": "Research",
+      "kind": "Paper",
+      "url": "paper-two-readers-on-short-paths.html",
+      "summary": "Two readers must agree on a record they see differently. Even when every answer is forced and every prefix component is a short path, no algorithm can decide whether a fixed amount of memory suffices. The constructed examples require either constant or logarithmic memory.",
+      "artifacts": [
+        {
+          "url": "papers/two-readers-on-short-paths.pdf",
+          "role": "publication",
+          "bytes": 474633,
+          "sha256": "b951b19b0eb82709f1c059bf1fbda9e497b88f21b1a7baf38fd0f0fd2bdd80d8"
+        },
+        {
+          "url": "proofs/two-readers-on-short-paths/Last.lean",
+          "role": "supplementary-file",
+          "bytes": 3498,
+          "sha256": "bdb71e6d0b993f2760ab751ea3bc7d606eda0c62d5cf13f663fd523a65e92dd6"
+        },
+        {
+          "url": "proofs/two-readers-on-short-paths/ScanStep.lean",
+          "role": "supplementary-file",
+          "bytes": 4335,
+          "sha256": "6ed8a8e7ed70c529808b6687b3f9e5405d0bf08038498ff0a44de13f3d5ab869"
+        },
+        {
+          "url": "proofs/two-readers-on-short-paths/Display.lean",
+          "role": "supplementary-file",
+          "bytes": 5191,
+          "sha256": "e2f5ef9f80ce520732e2b817e25ac8674d671479750b61c67137f90e1160a099"
+        },
+        {
+          "url": "proofs/two-readers-on-short-paths/Wire.lean",
+          "role": "supplementary-file",
+          "bytes": 5748,
+          "sha256": "dc75451605c0340b6291105fa7f037deab865f41df78ff1d029f66d39cb4ef43"
+        },
+        {
+          "url": "proofs/two-readers-on-short-paths/Window.lean",
+          "role": "supplementary-file",
+          "bytes": 3254,
+          "sha256": "161fc2cc396389998ea852ac8790234bb264b0905eee8f98797a4482c695c810"
+        },
+        {
+          "url": "proofs/two-readers-on-short-paths/Reader.lean",
+          "role": "supplementary-file",
+          "bytes": 4791,
+          "sha256": "fc411e2130eb83a8e0a8ac316e01f701b45b432091ac97e04139c677cf0a4401"
+        },
+        {
+          "url": "proofs/two-readers-on-short-paths/Bounds.lean",
+          "role": "supplementary-file",
+          "bytes": 5192,
+          "sha256": "8af40a62faf3e1cfc6e15114d7e1e759b21a62854e111f751f42459332497088"
+        },
+        {
+          "url": "proofs/two-readers-on-short-paths/Tableau.lean",
+          "role": "supplementary-file",
+          "bytes": 5337,
+          "sha256": "db205124d0935e10cc2b82bb1aa3b68eb791ddf33592109dfdf85501a32919cd"
+        },
+        {
+          "url": "proofs/two-readers-on-short-paths/Obstruction.lean",
+          "role": "supplementary-file",
+          "bytes": 4615,
+          "sha256": "bf07ec631915bfc860a0bf71b29dabf1fc0bee983feda6a7533989308188412e"
+        },
+        {
+          "url": "proofs/two-readers-on-short-paths/Reflect.lean",
+          "role": "supplementary-file",
+          "bytes": 3315,
+          "sha256": "ac0e321615ffd8e57684742f0877d61e64b67e0edd2b5fba503a7fdb499ff1c8"
+        },
+        {
+          "url": "proofs/two-readers-on-short-paths/Fold.lean",
+          "role": "supplementary-file",
+          "bytes": 3796,
+          "sha256": "2604c7b84bbe060c997e4a71b727cf1e2405f657df9ce3deae7b334bf0b78632"
+        },
+        {
+          "url": "proofs/two-readers-on-short-paths/Test.lean",
+          "role": "supplementary-file",
+          "bytes": 5869,
+          "sha256": "a747faf25677e7335a89b9242f94c54b87c9648456a18ec21822106ccf56b132"
+        },
+        {
+          "url": "proofs/two-readers-on-short-paths/Limit.lean",
+          "role": "supplementary-file",
+          "bytes": 3517,
+          "sha256": "447c8a67978f144d7c4485d7077e74678fe9a15c98b941be89904e271b8ab142"
+        },
+        {
+          "url": "proofs/two-readers-on-short-paths/Cycle.lean",
+          "role": "supplementary-file",
+          "bytes": 3313,
+          "sha256": "b9d80989c501f750546c1da84ac7fbb13d1ccc0904649910b45569e7c89a2ebf"
+        },
+        {
+          "url": "proofs/two-readers-on-short-paths/Pulse.lean",
+          "role": "supplementary-file",
+          "bytes": 11519,
+          "sha256": "b9e2486a31c1848540ad7da0e1970715d7f657ace9ec057290a58fed91cd0d94"
+        },
+        {
+          "url": "proofs/two-readers-on-short-paths/manuscript.html",
+          "role": "supplementary-file",
+          "bytes": 53158,
+          "sha256": "c47ccffebda00404eeea5521cc5dd8ba490d376b4b2a446e65e86950a084a26c"
+        },
+        {
+          "url": "proofs/two-readers-on-short-paths/proof.zip",
+          "role": "supplementary-file",
+          "bytes": 32163,
+          "sha256": "1d2ca5fec28e05ed1b4c49fc255fb78664de7e63ef9e4f7069cbe6386624170b"
+        }
+      ]
+    },
+    {
       "id": "halfway-conjecture",
       "title": "The Halfway Conjecture",
       "area": "Research",

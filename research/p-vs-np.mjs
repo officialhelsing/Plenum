@@ -122,6 +122,24 @@ function monographSeries() {
           </a>
         </li>
       </ol>
+      <h3 class="saga-heading saga-next">The Cost of Exact Recovery</h3>
+      <p class="series-about">Which moves help a machine recover the hidden coefficients? For one explicit table, almost every seed in the experiment forces each successful pair of programs to make exponentially many moves that carry new signals. The clock allows far more moves. Common-Miss remains open.</p>
+      <ol class="volumes recovery-volumes">
+        <li>
+          <a class="volume" href="monographs/cost-of-exact-recovery-i.pdf" target="_blank" rel="noopener" aria-label="The Cost of Exact Recovery, Volume I. Movement Before the First Independent Outputs. Read PDF, 11 pages, opens in a new tab.">
+            <div class="book" aria-hidden="true">
+              <div class="imprint">Plenum <i>Research</i></div>
+              <div class="numeral">I</div>
+              <img class="cover-figure" src="monographs/figures/recovery-i.svg" width="400" height="320" alt="">
+              <div class="series-name">The Cost of<br>Exact Recovery</div>
+            </div>
+            <div class="volume-text">
+              <h3>Movement Before the First Independent Outputs</h3>
+              <div class="volume-meta"><span>Vol. I &nbsp;·&nbsp; 11 pages</span><span class="read-volume">Read PDF <span aria-hidden="true">→</span></span></div>
+            </div>
+          </a>
+        </li>
+      </ol>
     </section>`;
 }
 

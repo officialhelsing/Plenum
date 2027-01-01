@@ -745,5 +745,34 @@
       "proof.zip"
     ],
     "issueTimeZone": "UTC"
+  },
+  {
+    "id": "two-readers-on-short-paths",
+    "title": "Two Readers on Short Paths",
+    "published": "2027-01-01T12:05:15Z",
+    "issueTimeZone": "UTC",
+    "pdf": "papers/two-readers-on-short-paths.pdf",
+    "pages": 12,
+    "result": "Two readers must agree on a record they see differently. Even when every answer is forced and every prefix component is a short path, no algorithm can decide whether a fixed amount of memory suffices. The constructed examples require either constant or logarithmic memory.",
+    "evidence": "Lean checks the path construction, distance and memory bounds in the formal model, and a finite-reader criterion under explicit regularity hypotheses. The paper gives the automata construction, machine reduction and exact-length argument in writing.",
+    "files": [
+      "Last.lean",
+      "ScanStep.lean",
+      "Display.lean",
+      "Wire.lean",
+      "Window.lean",
+      "Reader.lean",
+      "Bounds.lean",
+      "Tableau.lean",
+      "Obstruction.lean",
+      "Reflect.lean",
+      "Fold.lean",
+      "Test.lean",
+      "Limit.lean",
+      "Cycle.lean",
+      "Pulse.lean",
+      "manuscript.html",
+      "proof.zip"
+    ]
   }
 ]

@@ -1,0 +1,291 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="author" content="Plenum Research"><title>Two Readers on Short Paths</title><style>@page {size:letter; margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:white;color:#18191a}
+body{font-family:"Palatino Linotype",Palatino,"Book Antiqua","Cambria Math",serif;font-size:11.1pt;line-height:1.39}
+.sheet{height:11in;width:8.5in;position:relative;break-after:page;padding:.88in .98in .84in}
+.sheet:last-child{break-after:auto}
+main{position:relative}
+header{position:absolute;top:.44in;left:.98in;right:.98in;padding-bottom:5pt;border-bottom:.5pt solid #9b9b9b;display:flex;justify-content:space-between;letter-spacing:.045em;font-size:8.6pt}
+header > span:first-child{font-variant:normal}
+header > span:last-child{font-style:italic;letter-spacing:.015em}
+footer{position:absolute;bottom:.40in;left:0;right:0;text-align:center;font-size:10pt}
+.front{text-align:center;margin:9pt 0 23pt}
+h1{font-weight:normal;font-size:25.8pt;line-height:1.12;letter-spacing:-.022em;max-width:5.9in;margin:0 auto 15pt}
+.authors{font-size:12pt;font-variant:normal;letter-spacing:.06em}
+.date{margin-top:3pt;font-size:9.7pt}
+.abstract{font-size:10.15pt;line-height:1.39;margin:0 .22in 9pt;text-align:left}
+.meta{margin:1pt .22in;font-size:8.8pt;line-height:1.34}
+h2{font-size:16.2pt;font-weight:normal;line-height:1.17;letter-spacing:-.02em;margin:0 0 10pt}
+.meta+h2{margin-top:19pt}
+h3{font-size:11.3pt;margin:13pt 0 4pt}
+p{margin:0 0 6.5pt;text-align:left;hyphens:manual}
+math{font-family:"Cambria Math",math;font-size:1.04em}
+.theorem{margin-top:7pt;font-style:italic}
+.theorem b{font-style:normal}
+.equation{position:relative;margin:8pt 0 10pt;min-height:14pt;text-align:center}
+.equation math{font-size:13pt;padding-right:12pt}
+.equation span{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:10pt}
+.qed{font-family:"Cambria Math";white-space:nowrap}
+figure{margin:9pt 0 11pt}
+figcaption{font-size:9.4pt;line-height:1.35;margin:0 0 6pt;text-align:left}
+table{font-size:10pt;width:100%;border-collapse:collapse;line-height:1.25;border-top:1pt solid black;border-bottom:1pt solid black;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:2.6pt 5pt;white-space:nowrap}
+thead{border-bottom:.6pt solid #555}
+.usage td:first-child,.usage th:first-child{text-align:left}
+.usage tr:last-child td{border-top:.5pt solid #888;font-weight:bold}
+.usage td.indent{padding-left:16pt}
+code,pre{font-family:Consolas,"Courier New",monospace;font-size:.88em}
+pre{font-size:9.3pt;margin:8pt 0 10pt 13pt;line-height:1.3}
+.ref{font-size:9.3pt;line-height:1.32;margin:0 0 5.5pt;padding-left:18pt;text-indent:-18pt;text-align:left}
+.ref a{color:inherit;text-decoration:none}
+
+.institution{font-family:"Cambria Math",serif;letter-spacing:normal;font-style:normal}/* The reference journal prescribes the type and measure. Margin boxes carry
+   the same running heads across prose that flows over multiple pages. */
+@page {
+  size: letter;
+  margin: .88in .98in .84in;
+  @top-left {
+    content: "ℙlenum ℝesearch"; width: 50%; font: 8.6pt "Cambria Math";
+    vertical-align: bottom; margin-bottom: .26in; padding-bottom: 5pt;
+    border-bottom: .5pt solid #9b9b9b;
+  }
+  @top-right {
+    content: "Root-orbit precision"; width: 50%; text-align: right;
+    font: italic 8.6pt "Palatino Linotype"; letter-spacing: .015em;
+    vertical-align: bottom; margin-bottom: .26in; padding-bottom: 5pt;
+    border-bottom: .5pt solid #9b9b9b;
+  }
+  @bottom-center {
+    content: counter(page); vertical-align: bottom; margin-bottom: .40in;
+    font: 10pt "Palatino Linotype";
+  }
+}
+@page :first { @top-left { content: none; } @top-right { content: none; } }
+@page witness { @top-right { content: "Extremal certificates"; } }
+@page atlas { @top-right { content: "Certificate atlas"; } }
+p { orphans: 3; widows: 3; }
+h2,h3 { break-after: avoid; }
+a { color: inherit; text-decoration: none; }
+figure,.display,.statement,.biblist li,.specimen { break-inside: avoid; }
+svg { display: block; margin: auto; max-width: 100%; }
+svg path,svg line,svg circle { stroke: #444; }
+svg circle { fill: #fff; }
+.opening { margin: 22pt .22in 0; }
+.opening svg { width: 78%; height: 1.54in; }
+.opening svg path:last-of-type { stroke: #171819; stroke-width: 4.8; }
+.opening svg circle:nth-of-type(-n+2) { fill: #292929; }
+.opening figcaption { margin: 10pt 0 0; }
+.front { margin-top: 9pt; }
+.abstract p { font-size: inherit; line-height: inherit; }
+nav,main,.back,.witness,.atlas { break-before: page; }
+.toc a { display: grid; grid-template-columns: 22pt 1fr 26pt; gap: 5pt; padding: 4pt 0; }
+.toc .pg { text-align: right; font-variant-numeric: tabular-nums; }
+.sectionhead { margin: 15pt 0 8pt; }
+main h2:first-child { margin-top: 0; }
+.sectionno::after { content: "."; }
+.sectionno,.thmname,.capnum { margin-right: .3em; }
+.statement { margin: 7pt 0; font-style: italic; }
+.thmname,.capnum { font-style: normal; font-weight: bold; }
+.display { display: flex; align-items: center; justify-content: center; position: relative;
+           padding: 0 20pt; margin: 8pt 0 10pt; min-height: 16pt; }
+.display math { font-size: 13pt; }
+.eqno { position: absolute; right: 0; font-size: 10pt; }
+.command,.canonical,.word { font-family: Consolas,monospace; }
+.command { margin: 3pt 0 5pt 13pt; font-size: 9.3pt; }
+sup,sub { line-height: 0; }
+.blocktable figcaption,.witness figcaption { margin: 5pt 0 0; }
+.combination { display: grid; grid-template-columns: 1.1fr 1.8fr; align-items: center; gap: 12pt; }
+th:first-child,td:first-child { text-align: left; }
+.eyebrow,.range,.guide,.orderindex { font-size: 9.4pt; }
+.eyebrow { margin-bottom: 5pt; }
+.biblist { list-style: none; padding: 0; }
+.biblist li { display: grid; grid-template-columns: 19pt 1fr; margin-bottom: 6pt;
+              font-size: 9.4pt; line-height: 1.35; }
+.witness { page: witness; }
+.witness figure { margin: 9pt 0; }
+.witness figure svg { width: 100%; height: 1.48in; }
+.witness table { font-size: 9pt; }
+.witness .rowset { margin-bottom: 0; }
+.atlas { page: atlas; }
+.atlastop { display: flex; align-items: baseline; justify-content: space-between; }
+.atlastop h2 { margin-bottom: 5pt; }
+.guide,.orderindex { margin: 3pt 0; }
+.orderindex a { text-decoration: underline; }
+.specimen { display: grid; grid-template-columns: 37% 1fr; align-items: center; gap: 16pt;
+            min-height: 1.50in; border-top: .4pt solid #aaa; padding: 6pt 0; }
+.specimen figure { margin: 0; text-align: center; }
+.specimen svg { width: 100%; height: .96in; }
+.specimen .word { display: block; font-size: 7.5pt; }
+.identity { font-size: 11pt; font-weight: bold; }
+.identity span { font-size: 9.2pt; font-weight: normal; margin-left: 6pt; }
+.specdata { display: grid; grid-template-columns: 57pt 1fr; gap: 2pt 4pt; margin-top: 4pt;
+            font-size: 9.3pt; line-height: 1.34; }
+.mathsmall { font-family: "Cambria Math",serif; }
+/* Shared print design. The running imprint and folios occupy the PDF page margins. */
+@page {
+  size:letter; margin: .82in .85in .78in;
+  @top-left {content:"ℙlenum ℝesearch"; font:9.2pt "Cambria Math"; margin-bottom:.23in; padding-bottom:4pt; border-color:#a4ada7;}
+  @top-right {content:"Two Readers on Short Paths"; font:italic 8.8pt "Palatino Linotype"; margin-bottom:.23in; padding-bottom:4pt; border-color:#a4ada7;}
+  @bottom-left {content:"Contents"; font:8.5pt Arial; vertical-align:bottom; margin-bottom:.36in; color:#315449; }
+  @bottom-center {content:counter(page); margin-bottom:.36in; font:9.5pt "Palatino Linotype";}
+}
+@page :first {
+  @top-left {content:none;} @top-right {content:none;} @bottom-left {content:none;}
+}
+@page witness { @top-right {content:"Extremal certificates";} }
+@page atlas { @top-right {content:"Certificate atlas";} }
+@page contents { @bottom-left {content:none;} }
+:root {--green:#294b41; --ink:#151b18; --line:#a5b1aa;}
+body {color:var(--ink); font:11pt/1.39 "Palatino Linotype","Cambria Math",serif;}
+.mast {border-bottom:1pt solid var(--ink); padding-bottom:9pt; display:flex; justify-content:space-between; align-items:center;}
+.signature {display:flex; align-items:center; gap:6pt; font:16.5pt Arial; letter-spacing:-.065em;}
+.signature i {font:italic 16.5pt "Palatino Linotype"; letter-spacing:-.055em;}
+.signature svg {width:22pt; height:22pt; margin:0;}
+.signature svg path {stroke:currentColor;}
+.issue {text-align:right; min-block-size:2.8em; align-content:center; font:8.5pt/1.4 Arial; color:#44554d;}
+h1 {max-width:100%; margin:18pt 0 16pt; text-align:left; font:normal 31.5pt/1.045 "Palatino Linotype"; letter-spacing:-.043em; text-wrap:balance;}
+.long h1 {font-size:40pt; margin:27pt 0 9pt;}
+.deck {font:italic 13pt/1.37 "Palatino Linotype"; max-width:75%; margin:0 0 20pt; color:#45564d;}
+.lead-block {display:grid; grid-template-columns:54pt 1fr; gap:7pt; margin:6pt 0 9pt; align-items:start;}
+.label,.group-label {font:600 8.1pt/1.35 Arial; color:var(--green); letter-spacing:.05em;}
+.lead-block .label {margin-top:1.8pt;}
+.abstract {margin:0; font:10.45pt/1.39 "Palatino Linotype";}
+.abstract p:last-child {margin-bottom:0;}
+.meta,.keywords {margin:2pt 0 0 61pt; font:8.45pt/1.35 "Palatino Linotype"; color:#36483e;}
+.cover-plate {margin:20pt 0 0; border-top:.5pt solid var(--line); border-bottom:.5pt solid var(--line); padding:14pt 0 10pt;}
+.cover-plate figure {margin:0;}
+.cover-plate svg {max-width:88%; height:1.55in;}
+.cover-plate svg path:last-of-type {stroke:var(--green);stroke-width:4.6;}
+.cover-plate svg circle:nth-of-type(-n+2) {fill:var(--green);}
+.cover-plate figcaption {font:9pt/1.4 "Palatino Linotype"; margin:7pt 0 0;}
+.front-note {display:flex; justify-content:space-between; font:8.5pt Arial; margin-top:8pt; color:var(--green);}
+.front-note a,.orderindex a,.atlas-nav a {text-decoration:underline; text-underline-offset:2pt;}
+.short nav,.short main {break-before:auto;}
+.brief {margin:10pt 0 11pt; padding:6pt 0; display:grid; grid-template-columns:54pt 1fr; gap:7pt; border-block:.5pt solid var(--line); break-inside:avoid;}
+.mini {display:grid; grid-template-columns:1fr 1fr; gap:3pt 13pt;}
+.mini a {display:grid; grid-template-columns:9pt 1fr 18pt; gap:2pt; font:8pt/1.27 Arial;}
+.mini .pg::before {content:"p. ";}
+.full {page:contents;}
+.num,.pg {color:var(--green); font-variant-numeric:tabular-nums;}
+.pg {text-align:right;}
+.full h2 {font:normal 31pt/1.05 "Palatino Linotype"; letter-spacing:-.035em; margin:5pt 0 25pt;}
+.group-label {margin:15pt 0 2pt; padding-bottom:5pt; border-bottom:.8pt solid var(--green);}
+.toc a {grid-template-columns:19pt 1fr 25pt; font:11.1pt/1.18 "Palatino Linotype"; padding:5.3pt 0; border-bottom:.3pt solid #d4dcd6;}
+.toc .num,.toc .pg {font:8.4pt/1.4 Arial;}
+.atlas-nav {margin-top:16pt; display:flex; align-items:baseline; justify-content:space-between; font:9pt Arial;}
+.atlas-nav a {display:inline-block; padding:0 5pt;}
+h2 {font:normal 17pt/1.17 "Palatino Linotype"; letter-spacing:-.025em; margin:13pt 0 6pt;}
+h3 {font:600 11pt/1.25 "Palatino Linotype"; margin:10pt 0 4pt;}
+.sectionno {font:9.5pt Arial; color:var(--green); margin-right:6pt; vertical-align:.16em;}
+.sectionno::after {content:"";}
+main h2:first-child {margin-top:0;}
+.statement,.theorem {border-left:1.6pt solid var(--green); margin:8pt 0; padding:3pt 0 3pt 9pt; font-style:italic; break-inside:avoid;}
+.thmname,.theorem b {font-style:normal; color:var(--green);}
+.atlastop h2,.witness h2 {margin:0 0 5pt;}
+.atlastop {margin-bottom:4pt;}
+.atlastop .range,.eyebrow {font:8.5pt Arial; color:var(--green);}
+.identity {color:var(--green);}
+.specimen .k,.refno {color:#41554b;}
+.specimen svg circle {fill:white; stroke:var(--green);}
+.short .ref,.short figcaption {font-size:9.3pt;}
+.short p {margin-bottom:5.2pt;}
+.source-link {color:var(--green);text-decoration:underline;text-underline-offset:1.5pt;}
+
+.short .abstract p {margin:0}
+.short .eq {text-align:center; break-inside:avoid}
+.short pre {white-space:pre-wrap; overflow-wrap:anywhere}
+figure,.equation,tr {break-inside:avoid}
+.short table {width:100%}
+.short td,.short th {white-space:normal; overflow-wrap:break-word}
+.short .term-table {table-layout:fixed;break-inside:avoid}
+.short .term-table td,.short .term-table th {text-align:left; vertical-align:top}
+.short .extra-links {font:8.5pt/1.5 Arial; color:#315449}
+.short .extra-links a {text-decoration:underline}
+.volume-part {break-before:page}
+.volume-part h1 {font-size:30pt}
+.short .part-opening {display:block; text-decoration:none; color:inherit}
+.short .witness,.short .atlas {break-before:page}
+.short .mini a {break-inside:avoid}
+.short .full {break-before:page;break-after:page}
+.short .cover-plate {max-width:100%}
+
+.short main h2 {break-before:page;margin:0 0 13pt;font-size:20pt;line-height:1.15;color:#17251f}
+.short main h3 {margin:13pt 0 5pt;font-size:12.5pt;color:#294b41}
+.short main {font:11.55pt/1.47 "Palatino Linotype","Cambria Math",serif;color:#151b18}
+.short main p{margin:0 0 8pt;text-align:left;hyphens:none;orphans:2;widows:2}
+.short main .theorem{font:italic 11.4pt/1.39 "Palatino Linotype";padding:4pt 0 4pt 10pt;margin:11pt 0}
+.short main .theorem b{font-style:normal;color:#254c3d}
+.short main .math,.short .abstract .math {font-family:"Cambria Math";font-style:normal;line-height:1.05}
+.short main .eqn{font:12pt/1.55 "Cambria Math";display:grid;grid-template-columns:31pt 1fr 31pt;align-items:center;text-align:center;margin:9pt 0 12pt;break-inside:avoid}
+.eqn .eno{font:9pt Arial;color:#294b41;text-align:right}
+.short .math sup,.short .math sub {position:static;font: .73em "Cambria Math";line-height:0}
+.short .math sup {vertical-align:super}
+.short .math sub {vertical-align:sub}
+.short main code {font:9.4pt Consolas;overflow-wrap:anywhere}
+.short main .cmd{background:#f1f4f1;padding:7pt 9pt;font:9.75pt Consolas;margin:8pt 0}
+.short main .bib {font-size:10pt;line-height:1.29;padding-left:18pt;text-indent:-18pt;margin:0 0 7pt}
+.short main a,.short .meta a{color:#294b41;text-decoration:underline;text-underline-offset:1.5pt}
+.short .deck{max-width:100%;margin:0 0 20pt;font-size:15pt}
+.short .brief {margin-top:25pt;padding:14pt 0}
+.short .brief .mini{gap:8pt 11pt}
+.short .brief .mini a{grid-template-columns:13pt 1fr 25pt;font:9.6pt/1.2 "Palatino Linotype"}
+.short .brief .pg{font-size:8.5pt}
+.short .strap {margin:0 0 12pt 61pt;font:10pt/1.36 "Palatino Linotype";color:#344d42}
+.short .lead-block .abstract {font-size:11.5pt;line-height:1.47}
+.short main table {margin:11pt 0 13pt;width:100%;border-collapse:collapse;border-block:1pt solid #668077;table-layout:fixed}
+.short main td,.short main th{font:10.6pt/1.36 "Palatino Linotype";text-align:left;padding:5pt 7pt;border:0;border-bottom:.4pt solid #becac4;vertical-align:top;color:#151b18}
+.short main th{background:#edf3ef;font:bold 9.1pt/1.38 Arial;color:#294b41}
+.short main .err td:first-child,.short main .err th:first-child{width:70pt}
+.short main .diagram {margin:13pt 0 15pt}
+.short main .diagram svg {width:100%;height:auto;display:block;max-height:130pt}
+.short main .diagram .caption {color:#324b41;text-align:left;margin-top:6pt; font:9.8pt/1.34 "Palatino Linotype"}
+.short main .fine {font:9.6pt/1.35 "Palatino Linotype";color:#42574c}
+
+
+.short main h3 {margin:11pt 0 5pt}
+.short main .theorem {font-style:normal;line-height:1.42}
+.short main .math{white-space:normal}
+.short main .limits td,.short main .limits th {width:33.33%}
+.short main .diagram{margin:11pt auto}
+.short main .eqn {font-size:11.7pt}
+.short .brief .mini a{font-size:9.6pt}
+
+.short main .eqn {line-height:1.45; margin:8pt 0 10pt}
+.short main .eqn .math {line-height:1.4}
+.short main .theorem {margin:10pt 0}
+.short main .math {font-size:0.985em}
+.short main {font-size:11.8pt;line-height:1.48}
+.short main .eqn .math {white-space:pre-wrap}
+.short main .theorem {font-size:11.65pt;line-height:1.45}
+.short main .bib {font-size:10.35pt;line-height:1.28}
+.short main .math sup,.short main .math sub {font-size:.77em}
+.short main .math sup sup,.short main .math sup sub {font-size:.84em}
+
+
+.short main .states td:first-child,.short main .states th:first-child{width:50pt}
+.short main .states td:last-child,.short main .states th:last-child{width:90pt}
+.short main table.states td:last-child {font-family:"Cambria Math"}
+.short main .diagram .caption {line-height:1.36}
+.short .brief .mini a{font-size:9.35pt}
+.short main .eqn .math{white-space:normal}
+
+.short main .eqn .math {white-space: pre-wrap}
+
+.short main h2:not(#section-1){break-before:auto;break-after:avoid;margin-top:20pt}
+.short main {font-size:11.55pt; line-height:1.47}
+.short main p {orphans:3;widows:3}
+.short main .path {break-inside:avoid}
+.short main .path td,.short main .path th {text-align:center}
+.short main .path td:first-child,.short main .path th:first-child {text-align:left;width:79pt}
+
+@media screen {body.short{max-width:6.8in;margin:32pt auto;padding:0 18pt} .short main h2{margin-top:28pt}}</style></head><body class="short"><div class="mast"><div class="signature"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" role="img" aria-labelledby="title">
+  <title id="title">Plenum knot</title>
+  
+  <g class="loops" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round">
+    <path id="loop" d="M21.47 4.75 A8.9 8.9 0 1 1 16.44 20.21"/>
+    <use href="#loop" transform="rotate(90 18 18)"/>
+    <use href="#loop" transform="rotate(180 18 18)"/>
+    <use href="#loop" transform="rotate(270 18 18)"/>
+  </g>
+</svg>
+<span>Plenum <i>Research</i></span></div><div class="issue">1 January 2027</div></div><h1>Two Readers on Short Paths</h1><div class="deck">When is finite memory enough for agreement?</div><div class="lead-block"><div class="label">Abstract</div><div class="abstract"><p>Two readers see different projections of one record. They must agree, and one prescribed answer in each component fixes every other answer. Even if every graph of extendible prefixes is a union of short paths, there is no algorithm to decide whether two finite automata suffice. We construct presentations in which the largest distance to a positive prescription is exactly twice the longest run of a regular row system. In the instances produced from machines the alternatives are constant memory and logarithmic memory at every sufficiently large length. Both alternatives admit effective readers. The decision concerns a uniform finite state bound.</p></div></div><p class="meta"><b>Keywords</b> &nbsp; Finite automata, consensus games, synchronous relations, space bounds.</p><p class="meta"><b>Subject classification</b> &nbsp; 68Q45, 68Q17, 03D35.</p><nav class="brief" id="contents"><div class="label">Contents</div><div class="mini"><a href="#section-1"><span class="num">1</span><span>Agreement under a promise</span><span class="pg">2</span></a><a href="#section-2"><span class="num">2</span><span>The reduction in one example</span><span class="pg">3</span></a><a href="#section-3"><span class="num">3</span><span>How a word generates a path</span><span class="pg">4</span></a><a href="#section-4"><span class="num">4</span><span>Local rules and a unique pin</span><span class="pg">5</span></a><a href="#section-5"><span class="num">5</span><span>A bound at every unfinished prefix</span><span class="pg">6</span></a><a href="#section-6"><span class="num">6</span><span>From rows to exact distances</span><span class="pg">7</span></a><a href="#section-7"><span class="num">7</span><span>Building readers from a bound</span><span class="pg">8</span></a><a href="#section-8"><span class="num">8</span><span>Why both readers need memory</span><span class="pg">8</span></a><a href="#section-9"><span class="num">9</span><span>A reduction that always meets the promise</span><span class="pg">9</span></a><a href="#section-10"><span class="num">10</span><span>The cost at each exact length</span><span class="pg">10</span></a><a href="#section-11"><span class="num">11</span><span>What the theorem distinguishes</span><span class="pg">11</span></a><a href="#section-12"><span class="num">12</span><span>Earlier work and verification</span><span class="pg">11</span></a></div></nav><main><h2 id="section-1"><span class="sectionno">1</span>Agreement under a promise</h2><p>Two readers receive different views of a record. Neither can see what the other receives. An external rule specifies the answer on a few records, and the readers must agree on every record. If every answer is already forced by the rule, can we decide whether the readers can operate with a fixed amount of memory?</p><p>We study this question under a restriction on how much ambiguity can accumulate. At any point in a scan a local view is compatible with at most two paired prefixes. Following these ambiguities in either direction gives a short path. This remains true even when the completed length is unknown. It would be reasonable to try to compile the rule by storing a bounded neighborhood of each prescribed answer. The difficulty is deciding whether any fixed neighborhood will suffice.</p><h3>Presentations</h3><p>A presentation specifies a synchronous regular language of pairs of equal-length words and two regular subsets of these records, prescribed yes and prescribed no. Synchronous means that one letter from each side is read per step. Each side sees completion. A reader is a deterministic finite automaton on its own alphabet. It commits one bit at completion without advice about length, revision or communication.</p><p>For each <span class="math">t≥0</span> form a bipartite graph. Tag the vertices by side. Each distinct paired prefix of length <span class="math">t</span> with some legal completion gives an edge between its two local strings. Allow all completion lengths simultaneously. For full records use the analogous completed graph. A pin is an edge carrying a prescribed bit. Agreement forces a constant bit on each connected component.</p><div class="theorem"><b>Promise.</b> Every prefix graph is a union of paths. For all integers <span class="math">L≥1</span> with <span class="math">t&lt;2<sup>L</sup></span>, every component has fewer than <span class="math">8L</span> edges. Each completed component contains exactly one pin. Both pin values occur.</div><p>The decision problem asks for a terminating correct answer on every presentation satisfying the promise. The behavior outside the promise is immaterial.</p><div class="theorem"><b>Theorem 1. Finite memory.</b> Existence of a pair of finite readers is complete for semidecidable problems under computable reductions producing promised instances. Every instance in the reduction admits effective readers. In the negative instances each side needs <span class="math">Θ(log N)</span> bits on every sufficiently large exact length <span class="math">N</span>. In the positive instances both sides use constant memory.</div><p>The lower bound even allows knowledge of the length. The upper bound uses one algorithm for all lengths. The memory dichotomy concerns the family constructed here. We make no dichotomy claim for arbitrary presentations.</p><h2 id="section-2"><span class="sectionno">2</span>The reduction in one example</h2><p>A row system consists of a regular set <span class="math">I</span> of initial binary rows and a synchronous regular transition relation <span class="math">E</span> between rows of equal width. A run of <span class="math">n</span> steps consists of <span class="math">n+1</span> rows of a single finite width, beginning in <span class="math">I</span>. Different runs may have different widths. A common bound on run lengths means one integer valid across all widths.</p><p>Our construction places these rows along an agreement path in reverse chronological order. The last edge checks the initial row. Each previous height certifies a transition. Two further strings record independent lamps. If the lamps disagree at some height, the edges at that height disappear. Thus a record near the start of the path can have its answer fixed by an equality test near the other end.</p><p>Take the row chain <span class="math">000→001→010→011</span> and the unreachable loop <span class="math">111→111</span>, with only <span class="math">000</span> initial. The following is the profile for eight edges before deletion. The two vertex numbers are local indices along this path.</p><table class="path"><thead><tr><th>Rank</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead><tbody><tr><td>Address</td><td>0</td><td>1</td><td>7</td><td>2</td><td>6</td><td>3</td><td>5</td><td>4</td></tr><tr><td>Left index</td><td>0</td><td>1</td><td>1</td><td>2</td><td>2</td><td>3</td><td>3</td><td>4</td></tr><tr><td>Right index</td><td>0</td><td>0</td><td>1</td><td>1</td><td>2</td><td>2</td><td>3</td><td>3</td></tr></tbody></table><p>Read the left index as the height. Put the initial row at height four, the next row at three, then the next at two and the last at one. Repeat the last row at zero. With equal comparison lamps and passing auxiliary tests, ranks one through seven survive. Rank zero fails because the final row has no loop. Rank one is six steps from its yes pin. If the lamps disagree at height three, ranks five and six disappear and rank one is forced no instead.</p><p>The example illustrates three issues. The left and right ambiguity relations must pair different neighbors. The tests must remain regular even though the path length grows. The graph of unfinished prefixes must stay short before the row checks have been completed.</p><h2 id="section-3"><span class="sectionno">3</span>How a word generates a path</h2><p>A block is a binary string, possibly empty, followed by a bar. Its lamp is its last bit, zero if empty. Let <span class="math">T</span> replace each bit by its exclusive-or with the preceding original bit, using zero at the start of a block. The inverse uses the preceding recovered bit. Both maps reset at the bar and work on unfinished blocks.</p><p>A raw record begins with <span class="math">d+1≥1</span> groups. A group is a digit A or B, a list of blocks and a semicolon. Interpret A as zero and B as one, low digit first. The groups are followed by an at sign, a list of column blocks, a colon, two comparison blocks and a final dot. The top digit governs all data after the at sign. These marks of punctuation are distinct. Write <span class="math">m=2<sup>d</sup></span> and let <span class="math">a</span> be the address in the range <span class="math">0≤a&lt;2m</span>.</p><h3>Two involutions</h3><p>The map <span class="math">α</span> negates the address modulo <span class="math">2m</span> and leaves all data intact. The map <span class="math">β</span> first negates, then increments the negated address modulo <span class="math">2m</span>. In each group apply <span class="math">T</span> to the data if its <i>negated</i> digit is zero and <span class="math">T<sup>−1</sup></span> if it is one. Apply this same convention to the top data. Punctuation is preserved.</p><p>The left display is the earlier of the raw word and its image under <span class="math">α</span> in transmission order, with A before B. The right display is the even-address member of the raw word and its image under <span class="math">β</span>. The two candidates on the right have opposite first digits. Determine the displays on grammatical records, before testing legality. A displayed representative need not itself pass the legality test.</p><p>These projections are causal finite transductions. Negation copies through the first one and then complements the remaining digits. Before the first differing digit both left choices display the same prefix. On the right the first digit fixes the choice immediately. Finite carry, the direction attached to the current digit and a preceding bit implement the other operations. Partial data blocks do not require a look ahead.</p><h3>A base shared by both views</h3><p>For digit <span class="math">j</span> starting at zero put <span class="math">k=2<sup>j</sup></span>, <span class="math">u=a mod 2k</span> and</p><div class="eqn"><span></span><span><span class="math">h<sub>k</sub>(a)=min(u,2k−u).</span></span><span class="eno">(1)</span></div><p>The data belonging to that digit can be written uniquely as <span class="math">T<sup>h<sub>k</sub>(a)</sup></span> applied to a base list of strings. Take the inverse that many times to recover the base. Use the same rule for the top data. All statements apply to a fixed shape, meaning the positions of punctuation and digits and the lengths of all blocks.</p><p>Negation leaves each height unchanged. Increment after negation increases height by one on the lower half of a period and decreases it by one on the upper half, including wrap. Thus both transformations preserve all the base lists. Their address actions square to the identity, so the entire transformations are involutions. At a nonempty prefix use the number of visible digits. All smaller moduli divide the visible modulus and the relevant data are already governed by visible digits. This proves the same assertion at every cut.</p><h3>The full orbit</h3><p>For each fixed shape and base, the left fibers identify precisely <span class="math">a</span> and <span class="math">−a</span>, and the right fibers identify <span class="math">a</span> and <span class="math">1−a</span>. Equality of both displays determines the raw edge, since the two potential partners differ by one. An equal display on one side forces the same base and shape, so no other orbit can join that vertex.</p><p>List addresses as <span class="math">0,1,−1,2,−2,…,m</span> modulo <span class="math">2m</span>. Rank zero has address zero, odd rank <span class="math">2i−1</span> has address <span class="math">i</span>, and positive even rank <span class="math">2i</span> has address <span class="math">2m−i</span>. The left and right vertex indices are respectively</p><div class="eqn"><span></span><span><span class="math">⌊(s+1)/2⌋ and ⌊s/2⌋  at rank s.</span></span><span class="eno">(2)</span></div><p>The full orbit is a path. Only successive edges meet and the common side alternates. Retaining just the edges that admit completions deletes edges from this path. Several disjoint intervals may remain. At length zero there is just the empty edge.</p><h2 id="section-4"><span class="sectionno">4</span>Local rules and a unique pin</h2><p>A zero digit requires a positive even number of lit blocks in its group. After applying <span class="math">T</span> exactly the second, fourth and subsequent even-numbered originally lit positions must be lit. A one digit imposes no group test. A finite scan stores the old and transformed final bits, parity, whether a light has occurred and a failure flag. The comparison lamps must agree.</p><p>At address <span class="math">m</span> the current column lamps must form a row in <span class="math">I</span>. At every other address call the current column row <span class="math">v</span> and the row obtained after one further application of <span class="math">T</span> to each column <span class="math">u</span>. Require <span class="math">E(u,v)</span>. Reversing these operands would test the wrong computation. At each bar both lamp values are available. The two row recognizers can operate in parallel and the top digit flags select the required test.</p><p>The legal raw words now determine the legal paired language by projection. A finite automaton guesses one raw letter per column and checks the grammar, guards and both display maps. Determinization gives the desired synchronous regular language.</p><h3>The last edge of each surviving interval</h3><p>The terminal rank <span class="math">2m−1</span> has address <span class="math">m</span>. Pin it yes when legal. Pin a legal nonterminal edge no exactly when the <i>next grammatical edge</i> is illegal. At even rank the next edge before deletion is <span class="math">βw</span>, at odd nonterminal rank it is <span class="math">αw</span>. The address flags recognize all three cases. The terminal has last digit one and all earlier digits zero. Odd ranks have addresses from one through <span class="math">m</span>. The other addresses have even rank.</p><p>Run the transformed-word legality tests in parallel and make the choice at completion. The move from the current edge is defined even when its target is illegal. If we tested the target’s legality as a condition for the existence of a move, the first edge before a gap could be mistaken for the terminal. Project the pinned languages exactly as for legal records. Joint injectivity of the displays preserves the pin.</p><p>Every surviving interval has exactly one prescribed value at its last edge. Add two isolated one-letter records on fresh symbols with opposite pins, so even an empty row system presents both answers. The added components share no nonempty prefix with the construction. Every incident vertex has a unique forced label.</p><h2 id="section-5"><span class="sectionno">5</span>A bound at every unfinished prefix</h2><p>Fix a prefix of length <span class="math">t</span> and an integer <span class="math">L≥1</span> with <span class="math">t&lt;2<sup>L</sup></span>. Choose a power of two <span class="math">k=2<sup>j</sup></span> with <span class="math">L≤k&lt;2L</span>. Suppose a component contained at least <span class="math">8L</span> edges. It would contain <span class="math">4k</span> consecutive ranks. Write <span class="math">2m</span> for the size of the orbit of the visible digits. Then <span class="math">m≥2k</span>, so digit <span class="math">j</span> lies strictly before the last visible digit. Its entire list, including every block terminator, is already present.</p><p>Among these ranks are <span class="math">2k</span> successive odd ranks. Their addresses are consecutive positive integers. All phases modulo <span class="math">2k</span> therefore occur. At each low phase <span class="math">0,…,k−1</span> the digit is zero. Since each edge has a legal continuation, its completed list must already satisfy the group test. On the shared base <span class="math">p</span> these tests apply in phase order to</p><div class="eqn"><span></span><span><span class="math">p, Tp, …, T<sup>k−1</sup>p.</span></span><span class="eno"></span></div><p>Each step halves a positive even count of lit positions, leaving at least one after the last step. There were at least <span class="math">2<sup>k</sup></span> blocks to start with. Each terminator costs one symbol, giving <span class="math">t≥2<sup>k</sup>≥2<sup>L</sup></span>, a contradiction.</p><div class="theorem"><b>Lemma 2. Prefix bound.</b> Every component of the graph of extendible prefixes at length <span class="math">t&lt;2<sup>L</sup></span> has fewer than <span class="math">8L</span> edges. The completion lengths witnessing its individual edges may all differ.</div><p>It matters that an earlier digit has a closed list. The last visible group may be unfinished and have no enforceable count yet.</p><h2 id="section-6"><span class="sectionno">6</span>From rows to exact distances</h2><p>For a fixed orbit let <span class="math">C(h)</span> be the column lamp vector after <span class="math">h</span> applications of <span class="math">T</span> to the base columns. The top height at rank <span class="math">s</span> is the left index in (2). The terminal has height <span class="math">m</span>. A legal rank is forced yes precisely if every rank from there through the terminal survives.</p><div class="theorem"><b>Theorem 3. Radius.</b> For every integer <span class="math">R≥0</span>, every yes edge is at distance at most <span class="math">R</span> from its pin if and only if every run has at most <span class="math">⌊R/2⌋</span> steps. Distances count transitions between edges.</div><p><b>Upper bound.</b> Suppose rank <span class="math">s</span> reaches the terminal. Travel backward from the terminal to <span class="math">s</span>. The initial test gives <span class="math">C(m)∈I</span>. Each lower height tests one forward transition. Repetitions of the same height impose the same test. This gives a genuine run of <span class="math">n=m−⌊(s+1)/2⌋</span> steps. Its distance is <span class="math">2n</span> for odd <span class="math">s</span> and <span class="math">2n−1</span> for even <span class="math">s</span>. The isolated positive edge has distance zero.</p><h3>Programming a lamp</h3><p>Given <span class="math">m+1</span> desired observations <span class="math">v₀,…,v<sub>m</sub></span>, put <span class="math">v₀</span> at the last bit of a block. In the preceding positions, counting back from that bit, place the successive initial forward differences of the list over the binary field. To verify the construction let <span class="math">S</span> be the shift that brings the previous bit to the current position. Then <span class="math">T=1+S</span>. The last bit after <span class="math">h</span> steps is the sum of the first <span class="math">h+1</span> stored values with binomial coefficients. Since <span class="math">S=T+1</span>, those initial differences invert the transform. The triangular map has unit diagonal. Leading zero padding leaves all these observations unchanged.</p><p>For the group with <span class="math">k=2<sup>j</sup></span>, provide <span class="math">2<sup>k</sup></span> blocks, numbered from one. In each prescribe the lamp at height <span class="math">u</span> to be one exactly when <span class="math">2<sup>u</sup></span> divides its number, for <span class="math">0≤u≤k</span>. At each low phase the next list retains precisely the even-ranked lights. Thus every required group test passes.</p><p><b>Lower bound.</b> Given an <span class="math">n</span>-step run choose <span class="math">m</span> a power of two strictly larger than <span class="math">n</span>. Assign the successive rows to heights <span class="math">m,m−1,…,m−n</span> and fill smaller heights arbitrarily. Implement each column by the lamp construction. Use the passing groups and equal comparison blocks. All ranks from</p><div class="eqn"><span></span><span><span class="math">s=2(m−n)−1  through  2m−1</span></span><span class="eno"></span></div><p>survive. The first of them has distance exactly <span class="math">2n</span> from its yes pin. Nothing is required of earlier ranks. This proves the equivalence even if no individual width supports infinitely many steps.</p><h2 id="section-7"><span class="sectionno">7</span>Building readers from a bound</h2><p>Fix a bound <span class="math">H</span> on run lengths. Let <span class="math">D<sub>i</sub>(v,w)</span> mean that legal raw word <span class="math">w</span> has view <span class="math">v</span> on side <span class="math">i</span>. Write <span class="math">V<sub>i</sub>(P)</span> for the set of views of words in <span class="math">P</span> and <span class="math">B<sub>i</sub>(Q)</span> for the legal words whose views lie in <span class="math">Q</span>. These operations preserve regularity through synchronous product and projection.</p><p>Let <span class="math">P₀</span> be the legal words of terminal address. On the address track this is simply a sequence of zero digits followed by a single one. It is recognized while skipping the intervening data. Define</p><div class="eqn"><span></span><span><span class="math">P<sub>l+1</sub>=P<sub>l</sub> ∪ B₀(V₀(P<sub>l</sub>)) ∪ B₁(V₁(P<sub>l</sub>)).</span></span><span class="eno">(3)</span></div><p>By induction this set contains exactly the legal edges within <span class="math">l+1</span> shared-view steps of a terminal pin. Each new edge shares an actual displayed endpoint with an earlier one. Conversely, the preceding edge on a shortest path witnesses precisely such an addition.</p><p>By Theorem 3 each reader can accept the regular language <span class="math">V<sub>i</sub>(P<sub>2H</sub>)</span>, with its isolated yes tag added. Every compatible edge has the same forced value. Although this construction needs only the display relations, defining the negative pins in the presentation still requires the grammatical successor test of <a href="#section-4">§4</a>.</p><h3>Checking a proposed bound</h3><p>A fixed radius <span class="math">R</span> can itself be tested. Search for <span class="math">R+2</span> pairwise distinct completed records of equal length starting at a yes pin, with each successive pair sharing at least one view. A synchronous product with a difference flag for each pair suffices. On a path the resulting sequence cannot turn back. Its existence is equivalent to a violation of the bound. This test can reject a proposed radius without deciding that every radius fails.</p><h2 id="section-8"><span class="sectionno">8</span>Why both readers need memory</h2><p>Use the run installed in <a href="#section-6">§6</a>. In each comparison block choose lamp zero through height <span class="math">m−n</span>. At the last <span class="math">n</span> heights in increasing order prescribe the successive bits of independent strings <span class="math">x,y</span> of length <span class="math">n</span>. At the starting rank <span class="math">s</span> the comparison passes for every pair. Agreement with the terminal is required precisely when <span class="math">x=y</span>. A mismatch removes at least one later edge and forces the component at <span class="math">s</span> to end at a no pin.</p><p>On the left, data are unchanged by the choice of representative. On the right, for this fixed address the transformation of each block is fixed and resets at its separator. Thus on each side the displayed prefix through the first comparison block depends only on <span class="math">x</span>, and the subsequent suffix depends only on <span class="math">y</span>. All these words have the same length.</p><div class="theorem"><b>Lemma 4. State cut.</b> An <span class="math">n</span>-step run forces at least <span class="math">2<sup>n</sup></span> states in each reader.</div><p><b>Proof.</b> Suppose different prefixes indexed by <span class="math">x</span> and <span class="math">x′</span> led to the same state on one side. Append the common suffix indexed by <span class="math">y=x</span>. The reader must answer yes on one completed word and no on the other. This contradicts determinism.</p><p>It follows that finite readers exist exactly when the row system has a uniform bound on run length. Path length alone would not imply this lower bound. Giving every main component a yes label and retaining a separate negative tag would permit a constant-state solution. The two independently controlled comparison blocks are essential.</p><h2 id="section-9"><span class="sectionno">9</span>A reduction that always meets the promise</h2><p>Take a deterministic one-tape machine started on a blank semi-infinite tape. A left move at zero stays at zero. A distinguished halting state has no outgoing transition. Encode a cell by a fixed number <span class="math">b</span> of bits. Store either a plain tape symbol or a symbol marked with the head and its state. A row must have a positive whole number of cells, exactly one head and no unused codes.</p><p>The initial language puts the starting head on the first blank and plain blanks elsewhere, at any positive width. A transition requires one exact machine step with both rows of equal width. Away from the head and a possible neighbor the paired cells must agree and be plain. The finitely many permitted replacements give a finite union of regular tests with copied prefixes and suffixes. The end cases are also finite tests. Forbid any move off the right edge. There is no wrap, reset or idle transition at halt.</p><p>Every run from the initial set embeds in the actual blank computation by adjoining blanks on the right. Conversely the first <span class="math">n</span> steps, if present, fit in <span class="math">n+1</span> cells. A machine halting after <span class="math">H</span> transitions therefore has maximum finite run length exactly <span class="math">H</span>, including the case <span class="math">H=0</span>. A machine running forever gives arbitrarily long runs. There need be no infinite run at any one finite width.</p><p>The transformation of the finite transition table into the three regular input languages is effective. It uses no advance knowledge of halting. All outputs satisfy the path and pin promises. Existence of finite readers is equivalent to blank halting.</p><p>A decider for blank halting would decide halting on any specified input by first writing the input. Applying such a test to a machine and its own description permits the usual contradiction, by looping exactly when the test predicts halting. More generally a recognizer for any semidecidable set can first write a fixed input and then halt exactly on acceptance. This gives the required reduction.</p><p>Conversely enumerate pairs of finite readers. For each pair take a product with the presentation and look for an accepting record on which the two answers differ or a pin is violated. Reachability decides that test. The search stops on all positive instances. This proves the completeness assertion.</p><div class="theorem"><b>Corollary 5.</b> No total computable function of presentation size bounds the required number of states on all positive instances.</div><p>Such a function would make the enumeration a bounded decision procedure.</p><h2 id="section-10"><span class="sectionno">10</span>The cost at each exact length</h2><p>For a nonhalting machine choose <span class="math">m=2<sup>d</sup></span> transitions using <span class="math">m+1</span> cells. Use rank zero rather than the positive starting rank of <a href="#section-6">§6</a>. Both displays there keep all the original data. At height zero the two comparison lamps are zero. At the next <span class="math">m</span> heights the two strings encode arbitrary <span class="math">m</span>-bit inputs. The same state cut applies.</p><p>The groups use <span class="math">∑<sub>j=0</sub><sup>d</sup> (2+(2<sup>j</sup>+2)2<sup>2<sup>j</sup></sup>)</span> symbols, including both punctuation and digits. The column blocks cost <span class="math">b(m+1)(m+2)</span> symbols. Two comparison blocks cost <span class="math">2(m+2)</span>, and the at sign, colon and dot add three. Call the resulting length <span class="math">N(d)</span>. Thus</p><div class="eqn"><span></span><span><span class="math">log N(d+1) ≤ 2m+O(log m).</span></span><span class="eno"></span></div><p>For any sufficiently large exact length <span class="math">N</span> choose the largest <span class="math">d</span> with <span class="math">N(d)≤N</span>. Prefix the second comparison block with the required number of zero bits. None of the lamps through time <span class="math">m</span> changes. Every word used in the cut still has the same length and the same suffix for a fixed second string. The required <span class="math">m</span> bits are therefore <span class="math">Ω(log N)</span>.</p><h3>One algorithm without length advice</h3><p>Store the component of the actual local vertex in path order. Each edge label stores finite grammar, projection and guard states, with the flags for rank parity and terminal address. Precompute which states of the finite raw recognizer admit a legal continuation. Store the side of the first vertex and the position of the actual vertex. Begin with the empty edge.</p><p>For each incoming local letter, extend every old edge by every raw letter permitting completion. Identify each new local vertex by its old endpoint together with its newly displayed letter. These are exactly the data required for equality of extended strings. Any new path from the actual vertex projects into the old component. Keep precisely its new component. At completion, the missing neighbor in the increasing-rank direction determines the last edge. Rank parity specifies this direction, and the terminal flag gives its answer.</p><p>To account for bits, traverse outward in each direction from the actual new vertex. Regenerate incident extensions using the at most two incident old edges, their finite labels and the fixed alphabet. Use the old array, two growing arrays of labels and a constant number of indices. Reverse one of these arrays to store the resulting path. No array of long pointers is needed. Lemma 2 bounds each array by <span class="math">O(log(N+2))</span> constant-size labels. Each index costs only <span class="math">O(log log(N+4))</span> bits. This proves the upper bound and completes Theorem 1.</p><h2 id="section-11"><span class="sectionno">11</span>What the theorem distinguishes</h2><p>Consider a historical record for a request made at slot 101. An archive reader may be asked whether the record was valid then. A second reader may be asked whether permission holds at slot 102. Those are different questions even when the retained bytes coincide. A rule requiring equal answers must first fix the same query, time and evidence for both readers. If opposite answers are demanded on identical observations, no increase of memory can repair the inconsistency.</p><p>Our construction rules out that elementary explanation. It guarantees consistent and uniquely determined answers on every incident view. Even then, deciding whether bounded memory suffices is impossible in general. The theorem does not assign a memory lower bound to any particular authorization protocol.</p><h3>A small check on direction</h3><p>Let the only initial row be 0 and the only transition be from 1 to 1. The two successive raw words below use one digit and one column.</p><div class="cmd">A11|01|;@01|:00|00|.<br>B10|01|;@01|:00|00|.</div><p>The first passes the transition test and the second fails its start test. Consequently the first is pinned no. Allowing either row to start makes both legal and changes the forced answer to yes. Counting the unreachable self-loop as a valid run would give the wrong conclusion.</p><h2 id="section-12"><span class="sectionno">12</span>Earlier work and verification</h2><p>Berwanger and van den Bogaard <a href="#ref1">[1]</a> developed consensus game acceptors with correlated private observations. Their Theorem 6 establishes undecidability of unrestricted solvability. Their framework already captures substantial complexity in solvable games. Here the completion rule guarantees solvability on every constructed instance. The question concerns existence of a finite implementation under the additional prefix promises.</p><p>Kutrib, Malcher, Mereghetti and Palano <a href="#ref2">[2]</a> identify a logarithmic sweep threshold for iterated uniform finite-state transducers. Our lamps also use iteration. The memory measure here concerns one pass over a local projection, with constraints on both observation fibers at every extendible prefix.</p><p>Barceló, Figueira and Morvan <a href="#ref3">[3]</a> separate regular two-colorability from infinite chromatic number by a recursive inseparability theorem. That comparison uses proper coloring. Our records impose equality along edges and one prescribed answer per component. The full graphs and their prefix graphs remain unions of paths. We make no priority claim for undecidability in the broader settings.</p><h3>The formal boundary</h3><p>The attached archive has fifteen Lean modules. The checks include the lamp realization, reflection identities, path and interval counts, distance extraction and realization, state cuts, serialization and a conditional finite-reader criterion. In the final declaration, Readers.Last.criterionThree, the hypotheses require a regular grammatical move graph and both exact display graphs. The conclusion equates existence of readers with a uniform run bound in the constructed model.</p><p>The implementation of these hypotheses by finite scans on literal records, the passage to all promised prefixes, the machine compilation, the exact-length analysis and the undecidability conclusion use the written arguments above. The propagation proof of <a href="#section-7">§7</a> is an alternative to the successor-based upper bound in the formal files. The archive includes setup instructions, exact dependencies and a script that reports the types and axioms of 138 declarations. After dependency setup run</p><div class="cmd">lake env python -I -B -X utf8 replay.py</div><p class="bib" id="ref1">[1] D. Berwanger and M. van den Bogaard. <a href="https://arxiv.org/abs/1501.07131">Consensus Game Acceptors and Iterated Transductions</a>. 2016, Theorems 4–7 and 12.</p><p class="bib" id="ref2">[2] M. Kutrib, A. Malcher, C. Mereghetti and B. Palano. <a href="https://ceur-ws.org/Vol-2504/paper6.pdf">Iterated Uniform Finite-State Transducers</a>. CEUR Workshop Proceedings 2504, Proposition 12 and Lemma 13.</p><p class="bib" id="ref3">[3] P. Barceló, D. Figueira and R. Morvan. <a href="https://arxiv.org/abs/2612.50703">Undecidability of Colorability for Automatic Graphs and Its Consequences for Separability Problems</a>. 2026, Theorem 1.1.</p></main></body></html>
