@@ -87,7 +87,7 @@
   <script id="research-stable-viewport">
   (() => {
     const root=document.documentElement, mobile=matchMedia('(max-width:60rem) and (pointer:coarse)');
-    let width=0, layoutTimer=0, scrollTimer=0;
+    let width=0, layoutTimer=0;
     function calibrate(){
       if(!mobile.matches||!document.body)return;
       const probe=document.createElement('div');
@@ -101,21 +101,8 @@
       root.toggleAttribute('data-research-short',height<=720);
       root.toggleAttribute('data-research-tiny',height<=600);
     }
-    function pause(){
-      if(!mobile.matches)return;
-      if(!root.hasAttribute('data-research-scrolling')){
-        root.setAttribute('data-research-scrolling','');
-        document.dispatchEvent(new Event('research-scroll-state'));
-      }
-      clearTimeout(scrollTimer);
-      scrollTimer=setTimeout(()=>{
-        root.removeAttribute('data-research-scrolling');
-        document.dispatchEvent(new Event('research-scroll-state'));
-      },180);
-    }
     function resize(){
       if(!mobile.matches)return;
-      pause();
       if(Math.abs(root.clientWidth-width)>1){
         clearTimeout(layoutTimer);layoutTimer=setTimeout(calibrate,160);
       }
@@ -123,9 +110,7 @@
     document.addEventListener('DOMContentLoaded',calibrate,{once:true});
     window.addEventListener('resize',resize,{passive:true});
     window.addEventListener('orientationchange',()=>{clearTimeout(layoutTimer);layoutTimer=setTimeout(calibrate,220)},{passive:true});
-    window.addEventListener('scroll',pause,{passive:true});
-    window.visualViewport?.addEventListener('resize',pause,{passive:true});
-    mobile.addEventListener('change',()=>{if(mobile.matches)calibrate();else{clearTimeout(scrollTimer);root.removeAttribute('data-research-scrolling');document.dispatchEvent(new Event('research-scroll-state'))}});
+    mobile.addEventListener('change',()=>{if(mobile.matches)calibrate()});
   })();
   </script>
   <meta name="color-scheme" content="dark">
@@ -312,9 +297,9 @@
 
   /* Mobile screen sizes are anchored to the small viewport, recalibrated only on width/orientation change. Browser chrome must not resize the art. */
   @media(max-width:60rem) and (pointer:coarse) {
-    html:has(#research-screen) {scroll-snap-type:y proximity;}
-    #main #research-screen,#main #mathematics-motion {min-block-size:var(--research-mobile-height,100svh);scroll-snap-align:start;scroll-margin-top:0;}
-    .mast {scroll-snap-align:start;}
+    html:has(#research-screen) {scroll-snap-type:none!important;}
+    #main #research-screen,#main #mathematics-motion {min-block-size:var(--research-mobile-height,100svh);scroll-snap-align:none;scroll-margin-top:0;}
+    .mast {scroll-snap-align:none;}
     #main #research-screen {--screen-gap:clamp(.65rem,calc(1.75 * var(--research-mobile-unit,1svh)),1.05rem);}
     #main #research-screen .section-head {align-items:center;padding-block-end:var(--screen-gap);}
     #main #research-screen .section-head h2 {min-height:0;align-self:flex-start;}
@@ -480,7 +465,7 @@
         </article>
       </div>
     </section>
-    <script type="module" src="highlights-scroll-stable.js?v=1"></script>
+    <script type="module" src="highlights-live-motion.js?v=1"></script>
     </div>
     <section id="mathematics-motion" aria-labelledby="motion-title">
       <div class="motion-head"><h2 id="motion-title">Mathematics in Motion</h2><span class="motion-index" aria-hidden="true">01 / 04</span></div>
