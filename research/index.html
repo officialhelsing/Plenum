@@ -298,10 +298,12 @@
   /* Mobile-first viewport composition. The three screens share one rhythm. */
   @media(max-width:48rem) and (pointer:coarse) {
     :root {--mast:4rem;}
+    #main {--hero-balance:clamp(.5rem,calc(2.7dvh - 7.4px),1.05rem);}
+    #main .problem-link {margin-bottom:var(--hero-balance);}
     #main .institution:has(.form-study) {
-      min-height:max(0px,calc(100dvh - var(--mast) - var(--hero-strip)));
+      min-height:max(0px,calc(100dvh - var(--mast) - var(--hero-strip) - var(--hero-balance)));
       box-sizing:border-box;grid-template-rows:auto minmax(8rem,1fr);
-      padding-block:clamp(1.1rem,4.6dvh,2.5rem) 0;align-content:stretch;
+      padding-block:calc(clamp(1.1rem,4.6dvh,2.5rem) - var(--hero-balance)) 0;align-content:stretch;
     }
     #main .institution-copy {align-self:start;}
     #main .institution .company-intro {margin-top:clamp(.75rem,2.3dvh,1.18rem);}
@@ -337,11 +339,14 @@
     #main #research-screen .recent .selected-paper canvas {flex:none;}
     #main #mathematics-motion .motion-head h2 {font-size:clamp(1rem,4.2vw,1.5rem);}
   }
+  /* Landing form has one visible character layer, with no raster showing through. */
+  #main .math-form[data-character-study] img.form-still {visibility:hidden!important;}
+  #main .math-form[data-character-study]:has(canvas:not([hidden]):not(.printed)) canvas.printed {visibility:hidden!important;}
   </style>
   <script defer src="../scroll.js"></script>
   <script defer src="../company-nav.js?v=fleet-menu-202"></script>
   <script defer src="journal.js?v=atlas-thumbs-1"></script>
-  <script type="module" src="form-view.js?v=press-1"></script>
+  <script type="module" src="form-view-ascii.js?v=1"></script>
   <script defer src="type-block.js?v=cells-3"></script>
   <script defer src="research-home.js?v=press-2"></script>
 </head>
