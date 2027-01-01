@@ -1,3 +1,4 @@
+import { engrave, pigments } from './plates.js';
 (() => {
   'use strict';
 
@@ -5,13 +6,11 @@
   const findings = document.querySelector('#findings');
   const articles = [...findings.querySelectorAll('[data-finding]')];
   const art = [...selected.querySelectorAll('[data-illustration] canvas')];
-  const next = findings.querySelector('[data-next-finding]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const inside = new Set();
   const sizes = new Map();
   const tau = 2 * Math.PI;
   const clamp = x => Math.min(1, Math.max(0, x));
-  let current = 0;
   let elapsed = 0;
   let playback = null;
   let lastFrame = 0;
@@ -20,103 +19,166 @@
   let colors;
 
   const cards = [...selected.querySelectorAll('.selected-paper')];
-  const safeLink = raw => {
-    try { const u = new URL(raw, location.href); return u.origin===location.origin && u.pathname.startsWith(new URL('./',location.href).pathname) ? u.href : null; }
-    catch { return null; }
-  };
-  const randomOrder = arr => {
-    const a = [...arr];
-    for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
-    return a;
-  };
-  let paperPool = cards.map(card=>({
-    title:card.querySelector('h3').textContent.trim(),
-    href:card.querySelector('h3 a').href,
-    date:card.querySelector('time').textContent,
-    published:card.querySelector('time').dateTime,
-    description:card.querySelector('p').textContent,
-    kind:card.querySelector('.highlight-meta span').textContent,
-    pdf:card.querySelector('.sample-links a').href,
-    evidence:card.querySelector('.sample-links a:nth-child(2)').href,
-    evidenceLabel:card.querySelector('.sample-links a:nth-child(2)').textContent
-  }));
-  let paperBag = [], shownPapers = new Set(), storyBag = [], touchUntil = new Map();
-  function nextPapers() {
-    const need=cards.length, names=new Set(), picks=[];
-    while(picks.length<need) {
-      if(!paperBag.length) paperBag=randomOrder(paperPool);
-      let at=paperBag.findIndex(p=>!names.has(p.title)&&(!shownPapers.has(p.title)||paperPool.length<need*2));
-      if(at<0) at=paperBag.findIndex(p=>!names.has(p.title));
-      if(at<0) {paperBag=[];continue}
-      const [p]=paperBag.splice(at,1);names.add(p.title);picks.push(p);
-    }
-    return picks;
+  const gallery = findings.querySelector('.brief-stories');
+  const prefix = new URL('./', location.href);
+  function local(raw) {
+    if (!raw) throw Error('Missing research link');
+    const url = new URL(raw,prefix);
+    if (!url.href.startsWith(prefix.href)) throw Error('Unexpected catalogue link');
+    return raw;
   }
-  function showPapers() {
-    const picks=nextPapers();
-    cards.forEach((card,i)=>{
-      const p=picks[i], heading=card.querySelector('h3 a'), date=card.querySelector('time'), links=card.querySelectorAll('.sample-links a');
-      heading.textContent=p.title; heading.href=p.href;
-      date.textContent=p.date; date.dateTime=p.published;
-      card.querySelector('.highlight-meta span').textContent=p.kind;card.querySelector('p').textContent=p.description;
-      links[0].href=p.pdf; links[0].setAttribute('aria-label','Read PDF: '+p.title);
-      links[1].href=p.evidence; links[1].textContent=p.evidenceLabel; links[1].setAttribute('aria-label',p.evidenceLabel+': '+p.title);
+  const special = new Map(articles.map(a=>[a.querySelector('a').getAttribute('href'),a]));
+  const papers = new Map();
+  function read(source,id,featured) {
+    const link=source.querySelector(featured?'h3 a':'h2 a');
+    const time=source.querySelector('time');
+    const pdf=source.querySelector(featured?'.sample-links a':'.record-actions a[href$=".pdf"]');
+    const body=source.querySelector(featured?'p':'.result');
+    const href=local(link.getAttribute('href'));
+    const monograph=href.startsWith('monographs/');
+    const label=featured ? source.querySelector('.highlight-meta span').textContent
+      : id==='sparse-audit-conjecture' ? 'Disproved conjecture'
+      : id==='sparse-audit-disproof' ? 'Counterexample'
+      : id.endsWith('-conjecture') || body.textContent.startsWith('Flagship conjecture (open)') ? 'Open conjecture' : 'Research';
+    const paper={id,href,title:link.textContent.trim(),date:time.textContent.trim(),
+      published:time.dateTime,pdf:local(pdf.getAttribute('href')),body:body.cloneNode(true),label,
+      evidence:monograph?'p-vs-np.html#monographs':href+'#proof',
+      catalogue:monograph?null:'papers.html#paper-'+id};
+    if(!papers.has(id))papers.set(id,paper);
+    return papers.get(id);
+  }
+  const chosen=['boolean-complexity-rigidity-iii','branching-programs-for-large-circuit-size','flat-bias-conjecture'];
+  cards.forEach((card,i)=>read(card,chosen[i],true));
+  const byStory=a=>a.querySelector('a').getAttribute('href').slice(6,-5);
+  function shuffled(all) {
+    const a=Array.from(all);
+    for(let i=a.length-1;i>0;i--) {
+      const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];
+    }
+    return a;
+  }
+  // A shuffled pass through the entire collection. Never discard a pick just
+  // because it is visible elsewhere. Give it priority on the following pass.
+  function deck(first) {
+    let pending=[];
+    return (avoid,initial=false)=>{
+      const refill=()=>{
+        const bag=shuffled(papers.keys()).filter(id=>!pending.includes(id));
+        if(initial) {
+          const order=first.filter(id=>bag.includes(id));
+          pending.push(...order,...bag.filter(id=>!order.includes(id)));
+        } else pending.push(...bag);
+      };
+      if(!pending.length)refill();
+      let i=pending.findIndex(id=>!avoid.has(id));
+      if(i<0){refill();i=pending.findIndex(id=>!avoid.has(id));}
+      return i<0 ? null : papers.get(pending.splice(i,1)[0]);
+    };
+  }
+  const drawCard=deck(chosen);
+  const drawStory=deck(articles.map(byStory));
+  function setArt(host,p) {
+    host.dataset.illustration=p.id;
+    host.style.setProperty('--tint','var(--'+(pigments[p.id]||'ice')+')');
+    host.querySelector('canvas').setAttribute('aria-hidden','true');
+  }
+  function link(href,text,title) {
+    const a=document.createElement('a');a.className='text-link';a.href=href;
+    a.textContent=text;a.setAttribute('aria-label',text+': '+title);
+    return a;
+  }
+  function summary(dest,p) {
+    // Preserve the two linked updates between the conjecture and its disproof.
+    dest.replaceChildren(...Array.from(p.body.childNodes,n=>
+      n.nodeName==='A'?link(local(n.getAttribute('href')),n.textContent,n.textContent):document.createTextNode(n.textContent)));
+  }
+  function renderCard(card,p) {
+    setArt(card,p);
+    const heading=card.querySelector('h3 a'),date=card.querySelector('time');
+    heading.textContent=p.title;heading.href=p.href;
+    date.textContent=p.date;date.dateTime=p.published;
+    card.querySelector('.highlight-meta span').textContent=p.label;
+    summary(card.querySelector('p'),p);
+    const actions=card.querySelector('.sample-links');
+    actions.replaceChildren(link(p.pdf,'Read PDF',p.title),link(p.evidence,p.catalogue?'Evidence':'Series',p.title));
+    if(p.catalogue)actions.append(link(p.catalogue,'Catalogue',p.title));
+  }
+  const extra=document.createElement('article');
+  extra.className='brief-story paper-brief';extra.hidden=true;
+  extra.innerHTML='<div class="brief-copy"><div class="highlight-meta"></div><h3></h3><p></p><div class="sample-links"></div></div><figure aria-hidden="true"><canvas aria-hidden="true"></canvas></figure>';
+  gallery.append(extra);
+  art.push(extra.querySelector('canvas'));
+  const allStories=[...articles,extra];
+  function renderStory(box,p) {
+    box.dataset.finding=p.id;
+    setArt(box.querySelector('figure'),p);
+    box.style.setProperty('--tint','var(--'+(pigments[p.id]||'ice')+')');
+    box.querySelector('.highlight-meta').textContent=p.label;
+    box.querySelector('h3').textContent=p.title;
+    summary(box.querySelector('p'),p);
+    const actions=box.querySelector('.sample-links');
+    actions.replaceChildren(link(p.href,p.catalogue?'View paper':'Read PDF',p.title),link(p.evidence,p.catalogue?'Evidence':'Series',p.title));
+  }
+  let story=articles[0];
+  function showStory(p) {
+    story=special.get(p.href)||extra;
+    if(story===extra)renderStory(extra,p);
+    gallery.dataset.paper=p.id;
+    allStories.forEach(a=>a.hidden=a!==story);
+    playback=story===extra||reduced.matches?null:0;
+    if(story.dataset.finding==='words')showBits(playback===null?11:10);
+    story.querySelectorAll('canvas').forEach(fit);
+    wake();
+  }
+  // Measure actual, unabridged copy once per new column width. No animated
+  // resize and no reflow of the next section during a paper change.
+  let measured='';
+  function reserve() {
+    const key=cards[0].clientWidth+':'+gallery.clientWidth+':'+innerWidth;
+    if(measured===key)return;
+    measured=key;
+    const box=document.createElement('div');box.className='sizing';box.inert=true;
+    box.setAttribute('aria-hidden','true');
+    function tallest(parent,width,items) {
+      box.style.width=width+'px';box.replaceChildren(...items);parent.append(box);
+      const height=Math.max(...items.map(el=>el.offsetHeight));
+      box.remove();return height;
+    }
+    const shots=[],briefs=articles.map(el=>{
+      const a=el.cloneNode(true);a.hidden=false;return a;
     });
-    shownPapers=new Set(picks.map(p=>p.title));
+    for(const p of papers.values()){
+      const c=cards[0].cloneNode(true);renderCard(c,p);shots.push(c);
+      if(special.has(p.href))continue;
+      const a=extra.cloneNode(true);a.hidden=false;renderStory(a,p);briefs.push(a);
+    }
+    selected.style.setProperty('--card-block',tallest(selected,cards[0].clientWidth,shots)+'px');
+    gallery.style.setProperty('--story-block',tallest(gallery,gallery.clientWidth,briefs)+'px');
   }
   async function loadPapers() {
-    try {
-      const response=await fetch('papers.html',{credentials:'same-origin'});
-      if(!response.ok) return;
-      const catalogue=new DOMParser().parseFromString(await response.text(),'text/html');
-      const additional=[...catalogue.querySelectorAll('.records .record')].flatMap(record=>{
-        const title=record.querySelector('h2 a'), date=record.querySelector('.record-meta time'), desc=record.querySelector('.result'), pdf=record.querySelector('.record-actions a[href$=".pdf"]');
-        if(!title||!date||!desc||!pdf||!record.id) return [];
-        const href=safeLink(title.getAttribute('href')), pdfHref=safeLink(pdf.getAttribute('href')), evidence=safeLink('papers.html#'+encodeURIComponent(record.id));
-        if(!href||!pdfHref||!evidence) return [];
-        return [{title:title.textContent.trim(),href,date:date.textContent.trim(),published:date.dateTime,description:desc.textContent.trim(),kind:'Research',pdf:pdfHref,evidence,evidenceLabel:'Catalogue'}];
-      });
-      const map=new Map(paperPool.map(p=>[p.title,p]));
-      additional.forEach(p=>{if(!map.has(p.title)) map.set(p.title,p)});
-      paperPool=[...map.values()];paperBag=[];
-      if(!reading(selected)) showPapers();
-    }catch { /* The hand-selected cards remain if the catalogue is unavailable. */ }
+    const response=await fetch('papers.html',{credentials:'same-origin'});
+    if(!response.ok)throw Error('Catalogue '+response.status);
+    const page=new DOMParser().parseFromString(await response.text(),'text/html');
+    const records=page.querySelectorAll('.records .record');
+    if(!records.length)throw Error('No published records');
+    for(const el of records)read(el,el.id.replace(/^paper-/,''),false);
+    const first=new Set();
+    cards.forEach(card=>{
+      const p=drawCard(first,true);first.add(p.id);renderCard(card,p);
+    });
+    showStory(drawStory(first,true));
+    selected.dataset.poolSize=papers.size;
+    reserve();
+    new ResizeObserver(reserve).observe(selected.querySelector('.selected-papers'));
+    attachRotations();
   }
-  function reading(section) {
-    if(document.hidden||section.matches(':hover')||section.contains(document.activeElement)||Date.now()<(touchUntil.get(section)||0)) return true;
-    const selection=window.getSelection();
-    return !!selection&&!selection.isCollapsed&&section.contains(selection.anchorNode);
-  }
-  function nextStory() {
-    if(!storyBag.length) storyBag=randomOrder(articles.map((_,i)=>i));
-    const at=storyBag.findIndex(i=>i!==current);
-    return at<0?(storyBag.pop(),(current+1)%articles.length):storyBag.splice(at,1)[0];
-  }
-  for(const section of [selected,findings]){
-    for(const event of ['pointerdown','focusin','focusout','pointerleave'])section.addEventListener(event,()=>touchUntil.set(section,Date.now()+18000),{passive:true});
-  }
-  let paperTick=0, storyTick=0;
-  function rotate(now) {
-    if(reduced.matches||document.hidden)return;
-    if(inside.has(selected)&&!reading(selected)&&now-paperTick>=24000){paperTick=now; if(paperPool.length>cards.length)showPapers()}
-    if(inside.has(findings)&&!reading(findings)&&now-storyTick>=20000){storyTick=now; if(articles.length>1)select(nextStory())}
-  }
-
-  // Random opening finding, avoiding the previous visit when possible.
-  try {
-    const key = 'plenum-research-last-finding';
-    const last = localStorage.getItem(key);
-    const available=articles.map((_,i)=>i).filter(i=>articles[i].dataset.finding!==last);current=available[Math.floor(Math.random()*available.length)]??0;
-    localStorage.setItem(key, articles[current].dataset.finding);
-  } catch { /* No storage is required to use the controls. */ }
-
   // Custom properties can contain light-dark(), which needs a resolved color on canvas.
   function readColors() {
     const style = getComputedStyle(selected.querySelector('.selected-papers'));
     const probe = document.createElement('span');
     selected.querySelector('.selected-papers').append(probe);
     colors = {};
-    for (const name of ['paper','ink','muted','ice','violet','amber']) {
+    for (const name of ['paper','ink','muted','ice','violet','amber','jade','rose']) {
       probe.style.color = style.getPropertyValue('--'+name);
       colors[name] = getComputedStyle(probe).color;
     }
@@ -279,7 +341,8 @@
     }
   }
 
-  const images = {samples,branches,cube};
+  const images = {samples,branches,cube,
+    [chosen[0]]:samples,[chosen[1]]:branches,[chosen[2]]:cube};
   const diagrams = {simplex,bias};
   function paint(canvas) {
     if (!sizes.has(canvas)) return;
@@ -290,7 +353,8 @@
     const seconds = playback ?? 4;
     if (image) {
       center(ctx,w,h,330,182);
-      images[image](ctx,elapsed);
+      if(images[image])images[image](ctx,elapsed);
+      else engrave(ctx,image,colors,elapsed);
     } else if (canvas.hasAttribute('data-population')) {
       words(ctx,w,h,Number(canvas.dataset.population),seconds);
     } else {
@@ -326,7 +390,6 @@
     frameId = null;
     if (document.hidden) return;
     const showArt = playingArt();
-    const story = articles[current];
     const playStory = playback!==null && inside.has(story);
     if (!showArt && !playStory) {
       lastFrame = 0;
@@ -350,32 +413,19 @@
   function wake() {
     if (!document.hidden && frameId==null) frameId = requestAnimationFrame(tick);
   }
-  function select(index) {
-    current = index;
-    articles.forEach((article,i)=>{article.hidden = i!==index});
-    const story = articles[index];
-    story.querySelector('.brief-controls').hidden = false;
-    playback = reduced.matches ? null:0;
-    if (story.dataset.finding==='words') showBits(playback===null ? 11:10);
-    story.querySelectorAll('canvas').forEach(fit);
-    wake();
-  }
-
   readColors();
   selected.classList.add('is-ready');
   findings.classList.add('is-ready');
   findings.querySelector('.brief-stories').classList.add('is-active');
-  if(next) next.hidden = true;
   findings.addEventListener('click',event=>{
     const button = event.target.closest('button');
-    if (!button || button===next) return;
-    const story = articles[current];
+    if (!button) return;
     if (button.hasAttribute('data-bits')) {
       playback = null;
       showBits(Number(button.dataset.bits));
     } else if (button.hasAttribute('data-replay')) {
-      playback = 0;
-      if (story.dataset.finding==='words') showBits(10);
+      playback = reduced.matches ? null : 0;
+      if (story.dataset.finding==='words') showBits(reduced.matches ? 11 : 10);
       wake();
     }
     story.querySelectorAll('canvas').forEach(paint);
@@ -388,7 +438,7 @@
     }
     wake();
   });
-  for (const elem of [...art,...articles,selected,findings]) visibility.observe(elem);
+  for (const elem of [...art,...articles]) visibility.observe(elem);
   for (const canvas of [...art,...findings.querySelectorAll('canvas')]) resize.observe(canvas);
   new MutationObserver(()=>{
     readColors();
@@ -397,8 +447,8 @@
   reduced.addEventListener('change',()=>{
     if (reduced.matches && playback!==null) {
       playback = null;
-      if (articles[current].dataset.finding==='words') showBits(11);
-      articles[current].querySelectorAll('canvas').forEach(paint);
+      if (story.dataset.finding==='words') showBits(11);
+      story.querySelectorAll('canvas').forEach(paint);
     }
     wake();
   });
@@ -409,8 +459,97 @@
       lastFrame = 0;
     } else wake();
   });
-  select(current);
-  loadPapers();
-  paperTick=storyTick=performance.now();
-  setInterval(()=>rotate(performance.now()),1000);
+  // Give each visible item its own reading time. A stationary pointer over
+  // whitespace or the illustration must never pin an entire section.
+  function attachRotations() {
+    const dwell=9250, fade=480;
+    const panels=[...cards,gallery];
+    const states=new Map();
+    const current=el=>el===gallery?el.dataset.paper:el.dataset.illustration;
+    const visibleIds=()=>new Set(panels.filter(el=>states.get(el).visible).map(current));
+    function swap(el,avoid) {
+      const p=(el===gallery?drawStory:drawCard)(avoid);
+      if(!p)return;
+      if(el===gallery)showStory(p);
+      else {
+        renderCard(el,p);
+        paint(el.querySelector('canvas'));
+      }
+      avoid.add(p.id);
+    }
+    function reset(el,now=performance.now()) {
+      const s=states.get(el);
+      s.start=now;s.fading=false;
+      el.classList.remove('turning');
+    }
+    function held(el,s) {
+      const selection=getSelection();
+      return s.pressed || el.contains(document.activeElement) ||
+        (matchMedia('(hover:hover)').matches && !!el.querySelector('a:hover,button:hover')) ||
+        (selection && !selection.isCollapsed && selection.containsNode(el,true));
+    }
+    let timer;
+    function active() {return !document.hidden && !reduced.matches}
+    function check() {
+      if(!active())return;
+      const now=performance.now(), avoid=visibleIds();
+      for(const [el,s] of states) {
+        if(!s.visible)continue;
+        if(held(el,s)){reset(el,now);continue;}
+        if(s.fading && now-s.start>=fade) {
+          swap(el,avoid);
+          reset(el,now);
+        } else if(!s.fading && now-s.start>=dwell) {
+          el.classList.add('turning');
+          s.start=now;s.fading=true;
+        }
+      }
+    }
+    function run() {
+      clearInterval(timer);
+      if(active() && [...states.values()].some(s=>s.visible))timer=setInterval(check,85);
+    }
+    function restart() {
+      for(const el of panels)reset(el);
+      run();
+    }
+    const exposure=new IntersectionObserver(entries=>{
+      for(const {target,isIntersecting} of entries) {
+        const s=states.get(target);
+        if(isIntersecting===s.visible)continue;
+        // An independently rotating surface could have picked the same paper
+        // while this one was out of frame. Resolve it on entry, before dwelling.
+        const live=visibleIds();
+        if(isIntersecting && live.has(current(target))) {
+          if(!held(target,s))swap(target,live);
+          else {
+            const other=panels.find(x=>states.get(x).visible && current(x)===current(target));
+            if(other && !held(other,states.get(other)))swap(other,live);
+          }
+        }
+        s.visible=isIntersecting;
+        reset(target);
+      }
+      run();
+    });
+    for(const el of panels) {
+      const s={pressed:false,visible:false};
+      states.set(el,s);
+      exposure.observe(el);
+      el.addEventListener('pointerdown',()=>{s.pressed=true;reset(el)});
+      el.addEventListener('pointerover',e=>{if(e.target.closest('a,button'))reset(el)});
+      el.addEventListener('focusin',()=>reset(el));
+      el.addEventListener('click',()=>reset(el));
+    }
+    function release() {
+      for(const [el,s] of states)if(s.pressed){s.pressed=false;reset(el)}
+    }
+    for(const event of ['pointerup','pointercancel','blur'])window.addEventListener(event,release,true);
+    document.addEventListener('visibilitychange',restart);
+    reduced.addEventListener('change',restart);
+  }
+
+  articles.forEach(a=>a.querySelector('.brief-controls').hidden=false);
+  showStory(papers.get(byStory(story))||{id:byStory(story),href:story.querySelector('a').getAttribute('href')});
+  loadPapers().catch(error=>console.warn('Showing the original research selection.',error));
 })();

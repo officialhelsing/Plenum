@@ -3,6 +3,8 @@
   --ice: light-dark(#1b627c, #a5d5e7);
   --violet: light-dark(#61468f, #c8bcfc);
   --amber: light-dark(#914801, #ffd295);
+  --jade: light-dark(#186958, #98dfc4);
+  --rose: light-dark(#95354c, #f4aab4);
 }
 .recent .selected-papers {
   display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1.75rem,4vw,4rem);
@@ -85,4 +87,35 @@
 @media print {
   #findings .brief-controls, #findings [data-next-finding] { display:none; }
   #findings .brief-story { break-inside:avoid; }
+}
+
+.recent .sizing, #findings .sizing {
+  visibility:hidden; pointer-events:none; position:absolute; inset:0 auto auto 0;
+  height:0; overflow:hidden; contain:layout;
+}
+.recent .selected-papers > .selected-paper { min-block-size:var(--card-block,auto); }
+.recent .selected-paper .sample-links, .paper-brief .sample-links {
+  display:flex; flex-wrap:wrap; gap:.5rem 1.15rem; align-items:baseline; margin-top:0;
+}
+.recent .selected-paper, #findings .brief-copy { overflow-wrap:anywhere; }
+.recent .selected-paper .text-link { max-width:100%; }
+.recent .selected-paper .sample-links { padding-top:1rem; }
+.recent .selected-paper .sample-links .text-link { padding-block:.4rem; }
+@media(max-width:48rem) {
+  .recent .selected-paper .sample-links { padding-top:.5rem; }
+}
+.recent .selected-paper p .text-link,.paper-brief p .text-link {display:inline}
+#findings .brief-stories { min-block-size:var(--story-block,auto); position:relative; }
+#findings .brief-story[hidden] { display:none; }
+#findings .paper-brief figure canvas { aspect-ratio:1.92; }
+@media(min-width:48.01rem) {
+  #findings .paper-brief { grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); }
+  #findings .paper-brief h3 { font-size:clamp(1.8rem,3vw,3rem); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .recent .selected-paper, #findings .brief-stories { transition:opacity .68s ease-out; }
+  .recent .selected-paper.turning, #findings .brief-stories.turning { opacity:0; transition:opacity .46s ease-in-out; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #findings [data-replay] { display:none; }
 }
