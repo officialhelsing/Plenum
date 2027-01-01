@@ -589,7 +589,9 @@
     }
     function held(el,s) {
       const selection=getSelection(), focus=document.activeElement;
-      return s.pressed || (focus && el.contains(focus) && focus.matches(':focus-visible')) ||
+      const desktopHover=matchMedia('(min-width:60.01rem) and (hover:hover) and (pointer:fine)').matches;
+      const hoveredCard=desktopHover && !!el.querySelector(el===selectedGrid?'.selected-paper:hover':'.brief-story:not([hidden]):hover');
+      return s.pressed || hoveredCard || (focus && el.contains(focus) && focus.matches(':focus-visible')) ||
         (matchMedia('(hover:hover)').matches && !!el.querySelector('a:hover,button:hover')) ||
         (selection && !selection.isCollapsed && selection.containsNode?.(el,true));
     }
@@ -659,6 +661,27 @@
     document.addEventListener('visibilitychange',restart);
     document.addEventListener('research-search',restart);
     reduced.addEventListener('change',()=>{renderSelection(featuredOffset,true);restart();reconcile()});
+  }
+
+  // The whole preview is a pointer hit area. Keep the native title/paper
+  // link as the keyboard destination; independent evidence and PDF links,
+  // interactive diagram buttons, and deliberate text selection still win.
+  function activateCard(event,root,cardSelector,primarySelector){
+    if(event.defaultPrevented || !(event.target instanceof Element))return;
+    if(event.type==='click'&&event.button!==0 || event.type==='auxclick'&&event.button!==1)return;
+    const card=event.target.closest(cardSelector);
+    if(!card||!root.contains(card)||card.hidden||event.target.closest('a,button,input,select,textarea,[role="button"],[contenteditable]'))return;
+    const sel=getSelection();
+    if(sel&&!sel.isCollapsed&&sel.containsNode?.(card,true))return;
+    const destination=card.querySelector(primarySelector);
+    if(!destination)return;
+    if(event.type==='auxclick'||event.metaKey||event.ctrlKey||event.shiftKey){
+      event.preventDefault();window.open(destination.href,'_blank','noopener');
+    }else destination.click();
+  }
+  for(const event of ['click','auxclick']){
+    selectedGrid.addEventListener(event,e=>activateCard(e,selectedGrid,'.selected-paper','h3 a'));
+    gallery.addEventListener(event,e=>activateCard(e,gallery,'.brief-story','.brief-copy > a.text-link,.brief-copy > .sample-links > a:first-child'));
   }
 
   articles.forEach(a=>a.querySelector('.brief-controls').hidden=false);
