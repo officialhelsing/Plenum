@@ -181,6 +181,9 @@
   </style>
   <style id="two-screen-research">
     #main { --hero-strip:var(--strip); }
+    /* The final viewport already has intentional internal padding. Prevent
+       legacy journal padding from creating a third partial scrolling strip. */
+    @media(min-width:60.01rem) { #main.shell {padding-bottom:0;} }
     #main .institution:has(.form-study) { min-height:max(0px,calc(100svh - var(--mast) - var(--hero-strip))); }
     #main .problem-link { min-block-size:var(--hero-strip); }
     #main #research-screen {
