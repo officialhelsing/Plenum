@@ -145,7 +145,7 @@
        The Findings heading stays stationary while research rotates. */
     @media (min-width:60.01rem) {
       #main .recent .selected-papers { align-items:stretch; }
-      #main .recent .selected-papers > .selected-paper { min-block-size:var(--card-block,auto); }
+      #main .recent .selected-papers > .selected-paper { min-block-size:calc(var(--card-block,0px) + 1px); }
       #main .recent .selected-papers > .selected-paper > .sample-links { margin-top:auto; }
       #main #findings { margin-top:0; padding-top:clamp(2.35rem,3.6vw,4.25rem); }
     }
