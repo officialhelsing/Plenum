@@ -1,3 +1,4 @@
+import {screen,layer} from './character-screen.js';
 import { engrave, pigments } from './plates.js';
 (() => {
   'use strict';
@@ -76,7 +77,17 @@ import { engrave, pigments } from './plates.js';
     };
   }
   const drawCard=deck(chosen);
-  const drawStory=deck(articles.map(byStory));
+  // Lead with an interactive example. On return, start with another one
+  // before working through the rest of the catalogue in its own order.
+  const examples=articles.map(byStory);
+  const lastExample='plenum-research-brief';
+  if(!reduced.matches){
+    try{
+      const previous=examples.indexOf(sessionStorage.getItem(lastExample));
+      if(previous>=0)examples.push(...examples.splice(0,previous+1));
+    }catch{}
+  }
+  const drawStory=deck(examples);
   function setArt(host,p) {
     host.dataset.illustration=p.id;
     host.style.setProperty('--tint','var(--'+(pigments[p.id]||'ice')+')');
@@ -163,12 +174,18 @@ import { engrave, pigments } from './plates.js';
     if(!records.length)throw Error('No published records');
     for(const el of records)read(el,el.id.replace(/^paper-/,''),false);
     const first=new Set();
-    cards.forEach(card=>{
-      const p=drawCard(first,true);first.add(p.id);renderCard(card,p);
+    cards.forEach((card,index)=>{
+      // A narrow viewport shows one paper. Keep the other two in the queue.
+      const p=index && matchMedia('(max-width:60rem) and (prefers-reduced-motion:no-preference)').matches
+        ? papers.get(chosen[index]) : drawCard(first,true);
+      first.add(p.id);renderCard(card,p);
     });
     showStory(drawStory(first,true));
     selected.dataset.poolSize=papers.size;
+    selected.dispatchEvent(new CustomEvent('research-index',{detail:[...papers.values()]}));
     reserve();
+    // Recheck the reserved heights if the first pass used a fallback font.
+    if(document.fonts.status==="loading")document.fonts.ready.then(()=>{measured="";reserve()});
     new ResizeObserver(reserve).observe(selected.querySelector('.selected-papers'));
     attachRotations();
   }
@@ -284,7 +301,7 @@ import { engrave, pigments } from './plates.js';
       if (j===608) {
         if (morph<1) continue;
         ctx.shadowColor = colors.amber;
-        ctx.shadowBlur = 10;
+        ctx.shadowBlur = 0;
         point(ctx,x,y,Math.max(3,radius*.032),colors.amber);
         ctx.strokeStyle = colors.amber;
         ctx.beginPath();
@@ -294,7 +311,10 @@ import { engrave, pigments } from './plates.js';
         const fade = j<354 ? 1 : clamp((354+255*morph-j)/10);
         if (!fade) continue;
         const r = Math.max(.95,radius*(.029-.005*morph))*(.93+.07*Math.cos(distance*9));
-        point(ctx,x,y,r,j%8===1 ? colors.ink:colors.ice,fade*(.73+.2*Math.sin(9*distance)+.07*Math.cos(4*a)));
+        ctx.globalAlpha=fade*(.78+.16*Math.sin(9*distance)+.06*Math.cos(4*a));
+        ctx.fillStyle=colors.ink;
+        ctx.fillRect(x-r,y-r,r*2,r*2);
+        ctx.globalAlpha=1;
       }
     }
   }
@@ -346,7 +366,7 @@ import { engrave, pigments } from './plates.js';
   const diagrams = {simplex,bias};
   function paint(canvas) {
     if (!sizes.has(canvas)) return;
-    const {ctx,w,h} = sizes.get(canvas);
+    const {ctx,w,h,print} = sizes.get(canvas);
     ctx.clearRect(0,0,w,h);
     ctx.save();
     const image = canvas.parentElement.dataset.illustration;
@@ -361,16 +381,19 @@ import { engrave, pigments } from './plates.js';
       diagrams[canvas.dataset.diagram](ctx,w,h,seconds);
     }
     ctx.restore();
+    if(print)print(ctx.canvas,w,h,devicePixelRatio||1,document.documentElement.dataset.theme==='light');
   }
   function fit(canvas) {
     const {width:w,height:h} = canvas.getBoundingClientRect();
     if (!w || !h) return;
     const ratio = Math.min(devicePixelRatio || 1,2);
-    canvas.width = Math.round(w*ratio);
-    canvas.height = Math.round(h*ratio);
-    const ctx = canvas.getContext('2d');
+    const art=!!canvas.parentElement.dataset.illustration;
+    const source=art?layer():canvas;
+    source.width = Math.round(w*ratio);
+    source.height = Math.round(h*ratio);
+    const ctx = source.getContext('2d');
     ctx.scale(ratio,ratio);
-    sizes.set(canvas,{ctx,w,h});
+    sizes.set(canvas,{ctx,w,h,print:art?screen(canvas,'line'):null});
     paint(canvas);
   }
   function showBits(n) {
@@ -388,7 +411,7 @@ import { engrave, pigments } from './plates.js';
   }
   function tick(now) {
     frameId = null;
-    if (document.hidden) return;
+    if (document.hidden || document.querySelector("#find-papers[open]")) return;
     const showArt = playingArt();
     const playStory = playback!==null && inside.has(story);
     if (!showArt && !playStory) {
@@ -396,7 +419,7 @@ import { engrave, pigments } from './plates.js';
       return;
     }
     frameId = requestAnimationFrame(tick);
-    if (now-lastFrame<33) return;
+    if (now-lastFrame<55) return;
     const dt = lastFrame ? Math.min((now-lastFrame)/1000,.08):0;
     lastFrame = now;
     if (showArt) {
@@ -410,6 +433,7 @@ import { engrave, pigments } from './plates.js';
       story.querySelectorAll('canvas').forEach(paint);
     }
   }
+  document.addEventListener("research-search",wake);
   function wake() {
     if (!document.hidden && frameId==null) frameId = requestAnimationFrame(tick);
   }
@@ -439,7 +463,7 @@ import { engrave, pigments } from './plates.js';
     wake();
   });
   for (const elem of [...art,...articles]) visibility.observe(elem);
-  for (const canvas of [...art,...findings.querySelectorAll('canvas')]) resize.observe(canvas);
+  for (const canvas of [...art,...gallery.querySelectorAll('canvas')]) resize.observe(canvas);
   new MutationObserver(()=>{
     readColors();
     sizes.forEach((_,canvas)=>paint(canvas));
@@ -462,15 +486,20 @@ import { engrave, pigments } from './plates.js';
   // Give each visible item its own reading time. A stationary pointer over
   // whitespace or the illustration must never pin an entire section.
   function attachRotations() {
-    const dwell=9250, fade=480;
+    const dwell=9250, briefDwell=7800, fade=480;
     const panels=[...cards,gallery];
     const states=new Map();
     const current=el=>el===gallery?el.dataset.paper:el.dataset.illustration;
     const visibleIds=()=>new Set(panels.filter(el=>states.get(el).visible).map(current));
+    function rememberExample(){
+      if(!reduced.matches && examples.includes(gallery.dataset.paper)){
+        try{sessionStorage.setItem(lastExample,gallery.dataset.paper)}catch{}
+      }
+    }
     function swap(el,avoid) {
       const p=(el===gallery?drawStory:drawCard)(avoid);
       if(!p)return;
-      if(el===gallery)showStory(p);
+      if(el===gallery){showStory(p);rememberExample()}
       else {
         renderCard(el,p);
         paint(el.querySelector('canvas'));
@@ -484,12 +513,16 @@ import { engrave, pigments } from './plates.js';
     }
     function held(el,s) {
       const selection=getSelection();
-      return s.pressed || el.contains(document.activeElement) ||
+      // A tapped Replay button stays focused on some phones. Only hold
+      // for keyboard focus or active pointer interaction after a tap.
+      const focus=document.activeElement;
+      const pointerButton=el===gallery && focus?.matches('button:not(:focus-visible)');
+      return s.pressed || (!pointerButton && el.contains(focus)) ||
         (matchMedia('(hover:hover)').matches && !!el.querySelector('a:hover,button:hover')) ||
         (selection && !selection.isCollapsed && selection.containsNode(el,true));
     }
     let timer;
-    function active() {return !document.hidden && !reduced.matches}
+    function active() {return !document.hidden && !document.querySelector("#find-papers[open]") && !reduced.matches}
     function check() {
       if(!active())return;
       const now=performance.now(), avoid=visibleIds();
@@ -499,7 +532,7 @@ import { engrave, pigments } from './plates.js';
         if(s.fading && now-s.start>=fade) {
           swap(el,avoid);
           reset(el,now);
-        } else if(!s.fading && now-s.start>=dwell) {
+        } else if(!s.fading && now-s.start>=(el===gallery?briefDwell:dwell)) {
           el.classList.add('turning');
           s.start=now;s.fading=true;
         }
@@ -528,6 +561,7 @@ import { engrave, pigments } from './plates.js';
           }
         }
         s.visible=isIntersecting;
+        if(isIntersecting && target===gallery)rememberExample();
         reset(target);
       }
       run();
@@ -546,6 +580,7 @@ import { engrave, pigments } from './plates.js';
     }
     for(const event of ['pointerup','pointercancel','blur'])window.addEventListener(event,release,true);
     document.addEventListener('visibilitychange',restart);
+    document.addEventListener('research-search',restart);
     reduced.addEventListener('change',restart);
   }
 

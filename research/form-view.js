@@ -8,6 +8,25 @@ still.width = 1080;
 still.height = 900;
 canvas.before(still);
 const home = figure.matches('a');
+const typeStudy = home && figure.hasAttribute('data-character-study');
+if (typeStudy) {
+  const plate=document.createElement('canvas');
+  plate.className='form-still printed';
+  plate.setAttribute('aria-hidden','true');
+  canvas.before(plate);
+  import('./character-screen.js').then(({screen})=>{
+    const print=screen(plate);
+    function poster(){
+      if(!still.complete||!still.naturalWidth||!canvas.hidden)return;
+      print(still,figure.clientWidth,figure.clientHeight,devicePixelRatio||1,document.documentElement.dataset.theme==='light');
+      plate.classList.add('ready');
+    }
+    still.addEventListener('load',poster);
+    new ResizeObserver(poster).observe(figure);
+    new MutationObserver(poster).observe(canvas,{attributes:true,attributeFilter:['hidden']});
+    poster();
+  });
+}
 const motion = matchMedia('(prefers-reduced-motion:no-preference) and (forced-colors:none)');
 const play = document.querySelector('.form-play');
 let paused = false;
@@ -189,7 +208,7 @@ function paint() {
 }
 function frame(now) {
   if (previous === null) previous = now;
-  if (now - previous >= 1000/60 - 1) {
+  if (now - previous >= 1000/(typeStudy?30:60) - 1) {
     const dt = Math.min(now - previous, 65);
     const ease = 1 - Math.exp(-dt / 250);
     lean.x += (target.x - lean.x) * ease;
@@ -261,7 +280,7 @@ function show() {
 }
 async function localRenderer() {
   try {
-    const {renderer} = await import('./form-engine.js?v=1');
+    const {renderer} = typeStudy ? await import('./character-form.js') : await import('./form-engine.js?v=1');
     const render = await renderer(canvas);
     if (!render) return;
     draw = () => { render(scene()); show(); };
@@ -295,7 +314,7 @@ function start() {
   starting = true;
   if (!canvas.transferControlToOffscreen || !window.Worker) return localFallback();
   try {
-    worker = new Worker(new URL('./form-engine.js?v=1', import.meta.url), {type:'module'});
+    worker = new Worker(new URL(typeStudy?'./character-form.js':'./form-engine.js?v=1', import.meta.url), {type:'module'});
     worker.onerror = localFallback;
     worker.onmessage = ({data}) => {
       if (data === 'painted') {

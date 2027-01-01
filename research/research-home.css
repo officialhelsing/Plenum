@@ -1,0 +1,348 @@
+@font-face{font-family:"Press Mono";font-weight:500;font-style:normal;font-display:swap;src:url("letterpress/ibm-plex-mono-latin-500-normal.woff2") format("woff2")}
+:root {
+  --mono:"Press Mono","Cascadia Mono",Consolas,monospace;
+  --base:var(--mono);
+  --serif:var(--mono);
+  --paper:light-dark(#f7f7f3,#000);
+  --ink:light-dark(#111211,#f5f5f0);
+  --secondary:light-dark(#393d38,#c6c8c3);
+  --muted:light-dark(#5f625d,#a1a39f);
+  --honey:var(--ink);
+  --wash:light-dark(#efefea,#080908);
+  --margin: clamp(22px,5.9vw,122px);
+  --page: min(100% - 2 * var(--margin),98rem);
+  --mast: clamp(4.8rem,10.4svh,7rem);
+  --strip: clamp(6.6rem,14svh,9rem);
+  --display:var(--mono);
+  --sans:var(--base);
+  scrollbar-color:var(--muted) var(--paper);
+}
+body {overflow-x:clip;font-family:var(--base);background:var(--paper);caret-color:transparent}
+button,input {font:inherit}
+button {border:0;background:none;padding:0;cursor:pointer;color:inherit}
+a {text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible {outline:2px solid var(--honey);outline-offset:4px}
+html body > header.mast:has(>nav.fleet-section-navigation),main.shell {
+  width:var(--page);max-width:none;margin:0 auto;
+}
+html body > header.mast:has(>nav.fleet-section-navigation) {
+  min-block-size:var(--mast);height:auto;position:relative;z-index:2;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0;background:none;border:0;
+}
+.fleet-section-navigation {display:flex;align-items:center;gap:clamp(1.15rem,2.65vw,3rem);font-size:1rem;color:var(--secondary);letter-spacing:-.019em}
+.fleet-section-navigation>a {display:inline-flex;align-items:center;min-height:44px;color:inherit}
+.fleet-section-navigation>a:hover,.fleet-section-navigation>button:hover {color:var(--honey)}
+.fleet-section-navigation>a:last-child {margin-inline:-.9rem -.6rem;color:var(--ink)}
+.find-toggle,dialog button {display:inline-grid;place-content:center;width:44px;height:44px;color:var(--ink)}
+.find-toggle {margin-inline:-.62rem}
+.institution:has(.form-study) {
+  display:grid;position:relative;grid-template-columns: 51fr 49fr;gap:0;
+  align-items:center;align-content:center;min-height:clamp(31rem,100svh - var(--mast) - var(--strip) - 1.8rem,63rem);
+  padding:0;
+}
+.institution-copy {position:relative;min-width:0;z-index:1;pointer-events:none}
+.institution-copy > * {pointer-events:auto}
+.institution h1#institution-title {
+  width:100%;font:400 min(8.45vw,9.3rem)/1 var(--mono);letter-spacing:-.052em;
+  max-width:none;margin:0 0 0 -.037em;color:var(--ink);
+  text-wrap:nowrap;
+}
+.company-intro {
+  margin:clamp(1.2rem,2.05vw,2.8rem) 0 0;
+  font:400 clamp(1.05rem,1.45vw,1.45rem)/1.54 var(--base);
+  letter-spacing:-.03em;color:var(--secondary);width:min(100%,25.6em);text-wrap:pretty;
+}
+.institution .actions {display:flex;align-items:center;flex-wrap:nowrap;gap:clamp(1.7rem,3.1vw,3.65rem);margin-top:clamp(1.7rem,3.2vw,3.2rem);font:400 clamp(.96rem,1.1vw,1.18rem)/1.4 var(--base);letter-spacing:-.016em}
+.institution .format {display:contents}
+.feuran-credit {display:inline-flex;align-items:baseline;gap:.42em;white-space:nowrap;color:var(--muted)}
+.feuran-link {color:var(--ink);display:inline-flex;align-items:baseline;padding-block:12px}
+.feuran-pixel-word {height:1cap;width:auto;vertical-align:baseline;fill:currentColor}
+.research-explore {order:-1;font-weight:500;color:var(--ink);display:flex;align-items:center;gap:.72rem;min-height:44px}
+.feuran-down-arrow {color:var(--honey);height:19px;width:19px}
+.research-explore:hover,.feuran-link:hover,.sample-links a:hover,.brief-copy a:hover {color:var(--honey)}
+.form-study {position:relative;max-width:none;width:100%;align-self:stretch;min-width:0;display:grid;place-items:center;mix-blend-mode:screen}
+.form-study .math-form {width:min(59vw,91svh,65rem);position:absolute;left:50%;top:50%;translate:-50% -50%;max-width:none}
+.form-study .math-form:focus-visible {outline-offset:-2rem;border-radius:45%}
+:root[data-theme=light] .form-study {mix-blend-mode:multiply}
+.problem-link {
+  position:relative;display:flex;align-items:center;gap:clamp(1.8rem,3.5vw,4.5rem);
+  min-height:var(--strip);isolation:isolate;overflow:hidden;
+  scroll-margin-block:2rem;
+}
+.pnp-title {font:400 clamp(2.6rem,4.3vw,5rem)/1 var(--mono);letter-spacing:-.07em;white-space:nowrap}
+.pnp-title i {font-size:.79em;color:var(--honey);letter-spacing:-.06em}
+.pnp-deck {font:400 clamp(.96rem,1.2vw,1.32rem)/1.38 var(--base);letter-spacing:-.025em}
+.pnp-hint {margin-left:auto;display:flex;align-items:center;gap:2.2vw;white-space:nowrap;font:400 .93rem/1.3 var(--base)}
+.pnp-hint span {display:flex;align-items:center;gap:.62rem}
+.pnp-hint span::before {content:"";width:.45rem;height:.45rem;background:#fa695c;border-radius:50%;box-shadow:0 0 .8rem #fe6347a6}
+.turn-arrow {color:var(--honey);flex:none}
+.problem-link .turn-arrow {width:clamp(1.7rem,2.6vw,3rem);height:auto;margin-right:.3rem}
+.branching {position:absolute;inset:0 15% 0 auto;width:36%;height:100%;z-index:-1;pointer-events:none;mask-image:linear-gradient(to right,transparent,#000 27%,#000 76%,transparent)}
+#recent-title,#findings-title,#findings {scroll-margin-top:4rem}
+.recent {padding-top:clamp(5rem,8vw,9rem)}
+#main .section-head {align-items:baseline;flex-wrap:nowrap;padding:0 0 clamp(2.35rem,3.6vw,4.25rem)}
+#main .section-head h2 {font:400 clamp(3rem,5.1vw,6.2rem)/1.02 var(--mono);letter-spacing:-.065em}
+#main .section-head .text-link {font:400 clamp(1rem,1.25vw,1.325rem)/1.4 var(--base);letter-spacing:-.024em;display:inline-flex;gap:1rem;align-items:center;white-space:nowrap}
+#main .section-head .text-link:hover {color:var(--honey)}
+.recent .selected-papers {gap:clamp(1.75rem,4vw,4.75rem)}
+.recent .selected-paper {position:relative}
+.recent .selected-paper canvas {aspect-ratio:1.84;margin:0 0 2.2rem;background:none}
+#main .highlight-meta,#findings .brief-story figcaption {font:400 clamp(.82rem,1vw,1.04rem)/1.5 var(--base);letter-spacing:.004em}
+#main .highlight-meta time {font-variant-numeric:tabular-nums}
+#main .selected-paper h3 {font:400 clamp(1.85rem,2.52vw,3.15rem)/1.065 var(--mono);letter-spacing:-.043em;margin:.8rem 0 1.05rem;text-wrap:pretty}
+#main .selected-paper h3 a:hover {color:var(--tint)}
+#main .selected-paper p,#findings .brief-copy p {font:400 clamp(1rem,1.16vw,1.26rem)/1.55 var(--base);color:var(--secondary);letter-spacing:-.01em}
+#main .sample-links,.brief-copy .text-link {font-size:clamp(.935rem,1.04vw,1.16rem);letter-spacing:-.02em}
+#main .sample-links .text-link {color:var(--muted);font:inherit;min-height:40px;display:inline-flex;align-items:center}
+#main .sample-links .text-link:first-child {color:var(--ink);gap:.5rem}
+#main .sample-links .text-link:hover {color:var(--tint)}
+#main .sample-links .text-link:first-child::after {content:"";background-color:var(--tint);height:.79em;width:.79em;mask:url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 15L14 2M2 2H14V14'/%3E%3C/svg%3E") center / contain no-repeat}
+#main .selected-paper p .text-link,#findings p .text-link {color:inherit;text-decoration:underline;text-underline-offset:.2em}
+#findings {position:relative;isolation:isolate;margin:clamp(3.75rem,7.5vw,8rem) 0 0;padding:clamp(3rem,6vw,8rem) 0 4rem}
+#findings .brief-story h3 {font:400 clamp(2.5rem,3.35vw,4.25rem)/1.055 var(--mono);letter-spacing:-.05em;text-wrap:pretty}
+#findings .brief-story {column-gap:6%}
+#findings .brief-controls {margin:1.3rem 0 1rem;gap:1.5rem}
+#findings .brief-controls button {gap:.5rem;font-size:1.04rem;letter-spacing:-.02em}
+#findings button[aria-pressed=true] {color:var(--tint);text-decoration-color:var(--tint)}
+#findings .count-field strong {font-family:var(--mono);font-weight:400;font-size:clamp(2.7rem,4.8vw,6rem)}
+#findings .brief-copy .text-link {display:inline-flex;gap:.8rem;align-items:center}
+#findings .pointer {color:var(--tint)}
+#findings figure canvas {background:none}
+@media(min-width:48.01rem) and (max-width:72rem) {
+  .pnp-hint span {display:none}
+  .branching {right:6%;width:31%}
+  .recent .selected-papers {gap:2.5vw}
+  #main .selected-paper h3 {font-size:clamp(1.55rem,2.85vw,2.15rem)}
+  #main .sample-links {gap:.12rem .85rem}
+}
+@media(max-width:48rem) {
+  :root {--mast:4.6rem;--strip:5rem;--margin:clamp(20px,5.6vw,42px)}
+  .fleet-section-navigation>a:not(:last-child) {display:none}
+  .fleet-section-navigation {gap:1.5rem}
+  .institution:has(.form-study) {grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr);align-content:start;gap:0;min-height:0;padding:clamp(2rem,6svh,5rem) 0 0}
+  .form-study {height:clamp(17rem,min(93vw,51svh),34rem)}
+  .form-study .math-form {width:min(112vw,62svh,42rem)}
+  .institution-copy {width:100%;max-width:34rem;margin-inline:auto}
+  .institution h1#institution-title {font-size:min(15.2vw,6rem)}
+  .company-intro {font-size:clamp(.98rem,3.8vw,1.25rem);margin-top:1.18rem;max-width:27em}
+  .institution .actions {margin-top:1.1rem;gap:1.9rem;font-size:1rem}
+  .pnp-title {font-size:clamp(1.7rem,6.85vw,2.5rem)}
+  .pnp-hint span {display:none}
+  .problem-link {gap:clamp(.6rem,3vw,1.6rem);justify-content:space-between}
+  .pnp-hint {margin:0}
+  .problem-link .turn-arrow {width:clamp(1.15rem,4.65vw,2rem);margin-right:0}
+  .pnp-deck {font-size:clamp(.64rem,2.91vw,1rem);line-height:1.38;text-wrap:balance}
+  .branching {display:none}
+  .recent {padding-top:4.5rem}
+  #main .section-head {padding-bottom:2.1rem;align-items:center}
+  #main .section-head h2 {font-size:clamp(1.92rem,7.65vw,3.6rem)}
+  #main .section-head .text-link {font-size:clamp(.83rem,3.5vw,1rem);gap:.48rem}
+  .section-head .turn-arrow {width:1.2em}
+  .recent .selected-papers {gap:3.5rem}
+  .recent .selected-paper canvas {margin:0 auto 1.7rem;max-width:28rem}
+  #main .selected-paper h3 {font-size:clamp(1.96rem,6.8vw,2.45rem)}
+  #main .selected-paper p {max-width:56ch}
+  #main .sample-links {column-gap:1.3rem}
+  #findings {padding-top:3rem}
+  #findings .brief-story h3 {font-size:clamp(2.05rem,7vw,2.95rem)}
+  #findings .count-field span {font-size:clamp(.72rem,3.1vw,.86rem)}
+}
+@media(max-width:23rem){
+  :root {--margin:17px}
+  .institution .actions {font-size:.9rem;gap:1.3rem}
+  #main .section-head h2 {font-size:1.75rem}
+  #main .section-head .text-link {gap:.25rem;font-size:.8rem}
+  .section-head .turn-arrow {width:1rem}
+}
+@media(max-width:25rem){
+  .problem-link {gap:2.1vw}
+  .problem-link .turn-arrow {width:1rem}
+  .pnp-title {font-size:6.33vw}
+  .pnp-deck {letter-spacing:-.033em}
+}
+@media(max-width:22rem){
+  .pnp-hint {display:none}
+}
+@media(prefers-reduced-motion:no-preference) {
+  html {scroll-behavior:smooth}
+  .turn-arrow,.feuran-down-arrow {transition:transform .42s cubic-bezier(.22,.68,.12,1)}
+  a:hover .turn-arrow {transform:translateX(.27rem)}
+  a:hover .feuran-down-arrow {transform:translateY(.24rem)}
+  .pnp-hint span::before {animation:ember 3.9s ease-in-out infinite}
+  @keyframes ember {50% {opacity:.52;box-shadow:0 0 .32rem #f76958}}
+}
+@media(forced-colors:active){.branching {display:none}.form-study{mix-blend-mode:normal}}
+
+
+html:has(#find-papers[open]) {overflow:hidden}
+#find-papers {
+  position:fixed;inset:0;margin:clamp(2rem,11vh,10rem) auto auto;
+  width:min(calc(100% - 2rem),45rem);max-width:none;max-height:82svh;
+  padding:0;color:var(--ink);background:var(--wash);border:0;
+  box-shadow:none
+}
+#find-papers::backdrop {background:light-dark(#dadad8ab,#000b);backdrop-filter:blur(3px)}
+.find-box {padding:0 clamp(1.2rem,3vw,2.5rem) 1rem}
+.find-box form,.find-summary,.find-box a {display:flex;align-items:center;gap:1rem;justify-content:space-between}
+.find-box form {min-height:5.8rem}
+.find-box form>svg {color:var(--honey);flex:none}
+.find-box input {min-width:0;flex:1;font:400 clamp(1.4rem,3vw,2rem)/1 var(--mono);letter-spacing:-.045em;outline:none;border:none;background:transparent;color:inherit;caret-color:var(--honey)}
+.find-box input::-webkit-search-cancel-button{display:none}
+.find-box button {margin-right:-.7rem}
+.find-summary {font-size:.89rem;color:var(--muted);padding-block:1.45rem 1rem}
+.find-summary a {color:var(--honey);gap:.6rem}
+.find-summary svg {width:1.25rem}
+.find-box ol {list-style:none;margin:0;padding:0 .85rem 0 0;height:min(49svh,29rem);overflow-y:auto;overscroll-behavior:contain}
+.find-box li a,.no-match {padding-block:1.05rem;letter-spacing:-.015em}
+.find-box li span {max-width:37ch;line-height:1.35;font-size:1.04rem}
+.find-box li time {color:var(--muted);font-size:.84rem;white-space:nowrap}
+.find-box li a:is(:hover,:focus-visible) {color:var(--honey)}
+.find-box li a:focus-visible {outline-offset:-2px;padding-inline:.5rem}
+@media(max-width:40rem) {
+  #find-papers {margin-top:1rem;max-height:calc(100dvh - 2rem)}
+  .find-box form {min-height:4rem;gap:.65rem}
+  .find-box ol {height:min(calc(100dvh - 12rem),65svh);padding:0}
+  .find-box li a {align-items:flex-start;flex-direction:column;gap:.25rem}
+  .find-box input {font-size:1.22rem}
+}
+
+
+/* Keep a single reading column when three abstracts would become too narrow.
+   The full shuffle, paper links and original static fallback are retained. */
+@media (max-width:60rem) {
+  .recent .selected-papers {grid-template-columns:minmax(0,1fr);gap:3.4rem}
+  .recent[data-pool-size] .selected-papers>.selected-paper:nth-child(n+2) {display:none}
+  #findings {margin-top:clamp(1rem,3vw,2rem)}
+  .recent .selected-paper .sample-links {gap:.12rem 1.1rem}
+}
+@media (min-width:42rem) and (max-width:60rem) {
+  .recent .selected-paper {display:grid;grid-template-columns:.9fr 1.15fr;column-gap:2.45rem;align-content:center;grid-template-rows:auto auto auto auto}
+  #main .recent .section-head {padding-bottom:1rem}
+  .recent .selected-paper canvas {grid-column:1;grid-row:1/5;align-self:center;margin:0;width:100%}
+  .recent .selected-paper > :not(canvas) {grid-column:2}
+  #main .selected-paper h3 {font-size:clamp(1.9rem,3.82vw,2.4rem)}
+  #main .sample-links {column-gap:1.1rem}
+  #findings .brief-story,#findings .paper-brief {grid-template-columns:.9fr 1.15fr;column-gap:2.45rem}
+  #findings .brief-copy {grid-row:1;margin:0}
+  #findings .brief-story h3 {font-size:2rem}
+  #findings .count-field canvas {aspect-ratio:1}
+  #findings .count-field span {font-size:.74rem}
+}
+@media (min-width:48.01rem) and (max-aspect-ratio:9/10) {
+  :root {--mast:6rem;--strip:7rem}
+  .institution:has(.form-study) {grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr);gap:0;align-content:start;padding-block:clamp(1.5rem,4vh,4rem) 0;min-height:calc(100svh - var(--mast) - var(--strip) - 1.9rem)}
+  .institution h1#institution-title {font-size:min(13.9vw,9rem)}
+  .company-intro {font-size:clamp(1.24rem,2.7vw,1.85rem)}
+  .form-study {min-height:min(54vw,37svh)}
+  .form-study .math-form {width:min(86vw,59svh)}
+}
+@media(min-width:60.01rem) and (max-width:68rem) {
+  #main .sample-links {column-gap:.8rem;font-size:.89rem}
+}
+#main .sample-links .text-link,#main .section-head .text-link,#main .brief-copy>.text-link {text-decoration:none}
+#main .sample-links .text-link:focus-visible,#main .sample-links .text-link:hover {text-decoration:underline}
+.find-box input::placeholder {color:var(--muted);opacity:1}
+@media(prefers-reduced-motion:no-preference) {
+  .branching {transition:transform 1.4s cubic-bezier(.17,.68,.22,1)}
+  .problem-link:is(:hover,:focus-visible) .branching {transform:translateX(-2%) scale(1.11)}
+  .recent .selected-paper canvas {transition:filter .5s ease}
+  .recent .selected-paper:has(h3 a:hover,h3 a:focus-visible) canvas {filter:brightness(1.22)}
+}
+@media(max-width:60rem) and (prefers-reduced-motion:reduce) {
+  .recent[data-pool-size] .selected-papers>.selected-paper:nth-child(n) {display:flex;min-block-size:auto}
+}
+@media(min-width:42rem) and (max-width:60rem) and (prefers-reduced-motion:reduce) {
+  .recent[data-pool-size] .selected-papers>.selected-paper:nth-child(n) {display:grid}
+}
+
+/* The printed headings occupy the exact box of the source characters. */
+.lettered {position:relative;display:block}
+.lettered .block-print {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.institution h1#institution-title.lettered {width:94%;height:auto;aspect-ratio:6.75;margin:0}
+#main .section-head {align-items:center}
+#institution-title.lettered>span {display:none}
+#main .section-head h2.lettered {font-size:0;width:min(66%,36rem);aspect-ratio:16.2}
+#main .problem-link .pnp-title.lettered {font-size:0;width:clamp(7rem,11vw,12rem);aspect-ratio:6/1;flex:none}
+.math-form .form-still {filter:grayscale(1)}
+.math-form:has(.printed.ready) img,.math-form:has(canvas:not([hidden]):not(.printed)) .printed {visibility:hidden}
+.math-form .printed {pointer-events:none;opacity:1}
+.math-form {background:transparent;overflow:hidden}
+.form-study {mix-blend-mode:normal}
+:root[data-theme=light] .form-study {mix-blend-mode:normal}
+.form-study .math-form {display:block}
+.company-intro[data-opening] {display:grid;letter-spacing:-.04em}
+.company-intro[data-opening]::before,.company-intro[data-opening] span {grid-area:1/1}
+.company-intro[data-opening]::before {content:attr(data-opening);visibility:hidden;pointer-events:none}
+.feuran-credit {font-size: .9em;letter-spacing:-.045em}
+.research-explore {gap:.48em}
+.research-explore::before,.research-explore::after {color:var(--muted)}
+.research-explore::before {content:"["}
+.research-explore::after {content:"]"}
+.pnp-deck {font-size:clamp(.85rem,1.1vw,1.12rem);letter-spacing:-.045em}
+.pnp-hint {font-size:clamp(.78rem,1vw,1rem);letter-spacing:-.04em}
+.pnp-hint span::before {border-radius:0;box-shadow:none}
+.problem-link {gap:2.8vw}
+.recent .selected-papers,#findings .brief-stories {
+  --ice:var(--ink);--violet:var(--ink);--amber:var(--ink);--jade:var(--ink);--rose:var(--ink)
+}
+#main .section-head .text-link {font:500 clamp(.875rem,1.1vw,1.08rem)/1.4 var(--mono);letter-spacing:-.04em}
+#main .selected-paper h3 {font:500 clamp(1.28rem,1.78vw,2rem)/1.22 var(--mono);letter-spacing:-.06em}
+#main .selected-paper p,#findings .brief-copy p {font:400 clamp(.93rem,1.035vw,1.16rem)/1.59 var(--mono);letter-spacing:-.036em}
+#main .highlight-meta,#findings .brief-story figcaption {font:500 clamp(.75rem,.91vw,.96rem)/1.5 var(--mono);letter-spacing:-.035em}
+#main .sample-links {font:500 clamp(.785rem,1.01vw,1.02rem)/1.5 var(--mono);gap:.25rem 1.16rem}
+#main .sample-links .text-link:first-child {gap:.3rem}
+#findings .brief-story h3 {font:500 clamp(1.75rem,2.5vw,3.7rem)/1.12 var(--mono);letter-spacing:-.069em}
+#findings .brief-controls button {font-size:.94rem}
+#findings .brief-copy>.text-link {font-size:.95rem}
+#findings .count-field strong {font:500 clamp(2rem,3.85vw,4.4rem)/1.25 var(--mono);letter-spacing:-.065em}
+#findings button[aria-pressed=true] {text-decoration:underline}
+#findings .count-field span {font-family:var(--mono);letter-spacing:-.04em}
+.find-box li span {font-size:.96rem;letter-spacing:-.035em}
+.find-box input {font-size:clamp(1.15rem,2vw,1.68rem)}
+.find-box li a:hover,.find-box li a:focus-visible {text-decoration:underline}
+.find-box li time {font-size:.8rem}
+@media(min-width:60.01rem) and (max-width:78rem){
+  #main .sample-links {font-size:.745rem;gap:.25rem .75rem}
+  #main .selected-paper h3 {font-size:1.24rem}
+  #main .highlight-meta {font-size:.74rem}
+  .pnp-deck {font-size:.8rem}
+}
+@media(max-width:60rem){
+  .pnp-deck {font-size:.8rem}
+  #main .sample-links {font-size:.875rem;gap:.1rem 1rem}
+  #main .selected-paper h3 {font-size:1.47rem}
+}
+@media(max-width:48rem){
+  .institution .actions {gap:1.6rem;font-size:.92rem}
+  #main .section-head h2.lettered {width:62%;aspect-ratio:13.65}
+  #main .section-head .text-link {gap:.3rem;font-size:clamp(.72rem,2.95vw,.97rem)}
+  #main .problem-link .pnp-title.lettered {width:20vw;aspect-ratio:5.2}
+  .pnp-deck {font-family:Arial,sans-serif;font-size:clamp(.64rem,2.94vw,1rem);letter-spacing:-.034em}
+  .problem-link {gap:1.5vw}
+  .institution h1#institution-title.lettered {aspect-ratio:6.05;width:100%}
+  .find-summary {font-size:.8rem;gap:.25rem}
+  .find-summary a {gap:.45rem}
+  .find-summary svg {width:1rem}
+  #findings .brief-story h3 {font-size:1.65rem}
+}
+@media(max-width:23rem){
+  #main .section-head h2.lettered {width:60%}
+  .institution .actions {gap:.86rem;font-size:.82rem}
+  .find-summary {font-size:.71rem}
+  #main .sample-links {font-size:.79rem}
+}
+@media(prefers-reduced-motion:no-preference){
+  .institution .company-intro {transition:opacity .64s ease-in-out}
+  .institution .company-intro.changing {opacity:0}
+  .institution .company-intro.revealing {opacity:1;transition-duration:.86s}
+}
+@media(min-width:48.01rem) and (max-aspect-ratio:9/10) {
+  .institution h1#institution-title.lettered {width:min(100%,42rem)}
+  .company-intro {font-size:clamp(1.12rem,2.3vw,1.5rem)}
+}
+@media(forced-colors:active){
+  .block-print {display:none}
+  #institution-title.lettered>span {display:inline}
+  #main .section-head h2.lettered,#main .problem-link .pnp-title.lettered {font-size:1.15rem;aspect-ratio:auto}
+}

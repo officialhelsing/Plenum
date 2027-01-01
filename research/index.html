@@ -2,6 +2,7 @@
 <html lang="en">
 <head><style id="fleet-step-prepaint">html[data-fleet-step="incoming"]{background:#050505!important;color-scheme:dark!important}html[data-fleet-step="incoming"] body{visibility:hidden!important}</style><script>(()=>{try{const u=new URL(location.href);u.searchParams.delete('fleetstep');const m=JSON.parse(sessionStorage.getItem('plenum-fleet-native-v4')||'null'),r=document.documentElement;if(m&&m.to===u.pathname+u.search&&Date.now()-m.at<10000&&!matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)').matches){r.dataset.fleetStep='incoming';setTimeout(()=>{if(r.dataset.fleetStep==='incoming')delete r.dataset.fleetStep},2200)}}catch{}})()</script><script src="/Plenum/fleet-step.js?v=6"></script><script defer src="/Plenum/fleet-brand.js?v=universal-tree-1"></script>
   <meta charset="utf-8">
+  <link rel="preload" href="letterpress/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style media="(prefers-reduced-motion: no-preference) and (forced-colors: none)">@view-transition { navigation: none; }</style>
   <script data-base="../">// Leave all clicks, focus, downloads, scroll restoration and history to the browser.
 (() => {
@@ -95,7 +96,7 @@
     // Choose once before the browser can download a different fallback.
     const ids = ["hopf","24-cell","veronese","klein-bottle","trefoil","complex-parabola","exponential","tesseract","16-cell","duoprism","mobius","whitney","lawson","fermat","complex-hyperbola"];
     const target = new URLSearchParams(location.search).get('shape');
-    const first = ids.includes(target) ? target : ids[Math.floor(Math.random()*ids.length)];
+    const first = ids.includes(target) ? target : 'hopf';
     root.dataset.initialForm = first;
     const poster = document.createElement('link');
     poster.rel = 'preload';
@@ -134,95 +135,24 @@
   <link rel="apple-touch-icon" href="plenum-icon.png?v=knot-1" sizes="180x180">
   <link rel="stylesheet" href="journal.css?v=thumbs-2-weave1">
   <link rel="stylesheet" href="../masthead.css?v=cap-height-1">
-  <link rel="stylesheet" href="p-vs-np.css?v=tree-2-atlas">
-  <link rel="stylesheet" href="forms.css?v=direct-1"><script type="module" src="form-view.js?v=touch-4"></script>
-  <link rel="stylesheet" href="../atlas.css?v=caret-1">
-  <link rel="stylesheet" href="edition.css">
+  <link rel="stylesheet" href="../company-nav.css?v=universal-tree-1">
+  <link rel="stylesheet" href="forms.css?v=direct-1">
+  <link rel="stylesheet" href="highlights.css?v=studio1">
+  <link rel="stylesheet" href="research-home.css?v=press-2">
   <script defer src="../scroll.js"></script>
-  
+  <script defer src="../company-nav.js?v=fleet-menu-202"></script>
   <script defer src="journal.js?v=atlas-thumbs-1"></script>
-
-<link rel="stylesheet" href="../company-nav.css?v=universal-tree-1"><script defer src="../company-nav.js?v=fleet-menu-202"></script><link rel="stylesheet" href="../baslsk-sweep.css?v=pass-1">
-<style id="research-feuran-credit">
-.institution .format .feuran-credit a.feuran-link:is(:link,:visited,:hover,:focus-visible,:active){color:#e0dfda;text-decoration:none;border:0;box-shadow:none;background:none;padding:0}
-:root[data-theme="light"] .institution .format .feuran-credit a.feuran-link{color:#393b3c}
-.institution .format .feuran-credit a.feuran-link::before,.institution .format .feuran-credit a.feuran-link::after{content:none}
-.institution .format .feuran-credit a.feuran-link:focus-visible{outline:1px solid currentColor;outline-offset:.25em}
-.institution .feuran-credit{display:inline-flex;align-items:baseline;gap:.42em;white-space:nowrap;text-decoration:none}
-.institution .feuran-credit .feuran-pixel-word{display:inline-block;vertical-align:baseline;height:.73em;height:1cap;width:auto}
-@media(forced-colors:active){.institution .format .feuran-credit a.feuran-link{color:LinkText}}
-</style>
-
-<style id="millennium-card-hover-inset">
-@media screen and (min-width:48.01rem) {
-  .problem-link { padding-inline-end:clamp(.9rem,1.35vw,1.5rem); }
-  .problem-link > span:nth-child(2) { min-width:0; white-space:normal; text-align:right; }
-  .problem-link::after { inset-inline-start:39%; inset-inline-end:1rem; }
-  .problem-link:is(:hover,:focus-visible) > span:last-child { transform:translateX(-.12em); }
-}
-@media screen and (max-width:48rem) {
-  .problem-link > span:nth-child(2) { min-width:0; white-space:normal; text-align:right; }
-  .problem-link::after { display:block; inset-inline-start:27%; inset-inline-end:12%; opacity:.38; }
-  .problem-link:is(:hover,:focus-visible) > span:last-child { transform:none; }
-}
-@media screen and (prefers-reduced-motion:reduce) {
-  .problem-link > span:last-child,.problem-link::after { transition:none; }
-}
-</style>
-<style id="mathinstinct-first-viewport">
-@media screen {
-  /* Keep the BASLSK field behind the hero, without an opaque black rectangle. */
-  :root:not([data-theme="light"]) body[data-baslsk-pass="research"] > .fleet-skin-field {
-    opacity:.012;
-  }
-  :root:not([data-theme="light"]) body[data-baslsk-pass="research"] #main > .institution .form-study > .math-form {
-    mix-blend-mode:screen;
-  }
-}
-@media (forced-colors:active) {
-  :root:not([data-theme="light"]) body[data-baslsk-pass="research"] #main > .institution .form-study > .math-form {
-    mix-blend-mode:normal;
-  }
-}
-@media screen {
-  /* Match the universal masthead's minimum height, not the earlier atlas value. */
-  body[data-baslsk-pass="research"] > main#main > .institution:has(.form-study) {
-    box-sizing:border-box;
-    min-block-size:calc(100vh - 6.8rem);
-    min-block-size:calc(100svh - 6.8rem);
-    align-content:center;
-  }
-}
-@media screen and (max-width:40rem) {
-  body[data-baslsk-pass="research"] > main#main > .institution:has(.form-study) {
-    min-block-size:calc(100vh - 4rem);
-    min-block-size:calc(100svh - 4rem);
-  }
-}
-</style>
-<link rel="stylesheet" href="/Plenum/fleet-skin.css?v=5"><style id="research-clean-lines">#main>.recent,#main>.findings,#main>.problem-section,#main .recent-entry,#main .finding,#main .problem-link{border-block:0!important}#main .section-head::after{display:none!important}#main .finding-link img{background:transparent;outline:0}#main .finding-link:is(:hover,:focus-visible) img{outline:0}</style><style id="fleet-section-navigation-style">
-.fleet-section-navigation{display:flex!important;flex:0 1 auto;min-width:0;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:clamp(.55rem,1.5vw,1.2rem);font:400 .85rem/1.3 "Helvetica Neue",Arial,sans-serif;white-space:normal}
-.fleet-section-navigation>a{display:inline-block!important;text-decoration:none!important;color:inherit!important;opacity:.75;min-height:0!important;padding:0!important;white-space:nowrap;border:0!important;font:inherit!important}
-.fleet-section-navigation>a:hover,.fleet-section-navigation>a:focus-visible{opacity:1}
-.fleet-section-navigation>a:last-child{opacity:1}
-.fleet-section-navigation>a:focus-visible{outline:1px solid currentColor;outline-offset:4px}
-@media(max-width:40rem){.fleet-section-navigation{font-size:.73rem;gap:.55rem .75rem}}
-</style><style id="plenum-universal-skin">:root:not([data-theme="light"]) body>.fleet-skin-field{opacity:.012!important}</style><style id="mathinstinct-scroll-credit">
-.institution .actions .research-explore{display:inline-flex;align-items:center;gap:.45em;min-height:44px;font:500 .9rem/1.4 var(--sans);color:inherit;text-decoration:none}
-.institution .actions .research-explore:focus-visible{outline:1px solid currentColor;outline-offset:4px}
-.institution .actions .feuran-down-arrow{width:16px;height:16px;flex:none}
-#research-next{scroll-margin-top:6.8rem}
-@media(max-width:40rem){#research-next{scroll-margin-top:4rem}}
-</style>
-<link rel="stylesheet" href="impressions.css">
+  <script type="module" src="form-view.js?v=press-1"></script>
+  <script defer src="type-block.js"></script>
+  <script defer src="research-home.js?v=press-2"></script>
 </head>
-<body data-baslsk-pass="research" data-route="index.html" data-newest="2027-01-01T12:05:15Z"><div class="fleet-skin-field" aria-hidden="true"></div>
+<body data-baslsk-pass="research" data-route="index.html" data-newest="2027-01-01T12:05:15Z">
   <header class="mast"><div class="identity"><a class="brand plenum-header-brand" href="../" aria-label="Plenum Research · Plenum home"><svg class="plenum-header-knot" xmlns="http://www.w3.org/2000/svg" viewBox="3.65 3.65 28.7 28.7" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.55" stroke-linecap="round">
 <path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7"/>
 <path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7" transform="rotate(90 18 18)"/>
 <path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7" transform="rotate(180 18 18)"/>
 <path d="M21.8 5.2 A8.2 8.2 0 1 1 17.7 19.7" transform="rotate(270 18 18)"/>
-</g></svg><span class="brand-word">Plenum <i class="brand-division brand-division-research">Research</i></span></a></div><nav class="fleet-section-navigation" aria-label="Page navigation"><a href="#recent-title">Selected research</a><a href="#findings">Findings</a><a href="/Suprastition/directory/" aria-label="Directory home" title="Directory"><svg class="directory-home-symbol" viewBox="20 0 18 26" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M28.5 2 22 12.5h3l-4 6.5h15l-4-6.5h3L28.5 2Zm0 17v4"/></svg></a></nav></header>
+</g></svg><span class="brand-word">Plenum <i class="brand-division brand-division-research">Research</i></span></a></div><nav class="fleet-section-navigation" aria-label="Page navigation"><a href="#recent-title">Selected research</a><a href="#findings">Findings</a><button class="find-toggle" hidden type="button" aria-label="Search the research catalogue" aria-haspopup="dialog" aria-controls="find-papers" aria-keyshortcuts="Control+k Meta+k"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="10" r="7.8"/><path d="m16 16 6 6"/></svg></button><a href="/Suprastition/directory/" aria-label="Directory home" title="Directory"><svg class="directory-home-symbol" viewBox="20 0 18 26" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M28.5 2 22 12.5h3l-4 6.5h15l-4-6.5h3L28.5 2Zm0 17v4"/></svg></a></nav></header>
 
   <main id="main" class="shell">
     <section class="institution" aria-labelledby="institution-title">
@@ -232,15 +162,20 @@
         <div class="actions"><span class="format"><span class="feuran-credit"><span>Powered by</span> <a class="feuran-link" href="../feuran.html" aria-label="FEURAN"><svg class="feuran-pixel-word" viewBox="0 0 35 7" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM0 1h1v1h-1zM0 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM6 1h1v1h-1zM6 2h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM12 0h1v1h-1zM16 0h1v1h-1zM12 1h1v1h-1zM16 1h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM12 3h1v1h-1zM16 3h1v1h-1zM12 4h1v1h-1zM16 4h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM18 5h1v1h-1zM21 5h1v1h-1zM18 6h1v1h-1zM22 6h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM24 1h1v1h-1zM28 1h1v1h-1zM24 2h1v1h-1zM28 2h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM28 3h1v1h-1zM24 4h1v1h-1zM28 4h1v1h-1zM24 5h1v1h-1zM28 5h1v1h-1zM24 6h1v1h-1zM28 6h1v1h-1zM30 0h1v1h-1zM34 0h1v1h-1zM30 1h1v1h-1zM31 1h1v1h-1zM34 1h1v1h-1zM30 2h1v1h-1zM31 2h1v1h-1zM34 2h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM34 3h1v1h-1zM30 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM30 5h1v1h-1zM33 5h1v1h-1zM34 5h1v1h-1zM30 6h1v1h-1zM34 6h1v1h-1z" fill="currentColor"/></svg></a></span></span><a class="research-explore" href="#research-next" aria-label="Explore research; scroll to next section">Explore <svg class="feuran-down-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.75v10.5m-4-4 4 4 4-4"/></svg></a></div>
       </div>
       <div class="form-study">
-    <a class="math-form" data-form="hopf" href="hopf.html" aria-label="Learn about Hopf fibration"><noscript><img class="form-still" src="forms/hopf-dark.webp" width="1080" height="900" alt=""></noscript><canvas aria-hidden="true" hidden></canvas></a>
+    <a class="math-form" data-character-study data-form="hopf" href="hopf.html" aria-label="Learn about Hopf fibration"><noscript><img class="form-still" src="forms/hopf-dark.webp" width="1080" height="900" alt=""></noscript><canvas aria-hidden="true" hidden></canvas></a>
   </div>
     </section>
-    <a class="problem-link" id="research-next" href="p-vs-np.html"><span>P <i>vs</i> NP</span><span>Our approach to the <span class="problem-long">Millennium Prize Problem</span><span class="problem-short">problem</span></span></a>
+
+    <a class="problem-link" id="research-next" href="p-vs-np.html">
+      <span class="pnp-title">P <i>vs</i> NP</span>
+      <span class="pnp-deck">Our approach to the Millennium Prize Problem</span>
+      <canvas class="branching" aria-hidden="true"></canvas>
+      <span class="pnp-hint"><span>Open problem</span><svg class="turn-arrow" aria-hidden="true" viewBox="0 0 26 18" width="26" height="18" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M0 9h24m-8-8 8 8-8 8"/></svg></span>
+    </a>
     <section class="recent" aria-labelledby="recent-title">
-      <link rel="stylesheet" href="highlights.css?v=studio1">
       <div class="section-head">
         <h2 id="recent-title">Selected research</h2>
-        <a class="text-link" href="papers.html">All 26 papers</a>
+        <a class="text-link" href="papers.html">All 26 papers <svg class="turn-arrow" aria-hidden="true" viewBox="0 0 26 18" width="26" height="18" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M0 9h24m-8-8 8 8-8 8"/></svg></a>
       </div>
       <div class="selected-papers">
         <article class="selected-paper" data-illustration="samples">
@@ -317,13 +252,21 @@
           <figure><canvas aria-hidden="true" data-diagram="bias"></canvas><figcaption>12 of 16 &nbsp;·&nbsp; 13 remains open</figcaption></figure>
         </article>
       </div>
-      <script type="module" src="highlights.js?v=studio1"></script>
+      <script type="module" src="highlights.js?v=press-2"></script>
     </section>
     <a class="legacy-link" id="recent-papers" href="papers.html#recent-papers">Full publication catalogue</a>
   </main>
-  <template id="frontier-art"><dialog class="frontier-view" aria-label="Frontier artwork" autofocus><img src="frontier-portrait.png" width="960" height="960" alt="A halftone portrait of Jesus surrounded by code and prismatic light"></dialog></template>
 
-
-<script defer src="impressions.js"></script>
+  <dialog id="find-papers" aria-label="Search the research catalogue">
+    <div class="find-box">
+      <form method="dialog">
+        <svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="10" r="7.8"/><path d="m16 16 6 6"/></svg>
+        <input type="search" aria-label="Search titles and summaries" autocomplete="off" autofocus placeholder="Find a paper">
+        <button aria-label="Close search" value="close"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 18 18" stroke="currentColor" fill="none" stroke-width="1.4"><path d="M2 2l14 14m0-14L2 16"/></svg></button>
+      </form>
+      <div class="find-summary"><span role="status"></span><a href="papers.html">Full catalogue <svg class="turn-arrow" aria-hidden="true" viewBox="0 0 26 18" width="26" height="18" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M0 9h24m-8-8 8 8-8 8"/></svg></a></div>
+      <ol></ol>
+    </div>
+  </dialog>
 </body>
 </html>
