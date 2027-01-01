@@ -19,11 +19,94 @@
   let bits = 11;
   let colors;
 
-  // Change only the opening example, once per navigation. Never advance on a timer.
+  const cards = [...selected.querySelectorAll('.selected-paper')];
+  const safeLink = raw => {
+    try { const u = new URL(raw, location.href); return u.origin===location.origin && u.pathname.startsWith(new URL('./',location.href).pathname) ? u.href : null; }
+    catch { return null; }
+  };
+  const randomOrder = arr => {
+    const a = [...arr];
+    for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+    return a;
+  };
+  let paperPool = cards.map(card=>({
+    title:card.querySelector('h3').textContent.trim(),
+    href:card.querySelector('h3 a').href,
+    date:card.querySelector('time').textContent,
+    published:card.querySelector('time').dateTime,
+    description:card.querySelector('p').textContent,
+    kind:card.querySelector('.highlight-meta span').textContent,
+    pdf:card.querySelector('.sample-links a').href,
+    evidence:card.querySelector('.sample-links a:nth-child(2)').href,
+    evidenceLabel:card.querySelector('.sample-links a:nth-child(2)').textContent
+  }));
+  let paperBag = [], shownPapers = new Set(), storyBag = [], touchUntil = new Map();
+  function nextPapers() {
+    const need=cards.length, names=new Set(), picks=[];
+    while(picks.length<need) {
+      if(!paperBag.length) paperBag=randomOrder(paperPool);
+      let at=paperBag.findIndex(p=>!names.has(p.title)&&(!shownPapers.has(p.title)||paperPool.length<need*2));
+      if(at<0) at=paperBag.findIndex(p=>!names.has(p.title));
+      if(at<0) {paperBag=[];continue}
+      const [p]=paperBag.splice(at,1);names.add(p.title);picks.push(p);
+    }
+    return picks;
+  }
+  function showPapers() {
+    const picks=nextPapers();
+    cards.forEach((card,i)=>{
+      const p=picks[i], heading=card.querySelector('h3 a'), date=card.querySelector('time'), links=card.querySelectorAll('.sample-links a');
+      heading.textContent=p.title; heading.href=p.href;
+      date.textContent=p.date; date.dateTime=p.published;
+      card.querySelector('.highlight-meta span').textContent=p.kind;card.querySelector('p').textContent=p.description;
+      links[0].href=p.pdf; links[0].setAttribute('aria-label','Read PDF: '+p.title);
+      links[1].href=p.evidence; links[1].textContent=p.evidenceLabel; links[1].setAttribute('aria-label',p.evidenceLabel+': '+p.title);
+    });
+    shownPapers=new Set(picks.map(p=>p.title));
+  }
+  async function loadPapers() {
+    try {
+      const response=await fetch('papers.html',{credentials:'same-origin'});
+      if(!response.ok) return;
+      const catalogue=new DOMParser().parseFromString(await response.text(),'text/html');
+      const additional=[...catalogue.querySelectorAll('.records .record')].flatMap(record=>{
+        const title=record.querySelector('h2 a'), date=record.querySelector('.record-meta time'), desc=record.querySelector('.result'), pdf=record.querySelector('.record-actions a[href$=".pdf"]');
+        if(!title||!date||!desc||!pdf||!record.id) return [];
+        const href=safeLink(title.getAttribute('href')), pdfHref=safeLink(pdf.getAttribute('href')), evidence=safeLink('papers.html#'+encodeURIComponent(record.id));
+        if(!href||!pdfHref||!evidence) return [];
+        return [{title:title.textContent.trim(),href,date:date.textContent.trim(),published:date.dateTime,description:desc.textContent.trim(),kind:'Research',pdf:pdfHref,evidence,evidenceLabel:'Catalogue'}];
+      });
+      const map=new Map(paperPool.map(p=>[p.title,p]));
+      additional.forEach(p=>{if(!map.has(p.title)) map.set(p.title,p)});
+      paperPool=[...map.values()];paperBag=[];
+      if(!reading(selected)) showPapers();
+    }catch { /* The hand-selected cards remain if the catalogue is unavailable. */ }
+  }
+  function reading(section) {
+    if(document.hidden||section.matches(':hover')||section.contains(document.activeElement)||Date.now()<(touchUntil.get(section)||0)) return true;
+    const selection=window.getSelection();
+    return !!selection&&!selection.isCollapsed&&section.contains(selection.anchorNode);
+  }
+  function nextStory() {
+    if(!storyBag.length) storyBag=randomOrder(articles.map((_,i)=>i));
+    const at=storyBag.findIndex(i=>i!==current);
+    return at<0?(storyBag.pop(),(current+1)%articles.length):storyBag.splice(at,1)[0];
+  }
+  for(const section of [selected,findings]){
+    for(const event of ['pointerdown','focusin','focusout','pointerleave'])section.addEventListener(event,()=>touchUntil.set(section,Date.now()+18000),{passive:true});
+  }
+  let paperTick=0, storyTick=0;
+  function rotate(now) {
+    if(reduced.matches||document.hidden)return;
+    if(inside.has(selected)&&!reading(selected)&&now-paperTick>=24000){paperTick=now; if(paperPool.length>cards.length)showPapers()}
+    if(inside.has(findings)&&!reading(findings)&&now-storyTick>=20000){storyTick=now; if(articles.length>1)select(nextStory())}
+  }
+
+  // Random opening finding, avoiding the previous visit when possible.
   try {
     const key = 'plenum-research-last-finding';
     const last = localStorage.getItem(key);
-    current = (articles.findIndex(a => a.dataset.finding === last) + 1) % articles.length;
+    const available=articles.map((_,i)=>i).filter(i=>articles[i].dataset.finding!==last);current=available[Math.floor(Math.random()*available.length)]??0;
     localStorage.setItem(key, articles[current].dataset.finding);
   } catch { /* No storage is required to use the controls. */ }
 
@@ -282,8 +365,7 @@
   selected.classList.add('is-ready');
   findings.classList.add('is-ready');
   findings.querySelector('.brief-stories').classList.add('is-active');
-  next.hidden = articles.length<2;
-  next.addEventListener('click',()=>select((current+1)%articles.length));
+  if(next) next.hidden = true;
   findings.addEventListener('click',event=>{
     const button = event.target.closest('button');
     if (!button || button===next) return;
@@ -306,7 +388,7 @@
     }
     wake();
   });
-  for (const elem of [...art,...articles]) visibility.observe(elem);
+  for (const elem of [...art,...articles,selected,findings]) visibility.observe(elem);
   for (const canvas of [...art,...findings.querySelectorAll('canvas')]) resize.observe(canvas);
   new MutationObserver(()=>{
     readColors();
@@ -328,4 +410,7 @@
     } else wake();
   });
   select(current);
+  loadPapers();
+  paperTick=storyTick=performance.now();
+  setInterval(()=>rotate(performance.now()),1000);
 })();
