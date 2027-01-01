@@ -141,9 +141,12 @@
   <link rel="stylesheet" href="/Plenum/fleet-skin.css?v=5">
   <link rel="stylesheet" href="research-home.css?v=spacing-5">
   <style id="research-gallery-spacing">
-    /* Match the selected-research header gap without reserving blank space for unseen cards. */
+    /* Keep the measured corpus-wide card height and line up all card footers.
+       The Findings heading stays stationary while research rotates. */
     @media (min-width:60.01rem) {
-      #main .recent .selected-papers > .selected-paper { min-block-size:0; }
+      #main .recent .selected-papers { align-items:stretch; }
+      #main .recent .selected-papers > .selected-paper { min-block-size:var(--card-block,auto); }
+      #main .recent .selected-papers > .selected-paper > .sample-links { margin-top:auto; }
       #main #findings { margin-top:0; padding-top:clamp(2.35rem,3.6vw,4.25rem); }
     }
     /* Keep the existing interactive diagrams and automatic rotation, without Replay. */
